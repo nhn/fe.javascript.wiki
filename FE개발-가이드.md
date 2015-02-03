@@ -15,15 +15,13 @@
 **줄바꿈**
 > if ~ else / for while / try 문을 쓸 때에는 항상 빈 칸을 띄우고, 여러 줄로 나누어 쓴다. <br>
 
-    (bad) 줄바꿈하지 않아 가독성이 떨어지는 구문의 예
+(bad) 줄바꿈하지 않아 가독성이 떨어지는 구문의 예
 
     if(condition) doSomething(); 
     while(condition) iterating++; 
     for(var i=0; i<100; i++) someFunction(); 
 
-***
-
-    (good) 줄바꿈 적용으로 가독성이 향상된 구문의 예
+(good) 줄바꿈 적용으로 가독성이 향상된 구문의 예
 
     if (condition) {
        doSomething(); 
@@ -91,6 +89,21 @@ case문안에서는 코드를 들여쓰기하고 break; 로 명확하게 종료�
 
 
 **for..in 문**
+> for-in 루프는 배열이 아닌 ‘객체’ 의 프로퍼티를 순회하는 statement이다. 배열에는 사용하지 않는다.
+보통 배열 값을 순회할 때에는 순차적인 작업이 많으나, for-in문으로 순회할 때에는 순서를 보장하지 않기 때문이다.
+
+    var object = {a: 'a', b: 'b'};
+    for (var n in object) {
+        var hasOwnProperty = Object.prototype.hasOwnProperty;
+        if (hasOwnProperty.call(object, n)) {
+           alert(n);
+        }
+    }
+
+
+
+
+
 
 #### (3) 변수,함수,연산자
 1. 변수 선언
