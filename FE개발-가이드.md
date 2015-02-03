@@ -100,20 +100,116 @@ case문안에서는 코드를 들여쓰기하고 break; 로 명확하게 종료�
         }
     }
 
-
-
-
-
-
 #### (3) 변수,함수,연산자
-1. 변수 선언
-2. 전역 변수
-3. 함수 선언
-4. eval
+
+**변수 선언**
+> 변수는 var문을 이용하여 선언한다. 자바스크립트에서 var는 스크립트 어느 곳에나 올 수도 있고 , 여러 번 사용할 수 있지만 되도록이면 스코프의 시작 지점에 var를 한번만 사용하도록 한다.
+
+(bad)
+
+    var foo = '';
+    var bar = '';
+    var baz = '';
+
+(good)
+
+    var foo = 'bar',
+        num = 1,
+        obj = {}
+
+> 배열과 객체는 리터럴 표기법을 사용하여 선언, 할당한다.
+
+    var array = [],
+        obj = {};
+
+> 스코프 내에서 변수 선언할 때
+
+(bad)
+
+    function foo() {
+       //코드..
+
+        var bar = '',
+            baz;
+    }
+
+(good)
+
+    function foo() {
+        var bar = '',
+            baz;
+
+        //코드..
+    }
+
+**전역 변수**
+> 전역 변수의 사용을 최소화하며 암묵적 전역 변수는 절대로 사용하지 않는다.
+
+(암묵적 전역 변수의 예_1)
+
+    function sum(x, y) {
+         result = x + y;    //var로 선언하지 않은 result가 암묵적 전역 변수가 됨.
+         return result;
+    }
+
+(암묵적 전역 변수의 예_2)
+ 
+    function foo() {
+        var a = b = 0;   // var a = (b=0); 과 같아져서 b가 암묵적 전역 변수가 됨.
+    }
+
+**함수 선언**
+> 함수를 사용하기 전에 먼저 선언할 것을 권장한다.
+
+(bad)
+    
+    doSomething();
+  
+    function doSomething() {
+        //...
+    }
+
+(good)
+  
+    function doSomething() {
+        //...
+    }
+
+    doSomething();
+
 
 #### (4) 자료형 및 조건 확인하기
-1. 자료형 확인하기
-2. 조건 확인하기
+**자료형 확인하기**
+* 스트링 확인 : `    typeof variable === 'string'`
+* 숫자 확인 : `    typeof variable === 'number'`
+* Boolean : `    typeof variable === 'boolean'`
+* 오브젝트 확인 : `typeof variable === 'object'`
+* 배열 확인 : `    Array.isArray(arrayObject)`
+* 노드 확인 : `    element.nodeType === 1`
+* null 확인 : `    variable === null`
+* 미할당(undefined) : `    typeof variable === 'undefined'`
+* 프로퍼티 확인 : `    object.hasOwnProperty(prop) 또는 'prop' in object`
+
+**조건 확인하기**
+* 배열에 데이터가 있는지 확인 <br> 
+    :-1: `    if (array.length > 0) { ... }` <br>
+    :+1: `    if (array.length) { ... }`
+* 빈 배열인지 확인 <br>
+    :-1: `    if (array.length === 0) { ... }` <br>
+    :+1: `   if (!array.length) { ... }`
+* 문자열이 비어있지 않은지 확인 <br>
+    :-1: `    if (string !== '') { ... }` <br>
+    :+1: `    if (string) { ... }`
+* 빈 문자열인지 확인 <br>
+    :-1: `    if (string === '') { ... }` <br>
+    :+1: `    if (!string) { ... }` <br>
+* 변수가 true인지 확인 <br>
+    :-1: `    if (variable === true) { ... }` <br>
+    :+1: `    if (variable) { ... }`     
+* 변수가 false인지 확인 <br>
+    :-1: `    if (variable === false) { ... }` <br>
+    :+1: `    if (!variable) { ... }` <br>
+
 
 ### 1.2 안티패턴
 
