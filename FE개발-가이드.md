@@ -5,15 +5,92 @@
 * 코드 기반에 있는 모든 코드는 마치 한 사람이 작성한 것처럼 보여야 한다. 그러한 취지에 있어서 다음의 가이드 라인을 따르도록 한다.
 
 #### (1) 기본 포맷
-1. 공백
-2. 문장 종료
-3. 줄바꿈
+**공백**
+> 소스 코드 내에서 공백을 표현할 때 절대로 space와 tab을 섞어 쓰면 안된다.
+이를 위하여 코드 작성을 시작하기 전에 먼저 space와 tab중 하나를 선택하도록 한다. 
+
+**문장 종료**
+> 자바스크립트에서는 세미콜론 생략이 가능하지만, 이렇게 하면 코드를 명확하게 하지 못할 우려가 있으므로 반드시 세미콜론을 사용하여 문장을 끝낸다.
+
+**줄바꿈**
+> if ~ else / for while / try 문을 쓸 때에는 항상 빈 칸을 띄우고, 여러 줄로 나누어 쓴다. <br>
+
+    (bad) 줄바꿈하지 않아 가독성이 떨어지는 구문의 예
+
+    if(condition) doSomething(); 
+    while(condition) iterating++; 
+    for(var i=0; i<100; i++) someFunction(); 
+
+***
+
+    (good) 줄바꿈 적용으로 가독성이 향상된 구문의 예
+
+    if (condition) {
+       doSomething(); 
+    }
+    while (condition) {
+       iterating++; 
+    }
+    for (var i=0; i<100; i++) {
+       someFunction(); 
+    }
+
+**이름 규칙**
+* 문자열 : dog
+* 배열 : dogs 
+* 함수와 변수 : functionNamesLikeThis, variableNamesLikeThis
+* 생성자 함수 이름 : PascalCase
+* 정규표현식 이름 : rDesc 
+* 상수이름 : SYMBOLIC_CONSTANTS_LIKE_THIS 
+* 이벤트 핸들러 : on 으로 시작할 것.  onMouseDown, onClick 
+* private멤버 : 언더바( _ ) 로 시작할 것. _checkValues , _count
 
 #### (2) 문장과 표현식
-1. 중괄호 넣기
-2. switch문
-3. for문
-4. for..in 문
+**중괄호 넣기**
+> 중괄호는 복합문이 시작하는 줄에 입력한다.
+
+    if(condition) {
+      //코드..
+    } else {
+      //코드..
+    }
+    
+**switch문**
+> switch문은 보통 if ~ else 문이 여러 차례 반복되는 문장을 리팩토링하는 경우에 많이 사용되며
+case문안에서는 코드를 들여쓰기하고 break; 로 명확하게 종료하도록 한다.
+그리고 반드시 default: 문을 사용한다.
+
+    switch (expression) {
+       case 'a' : 
+           //code
+           break;
+       case 'b' : 
+           //code
+           break;
+       default: 
+           //code
+           break;
+    }
+    
+**for문**
+> array를 순회할 때 array의 length를 비교해야 한다면, 그 값은 반드시 캐싱하여 사용한다.
+
+(bad) 
+
+    for( var i =0; i<myArray.length; i++) { 
+        // ...
+    }
+
+(good)
+  
+    var i=0, 
+        len = myArray.length;
+    for ( ; i < len; i++) {
+        // ...
+    }
+
+
+**for..in 문**
 
 #### (3) 변수,함수,연산자
 1. 변수 선언
@@ -60,4 +137,3 @@
 
 ## 4. FE 컴포넌트 적용해보기
 * 팀에서 만든 컴포넌트를 소개하고 그 중 몇몇 간단한 컴포넌트들은 적용해본다.
-
