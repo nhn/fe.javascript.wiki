@@ -1,6 +1,6 @@
 * 기본
  * [코딩 컨벤션](https://github.nhnent.com/FE/FE-Main/wiki/%EC%BD%94%EB%94%A9-%EC%BB%A8%EB%B2%A4%EC%85%98)
- * 안티 패턴
+ * [안티 패턴](https://github.nhnent.com/FE/FE-Main/wiki/%EC%95%88%ED%8B%B0-%ED%8C%A8%ED%84%B4)
  * [자바스크립트 라이브러리 jQuery](https://github.nhnent.com/FE/FE-Main/wiki/jQuery)
  * 개발 시작하기
 * 심화
