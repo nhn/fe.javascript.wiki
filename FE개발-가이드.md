@@ -33,7 +33,7 @@
        someFunction(); 
     }
 
-**이름 규칙**
+**이름 규칙의 예**
 * 문자열 : dog
 * 배열 : dogs 
 * 함수와 변수 : functionNamesLikeThis, variableNamesLikeThis
@@ -89,8 +89,7 @@ case문안에서는 코드를 들여쓰기하고 break; 로 명확하게 종료�
 
 
 **for..in 문**
-> for-in 루프는 배열이 아닌 ‘객체’ 의 프로퍼티를 순회하는 statement이다. 배열에는 사용하지 않는다.
-보통 배열 값을 순회할 때에는 순차적인 작업이 많으나, for-in문으로 순회할 때에는 순서를 보장하지 않기 때문이다.
+> for-in 루프는 배열이 아닌 ‘객체’ 의 프로퍼티를 순회하는 문장이고 배열에는 사용하지 않는다.
 
     var object = {a: 'a', b: 'b'};
     for (var n in object) {
@@ -252,10 +251,7 @@ TBD
 * 만들고자 하는 서비스의 IE 적용 기준에 따라서 jQuery버전을 선택하여 사용한다. 
 * PC 서비스의 경우 대부분 1.X 버전을 사용하며, 모바일 서비스의 경우 2.X버전을 사용한다.
 * 1.7.0 이하 버전은 너무 오래된 버전이라 최신 플러그인 및 모던 브라우저와 충돌이 있으므로 사용하지 않도록 한다. 가능하면 항상 최신 버전의 jQuery를 사용한다. 최신 버전은 이전 버전에 비해 성능이 향상되고 버그가 수정된 경우가 많다.
-
-* jQuery버전별 특이점 
-[oscarotero.com/jquery](http://oscarotero.com/jquery/) 에서 각 버전별로 지원하는 Selector, Events, Attributes들을 조회해볼 수 있다.
-
+* jQuery버전별 특이점 : [jquery cheatsheet site](http://oscarotero.com/jquery/) 에서 각 버전별로 지원하는 Selector, Events, Attributes들을 조회해볼 수 있다.
 
 #### (5) jQuery 사용 가이드
 * jQuery는 한 개의 스크립트 파일로 이루어져 있음과 동시에 단 한 개의 함수로 구성되어 있다.
