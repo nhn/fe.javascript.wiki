@@ -88,7 +88,7 @@
 ##### 5.3 엘리먼트 조작
 > jQuery에서는 DOM에서 엘리먼트를 선택하거나 탐색하는 것 이외에도 엘리먼트를 읽거나 추가하고, 속성이나 스타일을 변경하는 엘리먼트 조작도 가능하다. 
 
-##### 어트리뷰트 조작 
+###### 어트리뷰트 조작 
     attr(name)             어트리뷰트의 값을 리턴한다. (getter)
     attr(name, value)      어트리뷰트의 값을 설정한다. (setter)
     removeAttr(name)       선택한 엘리먼트의 특정 속성을 제거한다. 
@@ -97,13 +97,12 @@
     prop(name, value)      지정한 선택자를 가진 첫번째 요소의 속성값을 설정한다. (setter)
     removeProp(name)       prop()함수를 이용해서 세팅했던 프로퍼티를 제거한다. 
 
-##### 스타일 조작
+###### 스타일 조작
     addClass(className)        css class를 엘리먼트에 추가한다.
     removeClass(className)     css class를 엘리먼트에서 제거한다.
     toggleClass(className)     엘리먼트에 css class값을 토글 형식으로 넣었다 뺐다 처리한다.
     hasClass(className)        매치되는 엘리먼트에 매개변수로 받은 클래스명이 있는지 확인한다.
-    css(propertyName)          
-    css(propertyName, value)
+    css(propertyName [,value]) 설정되어 있는 css값을 반환하거나 새로운 css속성을 설정한다.         
     width([value])             엘리먼트의 넓이값을 반환하거나 설정한다. 
     height([value])            엘리먼트의 높이값을 반환하거나 설정한다.
     offset([coordinates])      document안에서 엘리먼트의 절대적 x,y좌표값을 가져오거나 특정 좌표로 이동하게 한다.                       
@@ -111,25 +110,61 @@
     scrollTop([value])         선택한 엘리먼트의 스크롤바의 수직 위치를 반환하거나 설정한다.     
     hide()                     엘리먼트를 숨김처리한다.
     show()                     엘리먼트가 보이지 않도록 한다.
-    toggle()                   선택한 엘리먼트를 보이거나 보이지 않도록 토글형식으로 지원한다.
+    toggle()                   선택한 엘리먼트를 보이거나 보이지 않도록 토글형식으로 지원한다. 
+                               ※ jQuery 1.9버전 이상에서는 제거되었다.
 
-##### 엘리먼트 생성 및 컨텐츠 조작
+###### 엘리먼트 생성 및 컨텐츠 조작
     html([content])            선택한 엘리먼트 안의 내용을 반환하거나, 다른 내용으로 설정한다.
     text([content])            html태그에 포함되어 있는 텍스트를 변경하거나 가져온다.
     val([value)                선택한 엘리먼트의 value를 가져온다. 
+
     append(), appendTo()       선택한 엘리먼트의 가장 뒤에 매개변수로 전달되는 content를 추가한다.
                                ※ append()와 appendTo()는 동일한 기능을 수행하지만, 추가될 내용과 타겟 위치가 다르다.
                                A.append(B) : A에 B를 추가.
                                A.appendTo(A) : B에 A를 추가.
-    prepend(content)           선택한 엘리먼트의 가장 앞에 매개변수로 전달되는 content를 추가한다.
-    prependTo(content)
+
+    prepend(),prependTo()      선택한 엘리먼트의 가장 앞에 매개변수로 전달되는 content를 추가한다.
+                               ※ prepend()와 prependTo()는 동일한 기능을 수행하지만, 추가될 내용과 타겟의 위치가 다르다.                            A.prepend(B) : A에 B를 추가
+                               A.prependTo(B) : B에 A를 추가
+
+    after(content)             선택한 엘리먼트의 뒤에 매개변수로 전달되는 content를 삽입한다. 
+    insertAfter(target)        조건에 일치되는 엘리먼트를 타겟 뒤에 삽입한다.
+                               $(a).insertAfter(b) : a를 b의 뒤에 삽입한다.
 
     before(content)            선택한 엘리먼트의 앞에 매개변수로 전달되는 content를 삽입한다.
-    after(content)             선택한 엘리먼트의 뒤에 매개변수로 전달되는 content를 삽입한다. 
-    insertBefore(content)
-    insertAfter(content)
+    insertBefore(target)       조건에 일치되는 엘리먼트를 타겟 앞에 삽입한다.
+                               $(a).insertBefore(b) : a를 b의 앞에 삽입한다.
+
+                              
 
 ##### 5.4 이벤트 바인딩
+> jQuery는 이벤트 핸들러를 쉽게 추가할 수 있도록 하며, 분류에 따라 여러가지 메소드를 제공한다.
+    
+###### Browser Events
+     resize(handler)            브라우저 창의 크기가 바뀔 때 handler함수를 실행한다.
+     scroll()                   이벤트 핸들러를 scroll 이벤트에 바인딩하거나 엘리먼트에 이벤트를 트리거한다.
+
+###### Document Loading
+     ready(handler)             window.onload()이벤트를 대신하여 사용할 수 있는 이벤트이며, DOM엘리먼트가 
+                                자바스크립트에서 사용가능한 상태인지 확인하여 작동이 가능한 상태일때 동작하게
+                                하는 메서드이다.
+                                DOM로딩이 완료되었을 때 작동될 함수를 지정한다.                            
+
+     unload(handler)            페이지를 벗어날 때 발생하는 unload이벤트를 지정한다.  
+                                ※ jQuery 1.9부터 삭제되었다.
+
+     load(handler)              페이지 로딩이 완료되었을 때 발생하는 load 이벤트. 
+                                ※jQuery 1.9부터 삭제되었다.
+
+###### EventHandler Attachment   
+     off()
+     on()
+     one()
+     proxy()
+     trigger
+     unbind
+     undelegate
+
 
 ##### 5.5 이벤트 객체
 
