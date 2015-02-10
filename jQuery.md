@@ -98,7 +98,20 @@
     removeProp(name)       prop()함수를 이용해서 세팅했던 프로퍼티를 제거한다. 
 
 ##### 스타일 조작
-
+    addClass(className)        css class를 엘리먼트에 추가한다.
+    removeClass(className)     css class를 엘리먼트에서 제거한다.
+    toggleClass(className)     엘리먼트에 css class값을 토글 형식으로 넣었다 뺐다 처리한다.
+    hasClass(className)        매치되는 엘리먼트에 매개변수로 받은 클래스명이 있는지 확인한다.
+    css(propertyName)          
+    css(propertyName, value)
+    width([value])             엘리먼트의 넓이값을 반환하거나 설정한다. 
+    height([value])            엘리먼트의 높이값을 반환하거나 설정한다.
+    offset([coordinates])      document안에서 엘리먼트의 절대적 x,y좌표값을 가져오거나 특정 좌표로 이동하게 한다.                       
+    scrollLeft([value])        조건에 일치하는 요소들 중 첫번째 요소의 스크롤바의 수평 위치(x좌표)를 반환한다.
+    scrollTop([value])         선택한 엘리먼트의 스크롤바의 수직 위치를 반환하거나 설정한다.     
+    hide()                     엘리먼트를 숨김처리한다.
+    show()                     엘리먼트가 보이지 않도록 한다.
+    toggle()                   선택한 엘리먼트를 보이거나 보이지 않도록 토글형식으로 지원한다.
 
 ##### 5.4 이벤트 바인딩
 
