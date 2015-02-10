@@ -113,6 +113,19 @@
     show()                     엘리먼트가 보이지 않도록 한다.
     toggle()                   선택한 엘리먼트를 보이거나 보이지 않도록 토글형식으로 지원한다.
 
+##### 엘리먼트 생성 및 컨텐츠 조작
+    html([content])            선택한 엘리먼트 안의 내용을 반환하거나, 다른 내용으로 설정한다.
+    text([content])            html태그에 포함되어 있는 텍스트를 변경하거나 가져온다.
+    val([value)                선택한 엘리먼트의 value를 가져온다. 
+    append(content)            선택한 엘리먼트의 가장 뒤에 매개변수로 전달되는 content를 추가한다.
+    prepend(content)           선택한 엘리먼트의 가장 앞에 매개변수로 전달되는 content를 추가한다.
+    before(content)            선택한 엘리먼트의 앞에 매개변수로 전달되는 content를 삽입한다.
+    after(content)             선택한 엘리먼트의 뒤에 매개변수로 전달되는 content를 삽입한다. 
+    appendTo(content)          
+    prependTo(content)
+    insertBefore(content)
+    insertAfter(content)
+
 ##### 5.4 이벤트 바인딩
 
 ##### 5.5 이벤트 객체
@@ -120,3 +133,5 @@
 ##### 5.6 Ajax
 
   
+
+계속 작성중.. 
