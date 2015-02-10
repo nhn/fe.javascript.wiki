@@ -39,10 +39,10 @@
  - 1.8 
    - created method : addBack, jQuery.parseHTML() 
     - deprecated method : error(), toggle(), size(), andSelf(), unload()
- - 1.7 : 
+ - 1.7 
     - created method : on(), off(), jQuery.isNumeric() 
      - deprecated method : die(), live()
- - 1.6 :
+ - 1.6 
     - created method : prop(), removeProp()
 
 #### 5. jQuery 사용 가이드
@@ -54,21 +54,23 @@
 ##### 5.1 Selector
 > jQuery 핵심 기능 중 하나는 엘리먼트를 탐색하는 것이다. jQuery는 브라우저에 상관없이 작동하는 css selector를 지원한다.
 
-    \*                모든 요소 일치
-    E1                E1<태그명>인 모든 요소와 일치
-    E1.class          E1(태그명) 요소의 클래스가 class와 동일한 요소와 일치
-    E1.#id            E1(태그명) 요소의 id값이 id와 동일한 요소와 일치
-    E1 E2             E1 요소의 자식인 모든 E2(태그명) 요소와 일치
-    E1 > E2           E1 요소 바로 아래 자식인 E2 요소와 일치
-    E1 + E2           E1 요소의 바로 다음에 나오는 형제요소 E2와 일치
-    E1 ~ E2           E1 요소의 다음에 나오는 모든 형제 E2와 일치
-    E1[attr]          attr 어트리뷰트를 갖는 E1 요소와 일치
-    E1[attr=val]      attr 어트리뷰트의 값이 val을 갖는 E1 요소와 일치
-    E1[attr ^= val]   attr 어트리뷰트의 값이 val값으로 시작하는 E1 요소와 일치
-    E1[attr $=val]    attr 어트리뷰트의 값이 val값으로 끝나는 E1 요소와 일치
-    E1[attr *= val]   attr 어트리뷰트의 값이 val값을 포함하는 E1 요소와 일치
+    \*                    모든 요소 일치
+    E1                    E1<태그명>인 모든 요소와 일치
+    E1.class              E1(태그명) 요소의 클래스가 class와 동일한 요소와 일치
+    E1.#id                E1(태그명) 요소의 id값이 id와 동일한 요소와 일치
+    E1 E2                 E1 요소의 자식인 모든 E2(태그명) 요소와 일치
+    E1 > E2               E1 요소 바로 아래 자식인 E2 요소와 일치
+    E1 + E2               E1 요소의 바로 다음에 나오는 형제요소 E2와 일치
+    E1 ~ E2               E1 요소의 다음에 나오는 모든 형제 E2와 일치
+    E1[attr]              attr 어트리뷰트를 갖는 E1 요소와 일치
+    E1[attr=val]          attr 어트리뷰트의 값이 val을 갖는 E1 요소와 일치
+    E1[attr ^= val]       attr 어트리뷰트의 값이 val값으로 시작하는 E1 요소와 일치
+    E1[attr $=val]        attr 어트리뷰트의 값이 val값으로 끝나는 E1 요소와 일치
+    E1[attr *= val]       attr 어트리뷰트의 값이 val값을 포함하는 E1 요소와 일치
 
 ##### 5.2 엘리먼트 탐색
+>  일반적인 css셀렉터만으로는 정교하게 선택되지 않아 좀 더 자세한 제어가 요구된다. <br>
+이를 위하여 jQuery는 DOM 트리를 탐색하여 필요한 엘리먼트를 걸러내고 선택하는 몇 가지 메서드를 제공한다.
 
     $("#divId")            divId를 아이디로 갖는 엘리먼트 탐색
     $(".className")        className이라는 클래스 이름을 갖는 엘리먼트 탐색
@@ -77,19 +79,26 @@
     .children([selector])  확장 엘리먼트의 고유한 자식으로 구성된 확장 집합을 리턴한다.
     .siblings([selector])  엘리먼트의 형제 엘리먼트를 리턴한다.
     .closest([selector])   현재 엘리먼트를 포함하여 셀렉터에 해당하는 가장 가까운 부모 노드를 찾아 리턴한다.
-    .parent([selector])    엘리먼트의 부모 요소를 선택한다.
+    .parent([selector])    선택한 엘리먼트의 한 단계 위 부모 노드를 찾아 리턴한다. 
     .find([selector])      child 엘리먼트 중에 셀렉터에 해당하는 엘리먼트를 찾아서 리턴한다.
     .next([selector])      엘리먼트의 다음에 오는 엘리먼트를 리턴한다.
     .prev([selector])      엘리먼트의 이전에 해당하는 엘리먼트를 리턴한다.
-
-
-
-    
-
-
-
+    .is([selector])        확장집합에 전달된 셀렉터 표현식과 일치하는 엘리먼트가 있는지 확인한다.
 
 ##### 5.3 엘리먼트 조작
+> jQuery에서는 DOM에서 엘리먼트를 선택하거나 탐색하는 것 이외에도 엘리먼트를 읽거나 추가하고, 속성이나 스타일을 변경하는 엘리먼트 조작도 가능하다. 
+
+##### 어트리뷰트 조작 
+    attr(name)             어트리뷰트의 값을 리턴한다. (getter)
+    attr(name, value)      어트리뷰트의 값을 설정한다. (setter)
+    removeAttr(name)       선택한 엘리먼트의 특정 속성을 제거한다. 
+    removeData(name)       data()함수를 이용해서 세팅했던 이전 데이터를 제거한다. 
+    prop(name)             지정한 선택자를 가진 첫번째 요소의 속성값을 가져온다. (getter)
+    prop(name, value)      지정한 선택자를 가진 첫번째 요소의 속성값을 설정한다. (setter)
+    removeProp(name)       prop()함수를 이용해서 세팅했던 프로퍼티를 제거한다. 
+
+##### 스타일 조작
+
 
 ##### 5.4 이벤트 바인딩
 
