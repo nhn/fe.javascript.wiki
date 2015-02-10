@@ -117,12 +117,15 @@
     html([content])            선택한 엘리먼트 안의 내용을 반환하거나, 다른 내용으로 설정한다.
     text([content])            html태그에 포함되어 있는 텍스트를 변경하거나 가져온다.
     val([value)                선택한 엘리먼트의 value를 가져온다. 
-    append(content)            선택한 엘리먼트의 가장 뒤에 매개변수로 전달되는 content를 추가한다.
+    append(), appendTo()       선택한 엘리먼트의 가장 뒤에 매개변수로 전달되는 content를 추가한다.
+                               ※ append()와 appendTo()는 동일한 기능을 수행하지만, 추가될 내용과 타겟 위치가 다르다.
+                               A.append(B) : A에 B를 추가.
+                               A.appendTo(A) : B에 A를 추가.
     prepend(content)           선택한 엘리먼트의 가장 앞에 매개변수로 전달되는 content를 추가한다.
+    prependTo(content)
+
     before(content)            선택한 엘리먼트의 앞에 매개변수로 전달되는 content를 삽입한다.
     after(content)             선택한 엘리먼트의 뒤에 매개변수로 전달되는 content를 삽입한다. 
-    appendTo(content)          
-    prependTo(content)
     insertBefore(content)
     insertAfter(content)
 
