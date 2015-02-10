@@ -4,6 +4,8 @@
  * [안티 패턴](https://github.nhnent.com/FE/FE-Main/wiki/%EC%95%88%ED%8B%B0-%ED%8C%A8%ED%84%B4)
  * [자바스크립트 라이브러리 jQuery](https://github.nhnent.com/FE/FE-Main/wiki/jQuery)
  * 개발 시작하기
+ * 디버깅하기
+ * 테스트코드 작성하기
 * 심화
  * [코드 품질 관리 도구](https://github.nhnent.com/FE/FE-Main/wiki/%EC%BD%94%EB%93%9C-%ED%92%88%EC%A7%88-%EA%B2%80%EC%A6%9D-%EB%8F%84%EA%B5%AC)
  * [디펜던시 모듈 관리](https://github.nhnent.com/FE/FE-Main/wiki/%EB%94%94%ED%8E%9C%EB%8D%98%EC%8B%9C-%EB%AA%A8%EB%93%88-%EA%B4%80%EB%A6%AC)
