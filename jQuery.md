@@ -124,7 +124,8 @@
                                A.appendTo(A) : B에 A를 추가.
 
     prepend(),prependTo()      선택한 엘리먼트의 가장 앞에 매개변수로 전달되는 content를 추가한다.
-                               ※ prepend()와 prependTo()는 동일한 기능을 수행하지만, 추가될 내용과 타겟의 위치가 다르다.                            A.prepend(B) : A에 B를 추가
+                               ※ prepend()와 prependTo()는 동일한 기능을 수행하지만, 추가될 내용과 타겟의 위치가 다르다.                           
+                               A.prepend(B) : A에 B를 추가
                                A.prependTo(B) : B에 A를 추가
 
     after(content)             선택한 엘리먼트의 뒤에 매개변수로 전달되는 content를 삽입한다. 
@@ -154,16 +155,26 @@
                                 ※ jQuery 1.9부터 삭제되었다.
 
      load(handler)              페이지 로딩이 완료되었을 때 발생하는 load 이벤트. 
-                                ※jQuery 1.9부터 삭제되었다.
+                                ※ jQuery 1.9부터 삭제되었다.
 
-###### EventHandler Attachment   
-     off()
-     on()
-     one()
-     proxy()
-     trigger
-     unbind
-     undelegate
+###### EventHandler Attachment                   
+     on()                       엘리먼트에 이벤트를 연결한다.
+     off()                      on()으로 등록된 이벤트를 제거하기 위해 off()메서드를 이용한다. 
+                                jQuery 1.7.x버전 이상에서 사용가능하며 그 전 버전에서는 bind(), live(), delegate()를 사용한다. 
+
+     bind(eventType [,eventData], handler(eventObject))
+                                엘리먼트에 이벤트 핸들러를 지정한다.
+                                eventType(String) : 이벤트 타입 이름. 공백을 이용하여 여러개의 이벤트 지정 가능.
+                                eventData(Object) : 핸들러 함수에 사용되도록 Event인스턴스에 data라는 속성으로 제공되는 데이터.
+                                handler(Function) : 할당할 이벤트 핸들러
+
+     unbind()                   엘리먼트에 할당된 이벤트 핸들러를 삭제한다.
+
+     one()                      bind()와 동일하지만, 이벤트가 한번만 실행된 후, unbind()가 실행된다.
+     proxy()                    
+     
+     delegate()                 하나 혹은 그 이상의 엘리먼트에 이벤트 핸들러를 추가한다.
+     undelegate()               delegate()이벤트 핸들러를 제거한다.
 
 
 ##### 5.5 이벤트 객체
