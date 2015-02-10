@@ -137,9 +137,9 @@
                                $(a).insertBefore(b) : a를 b의 앞에 삽입한다.
 
                               
-
-##### 5.4 이벤트 바인딩
-> jQuery는 이벤트 핸들러를 쉽게 추가할 수 있도록 하며, 분류에 따라 여러가지 메소드를 제공한다.
+##### 5.4 이벤트 메서드
+> jQuery는 이벤트 핸들러를 쉽게 추가할 수 있도록 하며, 분류
+에 따라 여러가지 메소드를 제공한다.
     
 ###### Browser Events
      resize(handler)            브라우저 창의 크기가 바뀔 때 handler함수를 실행한다.
@@ -171,10 +171,17 @@
      unbind()                   엘리먼트에 할당된 이벤트 핸들러를 삭제한다.
 
      one()                      bind()와 동일하지만, 이벤트가 한번만 실행된 후, unbind()가 실행된다.
-     proxy()                    
+     proxy()                    함수내의 this키워드에 대한 참조 객체를 변경한다.
      
      delegate()                 하나 혹은 그 이상의 엘리먼트에 이벤트 핸들러를 추가한다.
+                                ※ jQuery 1.7버전부터 on()으로 대체되었다.
      undelegate()               delegate()이벤트 핸들러를 제거한다.
+
+###### Mouse Events
+
+###### Form Events
+
+###### Keyboard Events
 
 
 ##### 5.5 이벤트 객체
