@@ -187,14 +187,19 @@
                                 text필드에서 발생한다.                             
      submit()                   submit이벤트를 바인딩하거나 엘리먼트에 이벤트를 발생시킨다. 
                                 submit이벤트는 유저가 폼 전송을 시도할 때 발생하며, form요소에만 바인딩할 수 있다.
-     focusin()                  
-     focusout()
+     focusin(),focusout()       input요소에 focus가 들어갔을 때와 나왔을 때 발생하는 이벤트이다.
+                                각각 .on('focusin', handler) / on('focusout', handler) 의 숏컷 메소드이다.
+     
                                                   
 ###### Mouse Events
      click()                    click이벤트를 이벤트 핸들러에 바인딩하거나 엘리먼트에 이벤트를 발생시킨다. 
                                 HTML 어떤 요소라도 이 이벤트를 발생시킬 수 있다.
      dblclick()                 더블클릭 이벤트를 이벤트 핸들러에 바인딩하거나 엘리먼트에 이벤트를 발생시킨다.
-     hover()
+     hover(handlerIn, handlerOut)  마우스 포인터가 엘리먼트에 올라오거나 벗어날 때 실행되는 두 개의 핸들러를 바인딩하며,
+                                mouseenter와 mouseleave이벤트들을 한번에 바인딩한다.
+
+                                handlerIn : 마우스 포인터가 엘리먼트에 들어올 때 실행되는 핸들러
+                                handlerOut : 마우스 포인터가 엘리먼트에서 벗어날 때 실행되는 핸들러
      mousedown()
      mouseleave()
      mousemove()
