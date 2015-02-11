@@ -200,19 +200,18 @@
 
                                 handlerIn : 마우스 포인터가 엘리먼트에 들어올 때 실행되는 핸들러
                                 handlerOut : 마우스 포인터가 엘리먼트에서 벗어날 때 실행되는 핸들러
-     mousedown()
-     mouseleave()
-     mousemove()
-     mouseout()
-     mouseover()
-     mouseup()
+     mousedown()                mousedown이벤트를 바인딩하거나 특정 엘리먼트에 이벤트를 발생시킨다. 
+                                mousedown이벤트는 마우스 포인터를 엘리먼트에 올려놓고 마우스 버튼을 누르면 발생하며,
+                                어떤 HTML요소라도 이 이벤트를 받을 수 있다.
+     mouseup()                  mouseup이벤트를 바인딩하거나 특정 엘리먼트에 이벤트를 발생시킨다.
+                                mouseup이벤트는 마우스 포인터를 엘리먼트에 올려놓고 마우스 버튼을 눌렀다 뗄 때 발생하며,
+                                어떤 HTML요소라도 이 이벤트를 받을 수 있다.
+     mousemove()                엘리먼트 안에서 마우스 포인터가 움직일 때 발생하며 어떤 HTML요소라도 이 이벤트를 받을 수 있다.
+     mouseout()                 엘리먼트에서 마우스 포인터가 벗어날 때 발생한다.
+     mouseover()                엘리먼트에 마우스 포인터가 올라올 때 발생한다.
+     mouseup()                  bind('mouseup', handler) 를 줄인 숏컷 메소드이며, 엘리먼트에 마우스를 눌렀다가 뗄 때 발생한다.
 
-###### Keyboard Events
-
-
-##### 5.5 이벤트 객체
-
-##### 5.6 Ajax
+##### 5.5 Ajax
 
   
 
