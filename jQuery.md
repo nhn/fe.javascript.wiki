@@ -177,9 +177,30 @@
                                 ※ jQuery 1.7버전부터 on()으로 대체되었다.
      undelegate()               delegate()이벤트 핸들러를 제거한다.
 
-###### Mouse Events
-
 ###### Form Events
+     blur()                     blur이벤트를 이벤트 핸들러에 바인딩하거나 엘리먼트에 이벤트를 발생시킨다. 
+     change()                   엘리먼트의 값이 변경되었을 때 change이벤트가 발생된다. 
+     focus()                    focus이벤트를 바인딩하거나 엘리먼트에 해당 이벤트를 발생시킨다.
+                                focus이벤트는 엘리먼트가 포커스를 획득하면 발생하며 form요소(input,select)와
+                                링크(a href)같은 요소의 제한된 엘리먼트에 적용된다.
+     select()                   select 이벤트를 바인딩하거나 엘리먼트에 발생시킨다. 이 이벤트는 텍스트를 선택할 수 있는  
+                                text필드에서 발생한다.                             
+     submit()                   submit이벤트를 바인딩하거나 엘리먼트에 이벤트를 발생시킨다. 
+                                submit이벤트는 유저가 폼 전송을 시도할 때 발생하며, form요소에만 바인딩할 수 있다.
+     focusin()                  
+     focusout()
+                                                  
+###### Mouse Events
+     click()                    click이벤트를 이벤트 핸들러에 바인딩하거나 엘리먼트에 이벤트를 발생시킨다. 
+                                HTML 어떤 요소라도 이 이벤트를 발생시킬 수 있다.
+     dblclick()                 더블클릭 이벤트를 이벤트 핸들러에 바인딩하거나 엘리먼트에 이벤트를 발생시킨다.
+     hover()
+     mousedown()
+     mouseleave()
+     mousemove()
+     mouseout()
+     mouseover()
+     mouseup()
 
 ###### Keyboard Events
 
