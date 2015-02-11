@@ -1,6 +1,3 @@
-## 목차
-* [1. jQuery 소개](https://github.nhnent.com/FE/FE-Main/wiki/jQuery/1.-jQuery-%EC%86%8C%EA%B0%9C)
-
 #### 1. jQuery 소개
 *  jQuery는 브라우저 호환성이 있는 자바스크립트 라이브러리이며, 클라이언트 사이드 스크립트 언어를 단순화할 수 있도록 설계되었다. 가장 인기 있는 자바스크립트 라이브러리 중 하나이다.
 * 공식사이트 : [http://jquery.com](http://jquery.com)
@@ -141,8 +138,7 @@
 
                               
 ##### 5.4 이벤트 메서드
-> jQuery는 이벤트 핸들러를 쉽게 추가할 수 있도록 하며, 분류
-에 따라 여러가지 메소드를 제공한다.
+> jQuery는 이벤트 핸들러를 쉽게 추가할 수 있도록 하며, 분류에 따라 여러가지 메소드를 제공한다.
     
 ###### Browser Events
      resize(handler)            브라우저 창의 크기가 바뀔 때 handler함수를 실행한다.
@@ -215,7 +211,59 @@
      mouseup()                  bind('mouseup', handler) 를 줄인 숏컷 메소드이며, 엘리먼트에 마우스를 눌렀다가 뗄 때 발생한다.
 
 ##### 5.5 Ajax
+> Ajax는 ‘Asynchronous JavaScript and XML’의 약자이며, 웹에서 화면을 갱신하지 않고 비동기적으로 서버로부터 데이터를 가져오는 방법이다. jQuery에서는 Ajax를 쉽게 사용할 수 있도록 여러가지 메소드들을 제공하고 있다.
 
-  
+###### 데이터 요청 및 전송
+* ajax()
+ - 비동기 http 요청을 수행하는 메서드
+ - ajax(url [,settings])
+   - url : 서버로 요청을 보낼 url
+    - settings : key/value로 구성된 ajax통신을 위한 옵션객체
+      - url : 요청 url.
+      - data : 서버로 데이터를 전송할 때 사용할 값을 정의한다.
+      - type : 데이터를 전송하는 방법을 지정하며 post,get을 사용할 수 있다. (default :get)
+      - dataType : 서버에서 전송한 데이터를 어떤 형식의 데이터로 해석할 것인가를 지정한다. 
+                   xml,json,script,html이 값으로 지정될 수 있으며 형식을 지정하지 않으면 jQuery가 자동으로 판단한다.
+      - cache : false일 경우 브라우저 캐시의 사용을 강제적으로 막는다. (default : true)
+      - timeout : ajax요청의 제한시간을 ms단위로 설정하는 옵션. 지정한 제한 시간안에 요청이 완료되지 않으면 요청을 취소하거나 error 콜백이 정의되어 있다면 그것을 호출한다.
+      - contentType : 서버로 데이터를 보낼때 사용되는 content-type. (default: application/x-www-form-urlencoded)
+      - global : 전역 ajax이벤트 핸들러를 제어하는 옵션. false일 경우 전역 ajax이벤트의 발생을 비활성화한다. (default:true)
+      - context : 
+      - success :  응답이 성공 상태 코드를 반환할 때 호출되는 함수
+      - error : 응답이 에러 상태 코드를 반환할 때 호출되는 함수
+* get()
+ - 서버에 데이터를 http get방식으로 전송한 후 서버측 응답을 받을 때 사용한다.
+ - jQuery.get(url [,data][,success(data, textStatus, jqXHR)][,dataType]
+  - url : 요청 url
+  - data : 요청과 함께 서버에 보내는 데이터
+  - success(data,textStatus,jqXHR) : 요청이 성공일 때 실행되는 callback함수
+  - dataType: 서버에서 내려온 데이터 형식(xml, json , script, text, html)
+* getJSON() 
+  - get방식으로 데이터를 가져오며, 가져온 데이터는 JSON방식으로 인코딩된 데이터이다. 서버에서 뿌려주는 데이터가 JSON으로 뿌려주어야 한다.
+* getScript()
+  - get방식으로 데이터를 가져오며, 가져온 데이터는 javascript파일로 취급하여 불러온 후 해당 데이터를 javascript로 실행한다. 서로 다른 도메인에서 가져온 javascript는 보안상 실행되지 않음에 유의해야 한다.
+* load()
+ - 외부 컨텐츠를 가져올 때 사용한다.
+* post()
+ - 서버에 데이터를 http post방식으로 전송한 후 서버측 응답을 받을 때 사용한다.
+ - jQuery.post(url [,data][,success(data, textStatus, jqXHR)][, dataType])
+   - url : 요청url
+   - data : 요청과 함께 서버에 보내는 데이터
+   - success(data, textStatus, jqXHR) : 요청이 성공일 때 실행되는 callback함수
+   - dataType: 서버에서 내려온 data형식 (xml, json, script, text, html)
 
-계속 작성중.. 
+###### Ajax Event
+* ajaxComplete()
+ - Ajax요청이 완료되었을 때 호출할 핸들러를 지정한다.
+* ajaxError()
+ - Ajax요청이 오류로 완료되었을 때 호출할 핸들러를 지정한다.
+* ajaxSend()
+ - Ajax요청을 보내기 전에 호출할 핸들러를 지정한다.
+* ajaxStart()
+ - Ajax요청을 시작할 때 호출할 핸들러를 지정한다.
+* ajaxStop()
+ - Ajax요청이 종료될 때 호출할 핸들러를 지정한다.
+* ajaxSuccess()
+ - Ajax요청이 성공한 경우에 호출할 핸들러를 지정한다.
+
+###### 기타
