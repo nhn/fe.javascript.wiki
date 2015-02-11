@@ -248,10 +248,20 @@
  - 서버에 데이터를 http post방식으로 전송한 후 서버측 응답을 받을 때 사용한다.
  - jQuery.post(url [,data][,success(data, textStatus, jqXHR)][, dataType])
    - url : 요청url
-   - data : 요청과 함께 서버에 보내는 데이터
-   - success(data, textStatus, jqXHR) : 요청이 성공일 때 실행되는 callback함수
-   - dataType: 서버에서 내려온 data형식 (xml, json, script, text, html)
-
+    - data : 요청과 함께 서버에 보내는 데이터
+    - success(data, textStatus, jqXHR) : 요청이 성공일 때 실행되는 callback함수
+    - complete : 서버 요청이 완료되면 호출되는 함수. 응답이 success 또는 error로 받아진 후에 complete가 호출된다.
+    - dataType: 서버에서 내려온 data형식 (xml, json, script, text, html)
+    - jsonp : jspnp콜백 매개변수명인 callback을 대체하는 쿼리 매개변수명을 명시한다.
+    - jsonpCallback : jsonp요청의 콜백 함수명을 명시한다. 지정하지 않으면 jQuery에서 임의로 부여.
+    - username : http인증 요청 이벤트에 사용하는 사용자 이름
+    - password : http인증 요청 이벤트에 사용하는 암호
+    - async : 동기 방식으로 전송하려면 false, 비동기 방식으로 전송하려면 true. (default : true)
+    - dataFilter : 응답 데이터를 필터링하기 위해 호출하는 콜백함수
+    - ifModified : 마지막 request이후 response가 변경됬을 때만 request가 성공하도록 허용하는 값.
+    - beforeSend : 요청이 전송되기 전에 호출되는 함수.
+    - processData : false로 설정되면 전달된 데이터가 처리되어 URL인코딩되는 것을 막는다.
+   
 ###### Ajax Event
 * ajaxComplete()
  - Ajax요청이 완료되었을 때 호출할 핸들러를 지정한다.
@@ -267,3 +277,4 @@
  - Ajax요청이 성공한 경우에 호출할 핸들러를 지정한다.
 
 ###### 기타
+* ajaxSetup
