@@ -8,6 +8,7 @@
 * [설치하기](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0)
 * [버전 선택 및 버전별 특이점](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EB%B2%84%EC%A0%84-%EC%84%A0%ED%83%9D-%EB%B0%8F-%EB%B2%84%EC%A0%84%EB%B3%84-%ED%8A%B9%EC%9D%B4%EC%A0%90)
 * [사용 가이드](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C)
+ - [1.Selector](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C#1.-Selector)
 
 ***
 
@@ -64,7 +65,7 @@
 **$**라는 식별자를 사용하여 jQuery의 모든 명령어가 실행된다.
 * 기존의 웹페이지에서 prototype과 같은 다른 자바스크립트 프레임워크를 사용하고 있는 경우에는 식별자 $를 사용했을 때 오류가 발생할 수 있다. 같은 식별자를 쓰는 프레임워크끼리 충돌 현상이 나타나는 것이므로, 이 때에는 $가 아닌 원래 함수인 jQuery를 사용해야 한다. 
 
-##### 5.1 Selector
+##### 1. Selector
 > jQuery 핵심 기능 중 하나는 엘리먼트를 탐색하는 것이다. jQuery는 브라우저에 상관없이 작동하는 css selector를 지원한다.
 
     \*                    모든 요소 일치
@@ -81,7 +82,7 @@
     E1[attr $=val]        attr 어트리뷰트의 값이 val값으로 끝나는 E1 요소와 일치
     E1[attr *= val]       attr 어트리뷰트의 값이 val값을 포함하는 E1 요소와 일치
 
-##### 5.2 엘리먼트 탐색
+##### 2. 엘리먼트 탐색
 >  일반적인 css셀렉터만으로는 정교하게 선택되지 않아 좀 더 자세한 제어가 요구된다. <br>
 이를 위하여 jQuery는 DOM 트리를 탐색하여 필요한 엘리먼트를 걸러내고 선택하는 몇 가지 메서드를 제공한다.
 
@@ -98,7 +99,7 @@
     .prev([selector])      엘리먼트의 이전에 해당하는 엘리먼트를 리턴한다.
     .is([selector])        확장집합에 전달된 셀렉터 표현식과 일치하는 엘리먼트가 있는지 확인한다.
 
-##### 5.3 엘리먼트 조작
+##### 3. 엘리먼트 조작
 > jQuery에서는 DOM에서 엘리먼트를 선택하거나 탐색하는 것 이외에도 엘리먼트를 읽거나 추가하고, 속성이나 스타일을 변경하는 엘리먼트 조작도 가능하다. 
 
 ###### 어트리뷰트 조작 
@@ -150,7 +151,7 @@
                                $(a).insertBefore(b) : a를 b의 앞에 삽입한다.
 
                               
-##### 5.4 이벤트 메서드
+##### 4. 이벤트 메서드
 > jQuery는 이벤트 핸들러를 쉽게 추가할 수 있도록 하며, 분류에 따라 여러가지 메소드를 제공한다.
     
 ###### Browser Events
@@ -223,7 +224,7 @@
      mouseover()                엘리먼트에 마우스 포인터가 올라올 때 발생한다.
      mouseup()                  bind('mouseup', handler) 를 줄인 숏컷 메소드이며, 엘리먼트에 마우스를 눌렀다가 뗄 때 발생한다.
 
-##### 5.5 Ajax
+##### 5. Ajax
 > Ajax는 ‘Asynchronous JavaScript and XML’의 약자이며, 웹에서 화면을 갱신하지 않고 비동기적으로 서버로부터 데이터를 가져오는 방법이다. jQuery에서는 Ajax를 쉽게 사용할 수 있도록 여러가지 메소드들을 제공하고 있다.
 
 ###### Ajax 동작 원리
