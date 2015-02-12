@@ -9,7 +9,7 @@
 * [버전 선택 및 버전별 특이점](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EB%B2%84%EC%A0%84-%EC%84%A0%ED%83%9D-%EB%B0%8F-%EB%B2%84%EC%A0%84%EB%B3%84-%ED%8A%B9%EC%9D%B4%EC%A0%90)
 * [사용 가이드](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C)
 
-
+***
 
 ### jQuery 소개
 *  jQuery는 브라우저 호환성이 있는 자바스크립트 라이브러리이며, 클라이언트 사이드 스크립트 언어를 단순화할 수 있도록 설계되었다. 가장 인기 있는 자바스크립트 라이브러리 중 하나이다.
@@ -231,11 +231,33 @@
 
 그림출처 - https://webwox.wordpress.com/2011/08/30/asynchronous-javascript-and-xml-ajax-as-revolution/
 
-    (1) 이벤트가 발생되면 자바스크립트 함수가 호출된다.
-    (2) XMLHttpRequest 객체의 인스턴스가 생성된다.
-    (3) XMLHttpRequest객체는 현재 html페이지의 상태를 가진 xml메시지를 구성하여 서버로 보낸다.
-    (4) 서버 내에서 내부 처리한 후, 응답 메시지를 보내서 XMLHttpRequest객체가 수신한다.
-    (5,6) 웹서버에서 반환된 메시지를 파싱하여 DOM객체를 업데이트한다.
+* 동작의 흐름
+
+    (1) 이벤트가 발생되면 자바스크립트 함수가 호출된다. <br>
+    (2) XMLHttpRequest 객체의 인스턴스가 생성된다. <br>
+    (3) XMLHttpRequest객체는 현재 html페이지의 상태를 가진 xml메시지를 구성하여 서버로 보낸다. <br>
+    (4) 서버 내에서 내부 처리한 후, 응답 메시지를 보내서 XMLHttpRequest객체가 수신한다. <br>
+    (5,6) 웹서버에서 반환된 메시지를 파싱하여 DOM객체를 업데이트한다. <br>
+
+* XMLHttpRequest 객체
+ - XMLHttpRequest(이하 XHR)객체는 ajax의 핵심 객체로, IE5에서 ActiveX컴포넌트 형식으로 가장 먼저 제공되었다.
+  하지만 표준이 아니어서 각 브라우저마다 작동 방식이 달랐으나, 현재는 모던 브라우저에서 XMLHttpRequest객체를 지원한다.
+ - XHR 객체 프로퍼티
+   - onreadystatechange : 요청에 대한 응답상태가 바뀌었을 때 이 어트리뷰트가 호출되며 콜백함수 구현.
+    - readyState : 요청에 대한 응답 상태 코드  <br>
+            0 : uninitialized (request하기전) <br>
+            1 : loading (server 연결 설정 단계)  <br>
+            2 : loaded (request 수신 단계) <br>
+            3 : interactive (request 처리 단계) <br>
+            4 : request 완료 후 response준비
+    - responseText : 스트링 형식의 response data
+    - responseXML : XML형식의 response data
+    - status : 요청에 대한 HTTP응답 코드를 나타낸다. <br>
+            200 : ok (요청 성공) <br> 
+            401 : Unauthorized (권한 없음) <br>
+            404 : Not Found (페이지 없음) <br>
+            500 : Internal Server Error (서버 내부 오류) <br>
+    - statusText : 요청에 대한 HTTP응답 텍스트
 
 ###### 데이터 요청 및 전송
 * ajax()
