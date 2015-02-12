@@ -5,7 +5,7 @@
 ## 목차
 * [1. jQuery 소개](https://github.nhnent.com/FE/FE-Main/wiki/jQuery/jQuery-%EC%86%8C%EA%B0%9C)
 * [2. jQuery 특징](https://github.nhnent.com/FE/FE-Main/wiki/jQuery/jQuery-%ED%8A%B9%EC%A7%95)
-* [3. 설치하기](https://github.nhnent.com/FE/FE-Main/wiki/jQuery/%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0)
+* [3. 설치하기](https://github.nhnent.com/FE/FE-Main/wiki/%EC%95%88%ED%8B%B0-%ED%8C%A8%ED%84%B4#%EC%A0%84%EC%97%AD%EB%B3%80%EC%88%98-%EB%8C%80%EC%8B%A0-%EB%84%A4%EC%9E%84%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%98%EC%84%B8%EC%9A%94)
 
 ### jQuery 소개
 *  jQuery는 브라우저 호환성이 있는 자바스크립트 라이브러리이며, 클라이언트 사이드 스크립트 언어를 단순화할 수 있도록 설계되었다. 가장 인기 있는 자바스크립트 라이브러리 중 하나이다.
