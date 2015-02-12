@@ -3,8 +3,8 @@
 
 
 ## 목차
-* [jQuery소개](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#jQuery-%EC%86%8C%EA%B0%9C)
-* [jQuery특징](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#jQuery-%ED%8A%B9%EC%A7%95)
+* [jQuery 소개](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#jQuery-%EC%86%8C%EA%B0%9C)
+* [jQuery 특징](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#jQuery-%ED%8A%B9%EC%A7%95)
 * [설치하기](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0)
 * [버전 선택 및 버전별 특이점](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EB%B2%84%EC%A0%84-%EC%84%A0%ED%83%9D-%EB%B0%8F-%EB%B2%84%EC%A0%84%EB%B3%84-%ED%8A%B9%EC%9D%B4%EC%A0%90)
 * [사용 가이드](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C)
@@ -225,6 +225,17 @@
 
 ##### 5.5 Ajax
 > Ajax는 ‘Asynchronous JavaScript and XML’의 약자이며, 웹에서 화면을 갱신하지 않고 비동기적으로 서버로부터 데이터를 가져오는 방법이다. jQuery에서는 Ajax를 쉽게 사용할 수 있도록 여러가지 메소드들을 제공하고 있다.
+
+###### Ajax 동작 원리
+![](https://webwox.files.wordpress.com/2011/08/ajaxsequencev2.gif)
+
+그림출처 - https://webwox.wordpress.com/2011/08/30/asynchronous-javascript-and-xml-ajax-as-revolution/
+
+    (1) 이벤트가 발생되면 자바스크립트 함수가 호출된다.
+    (2) XMLHttpRequest 객체의 인스턴스가 생성된다.
+    (3) XMLHttpRequest객체는 현재 html페이지의 상태를 가진 xml메시지를 구성하여 서버로 보낸다.
+    (4) 서버 내에서 내부 처리한 후, 응답 메시지를 보내서 XMLHttpRequest객체가 수신한다.
+    (5,6) 웹서버에서 반환된 메시지를 파싱하여 DOM객체를 업데이트한다.
 
 ###### 데이터 요청 및 전송
 * ajax()
