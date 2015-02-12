@@ -10,7 +10,9 @@
 * [사용 가이드](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C)
  - [Selector](#jquery-selectors)
  - [엘리먼트 탐색](#jquery-traversing)
-
+ - [엘리먼트 조작](#jquery-manipulate)
+ - [이벤트 메서드](#jquery-eventmethods)
+ - [Ajax](#jquery-ajax)
 ***
 
 ### jQuery 소개
@@ -102,6 +104,7 @@
     .prev([selector])      엘리먼트의 이전에 해당하는 엘리먼트를 리턴한다.
     .is([selector])        확장집합에 전달된 셀렉터 표현식과 일치하는 엘리먼트가 있는지 확인한다.
 
+<a name="jquery-manipulate" />
 ##### 3. 엘리먼트 조작
 > jQuery에서는 DOM에서 엘리먼트를 선택하거나 탐색하는 것 이외에도 엘리먼트를 읽거나 추가하고, 속성이나 스타일을 변경하는 엘리먼트 조작도 가능하다. 
 
@@ -153,7 +156,7 @@
     insertBefore(target)       조건에 일치되는 엘리먼트를 타겟 앞에 삽입한다.
                                $(a).insertBefore(b) : a를 b의 앞에 삽입한다.
 
-                              
+<a name="jquery-eventmethods" />                              
 ##### 4. 이벤트 메서드
 > jQuery는 이벤트 핸들러를 쉽게 추가할 수 있도록 하며, 분류에 따라 여러가지 메소드를 제공한다.
     
@@ -226,7 +229,7 @@
      mouseout()                 엘리먼트에서 마우스 포인터가 벗어날 때 발생한다.
      mouseover()                엘리먼트에 마우스 포인터가 올라올 때 발생한다.
      mouseup()                  bind('mouseup', handler) 를 줄인 숏컷 메소드이며, 엘리먼트에 마우스를 눌렀다가 뗄 때 발생한다.
-
+<a name="jquery-ajax" />
 ##### 5. Ajax
 > Ajax는 ‘Asynchronous JavaScript and XML’의 약자이며, 웹에서 화면을 갱신하지 않고 비동기적으로 서버로부터 데이터를 가져오는 방법이다. jQuery에서는 Ajax를 쉽게 사용할 수 있도록 여러가지 메소드들을 제공하고 있다.
 
