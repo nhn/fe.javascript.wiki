@@ -6,7 +6,7 @@
 * [jQuery소개](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#jQuery%EC%86%8C%EA%B0%9C)
 * [jQuery특징](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#jQuery%ED%8A%B9%EC%A7%95)
 * [설치하기](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0)
-* [버전 선택 및 버전별 특이점](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EB%B2%84%EC%A0%84%20%EC%84%A0%ED%83%9D%20%EB%B0%8F%20%EB%B2%84%EC%A0%84%EB%B3%84%20%ED%8A%B9%EC%9D%B4%EC%A0%90)
+* [버전 선택 및 버전별 특이점](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EB%B2%84%EC%A0%84-%EC%84%A0%ED%83%9D-%EB%B0%8F-%EB%B2%84%EC%A0%84%EB%B3%84-%ED%8A%B9%EC%9D%B4%EC%A0%90)
 * [사용 가이드](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EC%82%AC%EC%9A%A9%20%EA%B0%80%EC%9D%B4%EB%93%9C)
 
 
