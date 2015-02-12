@@ -3,19 +3,19 @@
 
 
 ## 목차
-* [jQuery 소개](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#jQuery-%EC%86%8C%EA%B0%9C)
-* [jQuery 특징](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#jQuery-%ED%8A%B9%EC%A7%95)
+* [jQuery소개](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#jQuery%EC%86%8C%EA%B0%9C)
+* [jQuery특징](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#jQuery%ED%8A%B9%EC%A7%95)
 * [설치하기](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0)
 * [버전 선택 및 버전별 특이점](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EB%B2%84%EC%A0%84%20%EC%84%A0%ED%83%9D%20%EB%B0%8F%20%EB%B2%84%EC%A0%84%EB%B3%84%20%ED%8A%B9%EC%9D%B4%EC%A0%90)
 * [사용 가이드](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EC%82%AC%EC%9A%A9%20%EA%B0%80%EC%9D%B4%EB%93%9C)
 
 
 
-### jQuery 소개
+### jQuery소개
 *  jQuery는 브라우저 호환성이 있는 자바스크립트 라이브러리이며, 클라이언트 사이드 스크립트 언어를 단순화할 수 있도록 설계되었다. 가장 인기 있는 자바스크립트 라이브러리 중 하나이다.
 * 공식사이트 : [http://jquery.com](http://jquery.com)
 
-### jQuery 특징
+### jQuery특징
 > jQuery는 다음과 같은 특징을 갖고 있다. 
 
 * 문법이 간결하고 사용하기 쉬움
@@ -60,7 +60,7 @@
 
 ### 사용 가이드
 * jQuery는 한 개의 스크립트 파일로 이루어져 있음과 동시에 단 한 개의 함수로 구성되어 있다.
-함수명은 jQuery이고,  jQuery()함수 한 개만 사용하면 jQuery의 모든 기능을 이용할 수 있다.
+함수명은 jQuery이고, jQuery() 함수 한 개만 사용하면 jQuery의 모든 기능을 이용할 수 있다.
 **$**라는 식별자를 사용하여 jQuery의 모든 명령어가 실행된다.
 * 기존의 웹페이지에서 prototype과 같은 다른 자바스크립트 프레임워크를 사용하고 있는 경우에는 식별자 $를 사용했을 때 오류가 발생할 수 있다. 같은 식별자를 쓰는 프레임워크끼리 충돌 현상이 나타나는 것이므로, 이 때에는 $가 아닌 원래 함수인 jQuery를 사용해야 한다. 
 
