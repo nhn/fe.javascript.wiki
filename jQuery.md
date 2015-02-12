@@ -9,6 +9,7 @@
 * [버전 선택 및 버전별 특이점](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EB%B2%84%EC%A0%84-%EC%84%A0%ED%83%9D-%EB%B0%8F-%EB%B2%84%EC%A0%84%EB%B3%84-%ED%8A%B9%EC%9D%B4%EC%A0%90)
 * [사용 가이드](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C)
  - [Selector](#jquery-selectors)
+ - [엘리먼트 탐색](#jquery-traversing)
 
 ***
 
@@ -66,7 +67,7 @@
 * 기존의 웹페이지에서 prototype과 같은 다른 자바스크립트 프레임워크를 사용하고 있는 경우에는 식별자 $를 사용했을 때 오류가 발생할 수 있다. 같은 식별자를 쓰는 프레임워크끼리 충돌 현상이 나타나는 것이므로, 이 때에는 $가 아닌 원래 함수인 jQuery를 사용해야 한다. 
 
 <a name="jquery-selectors" />
-##### Selector
+##### 1. Selector
 > jQuery 핵심 기능 중 하나는 엘리먼트를 탐색하는 것이다. jQuery는 브라우저에 상관없이 작동하는 css selector를 지원한다.
 
     \*                    모든 요소 일치
@@ -83,6 +84,7 @@
     E1[attr $=val]        attr 어트리뷰트의 값이 val값으로 끝나는 E1 요소와 일치
     E1[attr *= val]       attr 어트리뷰트의 값이 val값을 포함하는 E1 요소와 일치
 
+<a name="jquery-traversing" />
 ##### 2. 엘리먼트 탐색
 >  일반적인 css셀렉터만으로는 정교하게 선택되지 않아 좀 더 자세한 제어가 요구된다. <br>
 이를 위하여 jQuery는 DOM 트리를 탐색하여 필요한 엘리먼트를 걸러내고 선택하는 몇 가지 메서드를 제공한다.
