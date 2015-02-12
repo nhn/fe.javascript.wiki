@@ -3,9 +3,13 @@
 
 
 ## 목차
-* [1. jQuery 소개](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#jQuery-%EC%86%8C%EA%B0%9C)
-* [2. jQuery 특징](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#jQuery-%ED%8A%B9%EC%A7%95)
-* [3. 설치하기](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0)
+* [jQuery 소개](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#jQuery-%EC%86%8C%EA%B0%9C)
+* [jQuery 특징](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#jQuery-%ED%8A%B9%EC%A7%95)
+* [설치하기](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0)
+* [버전 선택 및 버전별 특이점](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EB%B2%84%EC%A0%84%20%EC%84%A0%ED%83%9D%20%EB%B0%8F%20%EB%B2%84%EC%A0%84%EB%B3%84%20%ED%8A%B9%EC%9D%B4%EC%A0%90)
+* [사용 가이드](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EC%82%AC%EC%9A%A9%20%EA%B0%80%EC%9D%B4%EB%93%9C)
+
+
 
 ### jQuery 소개
 *  jQuery는 브라우저 호환성이 있는 자바스크립트 라이브러리이며, 클라이언트 사이드 스크립트 언어를 단순화할 수 있도록 설계되었다. 가장 인기 있는 자바스크립트 라이브러리 중 하나이다.
@@ -33,7 +37,7 @@
 
  `    <script src='text/javascript' src='path/to/jQuery.js'></script>`
 
-### jQuery 버전 선택 및 버전별 특이점
+### 버전 선택 및 버전별 특이점
 * jQuery버전에는 1.X버전과 2.X 버전이 있는데, 모두 최신 안정화 버전 및 그 이후 버전의 파이어폭스, 구글 크롬, 사파리, 오페라 브라우저를 지원한다.
  - 1.X 버전 : IE6 및 그 이후 버전을 지원. <br>
  - 2.X 버전 : IE 6~8버전은 지원하지 않으며 IE9 또는 그 이후 버전을 지원.
@@ -54,7 +58,7 @@
  - 1.6 
     - created method : prop(), removeProp()
 
-### jQuery 사용 가이드
+### 사용 가이드
 * jQuery는 한 개의 스크립트 파일로 이루어져 있음과 동시에 단 한 개의 함수로 구성되어 있다.
 함수명은 jQuery이고,  jQuery()함수 한 개만 사용하면 jQuery의 모든 기능을 이용할 수 있다.
 **$**라는 식별자를 사용하여 jQuery의 모든 명령어가 실행된다.
