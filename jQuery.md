@@ -12,11 +12,11 @@
  - [엘리먼트 탐색](#jquery-traversing)
  - [엘리먼트 조작](#jquery-manipulate)
  - [이벤트 메서드](#jquery-eventmethods)
-   - [Browser Events](#eventmethod-browser)
-    - [Document Loading](#eventmethod-documentloading)
-    - [EventHandler Attachment](#eventmethod-eventhandler)
-    - [Form Events](#eventmethod-formevents)
-    - [Mouse Events](#eventmethod-mouseevents)
+   - [Browser Events](#jquery-eventmethods-1)
+    - [Document Loading](#jquery-eventmethods-2)
+    - [EventHandler Attachment](#jquery-eventmethods-3)
+    - [Form Events](#jquery-eventmethods-4)
+    - [Mouse Events](#jquery-eventmethods-5)
  - [Ajax](#jquery-ajax)
    - [Ajax 동작 원리](#jquery-ajax-1)
     - [데이터 요청 및 전송](#jquery-ajax-2)
@@ -169,12 +169,12 @@
 ##### 4. 이벤트 메서드
 > jQuery는 이벤트 핸들러를 쉽게 추가할 수 있도록 하며, 분류에 따라 여러가지 메소드를 제공한다.
 
-<a href="eventmethod-browser" />    
+<a href="jquery-eventmethods-1" />    
 ###### Browser Events
      resize(handler)            브라우저 창의 크기가 바뀔 때 handler함수를 실행한다.
      scroll()                   이벤트 핸들러를 scroll 이벤트에 바인딩하거나 엘리먼트에 이벤트를 트리거한다.
 
-<a href="eventmethod-documentloading" />
+<a href="jquery-eventmethods-2" />
 ###### Document Loading
      ready(handler)             window.onload()이벤트를 대신하여 사용할 수 있는 이벤트이며, DOM엘리먼트가 
                                 자바스크립트에서 사용가능한 상태인지 확인하여 작동이 가능한 상태일때 동작하게
@@ -187,7 +187,7 @@
      load(handler)              페이지 로딩이 완료되었을 때 발생하는 load 이벤트. 
                                 ※ jQuery 1.9부터 삭제되었다.
 
-<a href="eventmethod-eventhandler" />
+<a href="jquery-eventmethods-3" />
 ###### EventHandler Attachment                   
      on()                       엘리먼트에 이벤트를 연결한다.
      off()                      on()으로 등록된 이벤트를 제거하기 위해 off()메서드를 이용한다. 
@@ -208,7 +208,7 @@
                                 ※ jQuery 1.7버전부터 on()으로 대체되었다.
      undelegate()               delegate()이벤트 핸들러를 제거한다.
 
-<a href="eventmethod-formevents" />
+<a href="jquery-eventmethods-4" />
 ###### Form Events
      blur()                     blur이벤트를 이벤트 핸들러에 바인딩하거나 엘리먼트에 이벤트를 발생시킨다. 
      change()                   엘리먼트의 값이 변경되었을 때 change이벤트가 발생된다. 
@@ -222,7 +222,7 @@
      focusin(),focusout()       input요소에 focus가 들어갔을 때와 나왔을 때 발생하는 이벤트이다.
                                 각각 .on('focusin', handler) / on('focusout', handler) 의 숏컷 메소드이다.
      
-<a href="eventmethod-mouseevents" />                                                  
+<a href="jquery-eventmethods-5" />                                                  
 ###### Mouse Events
      click()                    click이벤트를 이벤트 핸들러에 바인딩하거나 엘리먼트에 이벤트를 발생시킨다. 
                                 HTML 어떤 요소라도 이 이벤트를 발생시킬 수 있다.
