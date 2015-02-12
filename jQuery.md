@@ -1,6 +1,6 @@
 ## 목차
-* [1. jQuery 소개](https://github.nhnent.com/FE/FE-Main/wiki/jQuery/jQuery%20%EC%86%8C%EA%B0%9C)
-* [2. jQuery 특징](https://github.nhnent.com/FE/FE-Main/wiki/jQuery/jQuery%20%ED%8A%B9%EC%A7%95)
+* [1. jQuery 소개](https://github.nhnent.com/FE/FE-Main/wiki/jQuery/jQuery-%EC%86%8C%EA%B0%9C)
+* [2. jQuery 특징](https://github.nhnent.com/FE/FE-Main/wiki/jQuery/jQuery-%ED%8A%B9%EC%A7%95)
 * [3. 설치하기](https://github.nhnent.com/FE/FE-Main/wiki/jQuery/%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0)
 
 ### jQuery 소개
