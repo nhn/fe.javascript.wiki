@@ -12,7 +12,15 @@
  - [엘리먼트 탐색](#jquery-traversing)
  - [엘리먼트 조작](#jquery-manipulate)
  - [이벤트 메서드](#jquery-eventmethods)
+   - [Browser Events](#eventmethod-browser)
+    - [Document Loading](#eventmethod-documentloading)
+    - [EventHandler Attachment](#eventmethod-eventhandler)
+    - [Form Events](#eventmethod-formevents)
+    - [Mouse Events](#eventmethod-mouseevents)
  - [Ajax](#jquery-ajax)
+   - [Ajax 동작 원리](#jquery-ajax-1)
+    - [데이터 요청 및 전송](#jquery-ajax-2)
+    - [Ajax Event](#jquery-ajax-3)
 
 ***
 
@@ -160,11 +168,13 @@
 <a name="jquery-eventmethods" />                              
 ##### 4. 이벤트 메서드
 > jQuery는 이벤트 핸들러를 쉽게 추가할 수 있도록 하며, 분류에 따라 여러가지 메소드를 제공한다.
-    
+
+<a href="eventmethod-browser" />    
 ###### Browser Events
      resize(handler)            브라우저 창의 크기가 바뀔 때 handler함수를 실행한다.
      scroll()                   이벤트 핸들러를 scroll 이벤트에 바인딩하거나 엘리먼트에 이벤트를 트리거한다.
 
+<a href="eventmethod-documentloading" />
 ###### Document Loading
      ready(handler)             window.onload()이벤트를 대신하여 사용할 수 있는 이벤트이며, DOM엘리먼트가 
                                 자바스크립트에서 사용가능한 상태인지 확인하여 작동이 가능한 상태일때 동작하게
@@ -177,6 +187,7 @@
      load(handler)              페이지 로딩이 완료되었을 때 발생하는 load 이벤트. 
                                 ※ jQuery 1.9부터 삭제되었다.
 
+<a href="eventmethod-eventhandler" />
 ###### EventHandler Attachment                   
      on()                       엘리먼트에 이벤트를 연결한다.
      off()                      on()으로 등록된 이벤트를 제거하기 위해 off()메서드를 이용한다. 
@@ -197,6 +208,7 @@
                                 ※ jQuery 1.7버전부터 on()으로 대체되었다.
      undelegate()               delegate()이벤트 핸들러를 제거한다.
 
+<a href="eventmethod-formevents" />
 ###### Form Events
      blur()                     blur이벤트를 이벤트 핸들러에 바인딩하거나 엘리먼트에 이벤트를 발생시킨다. 
      change()                   엘리먼트의 값이 변경되었을 때 change이벤트가 발생된다. 
@@ -210,7 +222,7 @@
      focusin(),focusout()       input요소에 focus가 들어갔을 때와 나왔을 때 발생하는 이벤트이다.
                                 각각 .on('focusin', handler) / on('focusout', handler) 의 숏컷 메소드이다.
      
-                                                  
+<a href="eventmethod-mouseevents" />                                                  
 ###### Mouse Events
      click()                    click이벤트를 이벤트 핸들러에 바인딩하거나 엘리먼트에 이벤트를 발생시킨다. 
                                 HTML 어떤 요소라도 이 이벤트를 발생시킬 수 있다.
@@ -230,10 +242,12 @@
      mouseout()                 엘리먼트에서 마우스 포인터가 벗어날 때 발생한다.
      mouseover()                엘리먼트에 마우스 포인터가 올라올 때 발생한다.
      mouseup()                  bind('mouseup', handler) 를 줄인 숏컷 메소드이며, 엘리먼트에 마우스를 눌렀다가 뗄 때 발생한다.
+
 <a name="jquery-ajax" />
 ##### 5. Ajax
 > Ajax는 ‘Asynchronous JavaScript and XML’의 약자이며, 웹에서 화면을 갱신하지 않고 비동기적으로 서버로부터 데이터를 가져오는 방법이다. jQuery에서는 Ajax를 쉽게 사용할 수 있도록 여러가지 메소드들을 제공하고 있다.
 
+<a name="jquery-ajax-1" />
 ###### Ajax 동작 원리
 ![](https://webwox.files.wordpress.com/2011/08/ajaxsequencev2.gif)
 
@@ -267,6 +281,7 @@
             500 : Internal Server Error (서버 내부 오류) <br>
     - statusText : 요청에 대한 HTTP응답 텍스트
 
+<a name="jquery-ajax-2" />
 ###### 데이터 요청 및 전송
 * ajax()
  - 비동기 http 요청을 수행하는 메서드
@@ -316,6 +331,7 @@
     - beforeSend : 요청이 전송되기 전에 호출되는 함수.
     - processData : false로 설정되면 전달된 데이터가 처리되어 URL인코딩되는 것을 막는다.
    
+<a name="jquery-ajax-3" />
 ###### Ajax Event
 * ajaxComplete()
  - Ajax요청이 완료되었을 때 호출할 핸들러를 지정한다.
