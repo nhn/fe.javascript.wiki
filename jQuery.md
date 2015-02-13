@@ -3,7 +3,8 @@
 
 
 ## 목차
-* [jQuery 소개](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#jQuery-%EC%86%8C%EA%B0%9C)
+* [jQuery 소개](https://github.nhnent.co
+m/FE/FE-Main/wiki/jQuery#jQuery-%EC%86%8C%EA%B0%9C)
 * [jQuery 특징](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#jQuery-%ED%8A%B9%EC%A7%95)
 * [설치하기](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0)
 * [버전 선택 및 버전별 특이점](https://github.nhnent.com/FE/FE-Main/wiki/jQuery#%EB%B2%84%EC%A0%84-%EC%84%A0%ED%83%9D-%EB%B0%8F-%EB%B2%84%EC%A0%84%EB%B3%84-%ED%8A%B9%EC%9D%B4%EC%A0%90)
@@ -34,12 +35,18 @@
 ### jQuery 특징
 > jQuery는 다음과 같은 특징을 갖고 있다. 
 
-* 문법이 간결하고 사용하기 쉬움
 * CSS셀렉터에 기반한 DOM조작 
-* AJAX기능과 JSON파싱
+ - jQuery의 가장 큰 장점은 셀렉터로, html문서의 DOM엘리먼트를 쉽게 선택,접근할 수 있게 하여 빠르고 쉽게 엘리먼트를 찾을 수 있다.
+* AJAX기능
+ - Ajax를 구현하기 위해 복잡한 자바 스크립트가 필요했는데 jQuery의 ajax를 이용하면 쉽고 간단하게 적용할 수 있다.
 * 크로스 브라우저 지원
+ - jQuery는 대부분의 브라우저를 지원하고 있어서 늘 신경써야 했던 크로스 브라우저에 대해 손쉽게 구현할 수 있도록 도와준다.
 * 플러그인을 통한 확장성
+ - 중복되는 기능을 피하고 창의적인 산출물의 공유가 가능하며, 이미 개발된 많은 플러그인을 쉽고 빠르게 적용할 수 있다.
 * 메소드 체이닝
+ - 메소드 하나만 사용하는 것이 아닌 메소드 체인 형태로 사용이 가능하여 코드의 반복을 피할 수 있고 가독성도 좋다.
+ - `    $('#id').method1().method2().method3();` 과 같이 사용하는 형태이며, 좌측 method1부터 실행된다.
+
 
 ### 설치하기
 * jQuery는 하나의 js파일로 구성되어 있고 모든 웹 애플리케이션에서 사용할 수 있고, 다운로드하여 설치하는 것이 쉽다. 최신 버전의 jQuery를 [공식 사이트](http://jquery.com)에서 다운로드하여 jQuery프로그램을 작성할 디렉토리에 복사하여 사용한다
