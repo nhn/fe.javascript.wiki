@@ -180,74 +180,73 @@ m/FE/FE-Main/wiki/jQuery#jQuery-%EC%86%8C%EA%B0%9C)
 > jQuery는 이벤트 핸들러를 쉽게 추가할 수 있도록 하며, 분류에 따라 여러가지 메소드를 제공한다.
 
 ###### Browser Events
-     resize(handler)            브라우저 창의 크기가 바뀔 때 handler함수를 실행한다.
-     scroll()                   이벤트 핸들러를 scroll 이벤트에 바인딩하거나 엘리먼트에 이벤트를 트리거한다.
+     resize(handler)        브라우저 창의 크기가 바뀔 때 handler함수를 실행한다.
+     scroll()               이벤트 핸들러를 scroll 이벤트에 바인딩하거나 엘리먼트에 이벤트를 트리거한다.
 
 ###### Document Loading
-     ready(handler)             window.onload()이벤트를 대신하여 사용할 수 있는 이벤트이며, DOM엘리먼트가 
-                                자바스크립트에서 사용가능한 상태인지 확인하여 작동이 가능한 상태일때 동작하게
-                                하는 메서드이다.
-                                DOM로딩이 완료되었을 때 작동될 함수를 지정한다.                            
+     ready(handler)         window.onload()이벤트를 대신하여 사용할 수 있는 이벤트이며, DOM엘리먼트가 
+                            자바스크립트에서 사용가능한 상태인지 확인하여 작동이 가능한 상태일때 동작하게
+                            하는 메서드이다.
+                            DOM로딩이 완료되었을 때 작동될 함수를 지정한다.                            
 
-     unload(handler)            페이지를 벗어날 때 발생하는 unload이벤트를 지정한다.  
-                                ※ jQuery 1.9부터 삭제되었다.
+     unload(handler)        페이지를 벗어날 때 발생하는 unload이벤트를 지정한다.  
+                            ※ jQuery 1.9부터 삭제되었다.
 
-     load(handler)              페이지 로딩이 완료되었을 때 발생하는 load 이벤트. 
-                                ※ jQuery 1.9부터 삭제되었다.
+     load(handler)          페이지 로딩이 완료되었을 때 발생하는 load 이벤트. 
+                            ※ jQuery 1.9부터 삭제되었다.
 
 ###### EventHandler Attachment                   
-     on()                       엘리먼트에 이벤트를 연결한다.
-     off()                      on()으로 등록된 이벤트를 제거하기 위해 off()메서드를 이용한다. 
-                                jQuery 1.7.x버전 이상에서 사용가능하며 그 전 버전에서는 bind(), live(), delegate()를 사용한다. 
+     on()                   엘리먼트에 이벤트를 연결한다.
+     off()                  on()으로 등록된 이벤트를 제거하기 위해 off()메서드를 이용한다. 
+                            jQuery 1.7.x버전 이상에서 사용가능하며 그 전 버전에서는 bind(), live(), delegate()를 사용한다. 
 
      bind(eventType [,eventData], handler(eventObject))
-                                엘리먼트에 이벤트 핸들러를 지정한다.
-                                eventType(String) : 이벤트 타입 이름. 공백을 이용하여 여러개의 이벤트 지정 가능.
-                                eventData(Object) : 핸들러 함수에 사용되도록 Event인스턴스에 data라는 속성으로 제공되는 데이터.
-                                handler(Function) : 할당할 이벤트 핸들러
+                            엘리먼트에 이벤트 핸들러를 지정한다.
+                            eventType(String) : 이벤트 타입 이름. 공백을 이용하여 여러개의 이벤트 지정 가능.
+                            eventData(Object) : 핸들러 함수에 사용되도록 Event인스턴스에 data라는 속성으로 제공되는 데이터.
+                            handler(Function) : 할당할 이벤트 핸들러
 
-     unbind()                   엘리먼트에 할당된 이벤트 핸들러를 삭제한다.
+     unbind()               엘리먼트에 할당된 이벤트 핸들러를 삭제한다.
 
-     one()                      bind()와 동일하지만, 이벤트가 한번만 실행된 후, unbind()가 실행된다.
-     proxy()                    함수내의 this키워드에 대한 참조 객체를 변경한다.
-     
-     delegate()                 하나 혹은 그 이상의 엘리먼트에 이벤트 핸들러를 추가한다.
-                                ※ jQuery 1.7버전부터 on()으로 대체되었다.
-     undelegate()               delegate()이벤트 핸들러를 제거한다.
+     one()                  bind()와 동일하지만, 이벤트가 한번만 실행된 후, unbind()가 실행된다.
+     proxy()                함수내의 this키워드에 대한 참조 객체를 변경한다.
+     delegate()             하나 혹은 그 이상의 엘리먼트에 이벤트 핸들러를 추가한다.
+                            ※ jQuery 1.7버전부터 on()으로 대체되었다.
+     undelegate()           delegate()이벤트 핸들러를 제거한다.
 
 ###### Form Events
-     blur()                     blur이벤트를 이벤트 핸들러에 바인딩하거나 엘리먼트에 이벤트를 발생시킨다. 
-     change()                   엘리먼트의 값이 변경되었을 때 change이벤트가 발생된다. 
-     focus()                    focus이벤트를 바인딩하거나 엘리먼트에 해당 이벤트를 발생시킨다.
-                                focus이벤트는 엘리먼트가 포커스를 획득하면 발생하며 form요소(input,select)와
-                                링크(a href)같은 요소의 제한된 엘리먼트에 적용된다.
-     select()                   select 이벤트를 바인딩하거나 엘리먼트에 발생시킨다. 이 이벤트는 텍스트를 선택할 수 있는  
-                                text필드에서 발생한다.                             
-     submit()                   submit이벤트를 바인딩하거나 엘리먼트에 이벤트를 발생시킨다. 
-                                submit이벤트는 유저가 폼 전송을 시도할 때 발생하며, form요소에만 바인딩할 수 있다.
-     focusin(),focusout()       input요소에 focus가 들어갔을 때와 나왔을 때 발생하는 이벤트이다.
-                                각각 .on('focusin', handler) / on('focusout', handler) 의 숏컷 메소드이다.
+     blur()                 blur이벤트를 이벤트 핸들러에 바인딩하거나 엘리먼트에 이벤트를 발생시킨다. 
+     change()               엘리먼트의 값이 변경되었을 때 change이벤트가 발생된다. 
+     focus()                focus이벤트를 바인딩하거나 엘리먼트에 해당 이벤트를 발생시킨다.
+                            focus이벤트는 엘리먼트가 포커스를 획득하면 발생하며 form요소(input,select)와
+                            링크(a href)같은 요소의 제한된 엘리먼트에 적용된다.
+     select()               select 이벤트를 바인딩하거나 엘리먼트에 발생시킨다. 이 이벤트는 텍스트를 선택할 수 있는  
+                            text필드에서 발생한다.                             
+     submit()               submit이벤트를 바인딩하거나 엘리먼트에 이벤트를 발생시킨다. 
+                            submit이벤트는 유저가 폼 전송을 시도할 때 발생하며, form요소에만 바인딩할 수 있다.
+     focusin(),focusout()   input요소에 focus가 들어갔을 때와 나왔을 때 발생하는 이벤트이다.
+                            각각 .on('focusin', handler) / on('focusout', handler) 의 숏컷 메소드이다.
                                                  
 ###### Mouse Events
-     click()                    click이벤트를 이벤트 핸들러에 바인딩하거나 엘리먼트에 이벤트를 발생시킨다. 
-                                HTML 어떤 요소라도 이 이벤트를 발생시킬 수 있다.
-     dblclick()                 더블클릭 이벤트를 이벤트 핸들러에 바인딩하거나 엘리먼트에 이벤트를 발생시킨다.
-     hover(handlerIn, handlerOut)  마우스 포인터가 엘리먼트에 올라오거나 벗어날 때 실행되는 두 개의 핸들러를 바인딩하며,
-                                mouseenter와 mouseleave이벤트들을 한번에 바인딩한다.
+     click()                click이벤트를 이벤트 핸들러에 바인딩하거나 엘리먼트에 이벤트를 발생시킨다. 
+                            HTML 어떤 요소라도 이 이벤트를 발생시킬 수 있다.
+     dblclick()             더블클릭 이벤트를 이벤트 핸들러에 바인딩하거나 엘리먼트에 이벤트를 발생시킨다.
+     hover(handlerIn, handlerOut)
+                            마우스 포인터가 엘리먼트에 올라오거나 벗어날 때 실행되는 두 개의 핸들러를 바인딩하며,
+                            mouseenter와 mouseleave이벤트들을 한번에 바인딩한다.
 
-                                handlerIn : 마우스 포인터가 엘리먼트에 들어올 때 실행되는 핸들러
-                                handlerOut : 마우스 포인터가 엘리먼트에서 벗어날 때 실행되는 핸들러
-     mousedown()                mousedown이벤트를 바인딩하거나 특정 엘리먼트에 이벤트를 발생시킨다. 
-                                mousedown이벤트는 마우스 포인터를 엘리먼트에 올려놓고 마우스 버튼을 누르면 발생하며,
-                                어떤 HTML요소라도 이 이벤트를 받을 수 있다.
-     mouseup()                  mouseup이벤트를 바인딩하거나 특정 엘리먼트에 이벤트를 발생시킨다.
-                                mouseup이벤트는 마우스 포인터를 엘리먼트에 올려놓고 마우스 버튼을 눌렀다 뗄 때 발생하며,
-                                어떤 HTML요소라도 이 이벤트를 받을 수 있다.
-     mousemove()                엘리먼트 안에서 마우스 포인터가 움직일 때 발생하며 어떤 HTML요소라도 이 이벤트를 받을 수 있다.
-     mouseout()                 엘리먼트에서 마우스 포인터가 벗어날 때 발생한다.
-     mouseover()                엘리먼트에 마우스 포인터가 올라올 때 발생한다.
-     mouseup()                  bind('mouseup', handler) 를 줄인 숏컷 메소드이며, 엘리먼트에 마우스를 눌렀다가 뗄 때 발생한다.
-
+                            handlerIn : 마우스 포인터가 엘리먼트에 들어올 때 실행되는 핸들러
+                            handlerOut : 마우스 포인터가 엘리먼트에서 벗어날 때 실행되는 핸들러
+     mousedown()            mousedown이벤트를 바인딩하거나 특정 엘리먼트에 이벤트를 발생시킨다. 
+                            mousedown이벤트는 마우스 포인터를 엘리먼트에 올려놓고 마우스 버튼을 누르면 발생하며,
+                            어떤 HTML요소라도 이 이벤트를 받을 수 있다.
+     mouseup()              mouseup이벤트를 바인딩하거나 특정 엘리먼트에 이벤트를 발생시킨다.
+                            mouseup이벤트는 마우스 포인터를 엘리먼트에 올려놓고 마우스 버튼을 눌렀다 뗄 때 발생하며,
+                            어떤 HTML요소라도 이 이벤트를 받을 수 있다.
+     mousemove()            엘리먼트 안에서 마우스 포인터가 움직일 때 발생하며 어떤 HTML요소라도 이 이벤트를 받을 수 있다.
+     mouseout()             엘리먼트에서 마우스 포인터가 벗어날 때 발생한다.
+     mouseover()            엘리먼트에 마우스 포인터가 올라올 때 발생한다.
+     mouseup()              bind('mouseup', handler) 를 줄인 숏컷 메소드이며, 엘리먼트에 마우스를 눌렀다가 뗄 때 발생한다.
 <a name="jquery-ajax" />
 ##### 5. Ajax
 > Ajax는 ‘Asynchronous JavaScript and XML’의 약자이며, 웹에서 화면을 갱신하지 않고 비동기적으로 서버로부터 데이터를 가져오는 방법이다. jQuery에서는 Ajax를 쉽게 사용할 수 있도록 여러가지 메소드들을 제공하고 있다.
