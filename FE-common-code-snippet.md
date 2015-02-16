@@ -1,8 +1,8 @@
 ## FE common code snippet
-* Common code snippets 이란, 공통으로 사용하는 코드 조각을 모아둔 것을 정의
+* Common code snippets 이란, **공통으로 사용하는 코드 조각**을 모아둔 것을 정의
 * 아래와 같은 종류의 FE common code snippet이 존재하며 지속적인 추가 및 수정이 이루어 짐
-* FE에서 배포하는 모든 컴포넌트 및 Application은 가독성과 중복코드 방지등을 위해 FE common code snippet을 사용함
-* 기본적인 네임스페이스는 ne.util을 사용
+* FE에서 배포하는 모든 컴포넌트 및 Application은 **가독성과 중복코드 방지**등을 위해 FE common code snippet을 사용함
+* 기본적인 네임스페이스는 **ne.util**을 사용
 <br>
 
 |파일명|설명|비고|
