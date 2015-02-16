@@ -212,3 +212,64 @@ instance.on('move', function(direction) {
 });
 
 ````
+
+* type.js
+
+````javascript
+
+//# isExisty
+
+var obj = {a: {b: {c: 1}}};
+// a 가 존재하는지 확인한다(존재함, true반환)
+ne.util.isExisty(a);
+// => true
+
+// a 에 속성 b 가 존재하는지 확인한다.(존재함, true반환)
+ne.util.isExisty(a, 'b');
+// => true
+
+// a 의 속성 b에 c가 존재하는지 확인한다.(존재함, true반환)
+ne.util.isExisty(a, 'b.c');
+// => true
+
+// a 의 속성 b에 d가 존재하는지 확인한다.(존재하지 않음, false반환)
+ne.util.isExisty(a, 'b.d');
+// => false
+
+//#isUndefined
+var a, b = 10;
+ne.util.isUndefined(a);
+// => true
+ne.util.isUndefined(b);
+// => false
+
+//#isNull
+var a, b = 10, c = null;
+ne.util.isNull(a);
+// => false
+ne.util.isNull(b);
+// => false
+ne.util.isNull(c);
+// => true
+
+//#isTruthy
+var a, b = 10, c = true;
+ne.util.isTruthy(a);
+// => false
+ne.util.isTruthy(b);
+// => true
+ne.util.isTruthy(c);
+// => true
+
+//#isFalsy
+var a, b = 10, c = true;
+ne.util.isFalsy(a);
+// => true
+ne.util.isFalsy(b);
+// => false
+ne.util.isFalsy(c);
+// => false
+
+//#isArguments
+
+````
