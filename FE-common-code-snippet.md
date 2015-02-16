@@ -1,7 +1,9 @@
 # FE common code snippet
-Common code snippets 이란, 공통으로 사용하는 코드 조각을 모아둔 것을 정의합니다.
-아래와 같은 종류의 FE common code snippet이 존재하며 지속적인 추가 및 수정이 이뤄질 수 있습니다.
-FE에서 배포하는 모든 컴포넌트 및 Application은 가독성과 중복코드 방지등을 위해 FE common code snippet을 사용합니다.
+<br>
+Common code snippets 이란, 공통으로 사용하는 코드 조각을 모아둔 것을 정의합니다.<br>
+아래와 같은 종류의 FE common code snippet이 존재하며 지속적인 추가 및 수정이 이뤄질 수 있습니다.<br>
+FE에서 배포하는 모든 컴포넌트 및 Application은 가독성과 중복코드 방지등을 위해 FE common code snippet을 사용합니다.<br>
+<br>
 
 |파일명|설명|비고|
 |----|-----------|------|
@@ -15,7 +17,117 @@ FE에서 배포하는 모든 컴포넌트 및 Application은 가독성과 중복
 |func.js|함수 처리 모듈 (bind ...)| |
 |collection.js|콜렉션 처리 모듈 (forEach, map, reduce ...)| |
 |variable.js|전역변수의 get, set을 지원하는 모듈| |
+
 # 사용법
+<br>
+Common code snippets은 빌드된 파일을 전체로 사용할수 있고, 필요한 코드만 복사하여 사용가능합니다.<br>
+Common code snippets으로 사용하는 파일 명은 common.js를 권장합니다.<br>
+부분적으로 사용시엔 의존성을 확인하여 추출하여 사용합니다.<br>
+<br>
+
+# Code-Snippet사용예제
+* defineClass.js
+````javascript
+var Parent = ne.util.defineClasss({
+     init: function() {
+          this.name = 'made by def';
+     },
+     method: function() {
+          //..can do something with this
+     },
+     static: {
+          staticMethod: function() {
+              //..do something
+          }
+     }
+});
+
+var Child = ne.util.defineClass(Parent, {
+     method2: function() {}
+}); 
+````
+* bowser.js
+
+````javascript
+if (ne.util.browser.msie && ne.util.browser.version === 7) {
+    // IE7일 경우의 루틴
+}
+if (ne.util.browser.chrome && ne.util.browser.version >= 32) {
+    // Chrome 32버전 이상일 때의 루틴
+}
+````
+* collection.js
+
+````javascript
+
+// forEachArray
+var sum = 0;
+ne.util.forEachArray([1,2,3], function(value){
+     sum += value;
+});
+
+// => sum == 6
+
+var sum = 0;
+
+// forEachOwnProperties
+ne.util.forEachOwnProperties({a:1,b:2,c:3}, function(value){
+     sum += value;
+});
+
+// => sum == 6
+
+// forEach
+ne.util.forEach([1,2,3], function(value){
+     sum += value;
+});
+
+// => sum == 6
+
+// map
+ne.util.map([0,1,2,3], function(value) {
+    return value + 1;
+});
+
+// => [1,2,3,4];
+
+// reduce
+ne.util.reduce([0,1,2,3], function(stored, value) {
+     return stored + value;
+});
+
+// => 6;
+
+// toArray
+var result = ne.util.toArray({
+   0: 'one',
+   1: 'two',
+   2: 'three',
+   3: 'four',
+   length: 4
+});
+
+// => ['one', 'two', 'three', 'four'];
+
+// filter
+ne.util.filter([0,1,2,3], function(value) {
+    return (value % 2 === 0);
+});
+
+// => [0, 2];
+
+ne.util.filter({a : 1, b: 2, c: 3}, function(value) {
+    return (value % 2 !== 0);
+});
+
+// => {a: 1, c: 3};
+
+// inArray
+ne.util.inArray('one', ['one', 'two', 'three', 'four']);
+// => return 0
+
+ne.util.inArray('one', ['one', 'two', 'three', 'four'], 3);
+// => return -1
 
 
-Code-Snippet사용예제
+````
