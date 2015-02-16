@@ -129,5 +129,86 @@ ne.util.inArray('one', ['one', 'two', 'three', 'four']);
 ne.util.inArray('one', ['one', 'two', 'three', 'four'], 3);
 // => return -1
 
+````
+* customEvent.js
+
+````javascript
+
+//# 커스텀 이벤트 믹스인
+function Model() {}
+ne.util.CustomEvents.mixin(Model);
+
+var model = new Model();
+model.on('changed', function() {}, this);
+
+//# customEvent.on
+// 기본적인 등록
+customEvent.on('onload', handler);
+
+// 컨텍스트 전달
+customEvent.on('onload', handler, myObj);
+
+// 이벤트명: 핸들러 객체로 등록
+customEvent.on({
+  'play': handler,
+  'pause': handler2
+});
+
+// 4. 이벤트명: 핸들러 + 컨텍스트
+customEvent.on({
+  'play': handler
+}, myObj);
+
+//# customEvent.off
+// 컨텍스트 전달
+customEvent.off(myObj);
+
+// 이벤트명 전달
+customEvent.off('onload');
+
+// 핸들러 전달
+customEvent.off(handler);
+
+// 이벤트명, 핸들러 전달
+customEvent.off('play', handler);
+
+// 컨텍스트, 핸들러 전달
+customEvent.off(myObj, handler);
+
+// 컨텍스트, 이벤트명 전달
+customEvent.off(myObj, 'onload');
+
+// 이벤트명: 핸들러 전달 (특정 핸들러만 해제 원할때)
+customEvent.off({
+  'play': handler,
+  'pause': handler2
+});
+
+// 모든 등록 핸들러 제거
+customEvent.off();
+
+//# customEvent.invoke
+if (instance.invoke('beforeZoom')) {    // 사용자가 등록한 리스너 결과 체크
+    // 리스너의 실행결과가 true 일 경우
+    // doSomething
+}
+
+// 이벤트 핸들러 처리
+map.on({
+    'beforeZoom': function() {
+        if (that.disabled && this.getState()) {    //서비스 페이지에서 어떤 조건에 의해 이벤트를 취소해야한다
+            return false;
+        }
+        return true;
+    }
+});
+
+// customEvent.fire
+instance.fire('move', 'left');
+
+// 이벤트 핸들러 처리
+instance.on('move', function(direction) {
+    var direction = direction;
+});
 
 ````
