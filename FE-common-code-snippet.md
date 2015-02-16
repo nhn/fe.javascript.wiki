@@ -387,3 +387,70 @@ ne.util.isNotEmpty(o2);
 ne.util.isNotEmpty(o3);
 // => true
 ````
+
+* func.js
+````javascript
+var a = {
+     word: 'hello'
+};
+var b = function() {
+     return this.word;
+};
+var curried = ne.util.bind(b, a);
+// => 'hello'
+````
+
+* objcet.js
+````javascript
+//# extend
+
+var target = {
+     firstName: 'MinHyeong',
+     lastName: 'Kang'
+};
+var source = {
+     lastName: 'Kim',
+     middleName: '-',
+     myprop: {
+          test: 'good',
+          testFunc: function(x) {
+               return x + 2;
+          }
+     }
+};
+ne.util.extend(target, source);
+console.log(target.lastName);
+// => 'Kim'
+
+//#stamp
+var myFn = function() {};
+
+var myObj = {};
+
+ne.util.stamp(myFn);
+// => 1
+ne.util.stamp(myObj);
+// => 2
+
+//#hasStamp
+var myFn = function() {};
+ne.util.stamp(myFn);
+ne.util.hasStamp(myFn);
+// => true
+
+#keys
+ne.util.keys({'key1': 1, 'key2': 2});
+// => ['key1', 'key2'];
+
+//#compareJSON 
+var objA = {url: "http://119.205.249.132/ac", st: 1, r_lt: 1, r_enc: "UTF-8", q_enc: "UTF-8"},
+     objB = {url: "http://120.120.266.1/", st: 11, r_lt: 2, r_enc: "UTF-8", q_enc: "UTF-8"};
+     objC = {a: 100, b: [1,2,3], dt: {age: 12}},
+     objD = {a: 100, b: [1,2,3], dt: {age: 12}};
+ne.util.compareJSON(objA, objB);
+// => false
+ne.util.compareJSON(objC, objD);
+// => true
+````
+
+* window.js
