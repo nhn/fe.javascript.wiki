@@ -21,17 +21,19 @@
 |defineClass.js| 클래스를 정의 및 상속할수 있는 모듈들을 제공한다. | |
 |hashMap.js| 해시맵 기능을 제공한다. | |
 
-## 사용법
+## Code-Snippet 사용법
 * repository: https://github.nhnent.com/FE/Share-CodeSnippet
 * full version: https://github.nhnent.com/FE/Share-CodeSnippet/tree/dist
 * Common code snippets은 빌드된 파일을 전체로 사용할수 있고
 * master branch에서 필요한 코드만 복사하여 사용가능
 * Common code snippets으로 사용하는 파일 명은 common.js를 권장
-* 부분적으로 사용시엔 의존성을 확인하여 추출하여 사용
-* FE개발팀 Component와 병행사용시, FE Component의 core버전과 full version 사용을 권장
+* 부분적으로 사용시엔 **의존성을 확인**하여 추출하여 사용
+* FE개발팀 Component와 병행사용시, **FE Component의 core**버전과 full version 사용을 권장
 
-## Code-Snippet사용예제
-* defineClass.js
+## Code-Snippet 사용예제
+
+**defineClass.js**
+
 ````javascript
 var Parent = ne.util.defineClasss({
      init: function() {
@@ -51,7 +53,7 @@ var Child = ne.util.defineClass(Parent, {
      method2: function() {}
 }); 
 ````
-* bowser.js
+**bowser.js**
 
 ````javascript
 if (ne.util.browser.msie && ne.util.browser.version === 7) {
@@ -61,7 +63,7 @@ if (ne.util.browser.chrome && ne.util.browser.version >= 32) {
     // Chrome 32버전 이상일 때의 루틴
 }
 ````
-* collection.js
+**collection.js**
 
 ````javascript
 
@@ -135,7 +137,7 @@ ne.util.inArray('one', ['one', 'two', 'three', 'four'], 3);
 // => return -1
 
 ````
-* customEvent.js
+**customEvent.js**
 
 ````javascript
 
@@ -218,7 +220,7 @@ instance.on('move', function(direction) {
 
 ````
 
-* type.js
+**type.js**
 
 ````javascript
 
@@ -393,7 +395,8 @@ ne.util.isNotEmpty(o3);
 // => true
 ````
 
-* func.js
+**func.js**
+
 ````javascript
 var a = {
      word: 'hello'
@@ -405,7 +408,8 @@ var curried = ne.util.bind(b, a);
 // => 'hello'
 ````
 
-* objcet.js
+**objcet.js**
+
 ````javascript
 //# extend
 
@@ -458,7 +462,7 @@ ne.util.compareJSON(objC, objD);
 // => true
 ````
 
-* enum.js
+**enum.js**
 
 ````javascript
 
@@ -471,7 +475,7 @@ inst.CONST3 === inst.CONST4);
 // => false
 ````
 
-* hashMap.js
+**hashMap.js**
 
 ````javascript
 
@@ -487,7 +491,7 @@ hash.length
 // => 2
 ````
 
-* string.js
+**string.js**
 
 ````javascript
 var htmlEntityString = "A &#39;quote&#39; is &lt;b&gt;bold&lt;/b&gt;";
@@ -499,7 +503,7 @@ var result = encodeHTMLEntity(htmlEntityString);
 // => "&lt;script&gt; alert(&#39;test&#39;);&lt;/script&gt;&lt;a href=&#39;test&#39;&gt;"
 ````
 
-* form.js
+**form.js**
 
 ````javascript
 
