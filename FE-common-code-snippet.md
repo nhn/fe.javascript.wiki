@@ -438,7 +438,7 @@ ne.util.stamp(myFn);
 ne.util.hasStamp(myFn);
 // => true
 
-#keys
+//#keys
 ne.util.keys({'key1': 1, 'key2': 2});
 // => ['key1', 'key2'];
 
@@ -453,4 +453,15 @@ ne.util.compareJSON(objC, objD);
 // => true
 ````
 
-* window.js
+* enum.js
+
+````javascript
+
+var inst = new Enum();
+inst.set('CONST1', 'CONST2');
+inst.set('CONST3', 'CONST4');
+inst.CONST === inst.CONST2;
+// => false
+inst.CONST3 === inst.CONST4);
+// => false
+````
