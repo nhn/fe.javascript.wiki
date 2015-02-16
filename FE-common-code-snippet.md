@@ -271,5 +271,119 @@ ne.util.isFalsy(c);
 // => false
 
 //#isArguments
+(function() {
+  o1 = arguments;
+})();
+ne.util.isArguments(o1);
+// => true
+ne.util.isArguments(o2);
+// => false
 
+//#isArray
+var o1 = new Array(3), o2 = [], o3 = 'arr';
+ne.util.isArray(o1);
+// => true
+ne.util.isArray(o2);
+// => true
+ne.util.isArray(o3);
+// => false
+
+// #isObject
+var o1 = new Object(),
+     o2 = {},
+     o3 = 'object';
+ne.util.isObject(o1);
+// => true
+ne.util.isObject(o2);
+// => true
+ne.util.isObject(o3);
+// => false
+
+//#isFunction
+var o1 = function() {},
+     o2 = {},
+     o3 = 1004;
+ne.util.isFunction(o1);
+// => true
+ne.util.isFunction(o2);
+// => false
+ne.util.isFunction(o3);
+// => false
+
+//#isNumber
+var o1 = 1004,
+     o2 = [],
+     o3 = 'number';
+ne.util.isNumber(o1);
+// => true
+ne.util.isNumber(o2);
+// => false
+ne.util.isNumber(o3);
+// => false
+
+//#isString
+var o1 = 'string', 
+     o2 = {},
+     o3 = 1004;
+ne.util.isString(o1);
+// => true
+ne.util.isString(o2);
+// => false
+ne.util.isString(o3);
+// => false
+
+//#isBoolean
+var o1 = true,
+     o2 = false,
+     o3 = 0;
+ne.util.isBoolean(o1);
+// => true
+ne.util.isBoolean(o2);
+// => true
+ne.util.isBoolean(o3);
+// => false
+
+//#isHTMLNode
+var o1 = document.createElement('div'),
+     o2 = document.crerateTextNode('Heal the world'),
+     o3 = {};
+ne.util.isHTMLNode(o1);
+// => true
+ne.util.isHTMLNode(o2);
+// => true
+ne.util.isHTMLNode(o3);
+// => false
+
+//#isHTMLTag
+var o1 = document.createElement('div'),
+     o2 = document.crerateTextNode('Heal the world'),
+     o3 = {};
+ne.util.isHTMLTag(o1);
+// => true
+ne.util.isHTMLTag(o2);
+// => false
+ne.util.isHTMLTag(o3);
+// => false
+
+//#isEmpty
+var o1 = {},
+     o2 = [],
+     o3 = { a: 1 };
+ne.util.isEmpty(o1);
+// => true
+ne.util.isEmpty(o2);
+// => true
+ne.util.isEmpty(o3);
+// => false
+
+//#isNotEmpty
+var o1 = {},
+     o2 = [],
+     o3 = { a: 1 };
+ne.util.isNotEmpty(o1);
+// => false
+ne.util.isNotEmpty(o2);
+// => false
+ne.util.isNotEmpty(o3);
+// => true
 ````
