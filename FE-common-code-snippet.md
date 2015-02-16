@@ -493,3 +493,95 @@ var htmlEntityString = "<script> alert('test');</script><a href='test'>";
 var result = encodeHTMLEntity(htmlEntityString); 
 // => "&lt;script&gt; alert(&#39;test&#39;);&lt;/script&gt;&lt;a href=&#39;test&#39;&gt;"
 ````
+
+* form.js
+
+````javascript
+
+/**
+// 엘리먼트가 아래와 같을때
+<form id="test_form">
+     <table>
+          <tr>
+               <td>송장번호 :</td>
+               <td><input name="delivery_number" type="text" value=""/></td>
+          </tr>
+          <tr>
+               <td>이름 :</td>
+               <td><input name="user_name" type="text" value=""/></td>
+          </tr>
+          <tr>
+               <td>계절 :</td>
+               <td>
+                    <select name="weather">
+                         <option value="spring" selected>봄</option>
+                         <option value="summer">여름</option>
+                         <option value="fall">가을</option>
+                         <option value="winter">겨울</option>
+                    </select>
+               </td>
+          </tr>
+          <tr>
+               <td>술:</td>
+               <td>
+                    <select multiple="" name="drink">
+                         <option value="soju">소주</option>
+                         <option value="beer">맥주</option>
+                         <option value="koreanWine">막걸리</option>
+                         <option value="redWine">레드와인</option>
+                         <option value="whiteWine">화이트와인</option>
+                         <option value="whiskey">위스키</option>
+                         <option value="vodca">보드카</option>
+                    </select>
+               </td>
+          </tr>
+          <tr>
+               <td>성별 :</td>
+               <td>
+                    <input type="radio" name="gender" value="male"/>남
+                    <input type="radio" name="gender" value="female"/>여
+               </td>
+          </tr>
+          <tr>
+               <td>취미 :</td>
+               <td>
+                    <input type="checkbox" name="hobby" value="sport"/>스포츠
+                    <input type="checkbox" name="hobby" value="sewing"/>재봉틀
+                    <input type="checkbox" name="hobby" value="drinking"/>음주
+                    <input type="checkbox" name="hobby" value="dancing"/>가무
+               </td>
+          </tr>
+     </table>
+     <input type="submit" value="submit"/>
+</form>
+*/
+
+//#getFormElement
+var $form = $('#test_form'),
+     deleveryNumber = ne.util.getFormElement($form, 'delivery_number'),
+     userName = ne.util.getFormElement($form, 'user_name'),
+     weather = ne.util.getFormElement($form, 'weather'),
+     gender = ne.util.getFormElement($form, 'gender'),
+     hobby = ne.util.getFormElement($form, 'hobby');
+
+console.log(deleveryNumber.length, userName.length, weather.length, gender.length, hobby.length);
+// => 1, 1, 1, 2, 4
+
+//#getFormData
+var htmlText = '<input type="text" name="user_name" value="defaultText"/>',
+     formData,
+     expectResult = 'defaultText';
+$form.append(htmlText);
+formData = ne.util.getFormData($form);
+formData['user_name'] === expectResult;
+// => true
+
+//#setFormElementValue
+var $form = $('#test_form'),
+     formData;
+ne.util.setFormElementValue($form, 'hobby', ['sewing', 'drinking', 'sport', 'dancing']);
+formData = ne.util.getFormData($form);
+formData['hobby'].sort() === ['sewing', 'drinking', 'sport', 'dancing'].sort();
+// => true
+
+````
