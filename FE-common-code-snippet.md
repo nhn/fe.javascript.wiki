@@ -1,8 +1,8 @@
 # FE common code snippet
 <br>
-Common code snippets 이란, 공통으로 사용하는 코드 조각을 모아둔 것을 정의합니다.<br>
-아래와 같은 종류의 FE common code snippet이 존재하며 지속적인 추가 및 수정이 이뤄질 수 있습니다.<br>
-FE에서 배포하는 모든 컴포넌트 및 Application은 가독성과 중복코드 방지등을 위해 FE common code snippet을 사용합니다.<br>
+Common code snippets 이란, 공통으로 사용하는 코드 조각을 모아둔 것을 정의<br>
+아래와 같은 종류의 FE common code snippet이 존재하며 지속적인 추가 및 수정이 이루어 짐<br>
+FE에서 배포하는 모든 컴포넌트 및 Application은 가독성과 중복코드 방지등을 위해 FE common code snippet을 사용함<br>
 <br>
 
 |파일명|설명|비고|
@@ -20,9 +20,9 @@ FE에서 배포하는 모든 컴포넌트 및 Application은 가독성과 중복
 
 # 사용법
 <br>
-Common code snippets은 빌드된 파일을 전체로 사용할수 있고, 필요한 코드만 복사하여 사용가능합니다.<br>
-Common code snippets으로 사용하는 파일 명은 common.js를 권장합니다.<br>
-부분적으로 사용시엔 의존성을 확인하여 추출하여 사용합니다.<br>
+Common code snippets은 빌드된 파일을 전체로 사용할수 있고, 필요한 코드만 복사하여 사용가능<br>
+Common code snippets으로 사용하는 파일 명은 common.js를 권장<br>
+부분적으로 사용시엔 의존성을 확인하여 추출하여 사용<br>
 <br>
 
 # Code-Snippet사용예제
