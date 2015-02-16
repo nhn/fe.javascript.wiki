@@ -465,3 +465,31 @@ inst.CONST === inst.CONST2;
 inst.CONST3 === inst.CONST4);
 // => false
 ````
+
+* hashMap.js
+
+````javascript
+
+var hash = new ne.util.HashMap();
+hash.set('key1', 'value1');
+hash.set({
+     'key2', 'value2',
+     'key3', 'value3'
+});
+hash.remove('key3');
+// => 'value3'
+hash.length
+// => 2
+````
+
+* string.js
+
+````javascript
+var htmlEntityString = "A &#39;quote&#39; is &lt;b&gt;bold&lt;/b&gt;";
+var result = decodeHTMLEntity(htmlEntityString); 
+// => "A 'quote' is <b>bold</b>";
+
+var htmlEntityString = "<script> alert('test');</script><a href='test'>";
+var result = encodeHTMLEntity(htmlEntityString); 
+// => "&lt;script&gt; alert(&#39;test&#39;);&lt;/script&gt;&lt;a href=&#39;test&#39;&gt;"
+````
