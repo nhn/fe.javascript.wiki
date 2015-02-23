@@ -4,7 +4,7 @@
  * [안티 패턴](https://github.nhnent.com/FE/FE-Main/wiki/%EC%95%88%ED%8B%B0-%ED%8C%A8%ED%84%B4)
  * [자바스크립트 라이브러리 jQuery](https://github.nhnent.com/FE/FE-Main/wiki/jQuery)
  * 개발 시작하기
- * 디버깅하기
+ * [디버깅하기](https://github.nhnent.com/fe/FE-Main/wiki/디버깅하기)
  * [테스트코드 작성하기](https://github.nhnent.com/fe/FE-Main/wiki/테스트)
 * 심화
  * [소스코드 압축, 난독화](https://github.nhnent.com/fe/FE-Main/wiki/소스코드-압축,-난독화)
