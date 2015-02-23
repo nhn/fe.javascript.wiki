@@ -7,7 +7,7 @@
  * 디버깅하기
  * 테스트코드 작성하기
 * 심화
- * 압축, 난독화, 빌드
+ * [소스코드 압축, 난독화](https://github.nhnent.com/fe/FE-Main/wiki/소스코드-압축-난독화)
  * [코드 품질 관리 도구](https://github.nhnent.com/FE/FE-Main/wiki/%EC%BD%94%EB%93%9C-%ED%92%88%EC%A7%88-%EA%B2%80%EC%A6%9D-%EB%8F%84%EA%B5%AC)
  * [디펜던시 모듈 관리](https://github.nhnent.com/FE/FE-Main/wiki/%EB%94%94%ED%8E%9C%EB%8D%98%EC%8B%9C-%EB%AA%A8%EB%93%88-%EA%B4%80%EB%A6%AC)
  * [Code-Snippet을 이용한 개발](https://github.nhnent.com/FE/FE-Main/wiki/FE-common-code-snippet)
