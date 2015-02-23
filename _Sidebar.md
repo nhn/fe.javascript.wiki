@@ -5,7 +5,7 @@
  * [자바스크립트 라이브러리 jQuery](https://github.nhnent.com/FE/FE-Main/wiki/jQuery)
  * 개발 시작하기
  * 디버깅하기
- * 테스트코드 작성하기
+ * [테스트코드 작성하기](https://github.nhnent.com/fe/FE-Main/wiki/테스트)
 * 심화
  * [소스코드 압축, 난독화](https://github.nhnent.com/fe/FE-Main/wiki/소스코드-압축,-난독화)
  * [코드 품질 관리 도구](https://github.nhnent.com/FE/FE-Main/wiki/%EC%BD%94%EB%93%9C-%ED%92%88%EC%A7%88-%EA%B2%80%EC%A6%9D-%EB%8F%84%EA%B5%AC)
