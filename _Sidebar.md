@@ -5,7 +5,7 @@
 * [코딩 컨벤션](https://github.nhnent.com/FE/FE-Main/wiki/%EC%BD%94%EB%94%A9-%EC%BB%A8%EB%B2%A4%EC%85%98)
 * [안티 패턴](https://github.nhnent.com/FE/FE-Main/wiki/%EC%95%88%ED%8B%B0-%ED%8C%A8%ED%84%B4)
 * [자바스크립트 라이브러리 jQuery](https://github.nhnent.com/FE/FE-Main/wiki/jQuery)
-* 개발 시작하기
+* [개발 시작하기](https://github.nhnent.com/fe/javascript/wiki/%EA%B0%9C%EB%B0%9C-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
 * [디버깅하기](https://github.nhnent.com/fe/FE-Main/wiki/디버깅하기)
 * [테스트코드 작성과커버리지 측정](https://github.nhnent.com/fe/FE-Main/wiki/테스트코드-작성과-커버리지-측정)
 
