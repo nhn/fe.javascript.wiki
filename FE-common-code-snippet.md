@@ -33,26 +33,53 @@
 
 **defineClass.js**
 
+* ne.util.defineClass 를 이용하여, Parent와 Child 클래스를 생성한다.
+* static을 사용하여 등록한 값들은, Constructor가 되는 클래스 자체에 static한 값으로 설정된다.
+
 ````javascript
-var Parent = ne.util.defineClasss({
-     init: function() {
-          this.name = 'made by def';
-     },
-     method: function() {
-          //..can do something with this
-     },
-     static: {
-          staticMethod: function() {
-              //..do something
-          }
-     }
+var Parent = ne.util.defineClass({
+    init: function() {
+        Parent.count++;
+    },
+    print: function() {
+        console.log(this.name);
+    },
+    static: {
+        count: 0,
+        getCount: function() {
+            return Parent.count;
+        }
+    }
+});
+
+var parent = new Parent();
+Parent.getCount();
+// result => 1
+````
+
+* 부모 클래스에서, 상속받아 자식클래스를 생성하여 인스턴스를 생성한다.
+* 부모 클래스에서 복사된 메서드를 사용할 수 있다.
+
+````javascript
+var Parent = ne.util.defineClass({
+    print: function() {
+        console.log(this.name);
+    }
 });
 
 var Child = ne.util.defineClass(Parent, {
-     method2: function() {}
-}); 
+   init: function(name) {
+       this.name = name;
+   }
+});
+
+var c = new Child('fe');
+c.print();
+// => 'fe'
 ````
 **bowser.js**
+* 브라우저의 종류를 확인할 수 있다.
+* 브라우저의 버전을 확인할 수 있다.
 
 ````javascript
 if (ne.util.browser.msie && ne.util.browser.version === 7) {
@@ -63,6 +90,8 @@ if (ne.util.browser.chrome && ne.util.browser.version >= 32) {
 }
 ````
 **collection.js**
+
+* 컬렉션타입(배열, 또는 유사배열)객체를 순회하며 값을 더한다.
 
 ````javascript
 
@@ -89,21 +118,33 @@ ne.util.forEach([1,2,3], function(value){
 });
 
 // => sum == 6
+````
 
+* 컬렉션타입 객체를 새로운 값으로 매핑한 객체를 생성한다.
+
+````javascript
 // map
 ne.util.map([0,1,2,3], function(value) {
     return value + 1;
 });
 
 // => [1,2,3,4];
+````
 
+* 각 연산을 누적할수 있도록 컬렉션을 재귀적으로 순환하여 최종 결과값을 반환한다.
+
+````javascript
 // reduce
 ne.util.reduce([0,1,2,3], function(stored, value) {
      return stored + value;
 });
 
 // => 6;
+````
 
+* 유사배열을, 배열로 전환한다.
+
+````javascript
 // toArray
 var result = ne.util.toArray({
    0: 'one',
@@ -115,6 +156,11 @@ var result = ne.util.toArray({
 
 // => ['one', 'two', 'three', 'four'];
 
+````
+
+* 리턴값이 참인 결과 값들을 묶어 새로운 배열을 만들어 반환한다.
+
+````javascript
 // filter
 ne.util.filter([0,1,2,3], function(value) {
     return (value % 2 === 0);
@@ -127,7 +173,11 @@ ne.util.filter({a : 1, b: 2, c: 3}, function(value) {
 });
 
 // => {a: 1, c: 3};
+````
 
+* 배열에 값이 존재하는지 비교하여, 그 위치(인덱스)를 반환한다.
+
+````javascript
 // inArray
 ne.util.inArray('one', ['one', 'two', 'three', 'four']);
 // => return 0
@@ -138,90 +188,113 @@ ne.util.inArray('one', ['one', 'two', 'three', 'four'], 3);
 ````
 **customEvent.js**
 
-````javascript
+* 사용자이벤트를 대상 객체에 믹스인하여 사용한다. 
 
-//# 커스텀 이벤트 믹스인
-function Model() {}
+````javascript
+var Model = ne.util.defineClass({
+    init: function() {
+        this.status = 'stop';
+    },
+    run: function() {
+        this.status = 'run';
+    },
+    getStatus: function() {
+       return this.status;
+    }
+});
 ne.util.CustomEvents.mixin(Model);
 
-var model = new Model();
-model.on('changed', function() {}, this);
+var m = new Model();
+m.on('run', m.run);
+m.fire('run');
+m.getStatus();
+// => run
+````
 
-//# customEvent.on
-// 기본적인 등록
-customEvent.on('onload', handler);
-
-// 컨텍스트 전달
-customEvent.on('onload', handler, myObj);
-
-// 이벤트명: 핸들러 객체로 등록
-customEvent.on({
-  'play': handler,
-  'pause': handler2
-});
-
-// 4. 이벤트명: 핸들러 + 컨텍스트
-customEvent.on({
-  'play': handler
-}, myObj);
-
-//# customEvent.off
-// 컨텍스트 전달
-customEvent.off(myObj);
-
-// 이벤트명 전달
-customEvent.off('onload');
-
-// 핸들러 전달
-customEvent.off(handler);
-
-// 이벤트명, 핸들러 전달
-customEvent.off('play', handler);
-
-// 컨텍스트, 핸들러 전달
-customEvent.off(myObj, handler);
-
-// 컨텍스트, 이벤트명 전달
-customEvent.off(myObj, 'onload');
-
-// 이벤트명: 핸들러 전달 (특정 핸들러만 해제 원할때)
-customEvent.off({
-  'play': handler,
-  'pause': handler2
-});
-
-// 모든 등록 핸들러 제거
-customEvent.off();
-
-//# customEvent.invoke
-if (instance.invoke('beforeZoom')) {    // 사용자가 등록한 리스너 결과 체크
-    // 리스너의 실행결과가 true 일 경우
-    // doSomething
-}
-
-// 이벤트 핸들러 처리
-map.on({
-    'beforeZoom': function() {
-        if (that.disabled && this.getState()) {    //서비스 페이지에서 어떤 조건에 의해 이벤트를 취소해야한다
-            return false;
-        }
-        return true;
+* 사용자이벤트 객체를 Has a관계로 포함하여, 이벤트를 등록하여 발생시킨다.
+````javascript
+var Model = ne.util.defineClass({
+    init: function() {
+        this.status = 'stop';
+        this.event = new ne.util.CustomEvents();
+    },
+    run: function() {
+        this.status = 'run';
+    },
+    getStatus: function() {
+        return this.status;
     }
 });
 
-// customEvent.fire
-instance.fire('move', 'left');
-
-// 이벤트 핸들러 처리
-instance.on('move', function(direction) {
-    var direction = direction;
-});
-
+var m = new Model();
+m.event.on('run', m.run, m);
+m.event.fire('run');
+m.getStatus();
+// => run
 ````
 
+* invoke로 이벤트 결과를 받아 결과에 따른 처리가 가능한다.
+````javascript
+var Model = ne.util.defineClass({
+    init: function() {
+        this.status = 'stop';
+        this.event = new ne.util.CustomEvents();
+    },
+    ready: function() {
+        return false;
+    },
+    run: function() {
+        this.status = 'ready';
+    },
+    getStatus: function() {
+        return this.status;
+    }
+});
+
+var m = new Model();
+m.event.on('ready', m.ready, m);
+
+if(m.event.invoke('ready')) {
+    m.run();
+}
+
+m.getStatus();
+// => 'stop'
+````
+
+* on, off를 통해 이벤트를 등록하고 해지할수 있다.
+
+````javascript
+
+var Model = ne.util.defineClass({
+    init: function() {
+        this.count = 0;
+    },
+    incre: function() {
+        this.count += 1;
+    },
+    print: function() {
+        console.log(this.count);
+    }
+});
+ne.util.CustomEvents.mixin(Model);
+
+var m = new Model();
+m.on('incre', m.incre);
+m.fire('incre');
+m.print();
+// => 1
+
+m.off();
+m.fire('incre');
+m.print();
+// => 1
+````
 **type.js**
 
 ````javascript
+
+* 자바스크립트 타입들을 
 
 //# isExisty
 
