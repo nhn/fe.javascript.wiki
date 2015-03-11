@@ -3,7 +3,6 @@
 **기초**
 
 * [코딩 컨벤션](https://github.nhnent.com/FE/FE-Main/wiki/%EC%BD%94%EB%94%A9-%EC%BB%A8%EB%B2%A4%EC%85%98)
-* [안티 패턴](https://github.nhnent.com/FE/FE-Main/wiki/%EC%95%88%ED%8B%B0-%ED%8C%A8%ED%84%B4)
 * [자바스크립트 라이브러리 jQuery](https://github.nhnent.com/FE/FE-Main/wiki/jQuery)
 * [개발 시작하기](https://github.nhnent.com/fe/javascript/wiki/%EA%B0%9C%EB%B0%9C-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
 * [디버깅하기](https://github.nhnent.com/fe/FE-Main/wiki/디버깅하기)
@@ -16,4 +15,5 @@
 * [디펜던시 모듈 관리](https://github.nhnent.com/FE/FE-Main/wiki/%EB%94%94%ED%8E%9C%EB%8D%98%EC%8B%9C-%EB%AA%A8%EB%93%88-%EA%B4%80%EB%A6%AC)
 * [Code-Snippet을 이용한 개발](https://github.nhnent.com/FE/FE-Main/wiki/FE-common-code-snippet)
 * FE 컴포넌트 적용해보기
+* [안티 패턴](https://github.nhnent.com/FE/FE-Main/wiki/%EC%95%88%ED%8B%B0-%ED%8C%A8%ED%84%B4)
 
