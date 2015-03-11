@@ -1,4 +1,4 @@
-#### Javascript 개발 가이드
+#### JavaScript 개발 가이드
 
 **기초**
 
