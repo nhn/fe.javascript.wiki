@@ -63,8 +63,9 @@ klass.print();
 
 ````
 
-* 부모 클래스에서, 상속받아 자식클래스를 생성하여 인스턴스를 생성한다.
-* 부모 클래스에서 복사된 메서드를 사용할 수 있다.
+#### 상속 구현 예제
+
+* 부모 클래스를 정의한다.
 
 ````javascript
 var Parent = ne.util.defineClass({
@@ -72,15 +73,25 @@ var Parent = ne.util.defineClass({
         console.log(this.name);
     }
 });
+````
 
+* 부모클래스 Parent를 상속받은 자식클래스를 정의한다.
+
+````javascript
 var Child = ne.util.defineClass(Parent, {
    init: function(name) {
        this.name = name;
    }
 });
 
-var c = new Child('fe');
-c.print();
+````
+
+* 자식클래스를 Constructor로 가지는 child를 생성한다.
+
+
+````javascript
+var child = new Child('fe');
+child.print(); // 부모클래스에서 상속받은 print를 사용
 // => 'fe'
 ````
 **bowser.js**
