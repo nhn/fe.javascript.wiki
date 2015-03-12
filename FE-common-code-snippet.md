@@ -2,7 +2,7 @@
 * Common code snippets 이란, **공통으로 사용하는 코드 조각**을 모아둔 것을 정의
 * 아래와 같은 종류의 FE common code snippet이 존재하며 지속적인 추가 및 수정이 이루어 짐
 * FE에서 배포하는 모든 컴포넌트 및 Application은 **가독성과 중복코드 방지**등을 위해 FE common code snippet을 사용함
-* 기본적인 네임스페이스는 **ne.util**을 사용
+* 기본적인 네임스페이스는 **ne.util**을 사용함
 <br>
 
 |파일명|설명|비고|
@@ -31,18 +31,18 @@
 
 ## Code-Snippet 사용예제
 
-**defineClass.js**
+#### 클래스를 정의하여 객체를 생성하는 예제
 
-* ne.util.defineClass 를 이용하여, Parent와 Child 클래스를 생성한다.
-* static을 사용하여 등록한 값들은, Constructor가 되는 클래스 자체에 static한 값으로 설정된다.
+* ne.util.defineClass를 사용하여 Klass 클래스를 정의한다
 
 ````javascript
-var Parent = ne.util.defineClass({
-    init: function() {
-        Parent.count++;
+var Klass = ne.util.defineClass({
+    init: function(name) {
+    	this.name = name;
+        Klass.count++;
     },
     print: function() {
-        console.log(this.name);
+    	console.log(this.name);
     },
     static: {
         count: 0,
@@ -51,10 +51,16 @@ var Parent = ne.util.defineClass({
         }
     }
 });
+````
+* Klass를 통해 인스턴스를 생성한다.
 
-var parent = new Parent();
-Parent.getCount();
-// result => 1
+````javascript
+
+var klass = new Klass('klass');
+klass.print();
+
+// => 'klass'
+
 ````
 
 * 부모 클래스에서, 상속받아 자식클래스를 생성하여 인스턴스를 생성한다.
