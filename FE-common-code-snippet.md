@@ -94,19 +94,33 @@ var child = new Child('fe');
 child.print(); // 부모클래스에서 상속받은 print를 사용
 // => 'fe'
 ````
-**bowser.js**
-* 브라우저의 종류를 확인할 수 있다.
-* 브라우저의 버전을 확인할 수 있다.
+
+#### 브라우저 구분 예제
+
+* 사용하는 브라우저를 알려주는 예제
 
 ````javascript
-if (ne.util.browser.msie && ne.util.browser.version === 7) {
-    // IE7일 경우의 루틴
+var sayBrowserName = function(name) {
+	alert('You use ' + name + 'browser.');
+};
+if (ne.util.browser.msie) {
+	sayBrowserName = ne.util.bind(sayBrowserName, null, 'Internet Explorer');
 }
-if (ne.util.browser.chrome && ne.util.browser.version >= 32) {
-    // Chrome 32버전 이상일 때의 루틴
+if (ne.util.browser.chrome) {
+	sayBrowserName = ne.util.bind(sayBrowserName, null, 'Chrome');
+}
+if (ne.util.browser.firefox) {
+	sayBrowserName = ne.util.bind(sayBrowserName, null, 'FireFox');
+}
+if (ne.util.browser.safari) {
+	sayBrowserName = ne.util.bind(sayBrowserName, null, 'Safari');
+}
+if (ne.util.browser.others) {
+	sayBrowserName = ne.util.bind(sayBrowserName, null, 'Unknown');
 }
 ````
-**collection.js**
+
+#### 컬렉션타입(배열, 또는 유사배열) 예제
 
 * 컬렉션타입(배열, 또는 유사배열)객체를 순회하며 값을 더한다.
 
