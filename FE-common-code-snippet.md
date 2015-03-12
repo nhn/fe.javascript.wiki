@@ -31,7 +31,7 @@
 
 ## Code-Snippet 사용예제
 
-#### 클래스를 정의하여 객체를 생성하는 예제
+#### 클래스 정의 및 객체생성 예제
 
 * ne.util.defineClass를 사용하여 Klass 클래스를 정의한다
 
@@ -122,55 +122,41 @@ if (ne.util.browser.others) {
 
 #### 컬렉션타입(배열, 또는 유사배열) 예제
 
-* 컬렉션타입(배열, 또는 유사배열)객체를 순회하며 값을 더한다.
-
-````javascript
-
-// forEachArray
-var sum = 0;
-ne.util.forEachArray([1,2,3], function(value){
-     sum += value;
-});
-
-// => sum == 6
-
-var sum = 0;
-
-// forEachOwnProperties
-ne.util.forEachOwnProperties({a:1,b:2,c:3}, function(value){
-     sum += value;
-});
-
-// => sum == 6
-
-// forEach
-ne.util.forEach([1,2,3], function(value){
-     sum += value;
-});
-
-// => sum == 6
-````
-
-* 컬렉션타입 객체를 새로운 값으로 매핑한 객체를 생성한다.
+* 키값을 가진 배열을, 해당 값을 맵핑시켜 반환하는 예제.
 
 ````javascript
 // map
-ne.util.map([0,1,2,3], function(value) {
-    return value + 1;
+var placeCode = {
+	'100': 'INTERENCE',
+    '200': 'HELP DESK',
+    '300': 'RESTAURANT',
+    '400': 'LOCKER ROOM',
+    '500': 'CAFE'
+};
+ne.util.map([100, 200, 300, 400, 500], function(value) {
+    return placeCode[value];
 });
 
-// => [1,2,3,4];
+// => ["INTERENCE", "HELP DESK", "RESTAURANT", "LOCKER ROOM", "CAFE"];
 ````
 
-* 각 연산을 누적할수 있도록 컬렉션을 재귀적으로 순환하여 최종 결과값을 반환한다.
+* 3의 배수를 더하여 반환하는 예제.
 
 ````javascript
 // reduce
-ne.util.reduce([0,1,2,3], function(stored, value) {
-     return stored + value;
+var nArr,
+i;
+for(nArr = [], i = 0; i < 100; i++) {
+	nArr.push(i);
+}
+ne.util.reduce(nArr, function(stored, value) {
+	if(value && (value % 3 === 0)) {
+    	return stored + value;
+    } 
+    return stored;
 });
 
-// => 6;
+// => 1683;
 ````
 
 * 유사배열을, 배열로 전환한다.
@@ -189,37 +175,37 @@ var result = ne.util.toArray({
 
 ````
 
-* 리턴값이 참인 결과 값들을 묶어 새로운 배열을 만들어 반환한다.
+* 100이 넘는 숫자만 묶어서 반환하는 예제.
 
 ````javascript
 // filter
-ne.util.filter([0,1,2,3], function(value) {
-    return (value % 2 === 0);
+var nArry = [100, 111, 23, 99, 101, 203, 1, 50];
+ne.util.filter(arr, function(value) {
+	return value > 100;
 });
 
-// => [0, 2];
-
-ne.util.filter({a : 1, b: 2, c: 3}, function(value) {
-    return (value % 2 !== 0);
-});
-
-// => {a: 1, c: 3};
+// => [111, 101, 203];
 ````
 
-* 배열에 값이 존재하는지 비교하여, 그 위치(인덱스)를 반환한다.
+* 배열에 값이 존재하는지 비교하여, 그 값을 제거하는 예제.
 
 ````javascript
 // inArray
-ne.util.inArray('one', ['one', 'two', 'three', 'four']);
-// => return 0
+var nArr = [100, 200, 300, 400, 500],
+pluckNum = 300;
+if(ne.util.inArray(pluckNum, nArr) !== 1) {
+	nArr = ne.util.filter(nArr, function(value) {
+		return value !== pluckNum;
+    });
+};
 
-ne.util.inArray('one', ['one', 'two', 'three', 'four'], 3);
-// => return -1
+// => [100, 200, 400, 500];
 
 ````
-**customEvent.js**
 
-* 사용자이벤트를 대상 객체에 믹스인하여 사용한다. 
+#### 사용자이벤트 적용 예제
+
+* 사용자이벤트를 대상 객체에 믹스인하여 사용하는 예제.
 
 ````javascript
 var Model = ne.util.defineClass({
@@ -242,7 +228,8 @@ m.getStatus();
 // => run
 ````
 
-* 사용자이벤트 객체를 Has a관계로 포함하여, 이벤트를 등록하여 발생시킨다.
+* 사용자이벤트 객체를 내부 요소로 할당하여, 이벤트를 등록하여 발생시키는 예제.
+
 ````javascript
 var Model = ne.util.defineClass({
     init: function() {
@@ -264,7 +251,8 @@ m.getStatus();
 // => run
 ````
 
-* invoke로 이벤트 결과를 받아 결과에 따른 처리가 가능한다.
+* 이벤트 발생 결과에 따라 사용자 이벤트 처리를 다르게 하는 예제.
+
 ````javascript
 var Model = ne.util.defineClass({
     init: function() {
@@ -293,7 +281,7 @@ m.getStatus();
 // => 'stop'
 ````
 
-* on, off를 통해 이벤트를 등록하고 해지할수 있다.
+* on, off를 통해 이벤트를 등록하고 해제하는 예제.
 
 ````javascript
 
@@ -321,7 +309,7 @@ m.fire('incre');
 m.print();
 // => 1
 ````
-**type.js**
+#### 타입체크 예제
 
 ````javascript
 
@@ -496,19 +484,6 @@ ne.util.isNotEmpty(o2);
 // => false
 ne.util.isNotEmpty(o3);
 // => true
-````
-
-**func.js**
-
-````javascript
-var a = {
-     word: 'hello'
-};
-var b = function() {
-     return this.word;
-};
-var curried = ne.util.bind(b, a);
-// => 'hello'
 ````
 
 **objcet.js**
