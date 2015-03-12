@@ -75,7 +75,7 @@ var Parent = ne.util.defineClass({
 });
 ````
 
-* 부모클래스 Parent를 상속받은 자식클래스를 정의한다.
+* 부모클래스 Parent를 상속받은 자식클래스를 정의
 
 ````javascript
 var Child = ne.util.defineClass(Parent, {
@@ -86,7 +86,7 @@ var Child = ne.util.defineClass(Parent, {
 
 ````
 
-* 자식클래스를 Constructor로 가지는 child를 생성한다.
+* 자식클래스를 Constructor로 가지는 child를 생성
 
 
 ````javascript
@@ -97,7 +97,7 @@ child.print(); // 부모클래스에서 상속받은 print를 사용
 
 #### 브라우저 구분 예제
 
-* 사용하는 브라우저를 알려주는 예제
+* 사용하는 브라우저를 체크
 
 ````javascript
 var sayBrowserName = function(name) {
@@ -122,7 +122,7 @@ if (ne.util.browser.others) {
 
 #### 컬렉션타입(배열, 또는 유사배열) 예제
 
-* 키값을 가진 배열을, 해당 값을 맵핑시켜 반환하는 예제.
+* 키값을 가진 배열을, 해당 값을 맵핑시켜 반환
 
 ````javascript
 // map
@@ -140,7 +140,7 @@ ne.util.map([100, 200, 300, 400, 500], function(value) {
 // => ["INTERENCE", "HELP DESK", "RESTAURANT", "LOCKER ROOM", "CAFE"];
 ````
 
-* 3의 배수를 더하여 반환하는 예제.
+* 3의 배수를 더하여 반환
 
 ````javascript
 // reduce
@@ -159,7 +159,7 @@ ne.util.reduce(nArr, function(stored, value) {
 // => 1683;
 ````
 
-* 유사배열을, 배열로 전환한다.
+* 유사배열을, 배열로 전환
 
 ````javascript
 // toArray
@@ -175,7 +175,7 @@ var result = ne.util.toArray({
 
 ````
 
-* 100이 넘는 숫자만 묶어서 반환하는 예제.
+* 100이 넘는 숫자만 묶어서 반환
 
 ````javascript
 // filter
@@ -187,7 +187,7 @@ ne.util.filter(arr, function(value) {
 // => [111, 101, 203];
 ````
 
-* 배열에 값이 존재하는지 비교하여, 그 값을 제거하는 예제.
+* 배열에 값이 존재하는지 비교하여, 그 값을 제거
 
 ````javascript
 // inArray
@@ -205,7 +205,7 @@ if(ne.util.inArray(pluckNum, nArr) !== 1) {
 
 #### 사용자이벤트 적용 예제
 
-* 사용자이벤트를 대상 객체에 믹스인하여 사용하는 예제.
+* 사용자이벤트를 대상 객체에 믹스인하여 사용
 
 ````javascript
 var Model = ne.util.defineClass({
@@ -228,7 +228,7 @@ m.getStatus();
 // => run
 ````
 
-* 사용자이벤트 객체를 내부 요소로 할당하여, 이벤트를 등록하여 발생시키는 예제.
+* 사용자이벤트 객체를 내부 요소로 할당하여, 이벤트를 등록하여 발생시킴
 
 ````javascript
 var Model = ne.util.defineClass({
@@ -251,7 +251,7 @@ m.getStatus();
 // => run
 ````
 
-* 이벤트 발생 결과에 따라 사용자 이벤트 처리를 다르게 하는 예제.
+* 이벤트 발생 결과에 따라 사용자 이벤트 발생
 
 ````javascript
 var Model = ne.util.defineClass({
@@ -281,7 +281,7 @@ m.getStatus();
 // => 'stop'
 ````
 
-* on, off를 통해 이벤트를 등록하고 해제하는 예제.
+* on, off를 통해 이벤트를 등록하고 해제
 
 ````javascript
 
@@ -309,235 +309,65 @@ m.fire('incre');
 m.print();
 // => 1
 ````
+
 #### 타입체크 예제
+
+* 좌석이 존재여부를 체크하여 가격 반환
 
 ````javascript
 
-* 자바스크립트 타입들을 
+var seats = {
+	a: [1, 2, 3],
+    b: [1, 2, 3]
+};
 
-//# isExisty
+var price = {
+	a: 210000,
+    b: 130000
+}
 
-var obj = {a: {b: {c: 1}}};
-// a 가 존재하는지 확인한다(존재함, true반환)
-ne.util.isExisty(a);
-// => true
+function getTicket(type) {
+	if(ne.util.isExisty(seats, type)) {
+    	return price[type];
+	} else {
+    	return 'No available Seat';
+    }
+}
 
-// a 에 속성 b 가 존재하는지 확인한다.(존재함, true반환)
-ne.util.isExisty(a, 'b');
-// => true
+getTicket('a');
+// => 210000
+getTicket('r');
+// => 'No available Seat'
 
-// a 의 속성 b에 c가 존재하는지 확인한다.(존재함, true반환)
-ne.util.isExisty(a, 'b.c');
-// => true
-
-// a 의 속성 b에 d가 존재하는지 확인한다.(존재하지 않음, false반환)
-ne.util.isExisty(a, 'b.d');
-// => false
-
-//#isUndefined
-var a, b = 10;
-ne.util.isUndefined(a);
-// => true
-ne.util.isUndefined(b);
-// => false
-
-//#isNull
-var a, b = 10, c = null;
-ne.util.isNull(a);
-// => false
-ne.util.isNull(b);
-// => false
-ne.util.isNull(c);
-// => true
-
-//#isTruthy
-var a, b = 10, c = true;
-ne.util.isTruthy(a);
-// => false
-ne.util.isTruthy(b);
-// => true
-ne.util.isTruthy(c);
-// => true
-
-//#isFalsy
-var a, b = 10, c = true;
-ne.util.isFalsy(a);
-// => true
-ne.util.isFalsy(b);
-// => false
-ne.util.isFalsy(c);
-// => false
-
-//#isArguments
-(function() {
-  o1 = arguments;
-})();
-ne.util.isArguments(o1);
-// => true
-ne.util.isArguments(o2);
-// => false
-
-//#isArray
-var o1 = new Array(3), o2 = [], o3 = 'arr';
-ne.util.isArray(o1);
-// => true
-ne.util.isArray(o2);
-// => true
-ne.util.isArray(o3);
-// => false
-
-// #isObject
-var o1 = new Object(),
-     o2 = {},
-     o3 = 'object';
-ne.util.isObject(o1);
-// => true
-ne.util.isObject(o2);
-// => true
-ne.util.isObject(o3);
-// => false
-
-//#isFunction
-var o1 = function() {},
-     o2 = {},
-     o3 = 1004;
-ne.util.isFunction(o1);
-// => true
-ne.util.isFunction(o2);
-// => false
-ne.util.isFunction(o3);
-// => false
-
-//#isNumber
-var o1 = 1004,
-     o2 = [],
-     o3 = 'number';
-ne.util.isNumber(o1);
-// => true
-ne.util.isNumber(o2);
-// => false
-ne.util.isNumber(o3);
-// => false
-
-//#isString
-var o1 = 'string', 
-     o2 = {},
-     o3 = 1004;
-ne.util.isString(o1);
-// => true
-ne.util.isString(o2);
-// => false
-ne.util.isString(o3);
-// => false
-
-//#isBoolean
-var o1 = true,
-     o2 = false,
-     o3 = 0;
-ne.util.isBoolean(o1);
-// => true
-ne.util.isBoolean(o2);
-// => true
-ne.util.isBoolean(o3);
-// => false
-
-//#isHTMLNode
-var o1 = document.createElement('div'),
-     o2 = document.crerateTextNode('Heal the world'),
-     o3 = {};
-ne.util.isHTMLNode(o1);
-// => true
-ne.util.isHTMLNode(o2);
-// => true
-ne.util.isHTMLNode(o3);
-// => false
-
-//#isHTMLTag
-var o1 = document.createElement('div'),
-     o2 = document.crerateTextNode('Heal the world'),
-     o3 = {};
-ne.util.isHTMLTag(o1);
-// => true
-ne.util.isHTMLTag(o2);
-// => false
-ne.util.isHTMLTag(o3);
-// => false
-
-//#isEmpty
-var o1 = {},
-     o2 = [],
-     o3 = { a: 1 };
-ne.util.isEmpty(o1);
-// => true
-ne.util.isEmpty(o2);
-// => true
-ne.util.isEmpty(o3);
-// => false
-
-//#isNotEmpty
-var o1 = {},
-     o2 = [],
-     o3 = { a: 1 };
-ne.util.isNotEmpty(o1);
-// => false
-ne.util.isNotEmpty(o2);
-// => false
-ne.util.isNotEmpty(o3);
-// => true
 ````
 
-**objcet.js**
+#### 객체를 확장하는 예제
+
+* extend를 사용하여 def 객체를 확장
+* extend는 snippets내부에서도 자주 사용된다.
 
 ````javascript
 //# extend
 
-var target = {
-     firstName: 'MinHyeong',
-     lastName: 'Kang'
+var def = {
+	a: 10000,
+    b: 20000,
+    c: 30000
 };
-var source = {
-     lastName: 'Kim',
-     middleName: '-',
-     myprop: {
-          test: 'good',
-          testFunc: function(x) {
-               return x + 2;
-          }
-     }
+ne.util.extend(def, {
+	d: 40000,
+    e: 50000,
+    f: 60000
+});
+// => {a: 10000, b: 20000, c: 30000, d: 40000, e: 50000}
+````
+
+* 커스텀 이벤트 믹스인 예제
+
+````javascript
+CustomEvents.mixin = function(func) {
+        ne.util.extend(func.prototype, CustomEvents.prototype);
 };
-ne.util.extend(target, source);
-console.log(target.lastName);
-// => 'Kim'
-
-//#stamp
-var myFn = function() {};
-
-var myObj = {};
-
-ne.util.stamp(myFn);
-// => 1
-ne.util.stamp(myObj);
-// => 2
-
-//#hasStamp
-var myFn = function() {};
-ne.util.stamp(myFn);
-ne.util.hasStamp(myFn);
-// => true
-
-//#keys
-ne.util.keys({'key1': 1, 'key2': 2});
-// => ['key1', 'key2'];
-
-//#compareJSON 
-var objA = {url: "http://119.205.249.132/ac", st: 1, r_lt: 1, r_enc: "UTF-8", q_enc: "UTF-8"},
-     objB = {url: "http://120.120.266.1/", st: 11, r_lt: 2, r_enc: "UTF-8", q_enc: "UTF-8"};
-     objC = {a: 100, b: [1,2,3], dt: {age: 12}},
-     objD = {a: 100, b: [1,2,3], dt: {age: 12}};
-ne.util.compareJSON(objA, objB);
-// => false
-ne.util.compareJSON(objC, objD);
-// => true
 ````
 
 **enum.js**
