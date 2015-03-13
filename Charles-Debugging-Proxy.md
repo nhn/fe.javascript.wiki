@@ -5,7 +5,7 @@
 * [모드 설명](https://github.nhnent.com/fe/javascript/wiki/Charles-Debugging-Proxy#모드-설명)
 * [세션 상세보기 패널 설명](https://github.nhnent.com/fe/javascript/wiki/Charles-Debugging-Proxy#세션-상세보기-패널-설명)
 * [Map Local / Map Remote](https://github.nhnent.com/fe/javascript/wiki/Charles-Debugging-Proxy#map-local--map-remote)
-* 기타 설정
+* [기타 설정](https://github.nhnent.com/fe/javascript/wiki/Charles-Debugging-Proxy#기타-설정)
 
 # 소개
 
