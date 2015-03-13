@@ -132,3 +132,16 @@ Fiddler의 AutoResponder와 같은 기능으로 세션의 응답을 다른 요�
 #### 결과 확인
 
 ![____nhn_entertainment](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0372/e5fbb594-c983-11e4-97a3-6a6165f3d4c0.png)
+
+
+
+# 기타 설정
+
+## 세션 로깅할 사이트를 지정하기
+
+Preferences > Recording Settings 를 선택하여 include, exclude 도메인을 설정할 수 있다.
+
+## SSL이 적용된 사이트에서도 사용
+
+Preferences > Proxy Settings 를 선택하여 SSL탭에서 Enable SSL proxying을 선택하고 아래에 도메인을 추가한다. 
+
