@@ -21,19 +21,22 @@
 |hashMap.js| 해시맵 기능을 제공한다. | |
 
 ## Code-Snippet 사용법
-* repository: https://github.nhnent.com/FE/Share-CodeSnippet
-* full version: https://github.nhnent.com/FE/Share-CodeSnippet/tree/dist
-* Common code snippets은 빌드된 파일을 전체로 사용할수 있고
-* master branch에서 필요한 코드만 복사하여 사용가능
-* Common code snippets으로 사용하는 파일 명은 common.js를 권장
-* 부분적으로 사용시엔 **의존성을 확인**하여 추출하여 사용
-* FE개발팀 Component와 병행사용시, **FE Component의 core**버전과 full version 사용을 권장
+* 전체 CodeSnippet 사용시
+	* repository: https://github.nhnent.com/FE/Share-CodeSnippet
+	* <a href="https://github.nhnent.com/FE/Share-CodeSnippet">master branch</a> 에서 code-snippet.js 또는 code-snippet.min.js을 다운로드 받아 사용
+	* bower를 통한 내려받기 가능 [bower install "git+http://3c672057a1ac16c4e6f1baaba73e24d5270ef453:x-oauth-basic@github.nhnent.com/fe/share-code-snippet.git#1.0.0"]
+	* 혼란을 줄이기위해 파일명(code-snippet.js 또는 code-snippet.min.js)은 그대로 사용하기를 권장
+* 부분적으로 사용시
+	* 각 모듈에 명시된 **의존성을 확인**하여 필요 모듈을 함께 복사해서 사용
+    * 가급적이면 유지보수 등의 관리를 위하여 빌드된 버전 사용을 권장
+* 기본적인 네임스페이스는 ne.util을 사용 (네임스페이스는 서비스의 성격에 따라 재정의하여 사용할 수 있습니다.)
+* 정확한 사용법은 아래 사용예제를 참고
 
 ## Code-Snippet 사용예제
 
 #### 클래스 정의 및 객체생성 예제
 
-* ne.util.defineClass를 사용하여 Klass 클래스를 정의한다
+* ne.util.defineClass를 사용하여 Klass 클래스를 정의한다.
 
 ````javascript
 var Klass = ne.util.defineClass({
@@ -75,7 +78,7 @@ var Parent = ne.util.defineClass({
 });
 ````
 
-* 부모클래스 Parent를 상속받은 자식클래스를 정의
+* 부모클래스 Parent를 상속받은 자식클래스를 정의한다.
 
 ````javascript
 var Child = ne.util.defineClass(Parent, {
@@ -86,7 +89,7 @@ var Child = ne.util.defineClass(Parent, {
 
 ````
 
-* 자식클래스를 Constructor로 가지는 child를 생성
+* 자식클래스를 Constructor로 가지는 child를 생성한다.
 
 
 ````javascript
@@ -97,7 +100,7 @@ child.print(); // 부모클래스에서 상속받은 print를 사용
 
 #### 브라우저 구분 예제
 
-* 사용하는 브라우저를 체크
+* 사용하는 브라우저를 체크한다.
 
 ````javascript
 var sayBrowserName = function(name) {
@@ -122,7 +125,7 @@ if (ne.util.browser.others) {
 
 #### 컬렉션타입(배열, 또는 유사배열) 예제
 
-* 키값을 가진 배열을, 해당 값을 맵핑시켜 반환
+* 키값을 가진 배열을, 해당 값을 맵핑시켜 반환한다.
 
 ````javascript
 // map
@@ -140,7 +143,7 @@ ne.util.map([100, 200, 300, 400, 500], function(value) {
 // => ["INTERENCE", "HELP DESK", "RESTAURANT", "LOCKER ROOM", "CAFE"];
 ````
 
-* 3의 배수를 더하여 반환
+* 3의 배수를 더하여 반환한다.
 
 ````javascript
 // reduce
@@ -159,7 +162,7 @@ ne.util.reduce(nArr, function(stored, value) {
 // => 1683;
 ````
 
-* 유사배열을, 배열로 전환
+* 유사배열을 배열로 전환한다.
 
 ````javascript
 // toArray
@@ -175,7 +178,7 @@ var result = ne.util.toArray({
 
 ````
 
-* 100이 넘는 숫자만 묶어서 반환
+* 100이 넘는 숫자만 묶어서 반환한다.
 
 ````javascript
 // filter
@@ -187,7 +190,7 @@ ne.util.filter(arr, function(value) {
 // => [111, 101, 203];
 ````
 
-* 배열에 값이 존재하는지 비교하여, 그 값을 제거
+* 배열에 값이 존재하는지 비교하여, 그 값을 제거한다.
 
 ````javascript
 // inArray
@@ -205,7 +208,7 @@ if(ne.util.inArray(pluckNum, nArr) !== 1) {
 
 #### 사용자이벤트 적용 예제
 
-* 사용자이벤트를 대상 객체에 믹스인하여 사용
+* 사용자이벤트를 대상 객체에 믹스인하여 사용한다.
 
 ````javascript
 var Model = ne.util.defineClass({
@@ -228,7 +231,7 @@ m.getStatus();
 // => run
 ````
 
-* 사용자이벤트 객체를 내부 요소로 할당하여, 이벤트를 등록하여 발생시킴
+* 사용자이벤트 객체를 내부 요소로 할당하여, 이벤트를 등록하여 발생시킨다.
 
 ````javascript
 var Model = ne.util.defineClass({
@@ -251,7 +254,7 @@ m.getStatus();
 // => run
 ````
 
-* 이벤트 발생 결과에 따라 사용자 이벤트 발생
+* 이벤트 발생 결과에 따라 사용자 이벤트 발생시킨다.
 
 ````javascript
 var Model = ne.util.defineClass({
@@ -281,7 +284,7 @@ m.getStatus();
 // => 'stop'
 ````
 
-* on, off를 통해 이벤트를 등록하고 해제
+* 사용자 이벤트를 등록/해제한다.
 
 ````javascript
 
@@ -308,11 +311,36 @@ m.off();
 m.fire('incre');
 m.print();
 // => 1
+
+````
+
+* 단발(한번 실행 후, 제거됨) 이벤트를 등록하고 실행한다.
+
+````javascript
+// once를 사용하여 등록하면, 한번 실행후 자동 해제된다.
+m.once('jump', function() {
+	this.count += 10;
+});
+
+// jump를 실행하면, 발생한다.
+m.fire('jump');
+m.print();
+// => 11;
+
+// jump를 실행해도, 발생하지 않는다.
+m.fire('jump');
+m.print();
+// => 11
+
+
+
 ````
 
 #### 타입체크 예제
 
-* 좌석이 존재여부를 체크하여 가격 반환
+모든 타입체크는 접두어가 is로 시작되며, 타입명을 붙여 실행한다.
+
+* 좌석이 존재여부를 체크하여 가격 반환한다.
 
 ````javascript
 
@@ -343,8 +371,8 @@ getTicket('r');
 
 #### 객체를 확장하는 예제
 
-* extend를 사용하여 def 객체를 확장
-* extend는 snippets내부에서도 자주 사용된다.
+* extend를 사용하여 def 객체를 확장한다.
+* extend는 snippets내부에서도 자주 등장한다.
 
 ````javascript
 //# extend
@@ -362,7 +390,7 @@ ne.util.extend(def, {
 // => {a: 10000, b: 20000, c: 30000, d: 40000, e: 50000}
 ````
 
-* 커스텀 이벤트 믹스인 예제
+* 커스텀 이벤트 믹스인에 사용한다.
 
 ````javascript
 CustomEvents.mixin = function(func) {
@@ -370,36 +398,117 @@ CustomEvents.mixin = function(func) {
 };
 ````
 
-**enum.js**
+* defineClass에서 static 속성들 생성한다.
+
 
 ````javascript
+....중략
 
-var inst = new Enum();
-inst.set('CONST1', 'CONST2');
-inst.set('CONST3', 'CONST4');
-inst.CONST === inst.CONST2;
-// => false
-inst.CONST3 === inst.CONST4);
-// => false
+if (props.hasOwnProperty('static')) {
+	ne.util.extend(obj, props.static);
+	delete props.static;
+}
+
+....중략
+
 ````
 
-**hashMap.js**
+#### 열거타입(enum) 사용
+
+* 에러타입을 열거타입으로 생성하여 사용한다.
+
+````javascript
+var ERRORCODE = new Enum([
+	'TYPE',
+    'VALUE',
+    'OPERATION',
+    'MEMORY',
+    'STATE'
+]);
+
+......중략
+
+
+function setObject(obj) {
+	if(typeof obj !== 'object') {
+    	// 타입 에러를 발새시킨다.
+    	printError(ERRORCODE.TYPE);
+    }
+}
+
+
+
+````
+
+#### 해시맵(hashMap) 사용예제 
+
+* 해시데이터 생성 예제
 
 ````javascript
 
-var hash = new ne.util.HashMap();
-hash.set('key1', 'value1');
-hash.set({
-     'key2', 'value2',
-     'key3', 'value3'
+var data = [{
+	value: 'apple', 
+	type: 'fruit'
+}, {
+	value: 'mercedes',
+    type: 'car'
+}, {
+	value: 'truck',
+    type: 'car'
+}, {
+	value: 'lemonade',
+    type: 'beverage'
+}, {
+	value: 'coke',
+    type: 'beverage'
+}],
+i = 0,
+len,
+cell,
+type;
+
+// 해시 생성
+var food = new ne.util.HashMap();
+
+for(len = data.length; i < len; i++) {
+
+	cell = data[i];
+	type = food.get(cell.type);
+    
+    // 이미 존재하는 해시 값이면 추가, 아니면 새로 해시값을 추가한다.
+	if(food.has(cell.type)) {
+    	type.push(cell.value);
+    } else {
+    	food.set(cell.type, [cell.value]);
+    }
+    
+}
+
+// food
+// HashMap {length: 3, åfruit: ['apple'], åcar: ['mercedes', 'truck'], åbeverage: ['lemonade', 'coke'] }}
+
+
+````
+
+* 해시데이터를 순환하여 조건에 맞는 데이터를 삭제하는 예제
+
+````javascript
+
+var delType = 'fruit';
+// 순환하여 삭제
+food.each(function(value, key) {
+	if(key === delType) {
+    	food.remove(key);
+    }
 });
-hash.remove('key3');
-// => 'value3'
-hash.length
-// => 2
+
+// food
+// HashMap {length: 2, åcar: ['mercedes', 'truck'], åbeverage: ['lemonade', 'coke'] }}
+
+
 ````
 
-**string.js**
+#### 문자열 처리 예제
 
 ````javascript
 var htmlEntityString = "A &#39;quote&#39; is &lt;b&gt;bold&lt;/b&gt;";
