@@ -105,7 +105,7 @@ Fiddler의 AutoResponder와 같은 기능으로 세션의 응답을 다른 요�
 
 #### 매핑 항목을 기입한다
 
-![edit_mapping__map_local_settings](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0367/4daa7270-c97f-11e4-80c9-566776c65ec0.png)
+![edit_mapping__charles_3_9_3_-_session_1____charles_debugging_proxy__fe_javascript_wiki](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0368/e3d9c12c-c981-11e4-8391-c6c7f3e99beb.png)
 
 만약 매핑할 파일의 우측 컨텍스트 메뉴에서 Map Local... 을 눌렀다면 1번 항목이 자동으로 채워진다. 아닐 경우 직접 입력해야 한다.
 
