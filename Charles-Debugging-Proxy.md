@@ -114,3 +114,21 @@ Fiddler의 AutoResponder와 같은 기능으로 세션의 응답을 다른 요�
 #### 결과를 확인한다
 
 ![whatsup](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0369/02511dee-c982-11e4-817a-1d2b3c18cc11.png)
+
+### Map Remote
+
+서버의 응답을 다른 서버의 요청 응답으로 대체할 수 있다.
+
+#### 대체하고 싶은 파일을 찾는다
+
+![charles_3_9_3_-_session_1________nhn_entertainment](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0370/63a5bb1c-c983-11e4-8533-80e42092779b.png)
+
+#### 우측 컨텍스트 메뉴에서 "Map Remote..." 또는 메뉴의 Tools > "Map Remote"를 선택
+
+#### 항목을 다음과 같이 추가한다
+
+![edit_mapping__charles_3_9_3_-_session_1](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0371/c0b6e100-c983-11e4-9301-78f713e97c33.png)
+
+#### 결과 확인
+
+![____nhn_entertainment](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0372/e5fbb594-c983-11e4-97a3-6a6165f3d4c0.png)
