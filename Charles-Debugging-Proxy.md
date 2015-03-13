@@ -110,3 +110,7 @@ Fiddler의 AutoResponder와 같은 기능으로 세션의 응답을 다른 요�
 만약 매핑할 파일의 우측 컨텍스트 메뉴에서 Map Local... 을 눌렀다면 1번 항목이 자동으로 채워진다. 아닐 경우 직접 입력해야 한다.
 
 2번 항목에 이 요청을 로컬의 어떤 파일로 대체할 것인지를 기입한다.
+
+#### 결과를 확인한다
+
+![whatsup](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0369/02511dee-c982-11e4-817a-1d2b3c18cc11.png)
