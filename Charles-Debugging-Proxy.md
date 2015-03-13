@@ -49,36 +49,36 @@ Fiddler와 마찬가지로 모든 요청을 시간순으로 쌓아 보여주는 
 
 세션 상새 패널은 6개의 탭으로 구성되어 있으며 각 탭은 다음의 정보를 보여준다
 
-1. Overview 탭
+#### Overview 탭
 
 ![charles_3_9_3_-_session_1__](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0359/2832aad4-c976-11e4-8a94-a1db1809695e.png)
 
 세션의 상세 정보를 간략히 보는 탭으로 요청의 방법, 시간, 용량 등을 확인할 수 있다.
 
-2. Request 탭
+#### Request 탭
 
 ![charles_3_9_3_-_session_1__](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0360/3dd201f4-c977-11e4-859c-8323b987a6d3.png)
 
 세션의 Request를 보는 탭. 
 
-3. Response 탭
+#### Response 탭
 
 ![charles_3_9_3_-_session_1__](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0361/65fa40f6-c977-11e4-95da-cc83027c5e85.png)
 
 세션의 Response를 보는 탭 아래 탭에서 데이터를 여러 모드로 볼 수 있다 (단일 파일요청은 위와 같이 단순하나 json의 경우 구조도로 볼 수 있는 모드도 제공한다)
 
-4. Summary 탭
+#### Summary 탭
 
 ![charles_3_9_3_-_session_1__](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0362/7f77adca-c977-11e4-92d4-1ff9ca8e8d50.png)
 
 세션의 정보를 테이블 형태로 확인하는 탭. 단일 세션을 보는 용도라기보다 다른 세션과 비교하는 용도로 사용한다.
 
-5. Chart 탭
+#### Chart 탭
 
 ![charles_3_9_3_-_session_1__](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0363/9fe1c1fe-c977-11e4-9ef3-d0c5605942cc.png)
 
 세션의 타임라인을 막대 그래프로 보는 탭.
 
-6. Note 탭
+#### Note 탭
 
 Charles는 세션을 저장해두었다가 수동으로 다시 발생시키는 기능도 가지고 있다. 그렇기 때문에 세션에 특정 메모를 하고 싶을 경우 사용한다.
