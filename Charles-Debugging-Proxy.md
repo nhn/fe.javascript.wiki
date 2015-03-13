@@ -45,4 +45,29 @@ Fiddler와 마찬가지로 모든 요청을 시간순으로 쌓아 보여주는 
 둘 중 어떤 모드를 선택해도 개발하는데 어려움은 없지만 보통 JavaScript개발 시 문제점은 한 도메인 내에서 생기는 경우가 많기 때문에 Structure 모드를 사용하는 것이 빠르게 문제가 되는 세션을 찾고 API를 혼동하지 않는 장점이 있다.
 
 
-# 사용법
+# 세션 상세보기 패널 설명
+
+세션 상새 패널은 6개의 탭으로 구성되어 있으며 각 탭은 다음의 정보를 보여준다
+
+1. Overview 탭
+
+![charles_3_9_3_-_session_1__](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0359/2832aad4-c976-11e4-8a94-a1db1809695e.png)
+
+2. Request 탭
+
+![charles_3_9_3_-_session_1__](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0360/3dd201f4-c977-11e4-859c-8323b987a6d3.png)
+
+3. Response 탭
+
+![charles_3_9_3_-_session_1__](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0361/65fa40f6-c977-11e4-95da-cc83027c5e85.png)
+
+4. Summary 탭
+
+![charles_3_9_3_-_session_1__](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0362/7f77adca-c977-11e4-92d4-1ff9ca8e8d50.png)
+
+5. Chart 탭
+
+![charles_3_9_3_-_session_1__](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0363/9fe1c1fe-c977-11e4-9ef3-d0c5605942cc.png)
+
+6. Note 탭
+
