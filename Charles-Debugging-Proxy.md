@@ -93,4 +93,20 @@ Fiddler의 AutoResponder와 같은 기능으로 세션의 응답을 다른 요�
 
 서버의 응답 중 특정 파일을 로컬에 파일로 대체할 수 있다 다음의 사용 예를 참고할 것.
 
-1. 서버에서 로컬 파일로 응답을 대체하고 싶은 세션을 찾는다.
+#### 서버에서 로컬 파일로 응답을 대체하고 싶은 세션을 찾는다.
+
+![_2015-03-13_21_43_22](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0365/99ef5642-c97e-11e4-8b36-5f5c4b3b61e2.png)
+
+#### 옵션에서 "Map Local..." 을 선택하거나 메뉴의 Tools 에 "Map Local"을 선택한다.
+
+#### Map Local 설정 패널에서 1번 항목을 체크하고 2번으로 항목을 추가한다
+
+![map_local_settings__charles_3_9_3_-_session_1__](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0366/f256c3b0-c97e-11e4-84b1-0f6ef5a3d14a.png)
+
+#### 매핑 항목을 기입한다
+
+![edit_mapping__map_local_settings](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0367/4daa7270-c97f-11e4-80c9-566776c65ec0.png)
+
+만약 매핑할 파일의 우측 컨텍스트 메뉴에서 Map Local... 을 눌렀다면 1번 항목이 자동으로 채워진다. 아닐 경우 직접 입력해야 한다.
+
+2번 항목에 이 요청을 로컬의 어떤 파일로 대체할 것인지를 기입한다.
