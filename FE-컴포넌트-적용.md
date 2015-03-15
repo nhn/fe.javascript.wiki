@@ -84,8 +84,21 @@ var picker = new ne.component.DatePicker({
 
 * 사용자이벤트를 추가한다.
 	* 오늘날짜 표시 예제
-    
+
 ````javascript
+
+/**
+ * @param {String} type 커스텀 이벤트명
+ * @param {Boolean} isPrevMonth 그려질 날이 이전달의 날인지 여부
+ * @param {Boolean} isNextMonth 그려질 날이 다음달의 날인지 여부
+ * @param {jQueryObject} $date 날이 쓰여질 대상 엘리먼트
+ * @param {jQueryObject} $dateContainer className이 [prefix]week로 설정된 엘리먼트의 자식 엘리먼트, elDate와 같을 수 있음
+ * @param {Number} date 그려질 날의 일
+ * @param {Number} month 그려질 날의 월
+ * @param {Number} year 그려질 날의 연
+ * @param {String} html 대상 엘리먼트에 쓰여질 HTML
+
+**/
 calendar.on('draw', function(drawData) {
 	var today = new Date(),
 	isToday = true;
@@ -103,9 +116,16 @@ calendar.on('draw', function(drawData) {
 		drawData.$date.html('<span class="today">' + drawData.html + '</span>');
 	}
 });
+
+
 ````
 
 ![커스텀적용예제이미지](http://fe.nhnent.com/etc/sample/component-calendar/caltoday.png)
+
+* 적용시 주의사항 
+	* 데이트피커는 단독으로 사용할 수 없다(하나 이상의 달력이 생성되어 있어야한다).
+	
+
 
 ### 페이지네이션
 
@@ -120,8 +140,8 @@ calendar.on('draw', function(drawData) {
 	* itemPerPageList : 페이지 목록에 표시 될 페이지의 개수를 정의한다.
 	* pagePerPageList : Pagination 컴포넌트가 로딩되었을 때 보여 주는 페이지이다. 기본값으로는 1이 설정된다. 아래의 이미지에서는 12페이지를 선택한 경우이다.
 	* page : 이전/다음 버튼을 누르는 경우 한 페이지씩(page) 또는 페이지 목록(pagelist) 단위로 이동하게 해주는 설정 값이다.
-	* isCenterAlign : 현재 페이지가 항상 가운데에 오도록 정렬해주는 값이다. 이전 또는 다음 버튼을 눌러서 페이지를 이동하는 경우 이동 된 페이지가 중앙에 오게 된다.<br/>※ 이 값을 true로 할 경우엔 moveUnit이 항상 "page"로 설정되어야 한다.
-	* insertTextNode : 페이지 목록에서 페이지의 마크업들을 연결해주는 문자열이다. 설정 값에 따라서 각각의 페이지를 보여주는 노드 (예 &lt;a href="#">11&lt;/a>&lt;a href="#">12&lt;/a>에서 a태그)를 "\n" 또는 " "등으로 설정해서 변경할 수 있다. (위의 예에서는 a태그 사이의 간격이 한 줄 또는 하나의 공백문자로 변경되게 된다.)<br/>※ 주의할 점은 이 옵션에 따라 렌더링이 달라질 수 있다는 점이다.
+	* isCenterAlign : 현재 페이지가 항상 가운데에 오도록 정렬해주는 값이다. 이전 또는 다음 버튼을 눌러서 페이지를 이동하는 경우 이동 된 페이지가 중앙에 오게 된다.
+	* insertTextNode : 페이지 목록에서 페이지의 마크업들을 연결해주는 문자열이다. 설정 값에 따라서 각각의 페이지를 보여주는 노드 (예 &lt;a href="#">11&lt;/a>&lt;a href="#">12&lt;/a>에서 a태그)를 "\n" 또는 " "등으로 설정해서 변경할 수 있다.
 	* classPrefix : 클래스명 접두어
 	* firstItemClassName : 페이지 목록에서 첫 번째 페이지 항목에 추가되는 클래스명
 	* lastItemClassName 페이지 목록에서 마지막 페이지 항목에 추가되는 클래스명
@@ -135,7 +155,7 @@ calendar.on('draw', function(drawData) {
 	* $preOff : 이전으로 이동할 수 없는 경우에 사용자에게 비활성화된 상태를 보여주기 위한 엘리먼트이다. 값을 지정하지 않거나 pre 클래스 명을 가진 span 엘리먼트가 존재하지 않으면 버튼이 생성되지 않는다.<br/>기본 값 : 페이지 목록 엘리먼트 아래의 pre 클래스 명을 가지고 있는 span 엘리먼트
 	* $nextOff : 다음으로 이동할 수 없는 경우에 사용자에게 비활성화된 상태를 보여주기 위한 엘리먼트이다. 값을 지정하지 않거나 next 클래스 명을 가진 span 엘리먼트가 존재하지 않으면 버튼이 생성되지 않는다.<br/>기본 값 : 페이지 목록 엘리먼트 아래의 next 클래스 명을 가지고 있는 span 엘리먼트
 	* $lastOff : 마지막으로 이동할 수 없는 경우에 사용자에게 비활성화된 상태를 보여주기 위한 엘리먼트이다. 값을 지정하지 않거나 next_end 클래스 명을 가진 span 엘리먼트가 존재하지 않으면 버튼이 생성되지 않는다.<br/>기본 값 : 페이지 목록 엘리먼트 아래의 next_end 클래스 명을 가지고 있는 span 엘리먼트
-	 * element : 페이지목록을 생성할 jQuery객체가 랩핑된 엘리먼트
+* element : 페이지목록을 생성할 jQuery객체가 랩핑된 엘리먼트
 
 
 ````javascript
@@ -181,6 +201,188 @@ pagination.on('beforeMove', function(eventData) {
 ````
 * 사용자이벤트 적용예제
 	* 순영전임님 적용그리드 링크(@todo)
+
+* 적용시 주의사항
+	* 옵션의 isCenterAlign 값을 true로 할 경우엔 moveUnit이 항상 "page"로 설정되어야 한다.
+    * 옵션 insertTextNode에 따라 렌더링이 달라질 수 있다.
+
+### 마우스제스처
+
+* 컴포넌트 필요 파일들을 로드한다.
+	* jquery1.8.3.js
+    * json2
+    * code-snippet
+    * component-mouse-gesture.js
+
+* 서비스페이지에서 마우스제스처 생성 코드를 작성한다.
+	* longTabTime : 롱탭 시간 간격. 이 시간보다 길게 클릭되면 롱탭으로 정의.
+    * flickScroll : flick,scroll에 대한 옵션
+    	* availability: flick 과 scroll 구분하는지 여부 설정.
+        * clickDistance : drag가 이 값보다 길게 이루어졌을 경우 플리킹/스크롤을 구분하지 않고 drag처리한다.
+        * 플리킹과 스크롤을 구분하는 타입.
+    * callback : mouseGesture정보를 받을 콜백함수를 등록한다.
+    * debugMode : debugLog 출력 여부 (true로 설정하면 디버깅 로그가 console로 출력됨)
+
+````javascript
+var obj = new ne.component.MouseGesture({
+        'targetElement' : $("#test-area"),
+        'longTabTime': 200,
+        'clickDistance': 10,
+        'flickScroll': {
+            'availability': true,
+            'timeLimit': 800,
+            'measureType': 'degree'
+        },
+        'callback' : printCallback,
+        'debugMode' : false
+    });
+````
+
+* 마우스제스처 적용 예제
+
+https://github.nhnent.com/pages/fe/component-mouse-gesture/tutorials/sample_default.html
+
+* 적용시 주의사항
+	* **json2**를 사용한다.
+    * 한페이지내에 두개의 마우스제스처를 사용하지 않는다고 가정한다.
+
+
+### 자동완성
+
+* 컴포넌트 필요 파일들을 로드한다.
+	* jquery1.8.3.js
+    * code-snippet.js
+    * component-auto-complete.js
+
+* 서비스페이지에서 자동완성 생성 코드를 작성한다.
+	* resultListElement : 자동완성 결과를 보여주는 엘리먼트
+    * searchBoxElement : 검색어를 입력하는 input 엘리먼트
+    * orgQueryElement : 입력한 검색어를 넘기기 위한 hidden element
+    * toggleBtnElement : on,off 버튼 엘리먼트
+    * onoffTextElement : on,off 상태를 알리는 엘리먼트
+    * toggleImg : on, off상태일때 변경 이미지 경로
+    * viewCount : 컬렉션아이템별 보여질 리스트 갯수
+    * subQuerySet : 서브쿼리로 넘어갈 키 값들의 배열(컬렉션 명 별로 지정 할 수 있다, 따로 지정하지 않으면 defaults가 적용된다.)
+    * listConfig : 컬렉션 인덱스별 자동완성 리스트의 config를 설정한다.
+    * template : 컬렉션 타입 별로 표시될 마크업, 데이터가 들어갈 부분은 @key@ 형식으로 사용한다.(지정하지 않으면, defaults가 적용된다.)<br>형식은 수정 가능하지만, keyword-field는 키워드가 들어가는 부분에 필수로 들어가야함. 단 title에는 들어가면 안됨.
+    * actions : 컬렉션 타입별 form action 을 지정한다. (지정하지 않으면 defaults가 적용된다)
+    * staticParams : 컬렉션 타입별 추가 스테틱한 옵션들을 설정
+    * useTitle : 타이틀을 보일지 여부
+    * formElement : 검색창을 감싸고 있는 form앨리먼트
+    * cookieName : 자동완성을 끄고 켤때 사용되는 쿠키명
+    * mouseOverClass  : 선택된 엘리먼트에 추가되는 클래스명
+    * searchUrl : 자동완성API 주소
+    * searchApi : 자동완성API request 설정
+
+````javascript
+
+var Plane = {
+    'resultListElement': '._resultBox',
+    'searchBoxElement':  '#ac_input1',
+    'orgQueryElement' : '#org_query',
+    'toggleBtnElement' : $("#onoffBtn"),
+    'onoffTextElement' : $(".baseBox .bottom"),
+    'toggleImg' : {
+        'on' : '../img/btn_on.jpg',
+        'off' : '../img/btn_off.jpg'
+    },
+    'viewCount' : 3,
+    'subQuerySet': [
+        ['key1', 'key2', 'key3'],
+        ['dep1', 'dep2', 'dep3'],
+        ['ch1', 'ch2', 'ch3'],
+        ['cid']
+    ],
+    'listConfig': {
+        '0': {
+            'template': 'department',
+            'subQuerySet' : 0,
+            'action': 0
+        },
+        '1': {
+            'template': 'srch_in_department',
+            'subQuerySet' : 1,
+            'action': 0
+        },
+        '2': {
+            'template': 'srch_in_department',
+            'subQuerySet' : 2,
+            'action': 1,
+            'staticParams': 0
+        },
+        '3': {
+            'template': 'department',
+            'subQuerySet' : 0,
+            'action': 1,
+            'staticParams': 1
+        }
+    },
+    'template' :  {
+        department:    {
+            element: '<li class="department">' +
+                '<span class="slot-field">Shop the</span> ' +
+                '<a href="#" class="keyword-field">@subject@</a> ' +
+                '<span class="slot-field">Store</span>' +
+            '</li>',
+        	attr: ['subject']
+        },
+        srch : {
+            element: '<li class="srch"><span class="keyword-field">@subject@</span></li>',
+            attr: ['subject']
+        },
+        srch_in_department :    {
+        element: '<li class="inDepartment">' +
+            '<a href="#" class="keyword-field">@subject@</a> ' +
+            '<span class="slot-field">in </span>' +
+            '<span class="depart-field">@department@</span>' +
+        '</li>',
+        attr: ['subject', 'department']
+        },
+        title: {
+            element: '<li class="title"><span>@title@</span></li>',
+            attr: ['title']
+        },
+        defaults: {
+            element: '<li class="srch"><span class="keyword-field">@subject@</span></li>',
+            attr: ['subject']
+        }
+    },
+    'actions': [
+        "http://www.fashiongo.net/catalog.aspx",
+        "http://www.fashiongo.net/search2.aspx"
+    ],
+    'staticParams':[
+        "qt=ProductName",
+        "at=TEST,bt=ACT"
+    ],
+    'useTitle': true,
+    'formElement' : '#ac_form1',
+    'cookieName' : "usecookie",
+    'mouseOverClass' : 'emp',
+    'searchUrl' : 'http://10.24.136.172:20011/ac',
+    'searchApi' : {
+        'st' : 1111,
+        'r_lt' : 1111,
+        'r_enc' : 'UTF-8',
+        'q_enc' : 'UTF-8',
+        'r_format' : 'json'
+        }
+    }
+}
+
+
+new ne.component.AutoComplete({"config" : Plane});
+
+````
+
+* 자동완성 적용 예제
+
+http://fe.nhnent.com/etc/sample/component-auto-complete/demo/default.html
+
+
+* 적용시 주의사항
+	* **jsonp** 방식으로 이뤄져있다.
+    * **form submit**을 사용한 검색이어야 한다.
 
 
 ### 트리
