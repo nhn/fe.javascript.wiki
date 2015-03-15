@@ -107,4 +107,77 @@ calendar.on('draw', function(drawData) {
 
 ![커스텀적용예제이미지](http://fe.nhnent.com/etc/sample/component-calendar/caltoday.png)
 
+### 트리
+
+* 컴포넌트 필요 파일들을 로드한다.
+    * code-snippet.js
+    * component-calendar.js
+	
+* 서비스페이지에서 트리생성 코드를 작성한다.
+	* id : 엘리먼트 아이디를 설정할 수 있다.
+	* data : 트리에 사용될 데이터를 설정할 수 있다.
+	* options : 트리에 사용될 셋팅 값을 설정할 수 있다.
+		* modelOption : 모델에 들어갈 옵션 값을 설정 할 수 있다.
+        * template : 트리 노드에 사용되는 마크업 템플릿을 설정 할 수 있다.
+        * openSet : 노드가 열린 상태일때, 클래스 명과 버튼에 표시될 값을 설정할 수 있다.
+        * closeSet : 노드가 닫힌 상태일때, 클래스 명과 버튼에 표시될 값을 설정 할 수 있다.
+        * selectClass : 선택된 노드에 부여되는 클래스 명을 설정할 수 있다.
+        * valueClass : 더블클릭이 되는 영역에 클래스명을 부여할 수 있다.
+        * inputClass : input 엘리먼트에 부여되는 클래스 명을 설정 할 수 있다.
+        * subtreeClass : 서브트리에 부여되는 클래스 명을 설정할 수 있다.
+        * depthLabels : 각 노드에 뎁스별로 부여되는 기본 레이블을 설정 할 수 있다.
+		* helperPos : 헬퍼객체가 표시되는 위치의 상대적 좌표를 설정 할 수 있다.
+        * useDrag : 드래그 사용여부를 설정할 수 있다.
+        * useHelper : 헬퍼객체 사용여부를 설정 할 수 있다.
+        
+````javascript
+var tree = new ne.component.Tree('treeRoot1', data, {
+    modelOption: {defaultState: 'open'},
+    template: {
+        EDGE_NODE: '<li class="edge {{State}}">' +
+                    '<button type="button">{{StateLabel}}</button>' +
+                    '<span id="{{NodeID}}" class="depth{{Depth}} {{ValueClass}}">{{Title}}</span><em>{{DepthLabel}}</em>' +
+                    '<ul class="{{Subtree}}" style="display:{{Display}}">{{Children}}</ul>' +
+                '</li>',
+        LEAP_NODE: '<li class="leap">' +
+                    '<span id="{{NodeID}}" class="depth{{Depth}} {{ValueClass}}">{{Title}}</span><em>{{DepthLabel}}</em>' +
+                '</li>'
+    },
+    openSet: ['open', '+'],
+    closeSet : ['close', '-'],
+    selectClass : 'selected',
+    valueClass: 'values',
+    inputClass: 'edit',
+    subtreeClass: 'subtree',
+    useDrag: true,
+    useHelper: true,
+    helperPos : {
+        x: 10,
+        y: -10
+    },
+    depthLabels: ['층', '열', '구역', '블록']
+});
+````
+
+* 사용자이벤트를 추가한다.
+
+````javascript
+
+// 노드 선택시 발생
+t.model.on('select', function(object) {
+	document.getElementById('selectValue').value = object.value;
+});
+
+// 노드 이름 변경시 발생
+t.model.on('rename', function(object) {
+	document.getElementById('selectValue').value = object.value + '노드 이름 변경';
+    return true;
+});
+
+````
+* 사용자이벤트 실행예제
+
+https://github.nhnent.com/pages/fe/component-tree/tutorials/index_event.html
+
+
 
