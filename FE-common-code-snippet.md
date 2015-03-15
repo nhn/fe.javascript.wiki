@@ -23,8 +23,8 @@
 ## Code-Snippet 사용법
 * 전체 CodeSnippet 사용시
 	* repository: https://github.nhnent.com/FE/Share-CodeSnippet
-	* <a href="https://github.nhnent.com/FE/Share-CodeSnippet">master branch</a> 에서 code-snippet.js 또는 code-snippet.min.js을 다운로드 받아 사용
-	* bower를 통한 내려받기 가능 [bower install "git+http://3c672057a1ac16c4e6f1baaba73e24d5270ef453:x-oauth-basic@github.nhnent.com/fe/share-code-snippet.git#1.0.0"]
+	* [[master branch]](https://github.nhnent.com/FE/Share-CodeSnippet)에서 code-snippet.js 또는 code-snippet.min.js을 다운로드 받아 사용
+	* bower를 통한 내려받기 가능(bower install "git+http://3c672057a1ac16c4e6f1baaba73e24d5270ef453:x-oauth-basic@github.nhnent.com/fe/share-code-snippet.git#1.0.0")
 	* 혼란을 줄이기위해 파일명(code-snippet.js 또는 code-snippet.min.js)은 그대로 사용하기를 권장
 * 부분적으로 사용시
 	* 각 모듈에 명시된 **의존성을 확인**하여 필요 모듈을 함께 복사해서 사용
@@ -510,12 +510,18 @@ food.each(function(value, key) {
 
 #### 문자열 처리 예제
 
-````javascript
-var htmlEntityString = "A &#39;quote&#39; is &lt;b&gt;bold&lt;/b&gt;";
-var result = decodeHTMLEntity(htmlEntityString); 
-// => "A 'quote' is <b>bold</b>";
+* 문자열 -> 태그로 전환 예제
 
-var htmlEntityString = "<script> alert('test');</script><a href='test'>";
-var result = encodeHTMLEntity(htmlEntityString); 
-// => "&lt;script&gt; alert(&#39;test&#39;);&lt;/script&gt;&lt;a href=&#39;test&#39;&gt;"
+````javascript
+var htmlEntityString = "&lt;div&gt;A &#39;quote&#39; is &lt;b&gt;bold&lt;/b&gt;&lt;/div&gt;";
+var result = ne.util.decodeHTMLEntity(htmlEntityString); 
+// => "<div>FE devleopment Team <b>CodeSnippet</b></div>";
+````
+
+* 태그 -> 문자열로 변환 예제
+
+````javascript
+var htmlEntityString = "<div>FE devleopment Team <b>CodeSnippet</b></div>";
+var result = ne.util.encodeHTMLEntity(htmlEntityString); 
+// => "&lt;div&gt;A &#39;quote&#39; is &lt;b&gt;bold&lt;/b&gt;&lt;/div&gt;"
 ````
