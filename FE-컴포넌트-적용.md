@@ -9,13 +9,13 @@
 **FE개발팀 컴포넌트 종류**
 
 * [달력(+데이트피커)](https://github.nhnent.com/fe/component-calendar)
-* [트리](https://github.nhnent.com/fe/component-tree)
 * [페이지네이션](https://github.nhnent.com/fe/component-pagination)
-* [롤링](https://github.nhnent.com/fe/component-rolling)
 * [마우스제스처](https://github.nhnent.com/fe/component-mouse-gesture)
 * [자동완성](https://github.nhnent.com/fe/component-auto-complete)
 * [심플그리드](https://github.nhnent.com/fe/component-simple-grid)
 * [무한스크롤](https://github.nhnent.com/fe/component-infinite-scroll)
+* [트리](https://github.nhnent.com/fe/component-tree)
+* [롤링](https://github.nhnent.com/fe/component-rolling)
 
 ### 의존 라이브러리 설치
 
@@ -106,6 +106,82 @@ calendar.on('draw', function(drawData) {
 ````
 
 ![커스텀적용예제이미지](http://fe.nhnent.com/etc/sample/component-calendar/caltoday.png)
+
+### 페이지네이션
+
+* 컴포넌트 필요 파일들을 로드한다.
+	* jquery1.8.3.js 이상
+    * code-snippet.js
+    * component-calendar.js
+	
+* 서비스에서 페이지네이션 생성코드를 작성한다.
+	* itemCount : 리스트의 전체 아이템 개수
+	* itemPerPage : 한 페이지에 표시 될 아이템의 개수를 정의한다.
+	* itemPerPageList : 페이지 목록에 표시 될 페이지의 개수를 정의한다.
+	* pagePerPageList : Pagination 컴포넌트가 로딩되었을 때 보여 주는 페이지이다. 기본값으로는 1이 설정된다. 아래의 이미지에서는 12페이지를 선택한 경우이다.
+	* page : 이전/다음 버튼을 누르는 경우 한 페이지씩(page) 또는 페이지 목록(pagelist) 단위로 이동하게 해주는 설정 값이다.
+	* isCenterAlign : 현재 페이지가 항상 가운데에 오도록 정렬해주는 값이다. 이전 또는 다음 버튼을 눌러서 페이지를 이동하는 경우 이동 된 페이지가 중앙에 오게 된다.<br/>※ 이 값을 true로 할 경우엔 moveUnit이 항상 "page"로 설정되어야 한다.
+	* insertTextNode : 페이지 목록에서 페이지의 마크업들을 연결해주는 문자열이다. 설정 값에 따라서 각각의 페이지를 보여주는 노드 (예 &lt;a href="#">11&lt;/a>&lt;a href="#">12&lt;/a>에서 a태그)를 "\n" 또는 " "등으로 설정해서 변경할 수 있다. (위의 예에서는 a태그 사이의 간격이 한 줄 또는 하나의 공백문자로 변경되게 된다.)<br/>※ 주의할 점은 이 옵션에 따라 렌더링이 달라질 수 있다는 점이다.
+	* classPrefix : 클래스명 접두어
+	* firstItemClassName : 페이지 목록에서 첫 번째 페이지 항목에 추가되는 클래스명
+	* lastItemClassName 페이지 목록에서 마지막 페이지 항목에 추가되는 클래스명
+	* pageTemplate : 1, 2, 3, .. 과 같은 페이지를 보여주는 엘리먼트를 어떤 마크업으로 보여줄 지를 설정한다. {=page}가 페이지 번호로 교체된다.
+	* currentPageTemplate : 페이지 목록에서 보여주고 있는 현재 페이지를 어떻게 보여줄 지 설정하는 마크업 템플릿이다. {=page}가 현재 페이지 번호로 교체된다.
+	* $pre_endOn 페이지 목록에서 페이지의 맨 처음으로 이동하는 버튼으로 사용되는 엘리먼트이다. 처음으로 이동할 수 있는 경우만 노출되며 값을 지정하지 않거나 pre_end 클래스 명을 가진 a 엘리먼트가 존재하지 않으면 버튼이 생성되지 않는다.<br/>기본 값 : 페이지 목록 엘리먼트 아래의 pre_end 클래스 명을 가지고 있는 a 엘리먼트
+	* $preOn : 페이지 목록에서 이전 페이지 또는 이전 페이지목록으로 이동하는 버튼으로 사용되는 엘리먼트이다. 이전으로 이동할 수 있는 경우만 노출되며 값을 지정하지 않거나 pre 클래스 명을 가진 a 엘리먼트가 존재하지 않으면 버튼이 생성되지 않는다.<br/>기본 값 : 페이지 목록 엘리먼트 아래의 pre 클래스 명을 가지고 있는 a 엘리먼트
+	* $nextOn : 페이지 목록에서 다음 페이지 또는 다음 페이지목록으로 이동하는 버튼으로 사용되는 엘리먼트이다. 다음으로 이동할 수 있는 경우만 노출되며 값을 지정하지 않거나 next 클래스 명을 가진 a 엘리먼트가 존재하지 않으면 버튼이 생성되지 않는다.<br/>기본 값 : 페이지 목록 엘리먼트 아래의 next 클래스 명을 가지고 있는 a 엘리먼트
+	* $lastOn 페이지 목록에서 페이지의 맨 마지막으로 이동하는 버튼으로 사용되는 엘리먼트이다. 마지막으로 이동할 수 있는 경우만 노출되며 값을 지정하지 않거나 next_end 클래스 명을 가진 a 엘리먼트가 존재하지 않으면 버튼이 생성되지 않는다.<br/>기본 값 : 페이지 목록 엘리먼트 아래의 next_end 클래스 명을 가지고 있는 a 엘리먼트
+	* $pre_endOff : 처음으로 이동할 수 없는 경우에 사용자에게 비활성화된 상태를 보여주기 위한 엘리먼트이다. 값을 지정하지 않거나 pre_end 클래스 명을 가진 span 엘리먼트가 존재하지 않으면 버튼이 생성되지 않는다.<br/>기본 값 : 페이지 목록 엘리먼트 아래의 pre_end 클래스 명을 가지고 있는 span 엘리먼트
+	* $preOff : 이전으로 이동할 수 없는 경우에 사용자에게 비활성화된 상태를 보여주기 위한 엘리먼트이다. 값을 지정하지 않거나 pre 클래스 명을 가진 span 엘리먼트가 존재하지 않으면 버튼이 생성되지 않는다.<br/>기본 값 : 페이지 목록 엘리먼트 아래의 pre 클래스 명을 가지고 있는 span 엘리먼트
+	* $nextOff : 다음으로 이동할 수 없는 경우에 사용자에게 비활성화된 상태를 보여주기 위한 엘리먼트이다. 값을 지정하지 않거나 next 클래스 명을 가진 span 엘리먼트가 존재하지 않으면 버튼이 생성되지 않는다.<br/>기본 값 : 페이지 목록 엘리먼트 아래의 next 클래스 명을 가지고 있는 span 엘리먼트
+	* $lastOff : 마지막으로 이동할 수 없는 경우에 사용자에게 비활성화된 상태를 보여주기 위한 엘리먼트이다. 값을 지정하지 않거나 next_end 클래스 명을 가진 span 엘리먼트가 존재하지 않으면 버튼이 생성되지 않는다.<br/>기본 값 : 페이지 목록 엘리먼트 아래의 next_end 클래스 명을 가지고 있는 span 엘리먼트
+	 * element : 페이지목록을 생성할 jQuery객체가 랩핑된 엘리먼트
+
+
+````javascript
+var pagination = new ne.component.Pagination({
+    itemCount: 10,
+    itemPerPage: 10,
+    pagePerPageList: 10,
+    page: 1,
+    moveUnit: 'pagelist',
+    isCenterAlign: false,
+    insertTextNode: '',
+    classPrefix: '',
+    firstItemClassName: 'first-child',
+    lastItemClassName: 'last-child',
+    pageTemplate: '<a href="#">{=page}</a>',
+    currentPageTemplate: '<strong>{=page}</strong>',
+	$pre_endOn: $('.page1').find('.first'),
+    $preOn: $('.page1').find('.prev'), 
+    $nextOn: $('.page1').find('.next'),
+    $lastOn: $('.page1').find('.last'),
+    $pre_endOff: $('.page1').find('first_off'),
+    $preOff: $('.page1').find('pre_off'),
+    $nextOff: $('.page1').find('.next_off'),
+    $lastOff: $('.page1').find('.last_off')
+}, $('.page1'));
+````    
+
+* 사용자이벤트를 추가한다.
+	* 페이지를 서버에 호출 한 후, 페이지가 유효하면 이동한다.
+
+````javascript
+pagination.on('beforeMove', function(eventData) {
+
+	var ePage = eventData.page,
+		result = ajax.call({page: ePage});
+    if(result) {
+    	pagination. movePageTo(ePage);
+    } else {
+    	return false;
+    }
+
+});
+````
+* 사용자이벤트 적용예제
+	* 순영전임님 적용그리드 링크(@todo)
+
 
 ### 트리
 
