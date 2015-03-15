@@ -23,7 +23,7 @@
 ## Code-Snippet 사용법
 * 전체 CodeSnippet 사용시
 	* repository: https://github.nhnent.com/FE/Share-CodeSnippet
-	* [[master branch]](https://github.nhnent.com/FE/Share-CodeSnippet)에서 code-snippet.js 또는 code-snippet.min.js을 다운로드 받아 사용
+	* master branch(https://github.nhnent.com/FE/Share-CodeSnippet) 에서 code-snippet.js 또는 code-snippet.min.js을 다운로드 받아 사용
 	* bower를 통한 내려받기 가능(bower install "git+http://3c672057a1ac16c4e6f1baaba73e24d5270ef453:x-oauth-basic@github.nhnent.com/fe/share-code-snippet.git#1.0.0")
 	* 혼란을 줄이기위해 파일명(code-snippet.js 또는 code-snippet.min.js)은 그대로 사용하기를 권장
 * 부분적으로 사용시
