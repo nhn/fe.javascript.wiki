@@ -385,6 +385,190 @@ http://fe.nhnent.com/etc/sample/component-auto-complete/demo/default.html
 	* **jsonp** 방식으로 이뤄져있다.
     * **form submit**을 사용한 검색이어야 한다.
 
+### 심플그리드
+
+* 컴포넌트 필요 파일들을 로드한다.
+	* jquery1.8.3.js
+    * code-snippet.js
+    * component-simple-grid.js
+
+* 서비스페이지에서 심플그리드 생성 코드를 작성한다.
+     * options :  옵션 객체
+     * $el : root 엘리먼트
+     * headerHeight : header 영역의 높이값
+     * hasHeader : header 를 노출할지 여부.
+     * height : grid 의 높이값. displayCount 보다 우선한다.
+     * useSelection : selection 기능을 사용할 지 여부
+     * useColumnResize : 열 resize 기능을 사용할 지 여부
+     * rowHeight : 한 행의 높이값. height 가 설정될 경우 무시된다.
+     * displayCount : 한 화면에 보여질 행 개수
+     * scrollX : 가로 스크롤 사용 여부
+     * scrollY : 세로 스크롤 사용 여부
+     * scrollFix : prepend 로 데이터 추가 시 현재 scroll 위치 유지 여부
+     * defaultColumnWidth : 컬럼 모델에 너비 값을 지정하지 않았을 때 설정될 기본 column 너비
+     * minimumColumnWidth : resize 시 최소 컬럼 너비값
+     * idAttribute : 행의 key 값으로 사용될 필드명. 값을 지정하지 않을경우 내부에서 자동으로 값을 생성한다.
+     * columnModelList : 컬럼모델 정보
+        * columnName : data field 명
+        * title : Header 영역에 표시될 컬럼 이름
+        * width : 해당 컬럼의 너비. %로 지정할 수 있음
+        * align : 해당 컬럼의 정렬기준
+        * formatter : 데이터를 화면에 표시할 때 값의 포맷팅 처리를 하기 위한 함수.<br>값을 출력하기 전에 formatter 함수에 해당 컬럼의 값을 전달하고 해당 함수가 리턴한 값을 화면 상에 표시한다.
+     * opacity : 선택 영역 레이어 투명도
+     * border : 테이블 border 두께
+     * color : 색상 정보
+        * border : 태두리 색상
+        * th : 테이블 헤더 색상
+        * td : 테이블 바디 색상
+        * selection : 선택영역 색상
+     * className : table 의 디자인 클래스 정보
+        * table : table 의 className 정의
+        * tr : tr의 className 정의
+        * td : td의 className 정의
+        
+````javascript
+var simpleGrid = new ne.component.SimpleGrid({
+    $el: $('#simpleGrid2'),
+    rowHeight: 25,    //line 당 pixel
+    displayCount: 20,  //영역에 보여줄 line 갯수
+    headerHeight: 30,
+    scrollX: false,
+    scrollY: true,
+    keyEventBubble: false,  //key 입력시 이벤트 버블링 할지 여부
+    defaultColumnWidth: 50,
+    //keyColumnName: 'column1',
+    color: {
+        border: 'red',
+        th: 'yellow',
+        td: '#FFFFFF',
+        selection: 'blue'
+    },
+    className: {
+        table: 'table_class',
+        tr: 'tr_class',
+        td: 'td_class'
+    },
+    border: 0,
+    opacity: '0.5',
+    columnModelList: [
+        {
+            columnName: 'column1',
+            title: '컬럼1',
+            width: 70,
+            align: 'center',
+            formatter: function(value, rowData) {
+                return '<input type="button" class="test_click" value="' + value + '"/>';
+            }
+        },
+        {
+            columnName: 'column2',
+            title: '컬럼2',
+            width: 60
+        },
+        {
+            columnName: 'column3',
+            title: '컬럼3',
+            width: 70
+        },
+        {
+            columnName: 'column4',
+            title: '컬럼4',
+            width: 80
+        },
+        {
+            columnName: 'column5',
+            title: '컬럼5',
+            width: 90
+        }
+    ]
+});
+````
+
+* 데이터를 뒤로 이어붙인다.
+
+````javascript
+simpleGrid.append([{	
+    'column1': 'append',
+    'column2': 'append',
+    'column3': 'append',
+    'column4': 'append',
+    'column5': 'append'
+},{
+    'column1': 'append',
+    'column2': 'append',
+    'column3': 'append',
+    'column4': 'append',
+    'column5': 'append'
+}]);
+````
+
+* 데이터를 앞으로 이어붙인다.
+
+````javascript
+simpleGrid.prepend([{
+    'column1': 'prepend',
+    'column2': 'prepend',
+    'column3': 'prepend',
+    'column4': 'prepend',
+    'column5': 'prepend'
+},{
+    'column1': 'prepend',
+    'column2': 'prepend',
+    'column3': 'prepend',
+    'column4': 'prepend',
+    'column5': 'prepend'
+}]);
+````
+
+* 적용시 주의사항
+	* ieMaxHeight가 존재한다.(브라우저 특성)
+    * 전체적인 구조를 변경하는 마크업은 변경 불가능한다.(단 fomater를 사용한 셀 단위의 마크업변경은 가능)
+
+
+### 무한스크롤
+
+
+* 컴포넌트 필요 파일들을 로드한다.
+	* jquery1.8.3
+    * code-snippet.js
+    * component-infinite-scroll.js
+
+* 서비스페이지에서 무한스크롤 생성코드를 작성한다.
+	* $el : 무한 스크롤을 생성할 div jQuery 엘리먼트
+    * lineHeight : 한 행의 높이에 (default : 20)
+    * displayCount : 화면에 보여질 line 갯수 (default : 15)
+    * scrollX : 가로 스크롤 여부    (default : true)
+    * scrollY : 세로 스크롤 여부    (default : true)
+    * scrollFix : prepend 로 데이터 추가 시 현재 scroll 영역 유지 여부 (default : true)
+    
+````javascript
+var infinite = new ne.component.InfiniteScroll({
+    $el : $('#infiniteScroll'),
+    lineHeight : 20, 
+    displayCount : 15,
+    scrollX : true,
+    scrollY : true,
+    scrollFix : true
+}).setList(dummy); // dummy는 배열데이터
+
+````
+
+* 스크롤 데이터를 뒤로 붙인다.
+
+````javascript
+infinite.append(dummy); // dummy는 이어붙일 데이터 배열
+````
+
+* 스크롤 데이터를 앞으로 붙인다.
+
+````javascript
+infinite.prepend(dummy); // dummy는 앞으로 붙일 데이터 배열
+````
+
+* 적용시 주의사항
+	* 대용량 데이터를 보여주기 위한 무한 스크롤이므로, 경량화 시스템에 적합함.
+
+
 
 ### 트리
 
@@ -392,7 +576,7 @@ http://fe.nhnent.com/etc/sample/component-auto-complete/demo/default.html
     * code-snippet.js
     * component-tree.js
 	
-* 서비스페이지에서 트리생성 코드를 작성한다.
+* 서비스페이지에서 트리 생성코드를 작성한다.
 	* id : 엘리먼트 아이디를 설정할 수 있다.
 	* data : 트리에 사용될 데이터를 설정할 수 있다.
 	* options : 트리에 사용될 셋팅 값을 설정할 수 있다.
