@@ -105,6 +105,6 @@ calendar.on('draw', function(drawData) {
 });
 ````
 
-
+![커스텀적용예제이미지](http://fe.nhnent.com/etc/sample/component-calendar/caltoday.png)
 
 
