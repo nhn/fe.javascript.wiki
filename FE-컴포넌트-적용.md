@@ -132,7 +132,7 @@ calendar.on('draw', function(drawData) {
 * 컴포넌트 필요 파일들을 로드한다.
 	* jquery1.8.3.js 이상
     * code-snippet.js
-    * component-calendar.js
+    * component-pagination.js
 	
 * 서비스에서 페이지네이션 생성코드를 작성한다.
 	* itemCount : 리스트의 전체 아이템 개수
@@ -389,7 +389,7 @@ http://fe.nhnent.com/etc/sample/component-auto-complete/demo/default.html
 
 * 컴포넌트 필요 파일들을 로드한다.
     * code-snippet.js
-    * component-calendar.js
+    * component-tree.js
 	
 * 서비스페이지에서 트리생성 코드를 작성한다.
 	* id : 엘리먼트 아이디를 설정할 수 있다.
@@ -453,9 +453,67 @@ t.model.on('rename', function(object) {
 });
 
 ````
-* 사용자이벤트 실행예제
+* 사용자이벤트 실행 예제
 
 https://github.nhnent.com/pages/fe/component-tree/tutorials/index_event.html
 
+* 적용시 주의사항
+	* 트리데이터 형식에 주의한다.(기본적인 디렉터리 구조와 같은 데이터를 입력한다.)
+    * 트리가 적용될 엘레먼트의 아이디 값을 첫번째 인자로 넣어준다.
+    * jquery가 적용되어 있지 않으므로, 서비스코드 작성시 jqeury 코드를 사용하려면 jquery를 따로 추가하여야 한다.
 
+### 롤링
 
+* 컴포넌트 필요 파일들을 로드한다.
+    * code-snippet.js
+    * component-calendar.js
+
+* 서비스페이지에서 롤링 생성 코드를 작성한다.
+	* options : 롤링에 사용되는 옵션값 모음
+        * element : 루트 엘리먼트 혹은 엘리먼트 아이디 값
+        * isVariable : 가변성이 있는 데이터 인지여부. (기본값은 false)
+        * isCircular : 순환하는 롤링인지 여부.
+        * isAuto :  자동롤링 할 것인지 여부(기본값 false)
+        * delayTime : 자동롤링 간격(기본값 3초)
+        * direction : 패널 이동방향(기본값은 horizontal)
+        * duration : 패널의 이동속도
+        * initNum : 초기 이동페이지
+        * motion : 패널 이동효과(기본값은 noeffect)
+        * unit : 롤링을 하는 단위를 설정한다
+        * flow : 롤링의 방향을 결정한다. (좌에서 우로, 우에서 좌로이 이동중에 선택, 기본값 next)
+        * wrapperTag : 패널의 래퍼에 사용되는 태그, .으로 클래스 연결(기본값 ul)
+        * panelTag : 패널에 사용되는 태그, .으로 클래스를 연결(기본값 li)
+    * data : 롤링 데이터값
+
+````javascript
+var roll = new ne.component.Rolling({
+     element: document.getElementById('rolling'),
+     initNum: 0,
+     direction: 'horizontal',
+     isVariable: true,
+     unit: 'page',
+     isAuto: false,
+     motion: 'easeInOut',
+     duration:2000
+}, ['<div>data1</div>','<div>data2</div>', '<div>data3</div>']);
+````
+
+* 사용자이벤트를 추가한다.
+
+````javascript
+
+// !선행작업 : 상태를 보여줄 statusElement 를 하나 추가한다.
+
+var statusElement = document.getElementById('status');
+roll.on('beforeMove', function() {
+    statusElement.style.backgroundColor = 'yellow';
+    statusElement.innerHTML = '상태 : 무브';
+});
+roll.on('afterMove', function() {
+    statusElement.style.backgroundColor = 'green';
+    statusElement.innerHTML = '상태 : 무브끝';
+});
+````
+
+* 적용시 주의사항
+	* isVariable이 true일 경우는 isCircular속성은 무시된다.
