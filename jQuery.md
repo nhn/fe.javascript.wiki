@@ -62,7 +62,7 @@ jQuery에서 제공하는 외부 URL을 이용하는 방법도 있으나, 지양
 [안티패터 - jQuery 같은 외부 소스는 다운로드해서 사용하라](https://github.nhnent.com/fe/javascript/wiki/%EC%95%88%ED%8B%B0-%ED%8C%A8%ED%84%B4#jquery-%EA%B0%99%EC%9D%80-%EC%99%B8%EB%B6%80-%EC%86%8C%EC%8A%A4%EB%8A%94-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C%ED%95%B4%EC%84%9C-%EC%82%AC%EC%9A%A9%ED%95%98%EB%9D%BC)
 
 <br><br>
-## 버전 선택 및 버전별 특이점
+## 버전별 특이점
 * jQuery버전에는 1.X버전과 2.X 버전이 있는데, 모두 최신 안정화 버전 및 그 이후 버전의 파이어폭스, 구글 크롬, 사파리, 오페라 브라우저를 지원한다.
  - 1.X 버전 : IE6 및 그 이후 버전을 지원. <br>
  - 2.X 버전 : IE 6~8버전은 지원하지 않으며 IE9 또는 그 이후 버전을 지원.
