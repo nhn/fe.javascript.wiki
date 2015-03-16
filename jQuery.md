@@ -29,39 +29,40 @@ m/FE/FE-Main/wiki/jQuery#jQuery-%EC%86%8C%EA%B0%9C)
 
 ***
 
-### jQuery 소개
-*  jQuery는 브라우저 호환성이 있는 자바스크립트 라이브러리이며, 클라이언트 사이드 스크립트 언어를 단순화할 수 있도록 설계되었다. 가장 인기 있는 자바스크립트 라이브러리 중 하나이다.
-* 공식사이트 : [http://jquery.com](http://jquery.com)
+<br>
+<br>
 
-### jQuery 특징
-> jQuery는 다음과 같은 특징을 갖고 있다. 
+## jQuery 소개
+jQuery는 Selector를 통해 HTML 내의 element를 조회하고, 그 결과를 이용하여 원하는 동작을 수행하는데 중점을 둔다.<br>
+뿐만아니라 라이브러리에서 제공하지 않는 기능은 Plug-in을 통해 확장하여 구현할 수 있으며,<br>
+JavaScript 코드를 단순하게 유지하면서 크로스 브라우징 이슈를 보다 쉽게 처리할 수 있는 방법을 제공한다.<br>
+> 참고<br>
+공식사이트 [http://jquery.com](http://jquery.com)
 
-* CSS셀렉터에 기반한 DOM조작 
- - jQuery의 가장 큰 장점은 셀렉터로, html문서의 DOM엘리먼트를 쉽게 선택,접근할 수 있게 하여 빠르고 쉽게 엘리먼트를 찾을 수 있다.
-* AJAX기능
- - Ajax를 구현하기 위해 복잡한 자바 스크립트가 필요했는데 jQuery의 ajax를 이용하면 쉽고 간단하게 적용할 수 있다.
-* 크로스 브라우저 지원
- - jQuery는 대부분의 브라우저를 지원하고 있어서 늘 신경써야 했던 크로스 브라우저에 대해 손쉽게 구현할 수 있도록 도와준다.
-* 플러그인을 통한 확장성
- - 중복되는 기능을 피하고 창의적인 산출물의 공유가 가능하며, 이미 개발된 많은 플러그인을 쉽고 빠르게 적용할 수 있다.
-* 메소드 체이닝
- - 메소드 하나만 사용하는 것이 아닌 메소드 체인 형태로 사용이 가능하여 코드의 반복을 피할 수 있고 가독성도 좋다.
- - `    $('#id').method1().method2().method3();` 과 같이 사용하는 형태이며, 좌측 method1부터 실행된다.
+<br><br>
+## jQuery 특징
+jQuery는 다음과 같은 특징을 갖는다.
+* CSS Selector에 기반을 둔 DOM 조작<br>
+HTML 문서 내의 DOM element에 빠르고 쉽게 접근 할 수 있는 방법을 제공
+* Ajax 기능<br>
+간단한 코드로 Ajax를 구현할 수 있는 방법을 제공
+* 크로스 브라우저 지원<br>
+파편화된 브라우저 환경의 다양한 이슈를 보다 쉽게 처리할 수 있는 통일된 방법을 제공
+* Plug-in을 통한 확장성<br>
+Plug-in 개발 및 공유를 통해 확장성과 재활용성을 제공
+* 메서드 체이닝<br>
+체인 형태의 메소드 호출을 통해 생산성과 가독성을 제공
 
+<br><br>
+## 설치하기
+하나의 js 파일로 구성되어 다운로드 및 사용이 쉽다.<br>
+필요한 버전의 jQuery를 [공식 사이트](http://jquery.com)에서 다운로드하여 사용하다.<br>
+jQuery에서 제공하는 외부 URL을 이용하는 방법도 있으나, 지양해야 한다.<br>
+> 참고<br>
+[안티패터 - jQuery 같은 외부 소스는 다운로드해서 사용하라](https://github.nhnent.com/fe/javascript/wiki/%EC%95%88%ED%8B%B0-%ED%8C%A8%ED%84%B4#jquery-%EA%B0%99%EC%9D%80-%EC%99%B8%EB%B6%80-%EC%86%8C%EC%8A%A4%EB%8A%94-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C%ED%95%B4%EC%84%9C-%EC%82%AC%EC%9A%A9%ED%95%98%EB%9D%BC)
 
-### 설치하기
-* jQuery는 하나의 js파일로 구성되어 있고 모든 웹 애플리케이션에서 사용할 수 있고, 다운로드하여 설치하는 것이 쉽다. 최신 버전의 jQuery를 [공식 사이트](http://jquery.com)에서 다운로드하여 jQuery프로그램을 작성할 디렉토리에 복사하여 사용한다
-* jQuery나 google의 CDN주소를 이용하는 방법도 있으나 이는 지양해야 한다.
-
-(bad) jQuery CDN주소를 사용하는 예
-
- `    <script src='http://code.jquery.com/jquery-1.11.1.min.js'></script>`
-
-(good) jQuery를 다운로드받아서 링크처리 하는 예
-
- `    <script src='text/javascript' src='path/to/jQuery.js'></script>`
-
-### 버전 선택 및 버전별 특이점
+<br><br>
+## 버전 선택 및 버전별 특이점
 * jQuery버전에는 1.X버전과 2.X 버전이 있는데, 모두 최신 안정화 버전 및 그 이후 버전의 파이어폭스, 구글 크롬, 사파리, 오페라 브라우저를 지원한다.
  - 1.X 버전 : IE6 및 그 이후 버전을 지원. <br>
  - 2.X 버전 : IE 6~8버전은 지원하지 않으며 IE9 또는 그 이후 버전을 지원.
