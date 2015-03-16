@@ -20,5 +20,4 @@
 * [안티 패턴](https://github.nhnent.com/FE/FE-Main/wiki/%EC%95%88%ED%8B%B0-%ED%8C%A8%ED%84%B4)
 * Tip&Tech
 
-**ETC**
-* [Javascript Weekly](https://github.nhnent.com/fe/javascript/wiki/JavaScript-Weekly)
+#### [Javascript Weekly](https://github.nhnent.com/fe/javascript/wiki/JavaScript-Weekly)
