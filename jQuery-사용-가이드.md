@@ -86,10 +86,10 @@ var $products = $('div.products');
 Sizzle selector engine를 거치지 않기 때문에 빠르다.
 ```
 // Good - #products is already selected by document.getElementById() so only div.id needs to go through Sizzle selector engine
-var $productIds = $("#products").find("div.id");
+var $productIds = $('#products').find('div.id');
 
 // Bad - a nested query for Sizzle selector engine
-var $productIds = $("#products div.id");
+var $productIds = $('#products div.id');
 ```
 
 <br>
@@ -198,4 +198,18 @@ var $myList = $('#list');
 for(var i = 0; i < 10000; i++){
     $myList.append('<li>' + i + '</li>';);
 }
+```
+
+<br>
+* element의 유무를 확인하고 실행하라.
+```
+// Good
+var $mySelection = $('#nosuchthing');
+if ($mySelection.length) {
+    $mySelection.slideUp();
+    ...
+}
+
+// Bad - This runs three functions before it realizes there's nothing in the selection
+$('#nosuchthing').slideUp();
 ```
