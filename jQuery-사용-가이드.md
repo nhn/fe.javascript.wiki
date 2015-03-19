@@ -335,11 +335,12 @@ $myLink.attr('href', '#').attr('title', 'my link').attr('rel', 'external');
 ```
 <br><br>
 ## Ajax
-* getJson() 또는 get()의 사용을 피하고, 내부적으로 무엇이 호출되는지 상관없이 간단하게 $.ajax()를 사용하라.
+* getJson() 또는 get()의 사용을 피하라.<br>
+내부적으로 무엇이 호출되는지와 상관없이 간단하게 $.ajax()를 사용한다.
 
 <br>
 * request url에는 프로토콜을 명시하지 마라.<br>
-schemaless URL을 사용하여 브라우저 판단에 맡겨라.
+schemaless URL을 사용하여 브라우저 자동으로 판단하도록 맡긴다.
 
 <br>
 * request시 파라메터는 url에 붙여서 사용하지 말고, data 객체를 사용하라.<br>
