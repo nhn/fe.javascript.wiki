@@ -242,6 +242,13 @@ $("#mydiv").css({'color':red, 'font-weight':'bold'});
 
 <br><br>
 ## 이벤트 처리
+* 이벤트 위임을 사용하라.<br>
+이벤트 위임을 사용하면 이후 추가 또는 수정되는 자식 엘리먼트들의 이벤트도 함께 처리할 수 있는 이점이 있다.<br>
+```
+$("#parent-container").on("click", "a", delegatedClickHandler);
+```
+
+<br>
 * event handler에 익명 함수를 사용하지 마라.<br>
 익명 함수를 사용하면 디버깅과 관리 그리고 테스트가 어렵다.
 ```
