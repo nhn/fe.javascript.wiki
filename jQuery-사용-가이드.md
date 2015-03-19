@@ -67,7 +67,7 @@ prototype과 같은 다른 자바스크립트 프레임워크를 이미 사용�
 이런 경우 $가 아닌 원래 함수인 jQuery를 사용하면 된다. <br>
 
 <br><br>
-## Selectors
+## DOM 탐색
 * 가능하면 ID selector를 사용하라. <br>
 jQuery에서는 document.getElementById()를 사용하기 때문에 ID selector가 빠르다.
 
@@ -213,3 +213,67 @@ if ($mySelection.length) {
 // Bad - This runs three functions before it realizes there's nothing in the selection
 $('#nosuchthing').slideUp();
 ```
+
+<br><br>
+## 이벤트 처리
+* 한 페이지에 하나의 ready event handler만 사용하라.<br>
+디버깅이 용이하며 동작의 흐름도 추적할 수 있다.
+
+<br>
+* event handler이 익명 함수를 사용하지 마라.<br>
+익명 함수를 사용하면 디버깅과 관리 그리고 테스트가 어렵다.
+```
+// Good
+function myLinkClickHandler(){...}
+$('#myLink').on("'click', myLinkClickHandler);
+
+// Bad
+$('#myLink').on('click', function(){...}); 
+```
+
+<br>
+* ready event handler에 익명 함수를 사용하지 마라.<br>
+익명 함수를 사용하면 디버깅과 관리 그리고 테스트가 어렵다.
+```
+// Good
+$(document).ready(initPage);
+function initPage(){
+    // Page load event where you can initialize values and call other initializers.
+}
+
+// Bad - You can never reuse or write a test for this function
+$(function(){ ... });
+```
+
+<br>
+* ready event handler는 javascript 파일을 모두 로드한 후 외부 파일 인라인에서 포함되어 실행되어야 한다.
+```
+<script src='my-document-ready.js'></script>
+<script>
+    // Any global variable set-up that might be needed.
+    $(document).ready(initPage);
+</script>
+```
+
+<br>
+* HTML 마크업에 직접 event를 걸지 마라.
+디버깅이 어렵고, 동적으로 쉽게 Event를 생성하고 삭제하는 것이 어렵다.
+```
+// Good
+$('#myLink"').on('click', myEventHandler); 
+
+<!-- Bad -->
+<a id="myLink" href="#" onclick="myEventHandler();">my link</a>
+```
+
+<br>
+* 사용자 정의 이벤트는 unbind가 용이하도록 namespace를 사용하라.
+```
+// Good
+$('#myLink').on('click.mySpecialClick', myEventHandler); 
+
+// Later on - it's easier to unbind just your click event
+$('#myLink').unbind('click.mySpecialClick');
+```
+
+
