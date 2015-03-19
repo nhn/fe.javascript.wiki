@@ -229,8 +229,8 @@ $('#nosuchthing').slideUp();
 ```
 
 <br>
-* jQuery에 css 스타일을 직접 사용하지 마라.<br>
-class를 정의하고, class를 추가, 삭제, 수정하여 스타일을 조작한다.
+* jQuery에 css 스타일을 섞어서 직접 사용하지 마라.<br>
+css에서 class를 정의하고, JavaScript에서 class를 추가, 삭제, 수정하여 스타일을 조작한다.
 ```
 /* Good */
 .error { color: red; font-weight: bold; }
