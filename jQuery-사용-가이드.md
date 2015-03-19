@@ -76,10 +76,10 @@ prototype과 같은 다른 자바스크립트 프레임워크를 이미 사용�
 jQuery에서는 document.getElementById()를 사용하기 때문에 ID selector가 빠르다.<br>
 하지만 가장 빠른 것은 native javascript 이다.
 ```
-// Fast
+// Fastest
 document.getElementById("myId");
 
-// Still little slower than native
+// Fast - still little slower than native
 $("#myId");
 
 // Slow
