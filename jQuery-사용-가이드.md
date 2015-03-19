@@ -361,3 +361,16 @@ $.ajax({
 });
 ```
 
+<br>
+* 처리할 데이터 타입을 명확히 알 수 있도록 dataType을 명시하라.
+```
+var jqxhr = $.ajax({
+    url: url,
+    ...
+    dataType: 'json',           // specify the dataType for future reference
+    ...
+});
+```
+
+<br>
+* 
