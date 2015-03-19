@@ -73,8 +73,18 @@ prototype과 같은 다른 자바스크립트 프레임워크를 이미 사용�
 <br><br>
 ## DOM 탐색
 * 가능하면 ID selector를 사용하라. <br>
-jQuery에서는 document.getElementById()를 사용하기 때문에 ID selector가 빠르다.
+jQuery에서는 document.getElementById()를 사용하기 때문에 ID selector가 빠르다.<br>
+하지만 가장 빠른 것은 native javascript 이다.
+```
+// Fast
+document.getElementById("myId");
 
+// Still little slower than native
+$("#myId");
+
+// Slow
+$('.myClass');
+```
 <br>
 * class selector를 사용할 때에는 element type을 selector 앞에 사용하지 마라.
 ```
