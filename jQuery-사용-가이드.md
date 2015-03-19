@@ -140,7 +140,7 @@ $('.category *:radio');
 ```
 
 <br>
-* selector를 명확하게 사용하라.<br>  
+* selector를 명확하게 사용하라.<br>
 selector를 생략하는 경우 이는 전역 selector를 사용하는 것과 다를바 없다.
 ```
 // Good
