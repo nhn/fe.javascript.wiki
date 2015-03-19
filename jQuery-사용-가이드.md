@@ -297,3 +297,17 @@ $('#myLink')
     .on('mouseover', myMouseOverHandler)
     .show();
 ```
+
+<br>
+* 같은 메서드를 2번 이상 사용할 경우에는 메서드 체이닝보다는 객체 리터럴을 사용하라.
+```
+// Good
+$myLink.attr({
+    href: '#',
+    title: 'my link',
+    rel: 'external'
+});
+
+// Bad
+$myLink.attr('href', '#').attr('title', 'my link').attr('rel', 'external');
+```
