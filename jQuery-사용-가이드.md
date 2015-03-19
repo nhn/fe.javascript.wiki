@@ -128,7 +128,7 @@ $('.class');
 ```
 
 <br>
-* 일반적인 조건이라 어디서든 다수의 엘리먼트가 탐색될 수 있는 selector는 피하자.
+* 전역 셀렉터는 피하자.
 ```
 // Extremely expensive
 $('.buttons > *');
