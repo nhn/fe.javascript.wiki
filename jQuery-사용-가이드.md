@@ -239,6 +239,7 @@ $("#mydiv").addClass("error");
 // Bad
 $("#mydiv").css({'color':red, 'font-weight':'bold'});
 ```
+
 <br><br>
 ## 이벤트 처리
 * event handler에 익명 함수를 사용하지 마라.<br>
@@ -332,3 +333,15 @@ $myLink.attr({
 // Bad
 $myLink.attr('href', '#').attr('title', 'my link').attr('rel', 'external');
 ```
+<br><br>
+## Ajax
+* getJson() 또는 get()의 사용을 피하고, 내부적으로 호출이 가능한 심플한 $.ajax()를 사용하라.
+
+<br>
+* 
+
+
+
+
+
+
