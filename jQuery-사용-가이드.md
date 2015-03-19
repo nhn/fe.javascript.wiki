@@ -276,4 +276,20 @@ $('#myLink').on('click.mySpecialClick', myEventHandler);
 $('#myLink').unbind('click.mySpecialClick');
 ```
 
+<br><br>
+## 메서드 체이닝
+* 메서드 체이닝을 사용하라.<br>
+메서드 체이닝은 변수 캐싱 및 selector를 여러번 호출하지 않아도 되는 이점이 있다.
+```
+$('#myDiv').addClass('error').show();
+```
 
+<br>
+* 메서드 체이닝을 3번 이상하면 가독성에 문제가 있으니 줄바꿈을 사용하라.
+```
+$('#myLink')
+    .addClass('bold')
+    .on('click', myClickHandler)
+    .on('mouseover', myMouseOverHandler)
+    .show();
+```
