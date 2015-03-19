@@ -362,7 +362,7 @@ $.ajax({
 ```
 
 <br>
-* 처리할 데이터 타입을 명확히 알 수 있도록 dataType을 명시하라.
+* 필요한 데이터 타입을 명확히 알 수 있도록 dataType을 명시하라.
 ```
 var jqxhr = $.ajax({
     url: url,
@@ -373,4 +373,32 @@ var jqxhr = $.ajax({
 ```
 
 <br>
-* 
+* Promise 인터페이스를 사용하면 가독성 및 동작의 흐름을 이해하는데 도움이 된다.
+```
+$.ajax({ ... }).then(successHandler, failureHandler);
+
+또는
+
+var jqxhr = $.ajax({ ... });
+jqxhr.done(successHandler);
+jqxhr.fail(failureHandler);
+```
+
+<br>
+* Ajax 템플릿 예제제
+```
+var jqxhr = $.ajax({
+    url: url,
+    type: 'GET',         // default is GET but you can use other verbs based on your needs
+    cache: true,         // default is true, but false for dataType 'script' and 'jsonp', so set it on need basis
+    data: {},            // add your request parameters in the data object
+    dataType: 'json',    // specify the dataType for future reference
+    jsonp: 'callback',   // only specify this to match the name of callback parameter your API is expecting for JSONP requests
+    statusCode: {        // if you want to handle specific error codes, use the status code mapping settings
+        404: handler404,
+        500: handler500
+    }
+});
+jqxhr.done(successHandler);
+jqxhr.fail(failureHandler);
+```
