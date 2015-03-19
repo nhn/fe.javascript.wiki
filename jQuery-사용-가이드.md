@@ -68,11 +68,11 @@ prototype과 같은 다른 자바스크립트 프레임워크를 이미 사용�
 
 <br><br>
 ## Selectors
-* 가능하면 ID selector를 사용하자. <br>
+* 가능하면 ID selector를 사용하라. <br>
 jQuery에서는 document.getElementById()를 사용하기 때문에 ID selector가 빠르다.
 
 <br>
-* class selector를 사용할 때에는 element type을 selector 앞에 사용하지 않는다.
+* class selector를 사용할 때에는 element type을 selector 앞에 사용하지 마라.
 ```
 // Fast
 var $products = $('.products');
@@ -82,7 +82,7 @@ var $products = $('div.products');
 ```
 
 <br>
-* 특정 id를 기준으로 자식 element 목록을 탐색할 때는 .find()를 사용하자. <br>
+* 특정 id를 기준으로 자식 element 목록을 탐색할 때는 .find()를 사용하라. <br>
 Sizzle selector engine를 거치지 않기 때문에 빠르다.
 ```
 // Good - #products is already selected by document.getElementById() so only div.id needs to go through Sizzle selector engine
@@ -93,7 +93,7 @@ var $productIds = $("#products div.id");
 ```
 
 <br>
-* selector를 최적화하자.<br>
+* selector를 최적화하라.<br>
 가능하다면 selector의 최우측은 "tag.class"를, 좌측엔 "tag" 또는 ".class"로 조합하면 빠르다.
 ```
 // Optimized
@@ -104,7 +104,7 @@ $('div.data .gonzalez');
 ```
 
 <br>
-* 복잡한 selector는 피하자.
+* 복잡한 selector는 피하라.
 ```
 // Better
 $('.data td.gonzalez');
@@ -114,7 +114,7 @@ $('.data table.attendees td.gonzalez');
 ```
 
 <br>
-* 탐색 범위를 좁힐 수 있도록 selector에 context 정보를 제공하자.
+* 탐색 범위를 좁힐 수 있도록 selector에 context 정보를 제공하라.
 ```
 // Faster - because now it only looks under class-container
 $('.class','#class-container'); 
@@ -124,7 +124,7 @@ $('.class');
 ```
 
 <br>
-* 전역 selector는 피하자.
+* 전역 selector는 피하라.
 ```
 // Much better
 $('.buttons').children();
@@ -150,7 +150,7 @@ $('div.someclass :radio');
 ```
 
 <br> 
-* ID selector를 사용할때는 다른 것과 같이 사용하지 말자.<br> 
+* ID selector를 사용할때는 다른 것과 같이 사용하지 마라.<br> 
 document.getElementById()를 사용하기 때문에 혼합해서 사용하면 빠르지 않다.
 ```
 // Good - only calls document.getElementId();
