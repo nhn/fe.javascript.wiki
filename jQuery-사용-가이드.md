@@ -216,11 +216,7 @@ $('#nosuchthing').slideUp();
 
 <br><br>
 ## 이벤트 처리
-* 한 페이지에 하나의 ready event handler만 사용하라.<br>
-디버깅이 용이하며 동작의 흐름도 추적할 수 있다.
-
-<br>
-* event handler이 익명 함수를 사용하지 마라.<br>
+* event handler에 익명 함수를 사용하지 마라.<br>
 익명 함수를 사용하면 디버깅과 관리 그리고 테스트가 어렵다.
 ```
 // Good
@@ -230,6 +226,10 @@ $('#myLink').on("'click', myLinkClickHandler);
 // Bad
 $('#myLink').on('click', function(){...}); 
 ```
+
+<br>
+* 한 페이지에 하나의 ready event handler만 사용하라.<br>
+디버깅이 용이하며 동작의 흐름도 추적할 수 있다.
 
 <br>
 * ready event handler에 익명 함수를 사용하지 마라.<br>
