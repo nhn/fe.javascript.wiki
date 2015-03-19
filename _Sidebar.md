@@ -3,7 +3,7 @@
 **기초**
 
 * [코딩 컨벤션](https://github.nhnent.com/FE/FE-Main/wiki/%EC%BD%94%EB%94%A9-%EC%BB%A8%EB%B2%A4%EC%85%98)
-* [jQuery 사용가이드](https://github.nhnent.com/fe/javascript/wiki/jQuery-%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C)
+* [jQuery 사용 가이드](https://github.nhnent.com/fe/javascript/wiki/jQuery-%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C)
 * [개발 시작하기](https://github.nhnent.com/fe/javascript/wiki/%EA%B0%9C%EB%B0%9C-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
 * [디버깅하기](https://github.nhnent.com/fe/FE-Main/wiki/디버깅하기)
 * [테스트코드 작성과커버리지 측정](https://github.nhnent.com/fe/FE-Main/wiki/테스트코드-작성과-커버리지-측정)
