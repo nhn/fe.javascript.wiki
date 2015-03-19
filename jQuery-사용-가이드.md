@@ -85,12 +85,10 @@ var $products = $('div.products');
 * 특정 id를 기준으로 자식 element 목록을 탐색할 때는 .find()를 사용하자. <br>
 Sizzle selector engine를 거치지 않기 때문에 빠르다.
 ```
-// Good 
-// #products is already selected by document.getElementById() so only div.id needs to go through Sizzle selector engine
+// Good - #products is already selected by document.getElementById() so only div.id needs to go through Sizzle selector engine
 var $productIds = $("#products").find("div.id");
 
-// Bad 
-// a nested query for Sizzle selector engine
+// Bad - a nested query for Sizzle selector engine
 var $productIds = $("#products div.id");
 ```
 
@@ -118,30 +116,48 @@ $('.data table.attendees td.gonzalez');
 <br>
 * 탐색 범위를 좁힐 수 있도록 selector에 context 정보를 제공하자.
 ```
-// Faster
-// because now it only looks under class-container
+// Faster - because now it only looks under class-container
 $('.class','#class-container'); 
 
-// Slower
-// because it has to traverse the whole DOM for .class
+// Slower - because it has to traverse the whole DOM for .class
 $('.class'); 
 ```
 
 <br>
 * 전역 셀렉터는 피하자.
 ```
-// Extremely expensive
-$('.buttons > *');
 // Much better
 $('.buttons').children();
+// Extremely expensive
+$('.buttons > *');
 
-// Implied universal selection
-$('.category :radio');
-// Same thing, explicit now
-$('.category *:radio'); 
 // Much better
 $('.category input:radio'); 
+// Implied universal selection
+$('.category :radio');
+// Same thing - explicit now
+$('.category *:radio'); 
+
+// Good
+$('div.someclass input:radio');
+// Bad
+$('div.someclass :radio');
 ```
 
+<br> 
+* ID selector를 사용할때는 다른 것과 같이 사용하지 말자.<br> 
+document.getElementById()를 사용하기 때문에 혼합해서 사용하면 빠르지 않다.
+```
+// Good - only calls document.getElementId();
+$('#inner');
 
+// Bad
+$('#outer #inner');
+// Bad
+$('idv#inner'); 
+// Bad
+$('.outer-container $inner');
+```
 
+<br><br>
+## DOM 조작
