@@ -166,3 +166,36 @@ $('.outer-container $inner');
 
 <br><br>
 ## DOM 조작
+* 이미 존재하는 element를 조적하기 전에는 항상 detach하라.
+```
+var $myList = $('#list-container > ul').detach();
+//...a lot of complicated things on $myList
+$myList.appendTo('#list-container');
+```
+
+<br>
+* append()를 보다 string concatenation 또는 array.join()을 사용하라.
+```
+// Even faster
+var i = 0,
+    array = [];
+for(; i < 10000; i++){
+    array[i] = '<li>' + i + '</li>';
+}
+$myList.html(array.join(''));
+
+// Good
+var $myList = $('#list'),
+    list = '',
+    i = 0;
+for(; i < 10000; i++){
+    list += '<li>' + i + '</li>';
+}
+$myList.html(list);
+
+// Bad
+var $myList = $('#list');
+for(var i = 0; i < 10000; i++){
+    $myList.append('<li>' + i + '</li>';);
+}
+```
