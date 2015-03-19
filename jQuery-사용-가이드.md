@@ -242,8 +242,8 @@ $("#mydiv").css({'color':red, 'font-weight':'bold'});
 
 <br><br>
 ## 이벤트 처리
-* HTML 마크업에 직접 event를 걸지 마라.<br>
-디버깅이 어렵고, 동적으로 쉽게 Event를 생성하고 삭제하는 것이 어렵다.
+* HTML 마크업에 직접 이벤트를 걸지 마라.<br>
+디버깅이 어렵고, 동적으로 쉽게 이벤트를 생성하고 삭제하는 것이 어렵다.
 ```
 // Good
 $('#myLink"').on('click', myEventHandler); 
@@ -254,7 +254,7 @@ $('#myLink"').on('click', myEventHandler);
 
 <br>
 * 이벤트 위임을 사용하라.<br>
-이벤트 위임을 사용하면 이후 추가 또는 수정되는 자식 엘리먼트들의 이벤트도 함께 처리할 수 있는 이점이 있다.<br>
+이벤트 위임(Event delegate)을 사용하면 동적으로 추가 또는 수정되는 자식 엘리먼트들의 이벤트도 함께 처리할 수 있는 이점이 있다.<br>
 ```
 $("#parent-container").on("click", "a", delegatedClickHandler);
 ```
