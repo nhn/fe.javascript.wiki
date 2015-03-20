@@ -12,7 +12,7 @@
 
 * [소스코드 압축, 난독화](https://github.nhnent.com/fe/FE-Main/wiki/소스코드-압축,-난독화)
 * [코드 품질 관리 도구](https://github.nhnent.com/FE/FE-Main/wiki/%EC%BD%94%EB%93%9C-%ED%92%88%EC%A7%88-%EA%B2%80%EC%A6%9D-%EB%8F%84%EA%B5%AC)
-* [디펜던시 모듈 관리](https://github.nhnent.com/FE/FE-Main/wiki/%EB%94%94%ED%8E%9C%EB%8D%98%EC%8B%9C-%EB%AA%A8%EB%93%88-%EA%B4%80%EB%A6%AC)
+* [의존성 관리](https://github.nhnent.com/fe/javascript/wiki/%EC%9D%98%EC%A1%B4%EC%84%B1-%EA%B4%80%EB%A6%AC)
 * [FE common code snippet](https://github.nhnent.com/FE/FE-Main/wiki/FE-common-code-snippet)
 * [Component 적용해보기](https://github.nhnent.com/fe/javascript/wiki/FE-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8-%EC%A0%81%EC%9A%A9)
 
