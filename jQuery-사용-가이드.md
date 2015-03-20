@@ -142,6 +142,7 @@ selector를 생략하는 경우 이는 전역 selector를 사용하는 것과 �
 ```javascript
 // Good
 $('div.someclass input:radio');
+
 // Bad
 $('div.someclass :radio');
 ```
