@@ -1,10 +1,16 @@
 # jQuery 사용 가이드
-파편화된 브라우저 환경에서 크로스브라우징 이슈를 쉽게 처리할 수 있도록 관련 API를 제공하는 자바스크립트 라이브러리로,<br>
-존 레식이 2006년에 공식적으로 소개하였으며, 오늘날 가장 인기있는 자바스크립트 라이브러리 중 하나이다.<br><br>
+jQuery는 파편화된 브라우저 환경에서 크로스브라우징 이슈를 쉽게 처리할 수 있도록 관련 API를 제공하는 JavaScript 라이브러리로,<br>
+존 레식이 2006년에 공식적으로 소개하였으며, 오늘날 가장 인기있는 자바스크립트 라이브러리 중 하나이다.<br>
+DOM의 탐색과 조작이 주요한 기능이며 라이브러리에서 제공하지 않는 기능은 Plug-in을 통해 확장하여 구현할 수 있고,<br>
+JavaScript 코드를 단순하게 유지하면서 크로스 브라우징 이슈를 보다 쉽게 처리할 수 있는 방법을 제공한다.<br>
+> 참고<br>
+공식 사이트 : [http://jquery.com](http://jquery.com)<br>
+API Documentation : [http://api.jquery.com/](http://api.jquery.com/)
 
+이 문서에서는 jQuery API에 대해 다루지 않는다.<br>
+대신 jQuery를 좀 더 효율적으로 사용할 수 있는 몇 가지 방법을 가이드 한다.<br><br>
 
 ## 목차
-* [jQuery 소개](https://github.nhnent.com/fe/javascript/wiki/jQuery-%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C#jquery-%EC%86%8C%EA%B0%9C)
 * [설치하기](https://github.nhnent.com/fe/javascript/wiki/jQuery-%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C#%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0)
 * [버전 선택하기](https://github.nhnent.com/fe/javascript/wiki/jQuery-%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C#%EB%B2%84%EC%A0%84-%EC%84%A0%ED%83%9D%ED%95%98%EA%B8%B0)
 * [$ 식별자](https://github.nhnent.com/fe/javascript/wiki/jQuery-%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C#-%EC%8B%9D%EB%B3%84%EC%9E%90)
@@ -15,30 +21,6 @@
 * [Ajax](https://github.nhnent.com/fe/javascript/wiki/jQuery-%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C#ajax)
 
 ***
-
-<br>
-<br>
-## jQuery 소개
-jQuery는 Selector를 통해 HTML 내의 element를 조회하고, 그 결과를 이용하여 원하는 동작을 수행하는데 중점을 둔다.<br>
-뿐만아니라 라이브러리에서 제공하지 않는 기능은 Plug-in을 통해 확장하여 구현할 수 있으며,<br>
-JavaScript 코드를 단순하게 유지하면서 크로스 브라우징 이슈를 보다 쉽게 처리할 수 있는 방법을 제공한다.<br><br>
-jQuery는 다음과 같은 특징을 갖는다.
-* CSS Selector에 기반을 둔 DOM 조작<br>
-HTML 문서 내의 DOM element에 빠르고 쉽게 접근 할 수 있는 방법을 제공
-* Ajax 기능<br>
-간단한 코드로 Ajax를 구현할 수 있는 방법을 제공
-* 크로스 브라우저 지원<br>
-파편화된 브라우저 환경의 다양한 이슈를 보다 쉽게 처리할 수 있는 통일된 방법을 제공
-* Plug-in을 통한 확장성<br>
-Plug-in 개발 및 공유를 통해 확장성과 재활용성을 제공
-* 메서드 체이닝<br>
-체인 형태의 메소드 호출을 통해 생산성과 가독성을 제공<br><br>
-
-이 문서에서는 jQuery API에 대해 다루지 않는다.<br>
-대신 jQuery를 좀 더 효율적으로 사용할 수 있는 몇 가지 방법을 가이드 한다.<br>
-> 참고<br>
-공식 사이트 : [http://jquery.com](http://jquery.com)<br>
-API Documentation : [http://api.jquery.com/](http://api.jquery.com/)
 
 <br><br>
 ## 설치하기
