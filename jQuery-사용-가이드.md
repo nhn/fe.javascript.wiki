@@ -12,6 +12,7 @@
 * [DOM 조작](https://github.nhnent.com/fe/javascript/wiki/jQuery-%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C#dom-%EC%A1%B0%EC%9E%91)
 * [이벤트 처리](https://github.nhnent.com/fe/javascript/wiki/jQuery-%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C#%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%B2%98%EB%A6%AC)
 * [메서드 체이닝](https://github.nhnent.com/fe/javascript/wiki/jQuery-%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C#%EB%A9%94%EC%84%9C%EB%93%9C-%EC%B2%B4%EC%9D%B4%EB%8B%9D)
+* [Ajax](https://github.nhnent.com/fe/javascript/wiki/jQuery-%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C#ajax)
 
 ***
 
