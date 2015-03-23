@@ -6,7 +6,7 @@
 * [jQuery 사용 가이드](https://github.nhnent.com/fe/javascript/wiki/jQuery-%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C)
 * [Getting Started](https://github.nhnent.com/fe/javascript/wiki/Getting-Started)
 * [디버깅](https://github.nhnent.com/fe/javascript/wiki/%EB%94%94%EB%B2%84%EA%B9%85)
-* [테스트코드 작성과커버리지 측정](https://github.nhnent.com/fe/FE-Main/wiki/테스트코드-작성과-커버리지-측정)
+* [테스팅](https://github.nhnent.com/fe/javascript/wiki/%ED%85%8C%EC%8A%A4%ED%8C%85)
 
 **심화**
 
