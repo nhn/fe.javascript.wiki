@@ -1,4 +1,4 @@
-# Getting started
+# Getting Started
 ## 목차
 * [Javascript 개발을 위한 에디터 소개](#1-javascript-개발을-위한-에디터-소개)
 	* [텍스트 에디터](#11-텍스트-에디터)
