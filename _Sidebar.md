@@ -6,7 +6,7 @@
 * [Testing](https://github.nhnent.com/fe/javascript/wiki/%ED%85%8C%EC%8A%A4%ED%8C%85)
 
 ##### Advanced
-* [Dependency Managing](https://github.nhnent.com/fe/javascript/wiki/%EC%9D%98%EC%A1%B4%EC%84%B1-%EA%B4%80%EB%A6%AC)
+* [Dependency Management](https://github.nhnent.com/fe/javascript/wiki/%EC%9D%98%EC%A1%B4%EC%84%B1-%EA%B4%80%EB%A6%AC)
 * [Static Analysis](https://github.nhnent.com/fe/javascript/wiki/%EC%A0%95%EC%A0%81-%EB%B6%84%EC%84%9D)
 * [Minify & Aglify](https://github.nhnent.com/fe/javascript/wiki/%EC%95%95%EC%B6%95%EA%B3%BC-%EB%82%9C%EB%8F%85%ED%99%94)
 * [FE CodeSnippet](https://github.nhnent.com/FE/FE-Main/wiki/FE-common-code-snippet)
