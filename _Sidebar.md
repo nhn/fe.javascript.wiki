@@ -11,7 +11,7 @@
 **심화**
 
 * [압축과 난독화](https://github.nhnent.com/fe/javascript/wiki/%EC%95%95%EC%B6%95%EA%B3%BC-%EB%82%9C%EB%8F%85%ED%99%94)
-* [정적분석도구](https://github.nhnent.com/fe/javascript/wiki/%EC%A0%95%EC%A0%81%EB%B6%84%EC%84%9D%EB%8F%84%EA%B5%AC)
+* [정적 분석](https://github.nhnent.com/fe/javascript/wiki/%EC%A0%95%EC%A0%81-%EB%B6%84%EC%84%9D)
 * [의존성 관리](https://github.nhnent.com/fe/javascript/wiki/%EC%9D%98%EC%A1%B4%EC%84%B1-%EA%B4%80%EB%A6%AC)
 * [FE common code snippet](https://github.nhnent.com/FE/FE-Main/wiki/FE-common-code-snippet)
 * [Component 적용해보기](https://github.nhnent.com/fe/javascript/wiki/FE-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8-%EC%A0%81%EC%9A%A9)
