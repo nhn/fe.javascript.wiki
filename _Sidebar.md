@@ -10,7 +10,7 @@
 
 **심화**
 
-* [소스코드 압축, 난독화](https://github.nhnent.com/fe/FE-Main/wiki/소스코드-압축,-난독화)
+* [압축과 난독화](https://github.nhnent.com/fe/javascript/wiki/%EC%95%95%EC%B6%95%EA%B3%BC-%EB%82%9C%EB%8F%85%ED%99%94)
 * [코드 품질 관리 도구](https://github.nhnent.com/FE/FE-Main/wiki/%EC%BD%94%EB%93%9C-%ED%92%88%EC%A7%88-%EA%B2%80%EC%A6%9D-%EB%8F%84%EA%B5%AC)
 * [의존성 관리](https://github.nhnent.com/fe/javascript/wiki/%EC%9D%98%EC%A1%B4%EC%84%B1-%EA%B4%80%EB%A6%AC)
 * [FE common code snippet](https://github.nhnent.com/FE/FE-Main/wiki/FE-common-code-snippet)
