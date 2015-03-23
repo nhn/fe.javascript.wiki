@@ -12,8 +12,10 @@
 * [FE CodeSnippet](https://github.nhnent.com/FE/FE-Main/wiki/FE-common-code-snippet)
 * [FE Component](https://github.nhnent.com/fe/javascript/wiki/FE-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8-%EC%A0%81%EC%9A%A9)
 
-#### Tip & Tech
+###### _Appendix
 * [안티 패턴](https://github.nhnent.com/FE/FE-Main/wiki/%EC%95%88%ED%8B%B0-%ED%8C%A8%ED%84%B4)
 * [jQuery 가이드](https://github.nhnent.com/fe/javascript/wiki/jQuery-%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C)
-* [기술 자료](https://github.nhnent.com/fe/javascript/wiki/JavaScript-Weekly)
+
+##### Tip & Tech
+* [기술 공유](https://github.nhnent.com/fe/javascript/wiki/JavaScript-Weekly)
 * [Javascript Weekly](https://github.nhnent.com/fe/javascript/wiki/JavaScript-Weekly)
