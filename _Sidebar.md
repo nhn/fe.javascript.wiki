@@ -1,6 +1,6 @@
 #### JavaScript 개발 가이드
 
-**기초**
+**기본**
 
 * [코딩 컨벤션](https://github.nhnent.com/FE/FE-Main/wiki/%EC%BD%94%EB%94%A9-%EC%BB%A8%EB%B2%A4%EC%85%98)
 * [jQuery 사용 가이드](https://github.nhnent.com/fe/javascript/wiki/jQuery-%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C)
