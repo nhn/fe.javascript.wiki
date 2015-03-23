@@ -14,7 +14,7 @@
 
 ###### _Appendix
 * [안티 패턴](https://github.nhnent.com/FE/FE-Main/wiki/%EC%95%88%ED%8B%B0-%ED%8C%A8%ED%84%B4)
-* [jQuery 가이드](https://github.nhnent.com/fe/javascript/wiki/jQuery-%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C)
+* [jQuery 가이드](https://github.nhnent.com/fe/javascript/wiki/jQuery-%EA%B0%80%EC%9D%B4%EB%93%9C)
 
 ##### Tip & Tech
 * [기술 공유](https://github.nhnent.com/fe/javascript/wiki/JavaScript-Weekly)
