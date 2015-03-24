@@ -21,17 +21,47 @@ CodeSnippet의 모든 기능과 API 등 자세한 내용은 아래 관련 문서
 ***
 
 <br><br>
-## 시작하기
+## CodeSnippet 다운받기
 앞에서 언급했듯이 CodeSnippet은 프로젝트의 성격에 따라 전체를 사용할 수도 있고, 필요한 모듈만을 선택적으로 사용할 수도 있다.<br>
 
-### CodeSnippet 전체 사용하기
+<br>
+### 전체 사용하기
 CodeSnippet은 상속과 타입 체크, 배열 처리와 같은 유용한 기능을 다양하게 제공하고 있기 때문에 CodeSnippet 전체를 받아 사용하면 번거로운 작업들을 줄 일 수 있다.<br>
-특히 FE Component를 사용한 경우는 CodeSnippet 전체 사용을 권장한다.<br>
+특히 **FE Component를 사용한 경우는 CodeSnippet 전체 사용을 권장한다.**<br>
 
+###### 직접 다운받기
+CodeSnippet Repository의 [Master Branch](https://github.nhnent.com/fe/share-code-snippet/tree/master)에서 code-snippet.js 또는 code-snippet.min.js를 직접 다운로드할 수 있다.
 
+    Master Branch          https://github.nhnent.com/fe/share-code-snippet/tree/master
+    
+                           code-snippet.js : 압축되지 않은 버전이므로 개발시 사용에 적합
+                           code-snippet.min.js : 압축된 버전으로 서비스 배포 시 적합
+
+###### Bower로 다운받기
+bower install 명령을 통해 아래와 같이 필요한 버전을 다운받을 수 있다.
+
+    최신 버전 다운로드         bower install "git+http://3c672057a1ac16c4e6f1baaba73e24d5270ef453:x-oauth-basic@github.nhnent.com/fe/component-simple-grid.git#master"
+
+    특정 버전 다운로드         bower install "git+http://3c672057a1ac16c4e6f1baaba73e24d5270ef453:x-oauth-basic@github.nhnent.com/fe/share-code-snippet.git#1.0.0"
+
+<br>
 ### 필요한 모듈만 사용하기
+최신 브라우저 지원 및 크로스브라우징 이슈 처리 등 지속적인 관리를 위해 CodeSnippet 전체를 그대로 다운로드해 사용하는 것을 기본 정책으로 한다.<br>
+하지만 프로젝트의 특성상 CodeSnippet 전체를 사용하는 것이 어렵다면 필요한 모듈을 파일 단위 또는 함수 단위로 사용할 수 있다.<br>
+이 경우 필요한 코드만 선택적으로 다운로드할 수 있는 툴이 제공되지 않기 때문에 모듈간 의존성을 직접 확인하고 각각 다운로드해야 하는 불편함이 있다.<br>
+또한 이렇게 사용된 코드는 정기 배포시 관리 범위에 포함되지 않으므로, 개발자가 직접 관리해야 하는 어려움이 따른다.<br>
+특별한 경우를 제외하고는 **가급적 CodeSnippet 전체를 사용하기 바란다.**<br>
 
+<br>
 ### 네임스페이스
+CodeSnippet은 기본적으로 **ne.util**를 네임스페이스로 갖는다.<br>
+하지만 **프로젝트의 성격에 따라 이를 재정의하여 사용할 수 있다.**<br>
+
+<br>
+### 파일명
+CodeSnippet은 기본적으로 code-snippet.js와 code-snippet.min.js 두가지 이름으로 배포된다.<br>
+프로젝트의 성격에 따라 파일명을 재정의할 수 있지만, 혼란을 줄이기위해 가급적 **파일명은 변경하지 않고 그대로 사용하기를 권장한다.**<br>
+
 
 
 <br><br>
