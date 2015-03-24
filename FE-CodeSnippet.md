@@ -165,6 +165,7 @@ klass.method();
 
 <br><br>
 ## 상속 구현하기
+상속은 클래스를 정의할때 이용했던 ne.util.defineClass에 추가 파라메터를 넘겨 구현할 수 있다.<br>
 
 <br><br>
 ## 브라우저 판별하기
