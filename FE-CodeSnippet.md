@@ -16,7 +16,15 @@ CodeSnippet의 모든 기능과 API 등 자세한 내용은 아래 관련 문서
 ## 목차
 * [CodeSnippet 다운받기](https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet#codesnippet-%EB%8B%A4%EC%9A%B4%EB%B0%9B%EA%B8%B0)
 * [클래스 정의하기](https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet#%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%A0%95%EC%9D%98%ED%95%98%EA%B8%B0)
-* []()
+* [상속 구현하기](https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet#%EC%83%81%EC%86%8D-%EA%B5%AC%ED%98%84%ED%95%98%EA%B8%B0)
+* [브라우저 판별하기](https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet#%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80-%ED%8C%90%EB%B3%84%ED%95%98%EA%B8%B0)
+* [타입 체크하기](https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet#%ED%83%80%EC%9E%85-%EC%B2%B4%ED%81%AC%ED%95%98%EA%B8%B0)
+* [문자열 다루기](https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet#%EB%AC%B8%EC%9E%90%EC%97%B4-%EB%8B%A4%EB%A3%A8%EA%B8%B0)
+* [배열 다루기](https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet#%EB%B0%B0%EC%97%B4-%EB%8B%A4%EB%A3%A8%EA%B8%B0)
+* [객체 확장하기](https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet#%EA%B0%9D%EC%B2%B4-%ED%99%95%EC%9E%A5%ED%95%98%EA%B8%B0)
+* [사용자 이벤트 사용하기](https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
+* [열거타입(Enum) 사용하기](https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet#%EC%97%B4%EA%B1%B0%ED%83%80%EC%9E%85enum-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
+* [해시맵(HashMap) 사용하기](https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet#%ED%95%B4%EC%8B%9C%EB%A7%B5hashmap-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
 
 ***
 
