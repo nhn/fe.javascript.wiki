@@ -101,11 +101,82 @@ CodeSnippet은 기본적으로 code-snippet.js와 code-snippet.min.js 두가지 
 
 <br><br>
 ## 클래스 정의하기
+ne.util.defineClass를 이용하면 클래스 생성 및 상속을 구현할 수 있다.<br>
+```html
+...
+<!-- CodeSnippet 전체를 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
 
+<!-- defineClass 모듈만 선택적으로 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../defineClass.js"></script>
+<script type="text/javascript" scr="../...path.../inheritance.js"></script>
+<script type="text/javascript" scr="../...path.../object.js"></script>
+...
+```
+우선 다운받은 CodeSnippet을 \<script\> 태그를 이용하여 로드하고,
+```javascript
+// 클래스 정의하기
+var Klass = ne.util.defineClass({
+    // 인스턴스 생성시 자동으로 실행되는 함수
+    init: function(options) {
+        this.name = 'made by ' + options;
+        ...
+    },
 
+    // 생성자의 클래스 멤버 정의
+    static: {
+        staticVariable: 0,
+        staticMethod: function() {
+            // can do something with this
+            ..
+        },
+        ...
+    },
 
+    // 생성자의 프로토타입에 들어갈 멤버 정의
+    method: function() {
+        // can do something with this
+        ...
+    },
 
+    ...
+});
+```
+스크립트 코드에서 ne.util.defineClass()에 클래스로 생성할 객체를 넘겨 클래스를 생성할 수 있다.<br>
+이때 init는 인스턴스가 생성될때 자동으로 실행되는 함수로 초기화시 수행될 코드를 정의하고, static은 생성자의 클래스 멤버로 들어갈 멤버들을 정의한다.<br>
+그 외 메서드와 변수는 생성자의 프로토타입에 들어간다.
+```javascript
+// 인스턴스 생성하기
+var klass = new Klass('klass');
 
+// 인스턴스 메소드 호출하기
+klass.method();
+```
+이렇게 생성된 클래스는 new 키워드로 인스턴스를 생성할 수 있다.<br>
 
+<br><br>
+## 상속 구현하기
 
+<br><br>
+## 브라우저 판별하기
 
+<br><br>
+## 타입 체크하기
+
+<br><br>
+## 문자열 다루기
+
+<br><br>
+## 배열 다루기
+
+<br><br>
+## 객체 확장하기
+
+<br><br>
+## 사용자 이벤트 사용하기
+
+<br><br>
+## 열거타입(Enum) 사용하기
+
+<br><br>
+## 해시맵(HashMap) 사용하기
