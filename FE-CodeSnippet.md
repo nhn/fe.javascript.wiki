@@ -53,6 +53,14 @@ bower install 명령을 통해 아래와 같이 필요한 버전을 다운받을
 특별한 경우를 제외하고는 **가급적 CodeSnippet 전체를 사용하기 바란다.**<br>
 
 <br>
+### 파일명
+CodeSnippet은 기본적으로 code-snippet.js와 code-snippet.min.js 두가지 이름으로 배포된다.<br>
+프로젝트의 성격에 따라 파일명을 재정의할 수 있지만, 혼란을 줄이기위해 가급적 **파일명은 변경하지 않고 그대로 사용하기를 권장한다.**<br>
+
+    code-snippet.js : 압축되지 않은 버전이므로 개발 시 적합
+    code-snippet.min.js : 압축된 버전으로 서비스 배포 시 적합
+
+<br>
 ### 네임스페이스
 CodeSnippet은 기본적으로 **ne.util**를 네임스페이스로 갖는다.<br>
 하지만 **프로젝트의 성격에 따라 이를 재정의하여 사용할 수 있다.**<br>
@@ -91,13 +99,6 @@ ne.serviceName.main = {
 };
 ...
 ```
-<br>
-### 파일명
-CodeSnippet은 기본적으로 code-snippet.js와 code-snippet.min.js 두가지 이름으로 배포된다.<br>
-프로젝트의 성격에 따라 파일명을 재정의할 수 있지만, 혼란을 줄이기위해 가급적 **파일명은 변경하지 않고 그대로 사용하기를 권장한다.**<br>
-
-    code-snippet.js : 압축되지 않은 버전이므로 개발 시 적합
-    code-snippet.min.js : 압축된 버전으로 서비스 배포 시 적합
 
 <br><br>
 ## 클래스 정의하기
