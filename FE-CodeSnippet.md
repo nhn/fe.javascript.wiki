@@ -9,8 +9,8 @@ CodeSnippet 전체를 사용할 수도 있고, 필요한 모듈만을 선택적�
 CodeSnippet이 제공하는 모든 기능들을 설명하지는 않는다.<br>
 CodeSnippet의 모든 기능과 API 등 자세한 내용은 관련 문서를 참고하기 바란다.<br>
 > 참고<br>
-[FE CodeSnippet 다운로드](https://github.nhnent.com/fe/share-code-snippet)<br>
-[FE CodeSnippet API 문서](https://github.nhnent.com/pages/fe/share-code-snippet/index.html)<br>
+[FE CodeSnippet 다운로드 및 저장소 바로가기](https://github.nhnent.com/fe/share-code-snippet)<br>
+[FE CodeSnippet API 문서 바로가기](https://github.nhnent.com/pages/fe/share-code-snippet/index.html)<br>
 
 ## 목차
 * []()
