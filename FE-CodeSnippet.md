@@ -15,7 +15,7 @@ CodeSnippet의 모든 기능과 API 등 자세한 내용은 아래 관련 문서
 <br><br>
 ## 목차
 * [CodeSnippet 다운받기](https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet#codesnippet-%EB%8B%A4%EC%9A%B4%EB%B0%9B%EA%B8%B0)
-* []()
+* [클래스 정의하기](https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet#%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%A0%95%EC%9D%98%ED%95%98%EA%B8%B0)
 * []()
 
 ***
