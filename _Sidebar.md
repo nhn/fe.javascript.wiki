@@ -18,5 +18,4 @@
 
 ##### Tip & Tech
 * [기술 공유](https://github.nhnent.com/fe/javascript/wiki/%EA%B8%B0%EC%88%A0-%EA%B3%B5%EC%9C%A0)
-* [크로스브라우징 이슈](https://github.nhnent.com/fe/javascript/wiki/%EA%B8%B0%EC%88%A0-%EA%B3%B5%EC%9C%A0)
 * [Javascript Weekly](https://github.nhnent.com/fe/javascript/wiki/JavaScript-Weekly)
