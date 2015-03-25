@@ -1,8 +1,8 @@
 # jQuery 가이드
-jQuery는 파편화된 브라우저 환경에서 크로스브라우징 이슈를 쉽게 처리할 수 있도록 관련 API를 제공하는 JavaScript 라이브러리로,<br>
+jQuery는 파편화된 브라우저 환경에서 크로스브라우징 이슈를 쉽게 처리할 수 있도록 관련 API를 제공하는 자바스크립트 라이브러리로,<br>
 존 레식이 2006년에 공식적으로 소개하였으며, 오늘날 가장 인기있는 자바스크립트 라이브러리 중 하나이다.<br>
 DOM의 탐색과 조작이 주요한 기능이며 라이브러리에서 제공하지 않는 기능은 Plug-in을 통해 확장하여 구현할 수 있고,<br>
-JavaScript 코드를 단순하게 유지하면서 크로스 브라우징 이슈를 보다 쉽게 처리할 수 있는 방법을 제공한다.<br>
+자바스크립트 코드를 단순하게 유지하면서 크로스 브라우징 이슈를 보다 쉽게 처리할 수 있는 방법을 제공한다.<br>
 > 참고<br>
 공식 사이트 : [http://jquery.com](http://jquery.com)<br>
 API Documentation : [http://api.jquery.com/](http://api.jquery.com/)
@@ -214,7 +214,7 @@ $('#nosuchthing').slideUp();
 
 <br>
 * jQuery에 css 스타일을 섞어서 직접 사용하지 마라.<br>
-css에서 class를 정의하고, JavaScript에서 class를 추가, 삭제, 수정하여 스타일을 조작한다.
+css에서 class를 정의하고, 자바스크립트에서 class를 추가, 삭제, 수정하여 스타일을 조작한다.
 ```css
 /* Good */
 .error { color: red; font-weight: bold; }
@@ -278,7 +278,7 @@ $(function(){ ... });
 ```
 
 <br>
-* ready event handler는 javascript 파일을 모두 로드한 후 외부 파일 인라인에서 포함되어 실행되어야 한다.
+* ready event handler는 자바스크립트 파일을 모두 로드한 후 외부 파일 인라인에서 포함되어 실행되어야 한다.
 ```html
 <script src='my-document-ready.js'></script>
 <script>
