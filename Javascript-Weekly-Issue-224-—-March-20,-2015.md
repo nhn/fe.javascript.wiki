@@ -13,5 +13,5 @@ Chrome 에서 JS 파싱과 캐싱을 위한 두가지 최적화 기법을 소개
 * [ECMAScript 6의 Destructuring 알고리즘](http://www.2ality.com/2015/03/destructuring-algorithm.html?utm_source=javascriptweekly&utm_medium=email)
 * [ng-conf 2015 컨퍼런스의 35개의 연설 및 키노트](http://www.ng-conf.org/?utm_source=javascriptweekly&utm_medium=email)
 * [자바스크립트로 모바일 오디오 플레이어를 만들어보자](http://www.sitepoint.com/building-mobile-javascript-powered-audio-player/?utm_source=javascriptweekly&utm_medium=email)  
-다양한 HTML5 API 에 대한 사용법과 해당 API를 사용하여 오디오 플레이어를 만드는 과정을 설명한다.<br>
+다양한 HTML5 API 에 대한 사용법과 해당 API를 사용하여 자바스크립트로 오디오 플레이어를 만드는 과정을 설명한다.<br>
 * [Best Practices and Components with React: An Online Event](http://www.oreilly.com/pub/e/3378?utm_source=javascriptweekly&utm_medium=email)
