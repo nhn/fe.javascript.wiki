@@ -12,7 +12,7 @@ Google 의 Addy Osami가 가장 최신 버전의 Chrome 개발자 도구에 추�
 * [Angular 기초, An Interactive Book for Learning Angular](http://www.angularjsbook.com/?utm_source=javascriptweekly&utm_medium=email)  
 Angular 기초를 다룬 웹 북이 출간되었다. 이해하기 쉽게 실제 동작하는 예제로 구성되어 있어 Angular JS 를 처음 접한다면 읽어보기를 권장한다.
 * [광고: RASON™ - 웹/모바일 앱을 위한 Restful Analytic Solver™ Object Notation](https://rason.com/?utm_source=jsweekly&utm_medium=email&utm_campaign=mar20)  
-웹과 모바일 웹의 강력한 최적화와 시뮬레이션 모델을 제공하는 RASON™ beta 를  사용해 보세요. RASON™ 은 JSON 에 포함된 고수준 모델링 언어와 작은 문제로부터 자유로우면서, 방대한 크기의 모델을 다룰수 있는 REST API 를 사용합니다.
+광고: 웹과 모바일 웹의 강력한 최적화와 시뮬레이션 모델을 제공하는 RASON™ beta 를  사용해 보세요. RASON™ 은 JSON 에 포함된 고수준 모델링 언어와 작은 문제로부터 자유로우면서, 방대한 크기의 모델을 다룰수 있는 REST API 를 사용합니다.
 * [눈 깜짝할 사이에 페이지를 불러오기 위한 새로운 자바스크립트 기술을 소개합니다.](http://blog.chromium.org/2015/03/new-javascript-techniques-for-rapid.html?utm_source=javascriptweekly&utm_medium=email)  
 Chrome 에서 JS 파싱과 캐싱을 위한 두가지 최적화 기법을 소개한다. <br>
 해당 기사는 Parser 스레드를 이용한 스크립트 스트리밍 기법과 코드 캐싱 기법에 대해 설명한다.
