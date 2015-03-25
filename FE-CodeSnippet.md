@@ -166,6 +166,47 @@ klass.method();
 <br><br>
 ## 상속 구현하기
 상속은 클래스를 정의할때 이용했던 ne.util.defineClass에 추가 파라메터를 넘겨 구현할 수 있다.<br>
+```html
+...
+<!-- CodeSnippet 전체를 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
+
+<!-- defineClass 모듈만 선택적으로 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../defineClass.js"></script>
+<script type="text/javascript" scr="../...path.../inheritance.js"></script>
+<script type="text/javascript" scr="../...path.../object.js"></script>
+...
+```
+클래스를 정의할 때와 마찬가지로 필요한 CodeSnippet 파일을 HTML 문서에서 로드한다.
+```javascript
+// 부모 클래스 정의하기
+var Parent = ne.util.defineClass({
+    print: function() {
+        console.log(this.name);
+    }
+});
+```
+우선 ne.util.defineClass()를 이용하여 상속을 위한 부모 클래스를 먼저 정의한다.<br>
+부모 클래스를 정의하는 방법은 일반 클래스를 정의하는 방법과 동일하며, [클래스 정의하기](https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet#%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%A0%95%EC%9D%98%ED%95%98%EA%B8%B0)에서 이미 다루었다.
+```javascript
+// 자식 클래스 정의
+var Child = ne.util.defineClass(Parent, {
+   init: function(name) {
+       this.name = name;
+   }
+});
+```
+자식 클래스도 일반 클래스와 같은 방법으로 클래스를 정의하며, 넘기는 파라메터만 조금 다르다.<br>
+첫 번째 파라메터는 상속받을 대상이 되는 부모 클래스를 두 번째 파라메터에는 클래스로 생성할 객체를 넘긴다.<br>
+클래스를 정의할 때 init과 static 등 멤버를 정의하는 방법, 인스턴스 생성 방법 등 모든 것이 일반 클래스를 다루는 방법과 동일하다.
+```javascript
+// 자식 인스턴스 생성
+var child = new Child('fe');
+
+// 인스턴스 메소드 호출
+child.print();        // 'fe'
+```
+Child 클래스는 Parent 클래스를 상속받았기 때문에 자신에게는 없는 부모의 print()를 사용할 수 있다.
 
 <br><br>
 ## 브라우저 판별하기
