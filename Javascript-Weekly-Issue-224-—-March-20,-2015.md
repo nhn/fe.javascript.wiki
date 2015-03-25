@@ -7,7 +7,7 @@ Relay 는 React 라이브러리를 사용하여 데이터 기반(data-driven)으
 Angular 기초를 다룬 웹 북이 출간되었다. 이해하기 쉽게 실제 동작하는 예제로 구성되어 있어 Angular JS 를 처음 접한다면 읽어보기를 권장한다.
 * [RASON™ - 웹/모바일 앱을 위한 Restful Analytic Solver™ Object Notation](https://rason.com/?utm_source=jsweekly&utm_medium=email&utm_campaign=mar20)
 
-* [순식간에 페이지를 불러오기 위한 새로운 자바스크립트 기술을 소개합니다.](http://blog.chromium.org/2015/03/new-javascript-techniques-for-rapid.html?utm_source=javascriptweekly&utm_medium=email)
+* [눈 깜짝할 사이에 페이지를 불러오기 위한 새로운 자바스크립트 기술을 소개합니다.](http://blog.chromium.org/2015/03/new-javascript-techniques-for-rapid.html?utm_source=javascriptweekly&utm_medium=email)
 
 * [ECMAScript 6의 Destructuring 알고리즘](http://www.2ality.com/2015/03/destructuring-algorithm.html?utm_source=javascriptweekly&utm_medium=email)
 * [ng-conf 2015 컨퍼런스의 35개의 연설 및 키노트](http://www.ng-conf.org/?utm_source=javascriptweekly&utm_medium=email)
