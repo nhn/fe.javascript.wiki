@@ -17,5 +17,6 @@
 * [(v) jQuery 가이드](https://github.nhnent.com/fe/javascript/wiki/jQuery-%EA%B0%80%EC%9D%B4%EB%93%9C)
 
 ##### Tip & Tech
-* [기술 공유](https://github.nhnent.com/fe/javascript/wiki/%EA%B8%B0%EC%88%A0-%EA%B3%B5%EC%9C%A0)
+* [크로스브라우징 이슈](https://github.nhnent.com/fe/javascript/wiki/%ED%81%AC%EB%A1%9C%EC%8A%A4%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A7%95-%EC%9D%B4%EC%8A%88)
+* [기술 자료](https://github.nhnent.com/fe/javascript/wiki/%EA%B8%B0%EC%88%A0-%EA%B3%B5%EC%9C%A0)
 * [Javascript Weekly](https://github.nhnent.com/fe/javascript/wiki/JavaScript-Weekly)
