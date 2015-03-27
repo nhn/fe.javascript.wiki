@@ -55,7 +55,7 @@ prototype과 같은 다른 자바스크립트 프레임워크를 이미 사용�
 
 <br><br>
 ## DOM 탐색
-* 가능하면 ID selector를 사용하라. <br>
+#### 가능하면 ID selector를 사용하라.
 jQuery에서는 document.getElementById()를 사용하기 때문에 ID selector가 빠르다.<br>
 하지만 가장 빠른 것은 native javascript 이다.
 ```javascript
@@ -69,7 +69,7 @@ $("#myId");
 $('.myClass');
 ```
 <br>
-* class selector를 사용할 때에는 element type을 selector 앞에 사용하지 마라.
+#### class selector를 사용할 때에는 element type을 selector 앞에 사용하지 마라.
 ```javascript
 // Fast
 var $products = $('.products');
@@ -79,7 +79,7 @@ var $products = $('div.products');
 ```
 
 <br>
-* 특정 id를 기준으로 자식 element 목록을 탐색할 때는 .find()를 사용하라. <br>
+#### 특정 id를 기준으로 자식 element 목록을 탐색할 때는 .find()를 사용하라. 
 Sizzle selector engine를 거치지 않기 때문에 빠르다.
 ```javascript
 // Good - #products is already selected by document.getElementById() so only div.id needs to go through Sizzle selector engine
@@ -90,7 +90,7 @@ var $productIds = $('#products div.id');
 ```
 
 <br>
-* selector를 최적화하라.<br>
+#### selector를 최적화하라.
 가능하다면 selector의 최우측은 "tag.class"를, 좌측엔 "tag" 또는 ".class"로 조합하면 빠르다.
 ```javascript
 // Optimized
@@ -101,7 +101,7 @@ $('div.data .gonzalez');
 ```
 
 <br>
-* 복잡한 selector는 피하라.
+#### 복잡한 selector는 피하라.
 ```javascript
 // Better
 $('.data td.gonzalez');
@@ -111,7 +111,7 @@ $('.data table.attendees td.gonzalez');
 ```
 
 <br>
-* 탐색 범위를 좁힐 수 있도록 selector에 context 정보를 제공하라.
+#### 탐색 범위를 좁힐 수 있도록 selector에 context 정보를 제공하라.
 ```javascript
 // Faster - because now it only looks under class-container
 $('.class','#class-container'); 
@@ -121,7 +121,7 @@ $('.class');
 ```
 
 <br>
-* 전역 selector는 피하라.
+#### 전역 selector는 피하라.
 ```javascript
 // Much better
 $('.buttons').children();
@@ -137,7 +137,7 @@ $('.category *:radio');
 ```
 
 <br>
-* selector를 명확하게 사용하라.<br>
+#### selector를 명확하게 사용하라.
 selector를 생략하는 경우 이는 전역 selector를 사용하는 것과 다를바 없다.
 ```javascript
 // Good
@@ -148,7 +148,7 @@ $('div.someclass :radio');
 ```
 
 <br> 
-* ID selector를 사용할때는 다른 것과 같이 사용하지 마라.<br> 
+#### ID selector를 사용할때는 다른 것과 같이 사용하지 마라.
 document.getElementById()를 사용하기 때문에 혼합해서 사용하면 빠르지 않다.
 ```javascript
 // Good - only calls document.getElementId();
@@ -164,7 +164,7 @@ $('.outer-container $inner');
 
 <br><br>
 ## DOM 조작
-* 이미 존재하는 element를 조적하기 전에는 항상 detach하라.
+#### 이미 존재하는 element를 조적하기 전에는 항상 detach하라.
 ```javascript
 var $myList = $('#list-container > ul').detach();
 //...a lot of complicated things on $myList
@@ -172,7 +172,7 @@ $myList.appendTo('#list-container');
 ```
 
 <br>
-* append()를 보다 string concatenation 또는 array.join()을 사용하라.
+#### append()를 보다 string concatenation 또는 array.join()을 사용하라.
 ```javascript
 // Even faster
 var i = 0,
@@ -199,7 +199,7 @@ for(var i = 0; i < 10000; i++){
 ```
 
 <br>
-* element의 유무를 확인하고 실행하라.
+#### element의 유무를 확인하고 실행하라.
 ```javascript
 // Good
 var $mySelection = $('#nosuchthing');
@@ -213,7 +213,7 @@ $('#nosuchthing').slideUp();
 ```
 
 <br>
-* jQuery에 css 스타일을 섞어서 직접 사용하지 마라.<br>
+#### jQuery에 css 스타일을 섞어서 직접 사용하지 마라.
 css에서 class를 정의하고, 자바스크립트에서 class를 추가, 삭제, 수정하여 스타일을 조작한다.
 ```css
 /* Good */
@@ -229,7 +229,7 @@ $("#mydiv").css({'color':red, 'font-weight':'bold'});
 
 <br><br>
 ## 이벤트 처리
-* HTML 마크업에 직접 이벤트를 걸지 마라.<br>
+#### HTML 마크업에 직접 이벤트를 걸지 마라.
 디버깅이 어렵고, 동적으로 쉽게 이벤트를 생성하고 삭제하는 것이 어렵다.
 ```javascript
 // Good
@@ -241,14 +241,14 @@ $('#myLink"').on('click', myEventHandler);
 ```
 
 <br>
-* 이벤트 위임을 사용하라.<br>
+#### 이벤트 위임을 사용하라.
 이벤트 위임(Event delegate)을 사용하면 동적으로 추가 또는 수정되는 자식 엘리먼트들의 이벤트도 함께 처리할 수 있는 이점이 있다.<br>
 ```javascript
 $("#parent-container").on("click", "a", delegatedClickHandler);
 ```
 
 <br>
-* event handler에 익명 함수를 사용하지 마라.<br>
+#### event handler에 익명 함수를 사용하지 마라.
 익명 함수를 사용하면 디버깅과 관리 그리고 테스트가 어렵다.
 ```javascript
 // Good
@@ -260,11 +260,11 @@ $('#myLink').on('click', function(){...});
 ```
 
 <br>
-* 한 페이지에 하나의 ready event handler만 사용하라.<br>
+#### 한 페이지에 하나의 ready event handler만 사용하라.
 디버깅이 용이하며 동작의 흐름도 추적할 수 있다.
 
 <br>
-* ready event handler에 익명 함수를 사용하지 마라.<br>
+#### ready event handler에 익명 함수를 사용하지 마라.
 익명 함수를 사용하면 디버깅과 관리 그리고 테스트가 어렵다.
 ```javascript
 // Good
@@ -278,7 +278,7 @@ $(function(){ ... });
 ```
 
 <br>
-* ready event handler는 자바스크립트 파일을 모두 로드한 후 외부 파일 인라인에서 포함되어 실행되어야 한다.
+#### ready event handler는 자바스크립트 파일을 모두 로드한 후 외부 파일 인라인에서 포함되어 실행되어야 한다.
 ```html
 <script src='my-document-ready.js'></script>
 <script>
@@ -288,7 +288,7 @@ $(function(){ ... });
 ```
 
 <br>
-* 사용자 정의 이벤트는 unbind가 용이하도록 namespace를 사용하라.
+#### 사용자 정의 이벤트는 unbind가 용이하도록 namespace를 사용하라.
 ```javascript
 // Good
 $('#myLink').on('click.mySpecialClick', myEventHandler); 
@@ -299,14 +299,14 @@ $('#myLink').unbind('click.mySpecialClick');
 
 <br><br>
 ## 메서드 체이닝
-* 메서드 체이닝을 사용하라.<br>
+#### 메서드 체이닝을 사용하라.
 메서드 체이닝은 변수 캐싱 및 selector를 여러번 호출하지 않아도 되는 이점이 있다.
 ```javascript
 $('#myDiv').addClass('error').show();
 ```
 
 <br>
-* 메서드 체이닝을 3번 이상하면 가독성에 문제가 있으니 줄바꿈을 사용하라.
+#### 메서드 체이닝을 3번 이상하면 가독성에 문제가 있으니 줄바꿈을 사용하라.
 ```javascript
 $('#myLink')
     .addClass('bold')
@@ -316,7 +316,7 @@ $('#myLink')
 ```
 
 <br>
-* 같은 메서드를 2번 이상 사용할 경우에는 메서드 체이닝보다는 객체 리터럴을 사용하라.
+#### 같은 메서드를 2번 이상 사용할 경우에는 메서드 체이닝보다는 객체 리터럴을 사용하라.
 ```javascript
 // Good
 $myLink.attr({
@@ -330,15 +330,15 @@ $myLink.attr('href', '#').attr('title', 'my link').attr('rel', 'external');
 ```
 <br><br>
 ## Ajax
-* getJson() 또는 get()의 사용을 피하라.<br>
+#### getJson() 또는 get()의 사용을 피하라.
 내부적으로 무엇이 호출되는지와 상관없이 간단하게 $.ajax()를 사용한다.
 
 <br>
-* request url에는 프로토콜을 명시하지 마라.<br>
+#### request url에는 프로토콜을 명시하지 마라.
 schemaless URL을 사용하여 브라우저 자동으로 판단하도록 맡긴다.
 
 <br>
-* request시 파라메터는 url에 붙여서 사용하지 말고, data 객체를 사용하라.<br>
+#### request시 파라메터는 url에 붙여서 사용하지 말고, data 객체를 사용하라.
 가독성이 좋아지고 디버깅이 쉬워진다.
 ```javascript
 // Good
@@ -358,7 +358,7 @@ $.ajax({
 ```
 
 <br>
-* 필요한 데이터 타입을 명확히 알 수 있도록 dataType을 명시하라.
+#### 필요한 데이터 타입을 명확히 알 수 있도록 dataType을 명시하라.
 ```javascript
 var jqxhr = $.ajax({
     url: url,
@@ -369,19 +369,19 @@ var jqxhr = $.ajax({
 ```
 
 <br>
-* Promise 인터페이스를 사용하면 가독성 및 동작의 흐름을 이해하는데 도움이 된다.
+#### Promise 인터페이스를 사용하면 가독성 및 동작의 흐름을 이해하는데 도움이 된다.
 ```javascript
 $.ajax({ ... }).then(successHandler, failureHandler);
-
+```
 또는
-
+```javascript
 var jqxhr = $.ajax({ ... });
 jqxhr.done(successHandler);
 jqxhr.fail(failureHandler);
 ```
 
 <br>
-* Ajax 템플릿 예제제
+#### Ajax 템플릿 예제
 ```javascript
 var jqxhr = $.ajax({
     url: url,
