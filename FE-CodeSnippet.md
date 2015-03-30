@@ -254,10 +254,44 @@ if (ne.util.browser.msie) {
    }
 }
 ````
-
-
 <br><br>
 ## 타입 체크하기
+CodeSnippet은 브라우저를 타입을 확인할수 있는 메서드 들을 제공한다.<br>
+```html
+...
+<!-- CodeSnippet 전체를 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
+
+<!-- type 모듈만 선택적으로 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../type.js"></script>
+...
+```
+다른 예제와 마찬가지로 필요한 CodeSnippet 파일을 HTML 문서에서 로드한다.<br>
+타입체크는 모두 접두어 is로 시작되며 타입명을 혼합하며 사용한다.<br>
+```javascript
+var exam = 'fe';
+
+ne.util.isString(exam);
+// true
+ne.util.isNumber(exam);
+// false
+ne.util.isExisty(exam);
+// false
+```
+
+isExisty를 통해 객체 내부의 속성 존재여부까지 체크할수 있다.
+
+````javascript
+var obj = {
+    a: 'string',
+    b: {
+        x: 100,
+        y: 200
+    }
+};
+ne.util.isExisty(obj, 'b.y');
+// true
+```
 
 <br><br>
 ## 문자열 다루기
