@@ -210,6 +210,50 @@ Child 클래스는 Parent 클래스를 상속받았기 때문에 자신에게는
 
 <br><br>
 ## 브라우저 판별하기
+CodeSnippet은 브라우저를 판별을 할수 있는 ne.util.browser객체를 제공한다.<br>
+```html
+...
+<!-- CodeSnippet 전체를 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
+
+<!-- browser 객체만 선택적으로 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../browser.js"></script>
+...
+```
+다른 예제와 마찬가지로 필요한 CodeSnippet 파일을 HTML 문서에서 로드한다.
+
+````javascript
+var sayBrowserName = function(name) {
+	alert('You use ' + name + 'browser.');
+};
+if (ne.util.browser.msie) {
+	sayBrowserName = ne.util.bind(sayBrowserName, null, 'Internet Explorer');
+}
+if (ne.util.browser.chrome) {
+	sayBrowserName = ne.util.bind(sayBrowserName, null, 'Chrome');
+}
+if (ne.util.browser.firefox) {
+	sayBrowserName = ne.util.bind(sayBrowserName, null, 'FireFox');
+}
+if (ne.util.browser.safari) {
+	sayBrowserName = ne.util.bind(sayBrowserName, null, 'Safari');
+}
+if (ne.util.browser.others) {
+	sayBrowserName = ne.util.bind(sayBrowserName, null, 'Unknown');
+}
+````
+각 브라우저 이름으로 브라우저 존재 여부를 알수 있다.<br>
+브라우저의 버젼별로 다른 처리를 하기위해선 version 속성을 사용할 수 있다.<br>
+````javascript
+if (ne.util.browser.msie) {
+   if(ne.util.browser.version < 8) {
+       alert('plz, upgrade your browser');
+   } else {
+       // .... processing
+   }
+}
+````
+
 
 <br><br>
 ## 타입 체크하기
