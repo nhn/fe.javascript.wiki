@@ -334,8 +334,10 @@ CodeSnippet에서는 배열 및 유사배열을 다룰수 있는 모듈들을 �
 <script type="text/javascript" scr="../...path.../collection.js"></script>
 ...
 ```
-reduce를 통해 결과를 누적하는 연산을 할수 있다.
 
+reduce를 통해 결과를 누적하는 연산을 할수 있다.<br>
+첫번째 인자는 명령을 수행할 배열, 두번째 인자는 이전 연산 결과와 다음 배열요소를 파마리터로 갖는 함수를 넣어준다.<br>
+배열을 순회하며 각 연산을 수행한다.
 ````javascript
 // reduce
 var nArr,
@@ -351,6 +353,50 @@ ne.util.reduce(nArr, function(stored, value) {
 });
 
 // => 1683;
+````
+
+collection모듈은 유사배열을 배열로 쉽게 전화할수 있는 모듈을 제공한다.<br>
+배열이 아닌 객채형태의 유사배열을 toArray의 값을 넣어준다.
+````javascript
+// toArray
+var result = ne.util.toArray({
+   0: 'one',
+   1: 'two',
+   2: 'three',
+   3: 'four'
+});
+
+// => ['one', 'two', 'three', 'four'];
+
+````
+
+유사배열을 배열타입으로 전환하여 반환한다.<br>
+<br>
+collection은 배열요소를 조건에 따라 부분집합으로 반환하는 filter와 연산을 통해 변경된 값을 매핑한 배열을 돌려주는 map을 제공한다.<br>
+마찬가지로 첫번째 인자는 연산을 수행할 배열 및 유사배열을, 두번째 인자는 조건비교 및 매핑연산을 수행할 함수를 넣어준다.<br>
+````javascript
+// map
+var placeCode = {
+	'100': 'INTERENCE',
+    '200': 'HELP DESK',
+    '300': 'RESTAURANT',
+    '400': 'LOCKER ROOM',
+    '500': 'CAFE'
+};
+ne.util.map([100, 200, 300, 400, 500], function(value) {
+    return placeCode[value];
+});
+
+// => ["INTERENCE", "HELP DESK", "RESTAURANT", "LOCKER ROOM", "CAFE"];
+
+// filter
+var nArry = [100, 111, 23, 99, 101, 203, 1, 50];
+ne.util.filter(nArry, function(value) {
+	return value > 100;
+});
+
+// => [111, 101, 203];
+
 ````
 
 <br><br>
