@@ -556,6 +556,71 @@ if(m.event.invoke('ready')) {
 
 <br><br>
 ## 열거타입(Enum) 사용하기
+CodeSnippet은 열거타입과 관련한 모듈들을 제공한다.
+```html
+...
+<!-- CodeSnippet 전체를 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
+
+<!-- customEvent 모듈만 선택적으로 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../type.js"></script>
+<script type="text/javascript" scr="../...path.../collection.js"></script>
+<script type="text/javascript" scr="../...path.../enum.js"></script>
+...
+```
+
+enum은 각기 다른 의미를 갖는 숫자의 나열을 가독성있게 표현할수 있다.<br>
+아래는 에러타입들을 enum을 이용하여 사용하는 예제이다.<br>
+Enum객체에 각 에러코드를 순차적으로 넣어 ERRORCODE를 생성한다.
+````javascript
+var ERRORCODE = new ne.util.Enum([
+	'TYPE',
+    'VALUE',
+    'OPERATION',
+    'MEMORY',
+    'STATE'
+]);
+
+......중략
+```
+
+에러를 출력해주는 printError함수를 추가한다.<br>
+타입이 다를 경우 타입 에러를 출력하는 함수를 생성한다.
+````javascript
+function printError(code) {
+    switch(ERRORCODE.TYPE) {
+        case 0: 
+            alert('타입에러!');
+            break;
+        case 1:
+            alert('유효한 값이 아닙니다.');
+            break;
+        case 2:
+            alert('유효하지 않은 호출입니다.');
+            break;
+        case 3:
+            alert('메모리가 부족합니다.');
+            break;
+        case 4:
+            alert('상태에러!');
+            break;
+        default:
+            alert('알수없는 에러.');
+            break;
+    }
+}
+function setObject(obj) {
+	if(typeof obj !== 'object') {
+    	// 타입 에러를 발새시킨다.
+    	printError(ERRORCODE.TYPE);
+    }
+}
+setObject('fe');
+//
+```
+
+타입에러를 알리는 알림창이 노출된다.
+
 
 <br><br>
 ## 해시맵(HashMap) 사용하기
