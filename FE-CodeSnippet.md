@@ -581,7 +581,7 @@ var ERRORCODE = new ne.util.Enum([
     'STATE'
 ]);
 
-......중략
+...
 ```
 
 에러를 출력해주는 printError함수를 추가한다.<br>
