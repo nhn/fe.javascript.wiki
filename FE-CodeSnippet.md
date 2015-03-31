@@ -562,7 +562,7 @@ CodeSnippet은 열거타입과 관련한 모듈들을 제공한다.
 <!-- CodeSnippet 전체를 사용할 경우 -->
 <script type="text/javascript" scr="../...path.../code-snippet.js"></script>
 
-<!-- customEvent 모듈만 선택적으로 사용할 경우 -->
+<!-- enum 모듈만 선택적으로 사용할 경우 -->
 <script type="text/javascript" scr="../...path.../type.js"></script>
 <script type="text/javascript" scr="../...path.../collection.js"></script>
 <script type="text/javascript" scr="../...path.../enum.js"></script>
@@ -624,3 +624,85 @@ setObject('fe');
 
 <br><br>
 ## 해시맵(HashMap) 사용하기
+CodeSnippet은 해시데이터를 설정하고 관리할 수 있는 해시맵을 제공한다.
+```html
+...
+<!-- CodeSnippet 전체를 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
+
+<!-- hashMap 모듈만 선택적으로 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../type.js"></script>
+<script type="text/javascript" scr="../...path.../collection.js"></script>
+<script type="text/javascript" scr="../...path.../hashMap.js"></script>
+...
+```
+역시 선택적인 방법으로 해시맵을 불러온 후, 해시데이터를 생성한다.<br>
+아래와 같이 해시맵에 들어갈 데이터를 준비한다.<br>
+
+````javascript
+var data = [{
+	value: 'apple', 
+	type: 'fruit'
+}, {
+	value: 'mercedes',
+    type: 'car'
+}, {
+	value: 'truck',
+    type: 'car'
+}, {
+	value: 'lemonade',
+    type: 'beverage'
+}, {
+	value: 'coke',
+    type: 'beverage'
+}];
+```
+
+해시맵을 생성한다.
+````javascript
+var i = 0,
+len = data.length,
+cell,
+type;
+
+// 해시 생성
+var food = new ne.util.HashMap();
+
+for(; i < len; i++) {
+	cell = data[i];
+	type = food.get(cell.type);
+    
+    // 이미 존재하면 추가, 아니면 새로 생성한다.
+	if(food.has(cell.type)) {
+    	type.push(cell.value);
+    } else {
+    	food.set(cell.type, [cell.value]);
+    }
+    
+}
+```
+
+위와 같이 생성하면 아래와 같은 해시맵을 얻을 수 있다.
+
+```javascript
+>> food
+=> {length: 3, åfruit: ['apple'], åcar: ['mercedes', 'truck'], åbeverage: ['lemonade', 'coke'] }}
+```
+
+조건에 맞는 해시데이터를 삭제하기 위해선 해시맵의 each를 사용할 수 있다.<br>
+해시의 each에 인자로 조건문에 따라 해당값을 삭제하는 함수를 넣어준다.
+
+````javascript
+food.each(function(value, key) {
+	if(key === delType) {
+    	food.remove(key);
+    }
+});
+````
+
+위의 해시의 each가 수행되면 아래와 같은 결과 값을 얻을 수 있다.
+```javascript
+>> food
+=> {length: 2, åcar: ['mercedes', 'truck'], åbeverage: ['lemonade', 'coke'] }}
+```
+
