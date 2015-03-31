@@ -295,9 +295,63 @@ ne.util.isExisty(obj, 'b.y');
 
 <br><br>
 ## 문자열 다루기
+CodeSnippet에서는 문자열을 태그로, 태그를 문자열로 전환하는 기능을 제공한다.
+```html
+...
+<!-- CodeSnippet 전체를 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
+
+<!-- string 모듈만 선택적으로 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../string.js"></script>
+...
+```
+다른 예제와 마찬가지로 필요한 CodeSnippet 파일을 HTML 문서에서 로드한다.<br>
+현재 string 모듈은 문자열에 태그가 포함되어 있을경우, 태그를 그대로 표시해 줄 수 있는 코드값으로 치환하고, 반대로의 치환도 가능하다.<br>
+
+````javascript
+var htmlEntityString = "&lt;div&gt;A &#39;quote&#39; is &lt;b&gt;bold&lt;/b&gt;&lt;/div&gt;";
+var result = ne.util.decodeHTMLEntity(htmlEntityString); 
+// => "<div>FE devleopment Team <b>CodeSnippet</b></div>";
+
+var htmlEntityString = "<div>FE devleopment Team <b>CodeSnippet</b></div>";
+var result = ne.util.encodeHTMLEntity(htmlEntityString); 
+// => "&lt;div&gt;A &#39;quote&#39; is &lt;b&gt;bold&lt;/b&gt;&lt;/div&gt;"
+
+````
+
 
 <br><br>
 ## 배열 다루기
+CodeSnippet에서는 배열 및 유사배열을 다룰수 있는 모듈들을 제공한다.
+```html
+...
+<!-- CodeSnippet 전체를 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
+
+<!-- collection 모듈만 선택적으로 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../type.js"></script>
+<script type="text/javascript" scr="../...path.../object.js"></script>
+<script type="text/javascript" scr="../...path.../collection.js"></script>
+...
+```
+reduce를 통해 결과를 누적하는 연산을 할수 있다.
+
+````javascript
+// reduce
+var nArr,
+i;
+for(nArr = [], i = 0; i < 100; i++) {
+	nArr.push(i);
+}
+ne.util.reduce(nArr, function(stored, value) {
+	if(value && (value % 3 === 0)) {
+    	return stored + value;
+    } 
+    return stored;
+});
+
+// => 1683;
+````
 
 <br><br>
 ## 객체 확장하기
