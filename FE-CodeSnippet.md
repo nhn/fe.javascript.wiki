@@ -401,6 +401,57 @@ ne.util.filter(nArry, function(value) {
 
 <br><br>
 ## 객체 확장하기
+CodeSnippet에선 extend를 이용한 객체확장기능을 제공한다.<br>
+extend는 FE code-snippet 내부에서도 자주 사용되는 기본적인 기능이다.<br>
+```html
+...
+<!-- CodeSnippet 전체를 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
+
+<!-- object 모듈만 선택적으로 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../type.js"></script>
+<script type="text/javascript" scr="../...path.../object.js"></script>
+...
+```
+
+첫번째 인자에는 확장할 대상 object를 넣어준다.<br>
+두번째 인자는 확장할 값들을 넣어준다.
+````javascript
+//# extend
+
+var def = {
+	a: 10000,
+    b: 20000,
+    c: 30000
+};
+ne.util.extend(def, {
+	d: 40000,
+    e: 50000,
+    f: 60000
+});
+// => {a: 10000, b: 20000, c: 30000, d: 40000, e: 50000}
+````
+
+커스텀 이벤트 믹스인과, defineClass에서 static속성들을 생성할때 사용되는 것을 볼 수 있다.
+````javascript
+// CustomEvent mixin
+...
+CustomEvents.mixin = function(func) {
+        ne.util.extend(func.prototype, CustomEvents.prototype);
+};
+...
+
+// defineClass static
+...
+if (props.hasOwnProperty('static')) {
+	ne.util.extend(obj, props.static);
+	delete props.static;
+}
+...
+````
+
+
+
 
 <br><br>
 ## 사용자 이벤트 사용하기
