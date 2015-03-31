@@ -524,7 +524,35 @@ m.getStatus();
 // => run
 ````
 
-경우에 맞게 가져다 사용할수 있다.
+각 경우에 맞게 사용할수 있다.<br>
+또한 사용자 이벤트 발생 결과에 따라 다른 처리가 필요할때 invoke를 통해 이벤트를 발생시키고, 결과를 반환 받을수있다.<br>
+동일하게 바로위의 이벤트를 내부요소로 갖는 Model을 생성하고 이벤트를 건다.
+````javascript
+var Model = ne.util.defineClass({
+    init: function() {
+        this.status = 'stop';
+        this.event = new ne.util.CustomEvents();
+    },
+    ready: function() {
+        return false;
+    },
+    run: function() {
+        this.status = 'ready';
+    },
+    ...
+});
+
+var m = new Model();
+m.event.on('ready', m.ready, m);
+````
+
+invoke를 통해 이벤트를 발생시킨다.<br>
+반환되는 결과값이 참일경우 run을 실행시킨다.
+````
+if(m.event.invoke('ready')) {
+    m.run();
+}
+````
 
 <br><br>
 ## 열거타입(Enum) 사용하기
