@@ -451,10 +451,80 @@ if (props.hasOwnProperty('static')) {
 ````
 
 
-
-
 <br><br>
 ## 사용자 이벤트 사용하기
+CodeSnippet은 사용자 이벤트를 제공한다.<br>
+```html
+...
+<!-- CodeSnippet 전체를 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
+
+<!-- customEvent 모듈만 선택적으로 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../type.js"></script>
+<script type="text/javascript" scr="../...path.../object.js"></script>
+<script type="text/javascript" scr="../...path.../collection.js"></script>
+<script type="text/javascript" scr="../...path.../customEvent.js"></script>
+...
+```
+
+사용자 이벤트를 사용하는 방법은 두가지가 있다.<br>
+먼저 사용자 이벤트를 대상 객체에 믹스인 하여 사용하는 방법이 있다.<br>
+사용자 이벤트를 사용할 Model 객체를 생성하여 사용자 이벤트를 믹스인 한다.
+````javascript
+var Model = ne.util.defineClass({
+    init: function() {
+        this.status = 'stop';
+    },
+    run: function() {
+        this.status = 'run';
+    },
+    getStatus: function() {
+       return this.status;
+    }
+});
+ne.util.CustomEvents.mixin(Model);
+```
+
+모델객체를 생성하여 모델 객체에서 바로 사용할수 있다.
+````javascript
+// 생성
+var m = new Model();
+
+m.on('run', m.run);
+m.fire('run');
+m.getStatus();
+// => run
+````
+
+다른 방법으로, 사용자 이벤트 객체를 내부요소로 할당하여 이벤트를 등록 및 발생 시킬수있다.<br>
+Model객체의 init에 이벤트 객체를 생성하여 내부요소로 할당한다.
+````javascript
+var Model = ne.util.defineClass({
+    init: function() {
+        this.status = 'stop';
+        this.event = new ne.util.CustomEvents();
+    },
+    run: function() {
+        this.status = 'run';
+    },
+    getStatus: function() {
+        return this.status;
+    }
+});
+```
+
+Model의 내부요소인 event를 통해 이벤트를 등록 및 발생시킨다.
+
+````javascript
+var m = new Model();
+
+m.event.on('run', m.run, m);
+m.event.fire('run');
+m.getStatus();
+// => run
+````
+
+경우에 맞게 가져다 사용할수 있다.
 
 <br><br>
 ## 열거타입(Enum) 사용하기
