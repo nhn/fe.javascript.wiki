@@ -1,3 +1,17 @@
+    JavaScript Weekly                                     Issue 223 — March 13, 2015
+
+> 원문<br>
+http://javascriptweekly.com/issues/223
+
+<br>
+#### 
+
+
+
+
+
+
+
 # JavaScript Weekly(Issue 223 — March 13, 2015)
 * [자바스크립트를 더 강력하게할 실험들](https://developers.google.com/v8/experiments?utm_source=javascriptweekly&utm_medium=email)  
 구글 V8 개발팀에서 기본 자바스크립트 사용법을 깨트리지 않고 성능과 사용성을 개선하기 위해 여러가지 방안을 생각하고있다.
