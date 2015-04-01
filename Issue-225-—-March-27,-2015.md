@@ -1,4 +1,7 @@
-# JavaScript Weekly(Issue 225 — March 27, 2015)
+# JavaScript Weekly
+> Issue 225 — March 27, 2015<br>
+http://javascriptweekly.com/issues/225
+
 ##### [React Native 오픈 소스](http://facebook.github.io/react-native/?utm_source=javascriptweekly&utm_medium=email)  
 두달 전 그 베일이 벗겨진 React Native. 네이티브 iOS 앱을 만들기위한 툴킷을 사용할수 있게 되었습니다.
 <br>
