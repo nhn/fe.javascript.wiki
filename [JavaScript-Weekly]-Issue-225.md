@@ -1,5 +1,4 @@
-
-    JavaScript Weekly                                         Issue 225 — March 27, 2015
+    JavaScript Weekly                                   Issue 225 — March 27, 2015
 
 
 
