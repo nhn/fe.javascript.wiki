@@ -1,4 +1,4 @@
-# Issue 225
+# [JavaScript Weekly] Issue 225
 > March 27, 2015<br>
 http://javascriptweekly.com/issues/225
 
