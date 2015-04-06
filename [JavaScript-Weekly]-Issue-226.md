@@ -88,7 +88,7 @@ index.html
 var app = angular.module('myApp', []);
 ``` 
   
-2\. *index.html*파일을 열고 \<body\>태그 수정  
+2\. *index.html* 파일을 열고 \<body\>태그 수정  
 ```html
 <body ng-app='myApp'>
 ```  
@@ -137,7 +137,7 @@ var app = angular.module('myApp', []);
 </html>
 ```
 
-3\. js/controllers/MainController.js 파일을 열고 아래 코드 작성.
+3\. *js/controllers/MainController.js*  파일을 열고 아래 코드 작성.
 ```javascript
 app.controller('MainController', ['$scope', function($scope) {
     $scope.title = 'Top Sellers in Books';
@@ -163,16 +163,16 @@ app.controller('MainController', ['$scope', function($scope) {
 ---  
   
 ### 동작 원리
-1. *app.js*에서 **MyApp**이라는 새로운 모듈을 만들었다. 하나의 모듈은 각각의 AngularJS 앱의 컴포넌트들을 가지고 있다.
+1. *app.js* 에서 **MyApp**이라는 새로운 모듈을 만들었다. 하나의 모듈은 각각의 AngularJS 앱의 컴포넌트들을 가지고 있다.
   
-2. *index.html*에서 \<body ng-app='myApp'\>으로 수정하였다. **ng-app**을 directive라 부른다.  
+2. *index.html* 에서 \<body ng-app='myApp'\>으로 수정하였다. **ng-app**을 directive라 부른다.  
    이는 **MyApp**이 \<body\> 엘리먼트에 속할 것이라는 것을 나타내면서 ***어플리케이션 스코프***를 정한다.  
    즉, **ng-app** directive는 ***어플리케이션 스코프***를 정의하기위해 사용한 것이다.  
   
 3. *MainController.js*에서 **MainController**라는 이름의 새로운 컨트롤러를 만들었다. 이 컨트롤러는 앱의 데이터들을 관리한다.  
    여기에서 **$scope**에 등록된 **title**이라는 프로퍼티(속성)는 문자열을 저장하기 위해 사용하였다.  
   
-4. 그리고나서 *index.html*에서 \<div class="main" ng-controller="MainController"\>으로 수정하였는데,  
+4. 그리고나서 *index.html* 에서 \<div class="main" ng-controller="MainController"\>으로 수정하였는데,  
    **ng-controller**가 **ng-app**과 같이 하나의 directive로써 컨트롤러 스코프를 정의하기 위해 사용된 것이다.  
    즉, **Main Controller**안의 **$scope**에 프로퍼티를 등록하면 \<div class="main" ...\> 태그에서 사용할 수 있게된다.
   
