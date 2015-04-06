@@ -83,17 +83,17 @@ index.html
   
   
 ### Instruction  
-1\. AngularJS Application 선언 ( **app.js** )  
+1\. AngularJS Application 선언 ( *app.js* )  
 ```javascript
 var app = angular.module('myApp', []);
 ``` 
   
-2\. index.html파일을 열고 \<body\>태그 수정  
+2\. *index.html*파일을 열고 \<body\>태그 수정  
 ```html
 <body ng-app='myApp'>
 ```  
   
-* 전체 html 파일
+* *index.html* 전체
   
 ```html
 <!doctype html>
@@ -144,7 +144,7 @@ app.controller('MainController', ['$scope', function($scope) {
 }]);
 ```
 
-4\. index.html 수정.
+4\. *index.html* 수정.
 ```html
 <!-- before -->
 <div class='main'>
@@ -154,7 +154,7 @@ app.controller('MainController', ['$scope', function($scope) {
 <div class='main' ng-controller='MainController'>
 ```
 
-5\. index.html파일 안에 \<div class='main' ng-controller='MainController'\> 밑에 \<h1\>태그안에 우리의 title을 삽입해보기  
+5\. *index.html*파일 안에 \<div class='main' ng-controller='MainController'\> 밑에 \<h1\>태그안에 title을 삽입해보기  
 * 3번에서 $scope.title = 'Top Sellers In Books'라고 정의하였음.
 ```html
 <h1>{{ title }} </h1>
