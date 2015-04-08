@@ -295,11 +295,11 @@ CodeSnippet에서는 문자열을 태그로, 태그를 문자열로 전환하는
 ````javascript
 var htmlEntityString = "&lt;div&gt;A &#39;quote&#39; is &lt;b&gt;bold&lt;/b&gt;&lt;/div&gt;";
 var result = ne.util.decodeHTMLEntity(htmlEntityString); 
-// => "<div>FE devleopment Team <b>CodeSnippet</b></div>";
+// "<div>FE devleopment Team <b>CodeSnippet</b></div>";
 
 var htmlEntityString = "<div>FE devleopment Team <b>CodeSnippet</b></div>";
 var result = ne.util.encodeHTMLEntity(htmlEntityString); 
-// => "&lt;div&gt;A &#39;quote&#39; is &lt;b&gt;bold&lt;/b&gt;&lt;/div&gt;"
+// "&lt;div&gt;A &#39;quote&#39; is &lt;b&gt;bold&lt;/b&gt;&lt;/div&gt;"
 
 ````
 
@@ -360,7 +360,7 @@ ne.util.reduce(nArr, function(stored, value) {
 	if(value && (value % 3 === 0)) {
     	return stored + value;
     } 
-    return stored;          // => 1683;
+    return stored;          // 1683;
 });
 ````
 
@@ -373,7 +373,7 @@ var result,
         2: 'three',
         3: 'four'
     };
-result = ne.util.toArray(similarArray);          // => ['one', 'two', 'three', 'four'];
+result = ne.util.toArray(similarArray);          // ['one', 'two', 'three', 'four'];
 ````
 
 filter를 이용하면 조건에 맞는 요소로만 추출된 부분 집합을 얻을 수 있다.<br>
@@ -381,7 +381,7 @@ filter를 이용하면 조건에 맞는 요소로만 추출된 부분 집합을 
 ```javascript
 var original = [100, 111, 23, 99, 101, 203, 1, 50];
 ne.util.filter(original, function(value) {
-    return value > 100;          // => [111, 101, 203];
+    return value > 100;          // [111, 101, 203];
 });
 ```
 
@@ -396,14 +396,14 @@ var placeCode = {
     '500': 'CAFE'
 };
 ne.util.map([100, 200, 300, 400, 500], function(value) {
-    return placeCode[value];          // => ["INTERENCE", "HELP DESK", "RESTAURANT", "LOCKER ROOM", "CAFE"];
+    return placeCode[value];          // ["INTERENCE", "HELP DESK", "RESTAURANT", "LOCKER ROOM", "CAFE"];
 });
 ````
 
 <br><br>
 ## 객체 확장하기
-CodeSnippet에선 extend를 이용한 객체확장기능을 제공한다.<br>
-extend는 FE code-snippet 내부에서도 자주 사용되는 기본적인 기능이다.<br>
+CodeSnippet은 extend를 이용하여 객체를 확장하는 기능을 제공한다.<br>
+extend는 FE CodeSnippet과 FE Component에서도 자주 사용되는 기본적인 기능이다.<br>
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
@@ -415,25 +415,21 @@ extend는 FE code-snippet 내부에서도 자주 사용되는 기본적인 기�
 ...
 ```
 
-첫번째 인자에는 확장할 대상 object를 넣어준다.<br>
-두번째 인자는 확장할 값들을 넣어준다.
+extend로 객체를 확장할 때에는 첫 번째 인자에 확장할 대상을 그리고 두 번째 인자는 확장할 값들을 넣어주면 된다.<br>
 ````javascript
-//# extend
-
 var def = {
-	a: 10000,
+    a: 10000,
     b: 20000,
     c: 30000
 };
 ne.util.extend(def, {
-	d: 40000,
+    d: 40000,
     e: 50000,
     f: 60000
-});
-// => {a: 10000, b: 20000, c: 30000, d: 40000, e: 50000}
+});          // {a: 10000, b: 20000, c: 30000, d: 40000, e: 50000}
 ````
 
-커스텀 이벤트 믹스인과, defineClass에서 static속성들을 생성할때 사용되는 것을 볼 수 있다.
+실제 코드 내에서는 CustomEvent mixin과, defineClass에서 static 속성들을 생성할 때 사용되는 것을 볼 수 있다.<br>
 ````javascript
 // CustomEvent mixin
 ...
@@ -453,8 +449,9 @@ if (props.hasOwnProperty('static')) {
 
 
 <br><br>
-## 사용자 이벤트 사용하기
-CodeSnippet은 사용자 이벤트를 제공한다.<br>
+## 사용자 이벤트(CustomEvent) 사용하기
+CodeSnippet를 이용하여 사용자 이벤트를 처리할 수 있는 두 가지 방법에 대해 설명한다.<br>
+어느 방법을 사용하든 우선 필요한 CodeSnippet 파일을 HTML 문서에서 로드한다.<br>
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
@@ -468,17 +465,18 @@ CodeSnippet은 사용자 이벤트를 제공한다.<br>
 ...
 ```
 
-사용자 이벤트를 사용하는 방법은 두가지가 있다.<br>
-먼저 사용자 이벤트를 대상 객체에 믹스인 하여 사용하는 방법이 있다.<br>
-사용자 이벤트를 사용할 Model 객체를 생성하여 사용자 이벤트를 믹스인 한다.
+### 믹스인으로 처리하기
+사용자 이벤트가 필요한 객체와 사용자 이벤트를 직접 믹스인하는 방법으로, 이렇게 믹스인된 객체는 인스턴스를 통해 필요한 이벤트를 발생시킬 수 있다.<br>
 ````javascript
 var Model = ne.util.defineClass({
     init: function() {
         this.status = 'stop';
     },
+
     run: function() {
         this.status = 'run';
     },
+
     getStatus: function() {
        return this.status;
     }
@@ -486,44 +484,49 @@ var Model = ne.util.defineClass({
 ne.util.CustomEvents.mixin(Model);
 ```
 
-모델객체를 생성하여 모델 객체에서 바로 사용할수 있다.
 ````javascript
-// 생성
-var m = new Model();
+var m = new Model();         // 인스턴스 생성
 
-m.on('run', m.run);
-m.fire('run');
-m.getStatus();
-// => run
+m.on('run', m.run);          // 사용자 이벤트 attach
+m.fire('run');               // 사용자 이벤트 발생 (이벤트 핸들러 실행)
+m.getStatus();               // run
 ````
 
-다른 방법으로, 사용자 이벤트 객체를 내부요소로 할당하여 이벤트를 등록 및 발생 시킬수있다.<br>
-Model객체의 init에 이벤트 객체를 생성하여 내부요소로 할당한다.
+### 내부 요소로 처리하기
+다른 방법은 사용자 이벤트 객체를 대상 객체의 내부 요소로 할당하여 이벤트를 처리하는 방법이다.<br>
+init에서 이벤트 객체를 생성하여 내부 요소로 할당하면 해당 요소를 통해 event를 통해 이벤트를 발생시킬 수 있다.<br>
 ````javascript
 var Model = ne.util.defineClass({
     init: function() {
         this.status = 'stop';
-        this.event = new ne.util.CustomEvents();
+        this.event = new ne.util.CustomEvents();          // 이벤트 객체를 생성하여 내부 요소로 할당
     },
+
     run: function() {
         this.status = 'run';
     },
+
     getStatus: function() {
         return this.status;
     }
 });
 ```
 
-Model의 내부요소인 event를 통해 이벤트를 등록 및 발생시킨다.
-
 ````javascript
-var m = new Model();
+var m = new Model();             // 인스턴스 생성
 
-m.event.on('run', m.run, m);
-m.event.fire('run');
-m.getStatus();
-// => run
+m.event.on('run', m.run, m);     // event(내부 요소)를 통해 사용자 이벤트 attach
+m.event.fire('run');             // event(내부 요소)를 통해 사용자 이벤트 발생 (이벤트 핸들러 실행)
+m.getStatus();                   // run
 ````
+
+
+
+
+<여기부터 다시
+
+
+
 
 각 경우에 맞게 사용할수 있다.<br>
 또한 사용자 이벤트 발생 결과에 따라 다른 처리가 필요할때 invoke를 통해 이벤트를 발생시키고, 결과를 반환 받을수있다.<br>
