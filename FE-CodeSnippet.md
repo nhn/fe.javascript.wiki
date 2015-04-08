@@ -22,7 +22,7 @@ CodeSnippet의 모든 기능과 API 등 자세한 내용은 아래 관련 문서
 * [문자열 다루기](#%EB%AC%B8%EC%9E%90%EC%97%B4-%EB%8B%A4%EB%A3%A8%EA%B8%B0)
 * [배열 다루기](#%EB%B0%B0%EC%97%B4-%EB%8B%A4%EB%A3%A8%EA%B8%B0)
 * [객체 확장하기](#%EA%B0%9D%EC%B2%B4-%ED%99%95%EC%9E%A5%ED%95%98%EA%B8%B0)
-* [사용자 이벤트 사용하기](#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
+* [사용자 이벤트 사용하기](#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%9D%B4%EB%B2%A4%ED%8A%B8customevent-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
 * [열거타입(Enum) 사용하기](#%EC%97%B4%EA%B1%B0%ED%83%80%EC%9E%85enum-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
 * [해시맵(HashMap) 사용하기](#%ED%95%B4%EC%8B%9C%EB%A7%B5hashmap-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
 
@@ -686,4 +686,3 @@ food.each(function(value, key) {
 >> food
 => {length: 2, åcar: ['mercedes', 'truck'], åbeverage: ['lemonade', 'coke'] }}
 ```
-
