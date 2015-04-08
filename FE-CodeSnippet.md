@@ -317,7 +317,7 @@ CodeSnippet에서는 배열 및 유사 배열을 다룰 수 있는 메서드들�
 <script type="text/javascript" scr="../...path.../collection.js"></script>
 ...
 ```
-forEach를 이용해 배열 및 객체를 순회할 수 있다.<br>
+가장 많이 사용되는 메서드로 forEach를 이용해 배열 및 객체를 순회할 수 있다.<br>
 유사 배열의 경우, 순회하기 전에 배열로 변환이 필요하다.<br>
 ```javascript
 // 일반 배열 순회
