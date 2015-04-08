@@ -274,7 +274,7 @@ ne.util.isString(exam);          // true
 ne.util.isNumber(exam);          // false
 ne.util.isExisty(exam);          // false
 ```
-이 외에도 isArray, isObject, isFunction 등등 많은 타입체크 메소드들을 제공한다.<br>
+이 외에도 isArray, isObject, isFunction 등등 다양한 타입체크 메소드들을 제공한다.<br>
 자세한 내용은 관련 [\[API 문서\]](https://github.nhnent.com/pages/fe/share-code-snippet/index.html)를 참고하기 바란다.<br>
 
 <br><br>
