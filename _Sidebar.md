@@ -9,7 +9,7 @@
 * [(v) 의존성 관리](https://github.nhnent.com/fe/javascript/wiki/%EC%9D%98%EC%A1%B4%EC%84%B1-%EA%B4%80%EB%A6%AC)
 * [정적 분석](https://github.nhnent.com/fe/javascript/wiki/%EC%A0%95%EC%A0%81-%EB%B6%84%EC%84%9D)
 * [(v) 압축과 난독화](https://github.nhnent.com/fe/javascript/wiki/%EC%95%95%EC%B6%95%EA%B3%BC-%EB%82%9C%EB%8F%85%ED%99%94)
-* [FE CodeSnippet](https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet)
+* [(v) FE CodeSnippet](https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet)
 * [FE Component](https://github.nhnent.com/fe/javascript/wiki/FE-Component)
 
 ###### _Appendix
