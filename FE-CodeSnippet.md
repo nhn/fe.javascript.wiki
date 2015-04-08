@@ -221,8 +221,7 @@ CodeSnippet은 브라우저를 판별을 할수 있는 ne.util.browser객체를 
 ...
 ```
 다른 예제와 마찬가지로 필요한 CodeSnippet 파일을 HTML 문서에서 로드한다.<br>
-ne.util.browser객체의 속성으로 각 브라우저명에 해당 브라우저 여부가 boolean값으로 들어간다.<br>
-각 값들을 사용하여 브라우저별 처리를 할수 있다.
+browser.js가 로드되면 따로 실행하지 않아도, ne.util.browser 객체의 속성으로 현재 브라우저의 정보가 자동으로 세팅되고 이 값들을 이용하여 브라우저 별로 필요한 처리를 할 수 있다.<br>
 ````javascript
 var sayBrowserName = function(name) {
 	alert('You use ' + name + 'browser.');
