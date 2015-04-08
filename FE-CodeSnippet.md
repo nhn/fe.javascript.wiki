@@ -223,50 +223,49 @@ CodeSnippet은 브라우저를 판별을 할수 있는 ne.util.browser객체를 
 다른 예제와 마찬가지로 필요한 CodeSnippet 파일을 HTML 문서에서 로드한다.<br>
 browser.js가 로드되면 따로 실행하지 않아도, ne.util.browser 객체의 속성으로 현재 브라우저의 정보가 자동으로 세팅되고 이 값들을 이용하여 브라우저 별로 필요한 처리를 할 수 있다.<br>
 ````javascript
-var sayBrowserName = function(name) {
+var browser = ne.util.browser,
+    sayBrowserName = function(name) {
 	alert('You use ' + name + 'browser.');
-};
-if (ne.util.browser.msie) {
+    };
+
+if (browser.msie) {
 	sayBrowserName = ne.util.bind(sayBrowserName, null, 'Internet Explorer');
-}
-if (ne.util.browser.chrome) {
+} else if (browser.chrome) {
 	sayBrowserName = ne.util.bind(sayBrowserName, null, 'Chrome');
-}
-if (ne.util.browser.firefox) {
+} else if (browser.firefox) {
 	sayBrowserName = ne.util.bind(sayBrowserName, null, 'FireFox');
-}
-if (ne.util.browser.safari) {
+} else if (browser.safari) {
 	sayBrowserName = ne.util.bind(sayBrowserName, null, 'Safari');
-}
-if (ne.util.browser.others) {
+} else if (browser.others) {
 	sayBrowserName = ne.util.bind(sayBrowserName, null, 'Unknown');
 }
 ````
-각 브라우저 이름으로 브라우저 존재 여부를 알수 있다.<br>
-브라우저의 버젼별로 다른 처리를 하기위해선 version 속성을 사용할 수 있다.<br>
+브라우저 버전 별로 다른 처리가 필요한 경우라면 version 속성을 사용할 수 있다.<br>
 ````javascript
-if (ne.util.browser.msie) {
-   if(ne.util.browser.version < 8) {
+var browser = ne.util.browser;
+if (browser.msie) {
+   if(browser.version < 8) {
        alert('plz, upgrade your browser');
    } else {
-       // .... processing
+       ...
    }
 }
 ````
 <br><br>
 ## 타입 체크하기
-CodeSnippet은 브라우저를 타입을 확인할수 있는 메서드 들을 제공한다.<br>
+CodeSnippet은 데이터의 타입을 확인할 수 있는 메서드들을 제공한다.<br>
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
 <script type="text/javascript" scr="../...path.../code-snippet.js"></script>
 
 <!-- type 모듈만 선택적으로 사용할 경우 -->
+<script type="text/javascript" scr="../...path.../collection.js"></script>
 <script type="text/javascript" scr="../...path.../type.js"></script>
 ...
 ```
 다른 예제와 마찬가지로 필요한 CodeSnippet 파일을 HTML 문서에서 로드한다.<br>
-타입체크는 모두 접두어 is로 시작되며 타입명을 혼합하며 사용한다.<br>
+타입 체크는 모두 접두어 is로 시작되며 타입명을 혼합하며 사용한다.<br>
 ```javascript
 var exam = 'fe';
 
