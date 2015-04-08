@@ -269,12 +269,9 @@ CodeSnippet은 데이터의 타입을 확인할 수 있는 메서드들을 제�
 ```javascript
 var exam = 'fe';
 
-ne.util.isString(exam);
-// true
-ne.util.isNumber(exam);
-// false
-ne.util.isExisty(exam);
-// false
+ne.util.isString(exam);          // true
+ne.util.isNumber(exam);          // false
+ne.util.isExisty(exam);          // false
 ```
 
 isExisty를 통해 객체 내부의 속성 존재여부까지 체크할수 있다.
@@ -287,8 +284,7 @@ var obj = {
         y: 200
     }
 };
-ne.util.isExisty(obj, 'b.y');
-// true
+ne.util.isExisty(obj, 'b.y');          // true
 ```
 
 <br><br>
