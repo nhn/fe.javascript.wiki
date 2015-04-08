@@ -210,7 +210,7 @@ Child 클래스는 Parent 클래스를 상속받았기 때문에 자신에게는
 
 <br><br>
 ## 브라우저 판별하기
-CodeSnippet은 브라우저를 판별을 할수 있는 ne.util.browser객체를 제공한다.<br>
+CodeSnippet은 브라우저를 판별을 할 수 있는 ne.util.browser 객체를 제공한다.<br>
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
@@ -306,7 +306,7 @@ var result = ne.util.encodeHTMLEntity(htmlEntityString);
 
 <br><br>
 ## 배열 다루기
-CodeSnippet에서는 배열 및 유사배열을 다룰수 있는 모듈들을 제공한다.
+CodeSnippet에서는 배열 및 유사 배열을 다룰 수 있는 메서드들을 제공한다.
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
@@ -318,6 +318,36 @@ CodeSnippet에서는 배열 및 유사배열을 다룰수 있는 모듈들을 �
 <script type="text/javascript" scr="../...path.../collection.js"></script>
 ...
 ```
+forEach를 이용해 배열 및 객체를 순회할 수 있다.<br>
+유사 배열의 경우, 순회전에 배열로 변환이 필요하다.<br>
+```javascript
+// 일반 배열 순회
+var sum = 0;
+forEach([1,2,3], function(value){
+    sum += value;
+});
+
+// 일반 객체 순회
+var sum = 0,
+    obj = {
+        apple: 100,
+        orange: 200,
+        graph: 500,
+        ....
+    };
+forEach(obj, function(value){
+    sum += value;
+});
+
+// 유사 배열 순회
+function sum(){
+    var factors = Array.prototype.slice.call(arguments);    //arguments(유사 배열)를 배열로 변환
+    forEach(factors, function(value, index){
+        ......
+    });
+}
+```
+
 
 reduce를 통해 결과를 누적하는 연산을 할수 있다.<br>
 첫번째 인자는 명령을 수행할 배열, 두번째 인자는 이전 연산 결과와 다음 배열요소를 파마리터로 갖는 함수를 넣어준다.<br>
