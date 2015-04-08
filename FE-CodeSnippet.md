@@ -537,7 +537,7 @@ if(m.event.invoke('ready')) {
 
 <br><br>
 ## 열거타입(Enum) 사용하기
-CodeSnippet은 열거타입과 관련한 모듈들을 제공한다.
+Enum은 각기 다른 의미를 갖는 숫자들의 나열을 가독성 있게 표현할 수 있다.<br>
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
@@ -550,12 +550,11 @@ CodeSnippet은 열거타입과 관련한 모듈들을 제공한다.
 ...
 ```
 
-enum은 각기 다른 의미를 갖는 숫자의 나열을 가독성있게 표현할수 있다.<br>
-아래는 에러타입들을 enum을 이용하여 사용하는 예제이다.<br>
-Enum객체에 각 에러코드를 순차적으로 넣어 ERRORCODE를 생성한다.
+아래는 에러 타입들을 Enum을 이용하여 사용하는 예제이다.<br>
 ````javascript
+// Enum 객체에 각 에러 코드를 순차적으로 넣어 ERRORCODE를 생성
 var ERRORCODE = new ne.util.Enum([
-	'TYPE',
+    'TYPE',
     'VALUE',
     'OPERATION',
     'MEMORY',
@@ -563,15 +562,12 @@ var ERRORCODE = new ne.util.Enum([
 ]);
 
 ...
-```
 
-에러를 출력해주는 printError함수를 추가한다.<br>
-타입이 다를 경우 타입 에러를 출력하는 함수를 생성한다.
-````javascript
+// 에러를 출력하는 함수
 function printError(code) {
-    switch(ERRORCODE.TYPE) {
+    switch(code) {
         case 0: 
-            alert('타입에러!');
+            alert('타입 에러!');
             break;
         case 1:
             alert('유효한 값이 아닙니다.');
@@ -583,29 +579,26 @@ function printError(code) {
             alert('메모리가 부족합니다.');
             break;
         case 4:
-            alert('상태에러!');
+            alert('상태 에러!');
             break;
         default:
-            alert('알수없는 에러.');
+            alert('알수없는 에러');
             break;
     }
 }
+
 function setObject(obj) {
-	if(typeof obj !== 'object') {
-    	// 타입 에러를 발새시킨다.
-    	printError(ERRORCODE.TYPE);
+    // 인자의 데이터 타입이 바르지 않을 경우 타입 에러를 출력
+    if(typeof obj !== 'object') {
+    	printError(ERRORCODE.TYPE);          // 타입 에러를 발생
     }
 }
 setObject('fe');
-//
 ```
-
-타입에러를 알리는 알림창이 노출된다.
-
 
 <br><br>
 ## 해시맵(HashMap) 사용하기
-CodeSnippet은 해시데이터를 설정하고 관리할 수 있는 해시맵을 제공한다.
+CodeSnippet은 해시 데이터를 설정하고 관리할 수 있는 해시맵을 제공한다.<br>
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
@@ -617,72 +610,71 @@ CodeSnippet은 해시데이터를 설정하고 관리할 수 있는 해시맵을
 <script type="text/javascript" scr="../...path.../hashMap.js"></script>
 ...
 ```
-역시 선택적인 방법으로 해시맵을 불러온 후, 해시데이터를 생성한다.<br>
-아래와 같이 해시맵에 들어갈 데이터를 준비한다.<br>
 
+필요한 CodeSnippet 파일을 로드한 후, 아래와 같이 해시맵에 들어갈 데이터를 준비하고 해시맵을 생성한다.<br> 
 ````javascript
 var data = [{
-	value: 'apple', 
-	type: 'fruit'
+    value: 'apple', 
+    type: 'fruit'
 }, {
-	value: 'mercedes',
+    value: 'mercedes',
     type: 'car'
 }, {
-	value: 'truck',
+    value: 'truck',
     type: 'car'
 }, {
-	value: 'lemonade',
+    value: 'lemonade',
     type: 'beverage'
 }, {
-	value: 'coke',
+    value: 'coke',
     type: 'beverage'
 }];
-```
 
-해시맵을 생성한다.
-````javascript
+...
+
 var i = 0,
-len = data.length,
-cell,
-type;
-
-// 해시 생성
-var food = new ne.util.HashMap();
+    len = data.length,
+    cell,
+    type;
+    food = new ne.util.HashMap();          // 해시맵 생성
 
 for(; i < len; i++) {
-	cell = data[i];
-	type = food.get(cell.type);
+    cell = data[i];
+    type = food.get(cell.type);
     
     // 이미 존재하면 추가, 아니면 새로 생성한다.
-	if(food.has(cell.type)) {
+    if(food.has(cell.type)) {
     	type.push(cell.value);
     } else {
     	food.set(cell.type, [cell.value]);
     }
-    
 }
 ```
 
 위와 같이 생성하면 아래와 같은 해시맵을 얻을 수 있다.
-
 ```javascript
->> food
-=> {length: 3, åfruit: ['apple'], åcar: ['mercedes', 'truck'], åbeverage: ['lemonade', 'coke'] }}
+{
+    length: 3, 
+    fruit: ['apple'], 
+    car: ['mercedes', 'truck'], 
+    beverage: ['lemonade', 'coke'] 
+}
 ```
 
-조건에 맞는 해시데이터를 삭제하기 위해선 해시맵의 each를 사용할 수 있다.<br>
-해시의 each에 인자로 조건문에 따라 해당값을 삭제하는 함수를 넣어준다.
-
+each()를 이용하면 해시맵을 순회할 수 있으며, remove()를 이용하여 해시 데이터를 삭제할 수 있다.<br>
 ````javascript
 food.each(function(value, key) {
-	if(key === delType) {
-    	food.remove(key);
+    if(key === delType) {
+        food.remove(key);
     }
 });
 ````
 
-위의 해시의 each가 수행되면 아래와 같은 결과 값을 얻을 수 있다.
+위의 each가 수행되면 아래와 같은 결과 값을 얻을 수 있다.
 ```javascript
->> food
-=> {length: 2, åcar: ['mercedes', 'truck'], åbeverage: ['lemonade', 'coke'] }}
+{
+    length: 2, 
+    car: ['mercedes', 'truck'], 
+    beverage: ['lemonade', 'coke'] 
+}
 ```
