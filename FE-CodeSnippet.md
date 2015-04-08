@@ -303,7 +303,6 @@ var result = ne.util.encodeHTMLEntity(htmlEntityString);
 
 ````
 
-
 <br><br>
 ## 배열 다루기
 CodeSnippet에서는 배열 및 유사 배열을 다룰 수 있는 메서드들을 제공한다.
@@ -319,7 +318,7 @@ CodeSnippet에서는 배열 및 유사 배열을 다룰 수 있는 메서드들�
 ...
 ```
 forEach를 이용해 배열 및 객체를 순회할 수 있다.<br>
-유사 배열의 경우, 순회전에 배열로 변환이 필요하다.<br>
+유사 배열의 경우, 순회하기 전에 배열로 변환이 필요하다.<br>
 ```javascript
 // 일반 배열 순회
 var sum = 0;
@@ -348,14 +347,12 @@ function sum(){
 }
 ```
 
-
-reduce를 통해 결과를 누적하는 연산을 할수 있다.<br>
-첫번째 인자는 명령을 수행할 배열, 두번째 인자는 이전 연산 결과와 다음 배열요소를 파마리터로 갖는 함수를 넣어준다.<br>
+reduce를 이용하면 연산을 누적할 수 있다.<br>
+첫번째 인자는 명령을 수행할 배열, 두번째 인자는 이전 연산 결과와 다음 배열 요소를 파마리터로 갖는 함수를 넣어준다.<br>
 배열을 순회하며 각 연산을 수행한다.
 ````javascript
-// reduce
 var nArr,
-i;
+    i;
 for(nArr = [], i = 0; i < 100; i++) {
 	nArr.push(i);
 }
@@ -363,35 +360,36 @@ ne.util.reduce(nArr, function(stored, value) {
 	if(value && (value % 3 === 0)) {
     	return stored + value;
     } 
-    return stored;
+    return stored;          // => 1683;
 });
-
-// => 1683;
 ````
 
-collection모듈은 유사배열을 배열로 쉽게 전화할수 있는 모듈을 제공한다.<br>
-배열이 아닌 객채형태의 유사배열을 toArray의 값을 넣어준다.
+toArray를 이용하면 유사배열을 쉽게 배열로 변환할 수 있다.<br>
 ````javascript
-// toArray
-var result = ne.util.toArray({
-   0: 'one',
-   1: 'two',
-   2: 'three',
-   3: 'four'
-});
-
-// => ['one', 'two', 'three', 'four'];
-
+var result,
+    similarArray = {
+        0: 'one',
+        1: 'two',
+        2: 'three',
+        3: 'four'
+    };
+result = ne.util.toArray(similarArray);          // => ['one', 'two', 'three', 'four'];
 ````
 
-유사배열을 배열타입으로 전환하여 반환한다.<br>
-<br>
-collection은 배열요소를 조건에 따라 부분집합으로 반환하는 filter와 연산을 통해 변경된 값을 매핑한 배열을 돌려주는 map을 제공한다.<br>
-마찬가지로 첫번째 인자는 연산을 수행할 배열 및 유사배열을, 두번째 인자는 조건비교 및 매핑연산을 수행할 함수를 넣어준다.<br>
+filter를 이용하면 조건에 맞는 요소로만 추출된 부분 집합을 얻을 수 있다.<br>
+첫 번째 인자에 배열과 유사 배열을 모두 사용할 수 있으며, 두 번째 인자에 조건 비교를 수행할 함수를 넣는다.<br>
+```javascript
+var original = [100, 111, 23, 99, 101, 203, 1, 50];
+ne.util.filter(original, function(value) {
+    return value > 100;
+});          // => [111, 101, 203];
+```
+
+map을 이용하면 연산을 통해 변경된 값으로 구성된 집합을 얻을 수 있다.<br>
+filter와 마찬가지로 첫 번째 인자에 배열과 유사 배열을 모두 사용할 수 있으며, 두 번째 인자에 조건 비교를 수행할 함수를 넣는다.<br>
 ````javascript
-// map
 var placeCode = {
-	'100': 'INTERENCE',
+    '100': 'INTERENCE',
     '200': 'HELP DESK',
     '300': 'RESTAURANT',
     '400': 'LOCKER ROOM',
@@ -399,18 +397,7 @@ var placeCode = {
 };
 ne.util.map([100, 200, 300, 400, 500], function(value) {
     return placeCode[value];
-});
-
-// => ["INTERENCE", "HELP DESK", "RESTAURANT", "LOCKER ROOM", "CAFE"];
-
-// filter
-var nArry = [100, 111, 23, 99, 101, 203, 1, 50];
-ne.util.filter(nArry, function(value) {
-	return value > 100;
-});
-
-// => [111, 101, 203];
-
+});          // => ["INTERENCE", "HELP DESK", "RESTAURANT", "LOCKER ROOM", "CAFE"];
 ````
 
 <br><br>
