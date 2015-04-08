@@ -520,41 +520,17 @@ m.event.fire('run');             // event(내부 요소)를 통해 사용자 이
 m.getStatus();                   // run
 ````
 
-
-
-
-<여기부터 다시
-
-
-
-
-각 경우에 맞게 사용할수 있다.<br>
-또한 사용자 이벤트 발생 결과에 따라 다른 처리가 필요할때 invoke를 통해 이벤트를 발생시키고, 결과를 반환 받을수있다.<br>
-동일하게 바로위의 이벤트를 내부요소로 갖는 Model을 생성하고 이벤트를 건다.
+추가로, 이벤트 핸들러 처리 결과에 따라 다른 처리가 필요할 경우 fire() 대신 invoke()로 이벤트를 발생시키고, 결과 값을 반환 받을 수 있다.<br>
+사용 방법은 동일한다.<br>
 ````javascript
-var Model = ne.util.defineClass({
-    init: function() {
-        this.status = 'stop';
-        this.event = new ne.util.CustomEvents();
-    },
-    ready: function() {
-        return false;
-    },
-    run: function() {
-        this.status = 'ready';
-    },
-    ...
-});
+var m = new Model();             // 인스턴스 생성
+m.event.on('run', m.run, m);     // 사용자 이벤트 attach
 
-var m = new Model();
-m.event.on('ready', m.ready, m);
-````
-
-invoke를 통해 이벤트를 발생시킨다.<br>
-반환되는 결과값이 참일경우 run을 실행시킨다.
-````
+// invoke로 발생시킨 이벤트의 결과에 따라 분기 처리
 if(m.event.invoke('ready')) {
-    m.run();
+    ...                     
+} else {
+    ...
 }
 ````
 
