@@ -611,7 +611,7 @@ CodeSnippet은 해시 데이터를 설정하고 관리할 수 있는 해시맵�
 ...
 ```
 
-필요한 CodeSnippet 파일을 로드한 후, 아래와 같이 해시맵에 들어갈 데이터를 준비하고 해시맵을 생성한다.<br> 
+필요한 CodeSnippet 파일을 로드한 후, 아래와 같이 해시맵을 생성할 수 있다.<br> 
 ````javascript
 var data = [{
     value: 'apple', 
@@ -651,7 +651,7 @@ for(; i < len; i++) {
 }
 ```
 
-위와 같이 생성하면 아래와 같은 해시맵을 얻을 수 있다.
+위의 코드가 수행되면 아래와 같은 해시맵을 얻을 수 있다.
 ```javascript
 {
     length: 3, 
@@ -661,7 +661,7 @@ for(; i < len; i++) {
 }
 ```
 
-each()를 이용하면 해시맵을 순회할 수 있으며, remove()를 이용하여 해시 데이터를 삭제할 수 있다.<br>
+해시맵을 다루는 방법의 한 예로, each()를 이용하면 해시맵을 순회할 수 있으며, remove()를 이용하여 해시 데이터를 삭제할 수 있다.<br>
 ````javascript
 food.each(function(value, key) {
     if(key === delType) {
