@@ -520,6 +520,7 @@ m.event.fire('run');             // event(내부 요소)를 통해 사용자 이
 m.getStatus();                   // run
 ````
 
+<br>
 추가로, 이벤트 핸들러 처리 결과에 따라 다른 처리가 필요할 경우 fire() 대신 invoke()로 이벤트를 발생시키고, 결과 값을 반환 받을 수 있다.<br>
 사용 방법은 동일한다.<br>
 ````javascript
