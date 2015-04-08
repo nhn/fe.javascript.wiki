@@ -340,7 +340,8 @@ forEach(obj, function(value){
 
 // 유사 배열 순회
 function sum(){
-    var factors = Array.prototype.slice.call(arguments);    //arguments(유사 배열)를 배열로 변환
+    //arguments(유사 배열)를 배열로 변환
+    var factors = Array.prototype.slice.call(arguments);    
     forEach(factors, function(value, index){
         ......
     });
@@ -381,8 +382,8 @@ filter를 이용하면 조건에 맞는 요소로만 추출된 부분 집합을 
 ```javascript
 var original = [100, 111, 23, 99, 101, 203, 1, 50];
 ne.util.filter(original, function(value) {
-    return value > 100;
-});          // => [111, 101, 203];
+    return value > 100;          // => [111, 101, 203];
+});
 ```
 
 map을 이용하면 연산을 통해 변경된 값으로 구성된 집합을 얻을 수 있다.<br>
@@ -396,8 +397,8 @@ var placeCode = {
     '500': 'CAFE'
 };
 ne.util.map([100, 200, 300, 400, 500], function(value) {
-    return placeCode[value];
-});          // => ["INTERENCE", "HELP DESK", "RESTAURANT", "LOCKER ROOM", "CAFE"];
+    return placeCode[value];          // => ["INTERENCE", "HELP DESK", "RESTAURANT", "LOCKER ROOM", "CAFE"];
+});
 ````
 
 <br><br>
