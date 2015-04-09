@@ -10,7 +10,7 @@ CodeSnippet 전체를 사용할 수도 있고, 필요한 모듈만을 선택적�
 CodeSnippet에서 제공되는 **다양한 기능과 관련 API 등 자세한 내용은 아래 관련 문서를 참고**하기 바란다.<br>
 > 참고<br>
 [FE CodeSnippet 다운로드 및 저장소 바로가기](https://github.nhnent.com/fe/share-code-snippet)<br>
-[FE CodeSnippet API 문서 바로가기](https://github.nhnent.com/pages/fe/share-code-snippet/index.html)<br>
+[FE CodeSnippet API 문서 바로가기](https://github.nhnent.com/pages/fe/share-code-snippet/index.html)
 
 <br><br>
 ## 목차
