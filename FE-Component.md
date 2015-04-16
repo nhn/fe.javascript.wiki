@@ -1,47 +1,60 @@
 # FE Component
-FE Component는 달력, 페이지네이션, 롤링 등 서비스의 일부분으로 동작하지만 재활용이 가능한 독립적인 기능을 갖춘 모듈셋이다.<br>
-Component는 기본적으로 FE CodeSnippet을 기반으로 개발되어 있으며, jQuery와의 의존성 여부는 컴포넌트에 따라 다르다.<br>
-모든 Component는 bower를 통해 버전별로 다운로드가 가능하며, 각 Component의 저장소(GitHub 페이지)에서도 직접 다운로드할 수 있다.<br>
-각 Component는 모두 Sample 페이지, API 문서, 적용 Tutorial을 제공하고 있으므로, 그 기능을 쉽게 확인하고 서비스에 적용할 수 있다.<br>
-배포된 Component 외에 새로운 Component가 필요하거나, 기존 Component에 기능 추가 및 수정이 필요한 경우 [\[FE개발팀 DL\]](mailto:e0242@nhnent.com)을 이용하면 된다.
+FE Component(이하 컴포넌트)는 달력, 페이지네이션, 롤링 등 서비스의 일부분으로 동작하지만 재활용이 가능한 독립적인 기능을 갖춘 모듈셋이다.<br>
+컴포넌트는 기본적으로 FE CodeSnippet을 기반으로 개발되어 있으며, jQuery와의 의존성 여부는 컴포넌트에 따라 다르다.<br>
+모든 컴포넌트는 bower를 통해 버전별로 다운로드가 가능하며, 각 컴포넌트의 저장소(GitHub 페이지)에서도 직접 다운로드할 수 있다.<br>
+각 컴포넌트는 모두 Sample 페이지, API 문서, 적용 Tutorial을 제공하고 있으므로, 그 기능을 쉽게 확인하고 서비스에 적용할 수 있다.<br>
+배포된 컴포넌트 외에 새로운 컴포넌트가 필요하거나, 기존 컴포넌트에 기능 추가 및 수정이 필요한 경우 [\[FE개발팀 DL\]](mailto:e0242@nhnent.com)을 이용하면 된다.
 
-**FE개발팀 컴포넌트 종류**
+<br><br>
+## README
+각 컴포넌트는 각각의 Repository를 가지고 있으며, 각 Repository의 README에서 컴포넌트에 관련 자세한 정보를 확인할 수 있다.<br>
+README를 통해 제공되는 정보는 아래와 같다.<br>
+* 컴포넌트에 대한 간략한 소개 및 제공되는 Feature 목록
+* Sample, API, Tutorial 등의 문서 정보
+* 의존성 정보
+* DownLoad 정보
+* 변경 History
 
-* [달력(+데이트피커)](https://github.nhnent.com/fe/component-calendar)
-* [페이지네이션](https://github.nhnent.com/fe/component-pagination)
-* [마우스제스처](https://github.nhnent.com/fe/component-mouse-gesture)
-* [자동완성](https://github.nhnent.com/fe/component-auto-complete)
-* [심플그리드](https://github.nhnent.com/fe/component-simple-grid)
-* [무한스크롤](https://github.nhnent.com/fe/component-infinite-scroll)
-* [트리](https://github.nhnent.com/fe/component-tree)
-* [롤링](https://github.nhnent.com/fe/component-rolling)
+<br>
+FE개발팀에서 배포/관리하는 컴포넌트의 목록은 [\[FE개발팀 공식 Repository\]](https://github.nhnent.com/fe/javascript)에서 확인할 수 있다.
 
-### 의존 라이브러리 설치
+<br><br>
+## Feature
+README 내의 Feature 항목에서 컴포넌트의 상세 Feature를 확인할 수 있다.<br>
+Feature는 사용자 기능 단위로 정의되어 있으며, 구현 단위의 상세한 내용은 API 문서를 통해 확인할 수 있다.
 
-* 소스를 가져오는 방법에 따라, 의존라이브러리 설치 방법이 달라질 수 있다.
-	* bower를 통한 방법
-    	* 자동으로 의존성이 존재하는 라이브러리들을 설치해준다.
-	* master branch에서 소스를 가져오는 방법
-    	* 각 의존라이브러리를 수동으로 다운받아야 한다.
-		* 의존라이브러리는 각 컴포넌트 README에 명시되어 있다.
+<br><br>
+## Documentation
+README 내의 Documentation 항목은 Sample, API, Tutorial 등의 문서 정보를 제공한다.
+* Sample : 샘플 페이지로 실제로 컴포넌트의 동작을 확인할 수 있다.
+* Tutorial : 컴포넌트의 적용 방법을 확인할 수 있다.
+* API : 제공되는 API의 상세한 정보를 확인할 수 있다.
 
-### API 문서
-* [달력(+데이트피커) API 문서](https://github.nhnent.com/pages/fe/component-calendar)
-* [페이지네이션 API 문서](https://github.nhnent.com/pages/fe/component-pagination)
-* [마우스제스처 API 문서](https://github.nhnent.com/pages/fe/component-mouse-gesture)
-* [자동완성 API 문서](https://github.nhnent.com/pages/fe/component-auto-complete)
-* [심플그리드 API 문서](https://github.nhnent.com/pages/fe/component-simple-grid)
-* [무한스크롤 API 문서](https://github.nhnent.com/pages/fe/component-infinite-scroll)
-* [트리 API 문서](https://github.nhnent.com/pages/fe/component-tree)
-* [롤링 API 문서](https://github.nhnent.com/pages/fe/component-rolling)
+<br><br>
+## Dependency
+README 내의 Dependency 항목은 해당 컴포넌트가 갖고 있는 외부 코드와의 의존성 정보를 제공한다.<br>
+FE개발팀에서 배포하는 모든 컴포넌트는 기본적으로 FE CodeSnippet와 의존성을 가지고 있으며, 그 외 jQuery 등과의 의존성은 각 컴포넌트의 성격에 따라 다르므로 사용전 반드시 이 부분을 확인해야 한다.
 
+<br><br>
+## Download/Install
+README의 Download/Install 항목은 해당 컴포넌트를 다운로드할 수 있는 정보를 제공한다.<br>
+Bower를 이용하거나 Repository에서 직접 다운로드할 수 있으며, 프로젝트 성격에 따라 적절히 사용하면 된다.<br>
+또한 사전에 Dependency 정보를 확인하여, 의존성이 있는 코드도 다운로드하도록 한다.
+### Bower 이용하기
+Bower로 소스코드를 가져올 경우 아래와 같이 커맨트 라인 명령을 이용할 수 있다.
+```
+bower install "git+http://3c672057a1ac16c4e6f1baaba73e24d5270ef453:x-oauth-basic@github.nhnent.com/fe/component-name.git#version"
+```
+name에 "Component 이름"을, version에 "배포 버전"을 넣으면 특정 컴포넌트의 특정 버전을 다운로드할 수 있다.<br>
+최신 버전이 필요한 경우라면, version에 "master"를 넣으면 된다.<br>
+아래는 Tree Component의 최신 버전을 다운로드하는 예이다.<br>
+```
+bower install "git+http://3c672057a1ac16c4e6f1baaba73e24d5270ef453:x-oauth-basic@github.nhnent.com/fe/component-tree.git#master"
+```
+### 직접 다운로드하기
+직접 Respository로 접근하여 Master 브랜치에서 최신 버전의 소스코드를 다운로드할 수 있다.<br>
+만약 특정 버전의 소스코드가 필요한 경우라면 Tags에서 필요한 버전을 찾아 다운로드하면 된다.
 
-### 샘플
-* [달력(+데이트피커) 예제](https://github.nhnent.com/pages/fe/component-calendar/tutorial-sample1.html)
-* [페이지네이션 예제](https://github.nhnent.com/pages/fe/component-pagination/tutorial-sample1.html)
-* [마우스제스처 예제](https://github.nhnent.com/pages/fe/component-mouse-gesture/tutorial-sample_default.html)
-* [자동완성 예제](https://github.nhnent.com/pages/fe/component-auto-complete/tutorial-sample1.html)
-* [심플그리드 예제](https://github.nhnent.com/pages/fe/component-simple-grid/tutorial-sample1.html)
-* [무한스크롤 예제](https://github.nhnent.com/pages/fe/component-infinite-scroll/tutorial-sample1.html)
-* [트리 예제](https://github.nhnent.com/pages/fe/component-tree/tutorial-index_default.html)
-* [롤링 예제](https://github.nhnent.com/pages/fe/component-rolling/tutorial-sample1.html)
+<br><br>
+## History
+README의 History 항목은 정기 및 수시 배포 시 변경 내역으로, 특정 버전에서의 변경 내용을 확인할 수 있다.
