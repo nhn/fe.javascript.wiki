@@ -10,13 +10,15 @@
 
 <br><br>
 # Tip & Tech
-크고 작은 프로젝트를 진행하면서 겪었던 경험과 노하우와 각종 기술 자료 및 업계 동향 등을 공유한다.
+크고 작은 프로젝트를 진행하면서 겪었던 경험과 노하우와 각종 기술 자료 및 업계 동향 등을 공유한다.<br>
+
 ### 기술 자료
-외부 자료를 포함하여 내부에서 작성된 기술 문서까지 자바스크립트 관련 기술 자료를 공유한다.
-> https://github.nhnent.com/fe/javascript/wiki/기술-자료
+외부 자료를 포함하여 내부에서 작성된 기술 문서까지 자바스크립트 관련 기술 자료를 공유한다.<br>
+자세한 내용은 [\[관련 문서\]](https://github.nhnent.com/fe/javascript/wiki/기술-자료)에서 확인할 수 있다.
 
 ### 크로스브라우징 이슈
-> https://github.nhnent.com/fe/javascript/wiki/크로스브라우징-이슈
+크고 작은 프로젝트를 진행하면서 겪었던 크로스브라우징 이슈와 해결 방법을 공유한다.<br>
+자세한 내용은 [\[관련 문서\]](https://github.nhnent.com/fe/javascript/wiki/크로스브라우징-이슈)에서 확인할 수 있다.
 
-### FE Weekly
-> https://github.nhnent.com/fe/javascript/wiki/FE-Weekly
+### FE Weekly<br>
+자세한 내용은 [\[관련 문서\]](https://github.nhnent.com/fe/javascript/wiki/FE-Weekly)에서 확인할 수 있다.
