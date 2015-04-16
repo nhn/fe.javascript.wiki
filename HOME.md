@@ -5,6 +5,7 @@
 <br>
 ## 기술 자료
 외부 자료를 포함하여 내부에서 작성된 기술 문서까지 자바스크립트 관련 기술 자료를 공유합니다. <br>
+https://github.nhnent.com/fe/javascript/wiki/기술-자료
 [\[기술 자료\]](%EA%B8%B0%EC%88%A0-%EC%9E%90%EB%A3%8C)
 
 <br>
