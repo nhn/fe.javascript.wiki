@@ -18,6 +18,8 @@ https://github.nhnent.com/fe/javascript/wiki/디버깅<br>
 자바스크립트 **테스트에 사용되는 도구들과 사용법**에 대해 우선 소개한다.<br>
 https://github.nhnent.com/fe/javascript/wiki/테스팅<br>
 
+*** 
+
 ### 의존성 관리
 자바스크립트의 의존성 관리를 좀 더 쉽게 해결할 수 있도록 **모듈 간 의존성을 관리하는 방법**을 가이드한다.<br>
 https://github.nhnent.com/fe/javascript/wiki/의존성-관리<br>
@@ -30,10 +32,6 @@ https://github.nhnent.com/fe/javascript/wiki/정적-분석<br>
 개발된 코드를 배포할 때 필요한 **압축과 난독화를 설명하고 관련 도구들과 사용법**을 설명한다.<br>
 https://github.nhnent.com/fe/javascript/wiki/압축과-난독화<br>
 
-### 안티 패턴
-성능, 디버깅, 유지보수, 가독성 등의 측면에서 서비스에 부정적인 영향을 줄 수 있는 **안티 패턴 사례와 개선 방법**을 가이드 한다.<br>
-https://github.nhnent.com/fe/javascript/wiki/안티-패턴<br>
-
 ### FE CodeSnippet
 CodeSnippet 사용이 익숙하지 않은 사용자들이 쉽게 따라할 수 있도록 자주 사용되는 기능을 위주로 간단한 가이드를 제공한다.<br>
 CodeSnippet에서 제공되는 다양한 기능은 API 문서를 통해 확인할 수 있다.<br>
@@ -43,6 +41,12 @@ https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet<br>
 컴포넌트를 사용하기 위해 알아야할 기본적인 내용을 소개한다.<br>
 각 컴포넌트 별 상세한 내용은 Sample과 Tutorial, API 등의 문서를 통해 확인할 수 있다.<br>
 https://github.nhnent.com/fe/javascript/wiki/FE-Component<br>
+
+***
+
+### 안티 패턴
+성능, 디버깅, 유지보수, 가독성 등의 측면에서 서비스에 부정적인 영향을 줄 수 있는 **안티 패턴 사례와 개선 방법**을 가이드 한다.<br>
+https://github.nhnent.com/fe/javascript/wiki/안티-패턴<br>
 
 ### jQuery 가이드
 서비스 개발시 가장 많이 사용되는 **jQuery를 좀 더 효율적으로 사용할 수 있는 몇 가지 방법**을 가이드 한다.<br>
