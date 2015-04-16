@@ -1,0 +1,1 @@
+# setTImeout과 setInterval
