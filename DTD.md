@@ -24,7 +24,20 @@ Document Type Declaration의 약자로 브라우저가 어떤 렌더링 모드�
 에지 모드로 IE에서 최신 랜더링 모드를 지칭하는 말로 IE8부터 되입되어 가장 최신 모드를 사용하여 렌더링
 
 <br><br>
-## IE의 Quirks Mode 랜더링 차이
+## IE의 Quirks Mode 렌더링 차이
+아래와 같은 현상이 발생한다면 DTD가 제대로 선언되어 있는지 확인해야 한다.
+
+### Box model
+
+    Standard Mode     width와 height는 padding과 border를 제외한 값으로 표현된다.
+    IE Quirks Mode    width와 height는 padding과 border를 포함한 값으로 표현된다.
+
+```html
+<!-- IE Quirks mode 에서는 전체 크기가 100*100, Standard Mode 에서는 130*130 로 표현된다.-->
+<div style="background:red;width:100px;height:100px;border:5px solid blue;padding:10px">
+Box model sample
+</div>
+```
 
 <br><br>
 ## 표준 모드로 동작할 때 IE 에서의 문서 모드(랜더링 엔진) 변경 방법
