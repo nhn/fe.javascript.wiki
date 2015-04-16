@@ -20,7 +20,7 @@ FE개발팀에서 배포/관리하는 컴포넌트의 목록은 [\[FE개발팀 �
 
 <br><br>
 ## Feature
-README 내의 Feature 항목에서 컴포넌트의 상세 Feature를 확인할 수 있다.<br>
+README의 Feature 항목에서 컴포넌트의 상세 Feature를 확인할 수 있다.<br>
 Feature는 사용자 기능 단위로 정의되어 있으며, 구현 단위의 상세한 내용은 API 문서를 통해 확인할 수 있다.
 
 <br><br>
@@ -32,7 +32,7 @@ README 내의 Documentation 항목은 Sample, API, Tutorial 등의 문서 정보
 
 <br><br>
 ## Dependency
-README 내의 Dependency 항목은 해당 컴포넌트가 갖고 있는 외부 코드와의 의존성 정보를 제공한다.<br>
+README의 Dependency 항목은 해당 컴포넌트가 갖고 있는 외부 코드와의 의존성 정보를 제공한다.<br>
 FE개발팀에서 배포하는 모든 컴포넌트는 기본적으로 FE CodeSnippet와 의존성을 가지고 있으며, 그 외 jQuery 등과의 의존성은 각 컴포넌트의 성격에 따라 다르므로 사용전 반드시 이 부분을 확인해야 한다.
 
 <br><br>
