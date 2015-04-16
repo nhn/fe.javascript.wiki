@@ -14,27 +14,27 @@ HTML 문서의 최상단에 작성하는 DTD의 정의와 종류에 대해 설�
 ## 표준 모드로 동작할 때 IE 에서의 문서 모드(랜더링 엔진) 변경 방법
 DOCTYPE이 정의되어 표준 모드로 동작하고 있을 때, <head></head>에 아래의 META 태그를 추가하여 특정 랜더링 엔진을 사용하여 동작하도록 할 수 있다.<br>
 DOCTYPE이 정의되어 있지 않다면 브라우저는 쿼크 모드로 동작하게 되며, 해당 태그는 무의미 하게 된다.<br>
-**[쿼크 모드로 동작]**<br>
+**[Quirks Mode]**로 동작<br>
 ```html
 <meta http-equiv="X-UA-Compatible" content="IE=5" />
 ```
 
-**[IE7 의 Standard 모드로 동작]**<br>
+IE7의 **[Standard Mode]**로 동작<br>
 ```html
 <meta http-equiv="X-UA-Compatible" content="IE=7" />
 ```
 
-**[IE8 의 Standard 모드로 동작]**<br>
+IE8의 **[Standard Mode]**로 동작<br>
 ```html
 <meta http-equiv="X-UA-Compatible" content="IE=8" />
 ```
 
-**[가장 최신 버전의 Standards 모드로 동작]**<br>
+가장 최신 버전의 **[Standard Mode]**로 동작<br>
 ```html
 <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
 ```
 
-**[IE에 Chrome Frame 플러그인이 설치되었다면, Chrome Frame 을 사용하여 동작]**<br>
+IE에 Chrome Frame 플러그인이 설치되었다면 **[Chrome Frame]**을 사용하여 동작<br>
 ```html
 <meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1" />
 ```
