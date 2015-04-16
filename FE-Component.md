@@ -16,11 +16,11 @@ README를 통해 제공되는 정보는 아래와 같다.<br>
 * 변경 History
 
 <br>
-FE개발팀에서 배포/관리하는 컴포넌트의 목록은 [\[FE개발팀 공식 Repository\]](https://github.nhnent.com/fe/javascript)에서 확인할 수 있다.
+FE개발팀에서 배포/관리하는 **컴포넌트의 목록**은 [\[FE개발팀 공식 Repository\]](https://github.nhnent.com/fe/javascript)에서 확인할 수 있다.
 
 <br><br>
 ## Feature
-README의 Feature 항목에서 컴포넌트의 상세 Feature를 확인할 수 있다.<br>
+README의 Feature 항목에서 컴포넌트의 기능을 확인할 수 있다.<br>
 Feature는 사용자 기능 단위로 정의되어 있으며, 구현 단위의 상세한 내용은 API 문서를 통해 확인할 수 있다.
 
 <br><br>
