@@ -10,6 +10,7 @@
 <br>
 ## 크로스브라우징 이슈
 크고 작은 프로젝트를 진행하면서 겪었던 크로스브라우징 이슈와 해결 방법을 공유한다. [[바로가기]]()<br>
+> https://github.nhnent.com/fe/javascript/wiki/크로스브라우징-이슈
 
 <br>
 ## FE Weekly
