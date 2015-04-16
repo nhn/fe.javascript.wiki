@@ -9,9 +9,10 @@
 
 <br>
 ## 크로스브라우징 이슈
-크고 작은 프로젝트를 진행하면서 겪었던 크로스브라우징 이슈와 해결 방법을 공유한다. [[바로가기]]()<br>
+크고 작은 프로젝트를 진행하면서 겪었던 크로스브라우징 이슈와 해결 방법을 공유한다. 
 > https://github.nhnent.com/fe/javascript/wiki/크로스브라우징-이슈
 
 <br>
 ## FE Weekly
-매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. [[바로가기]]()<br>
+매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
+> https://github.nhnent.com/fe/javascript/wiki/FE-Weekly
