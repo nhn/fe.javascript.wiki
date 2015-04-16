@@ -39,6 +39,110 @@ Box model sample
 </div>
 ```
 
+### white-space:pre
+
+    Standard Mode     pre 속성이 적용된다.
+    IE Quirks Mode    pre 속성이 적용되지 않는다.
+
+```html
+<!-- IE Quirks mode 에서는 white-space:pre 속성이 적용되지 않는다.-->
+<p style="white-space:pre;background:lightgray">
+    One, Two, Three, Four     Space      , Five, Enter
+    Six, Seven, Eight     Done
+</p>
+```
+
+### margin:0 auto
+
+    Standard Mode     적당한 width 값과 margin:0 auto를 설정했을 때, 가운데 정렬된다.
+    IE Quirks Mode    가운데 정렬되지 않는다.
+
+```html
+<p style="margin:0 auto; width: 100px">
+    One, Two, Three, Four     Space      , Five, Enter
+    Six, Seven, Eight     Done
+</p>
+```
+
+### width와 같은 수치값을 지정하는데, px과 같은 단위가 없을때의 동작
+
+    Standard Mode     할당된 값 자체가 무시된다.
+    IE Quirks Mode    px 값을 자동으로 붙여서 계산된다.
+
+```html
+<p style="width: 100">
+    One, Two, Three, Four     Space      , Five, Enter
+    Six, Seven, Eight     Done
+</p>
+```
+
+### .test:hover
+
+    Standard Mode     hover 속성이 적용된다.
+    IE Quirks Mode    hover 속성이 적용되지 않는다.
+
+```html
+<style>
+    .test:hover {font-style:italic}
+</style>
+<p class="test">
+    One, Two, Three, Four     Space      , Five, Enter
+    Six, Seven, Eight     Done
+</p>
+```
+
+### img display
+
+    Standard Mode     default로 display:inline 속성이 적용된다.
+    IE Quirks Mode    default로 display:block 속석이 적용된다.
+
+### overflow: visible
+
+    Standard Mode     엘리먼트의 영역보다 contents 내용이 길어질 경우, contents가 영역 밖으로 흘러나온다.
+    IE Quirks Mode    지정한 영역보다 contents 값이 길어지면 영역이 contents 길이 만큼 늘어난다.
+
+```html
+<p style="border:1px solid black;height:30px;overflow:visible">
+    One,<br />
+    Two,<br />
+    Three, <br />
+    Four, <br />
+    Five,<br />
+    Six, <br />
+    Seven, <br />
+    Eight <br />
+</p>
+```
+
+### inline elements의 width 값
+
+    Standard Mode     display:inline-block 속성을 주지 않으면, 
+                      기본적으로 inline element는 width를 가질 수 없다. 
+                      즉, width 속성은 무시된다.
+    IE Quirks Mode    display:inline-block을 준 것과 동일하게 width 값이 적용된다.
+
+```html
+<span style="border:1px solid black;width:20px">one, two, three, four, five</span>
+```
+
+### td의 font-size 속성을 %값으로 주었을 때
+
+    Standard Mode     body에 적용되어있는 font size의 값을 기준으로 설정된다.
+    IE Quirks Mode    body가 아닌 브라우저의 기본 폰트 사이즈(보통 16px)을 기준으로 설정된다.
+
+```html
+
+<body style="font-size:50px">
+    <table>
+        <tr>
+            <td style="font-size:50%">
+                ABCDEFG
+            </td>
+        </tr>
+    </table>
+</body>
+```
+
 <br><br>
 ## 표준 모드로 동작할 때 IE 에서의 문서 모드(랜더링 엔진) 변경 방법
 DOCTYPE이 정의되어 표준 모드로 동작하고 있을 때, <head></head>에 아래의 META 태그를 추가하여 특정 랜더링 엔진을 사용하여 동작하도록 할 수 있다.<br>
