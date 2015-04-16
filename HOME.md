@@ -34,6 +34,15 @@ https://github.nhnent.com/fe/javascript/wiki/압축과-난독화<br>
 성능, 디버깅, 유지보수, 가독성 등의 측면에서 서비스에 부정적인 영향을 줄 수 있는 **안티 패턴 사례와 개선 방법**을 가이드 한다.<br>
 https://github.nhnent.com/fe/javascript/wiki/안티-패턴<br>
 
+### FE CodeSnippet
+CodeSnippet 사용이 익숙하지 않은 사용자들이 쉽게 따라 할 수 있는 가이드로 간단한 사용 방법을 소개한다.<br>
+https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet<br>
+
+### FE-Component
+컴포넌트를 사용하기 위해 알아야할 기본적인 내용을 소개한다.<br>
+각 컴포넌트 별 상세한 내용은 Sample과 Tutorial, API 등을 통해 확인할 수 있다.<br>
+https://github.nhnent.com/fe/javascript/wiki/FE-Component<br>
+
 ### jQuery 가이드
 서비스 개발시 가장 많이 사용되는 **jQuery를 좀 더 효율적으로 사용할 수 있는 몇 가지 방법**을 가이드 한다.<br>
 https://github.nhnent.com/fe/javascript/wiki/jQuery-가이드<br>
