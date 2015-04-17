@@ -4,4 +4,4 @@
 * [March 30 - April 3, 2015](https://github.nhnent.com/fe/javascript/wiki/April-3,-2015)
 * [March 23 - March 27, 2015](https://github.nhnent.com/fe/javascript/wiki/March-27,-2015)
 * [March 16 - March 20, 2015](https://github.nhnent.com/fe/javascript/wiki/March-20,-2015)
-* [March 9 - March 13, 2015](https://github.nhnent.com/fe/javascript/wiki/%5BJavaScript-Weekly%5D-Issue-223)
+* [March 9 - March 13, 2015](https://github.nhnent.com/fe/javascript/wiki/March-13,-2015)
