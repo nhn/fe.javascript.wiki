@@ -185,12 +185,3 @@ Google Doc은 Angular 2 개발에 렌더링 아키텍처의 목적과 디자인�
 #### [AngularJS 배우기: 대화형(상호작용하는) 코스(과정)](http://amokjs.com/?utm_source=javascriptweekly&utm_medium=email)  
 많은 이슈들로써 연관되어있는데, 3번째 Angular JS 인터렉티브 무료 과정은 코드아카데미에서 진행.
 Angular 1.x에 집중.
-  
-  
-  
-  
-  
-
-
-  
-***
