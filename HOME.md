@@ -32,6 +32,8 @@ https://github.nhnent.com/fe/javascript/wiki/정적-분석<br>
 개발된 코드를 배포할 때 필요한 **압축과 난독화를 설명하고 관련 도구들과 사용법**을 설명한다.<br>
 https://github.nhnent.com/fe/javascript/wiki/압축과-난독화<br>
 
+*** 
+
 ### FE CodeSnippet
 CodeSnippet 사용이 익숙하지 않은 사용자들이 쉽게 따라할 수 있도록 자주 사용되는 기능을 위주로 간단한 가이드를 제공한다.<br>
 CodeSnippet에서 제공되는 다양한 기능은 API 문서를 통해 확인할 수 있다.<br>
