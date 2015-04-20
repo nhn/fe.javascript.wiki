@@ -57,4 +57,5 @@ bower install "git+http://3c672057a1ac16c4e6f1baaba73e24d5270ef453:x-oauth-basic
 
 <br><br>
 ## History
-README의 History 항목은 정기 및 수시 배포 시 변경 내역으로, 특정 버전에서의 변경 내용을 확인할 수 있다.
+README의 History 항목은 정기 및 수시 배포 시 변경 내역으로, 특정 버전에서의 변경 내용을 확인할 수 있다.<br>
+History 버전의 링크를 이용하여 각 버전별 API문서를 확인 할 수 있다.
