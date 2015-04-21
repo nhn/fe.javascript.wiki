@@ -169,7 +169,41 @@ position:absolute, position:fixed의 경우로, DOM트리와는 다른 자리의
 렌더러의 시각적 요소(visibility, outline, background-color 등)가 표현되는 과정으로 렌더러의 "paint" 메서드가 호출된다.<br>
 다음과 같은 순서로 진행된다.
 
-    배경색  >  배경 이미지  >  테두리  >  자식  >  아웃라인
+    배경색  >  배경이미지  >  테두리  >  자식  >  아웃라인
+
+아래는 Repaint가 발생하는 코드와 Repaint 발생 시 타임라인 그래프(소요시간 1ms)이다.
+```html
+<div id="sample" style="background:red;width:150px;height:50px;">
+    Sample
+</div>
+```
+```javascript
+var sample = document.getElementById('sample');
+sample.style.backgroundColor = 'blue';
+```
+![repaint](https://github.nhnent.com/github-enterprise-assets/0000/0093/0000/0456/2a80349a-e7fe-11e4-97ac-ba0a944a0e48.png)
+* Recalculate : 변경된 스타일 수치 계산 수행
+* Paint : Repaint 수행
+
+하지만 아래와 같은 경우에는 해당 노드의 자식, 형제의 Reflow 및 Repaint 모두 발생하게 된다.
+* 노드의 위치 또는 크기가 변경되는 경우
+* 노드가 추가 또는 삭제되는 경우
+
+아래는 자식, 형제에까지 Repaint가 발생하는 코드와 Repaint 발생 시 타임라인 그래프(소요시간 2ms)이다.
+```html
+<div id="sample" style="background:red;width:150px;height:50px;">
+    Sample
+</div>
+```
+```javascript
+var sample = document.getElementById('sample');
+sample.style.width = '400px';
+```
+![reflow](https://github.nhnent.com/github-enterprise-assets/0000/0093/0000/0457/b8d75674-e7fe-11e4-8fe0-f527a5491824.png)
+* Recalculate : 변경된 스타일 수치 계산 수행
+* Layout : Refolw 수행
+* Paint : Repaint 수행
+
 
 <br><br>
 ## 최적화 방법
