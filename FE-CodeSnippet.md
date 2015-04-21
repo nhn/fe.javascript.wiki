@@ -48,9 +48,9 @@ CodeSnippet Repository의 [Master Branch](https://github.nhnent.com/fe/share-cod
 ###### Bower로 다운받기
 bower install 명령을 통해 아래와 같이 필요한 버전을 다운받을 수 있다.
 
-    최신 버전 다운로드         bower install "git+http://3c672057a1ac16c4e6f1baaba73e24d5270ef453:x-oauth-basic@github.nhnent.com/fe/component-simple-grid.git#master"
+    최신 버전 다운로드         bower install "git+http://70327b4564c7a80eb61724056876b960290946dd:x-oauth-basic@github.nhnent.com/fe/component-simple-grid.git#master"
 
-    특정 버전 다운로드         bower install "git+http://3c672057a1ac16c4e6f1baaba73e24d5270ef453:x-oauth-basic@github.nhnent.com/fe/share-code-snippet.git#1.0.0"
+    특정 버전 다운로드         bower install "git+http://70327b4564c7a80eb61724056876b960290946dd:x-oauth-basic@github.nhnent.com/fe/share-code-snippet.git#1.0.0"
 
 <br>
 ### 필요한 모듈만 사용하기
