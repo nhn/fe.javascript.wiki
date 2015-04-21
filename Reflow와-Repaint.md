@@ -11,14 +11,14 @@
 **[Step1]** 문서 파싱<br>
 HTML 문서를 파싱하여 "Content Tree"에서 태그를 DOM 노드로 변환하고, 외부 CSS 파일을 포함하여 스타일 요소도 파싱한다.<br>
 
-**[Step2]** 렌더 트리 생성<br>
-Step1에서 얻은 스타일 정보와 HTML 표시 규칙을 가지고 "렌더 트리"를 생성한다.<br>
-렌더 트리는 색상과 면적과 같은 시각적 속성 정보를 가지고 있다.<br>
+**[Step2]** 렌더트리 생성<br>
+Step1에서 얻은 스타일 정보와 HTML 표시 규칙을 가지고 "렌더트리"를 생성한다.<br>
+렌더트리는 색상과 면적과 같은 시각적 속성 정보를 가지고 있다.<br>
 
-**[Step3]** 렌더 트리 배치<br>
-Step2에서 생성된 렌더 트리를 기반으로 각 노드가 화면에 정확한 위치에 표시되도록 배치하는 과정이다.<br>
+**[Step3]** 렌더트리 배치(Reflow)<br>
+Step2에서 생성된 렌더트리를 기반으로 각 노드가 화면에 정확한 위치에 표시되도록 배치하는 과정이다.<br>
 
-**[Step4]** 렌더 트리 배치<br>
+**[Step4]** 렌더트리 배치(Repaint)<br>
 Step3에서 배치된 노드들을 가로지르며 그리는 과정으로 visibility, outline, background-color와 같이 시각적 속성에 해당하는 정보를 입힌다.<br>
 
 렌더링 엔진은 보다 나은 사용자 경험을 위해 위의 과정을 순차적으로 수행하지 않고 점진적으로 수행한다.<br>
@@ -32,8 +32,8 @@ Step3에서 배치된 노드들을 가로지르며 그리는 과정으로 visibi
 ![image008](https://github.nhnent.com/github-enterprise-assets/0000/0093/0000/0454/f7884fd8-e7f2-11e4-8b33-9cbab6ad9176.jpg)<br>
 
 <br><br>
-## 렌더 트리의 구조와 생성
-렌더링이 시작되면 브라우저는 HTML 문서를 파싱하여 렌더 트리를 생성한다.<br>
+## 렌더트리의 구조와 생성
+렌더링이 시작되면 브라우저는 HTML 문서를 파싱하여 렌더트리를 생성한다.<br>
 화면에 표시해야할 구성 요소의 위치 정보와 시각적 속성 정보로 이 구성 요소를 "형상(frames)" 또는 "렌더 객체, 렌더러(render object or renderer)"라 한다.<br>
 
 아래 코드는 웹킷 렌더러의 기본 클래스인 RenderObject 클래스의 내용이다.
@@ -114,9 +114,9 @@ RenderObject* RenderObject::createObject(Node* node, RenderStyle* style)
 노드의 "display"속성에 따라 어떤 유형의 렌더러를 만들어야 할지 결정한다.
 
 <br><br>
-## DOM 트리와 렌더 트리
+## DOM트리와 렌더트리
 렌더러는 DOM 요소에 부합하지만, 1:1로 대응하는 것은 아니다.<br>
-예를 들어, \<head\>와 같은 비시각적인 요소나 "disply:none;"과 같은 요소는 렌더 트리에 표현되지 않는다.<br>
+예를 들어, \<head\>와 같은 비시각적인 요소나 "disply:none;"과 같은 요소는 렌더트리에 표현되지 않는다.<br>
 반대로 하나의 DOM 요소가 여러 개의 렌더러로 구성될 수도 있는데 \<select\>가 한 예이다.<br><br>
 ![image025](https://github.nhnent.com/github-enterprise-assets/0000/0093/0000/0455/6d9d82fa-e7f9-11e4-937a-604579528917.png)<br>
 
@@ -134,7 +134,8 @@ RenderObject* RenderObject::createObject(Node* node, RenderStyle* style)
 
 <br><br>
 ## Reflow
-
+**렌더트리가 배치**되는 과정으로 렌더러가 생성되어 렌더트리에 추가될 때 할당되지 않았던 정보(크기, 위치 등)를 계산한다.
+### 렌더트리 배치 과정
 
 <br><br>
 ## Repaint
