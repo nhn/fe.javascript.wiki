@@ -114,9 +114,23 @@ RenderObject* RenderObject::createObject(Node* node, RenderStyle* style)
 노드의 "display"속성에 따라 어떤 유형의 렌더러를 만들어야 할지 결정한다.
 
 <br><br>
-## Dom 트리와 렌더 트리
+## DOM 트리와 렌더 트리
+렌더러는 DOM 요소에 부합하지만, 1:1로 대응하는 것은 아니다.<br>
+예를 들어, \<head\>와 같은 비시각적인 요소나 "disply:none;"과 같은 요소는 렌더 트리에 표현되지 않는다.<br>
+반대로 하나의 DOM 요소가 여러 개의 렌더러로 구성될 수도 있는데 \<select\>가 한 예이다.<br><br>
+![image025](https://github.nhnent.com/github-enterprise-assets/0000/0093/0000/0455/6d9d82fa-e7f9-11e4-937a-604579528917.png)<br>
 
-
+간단히 정리하면 아래와 같다.<br>
+* \<head\>와 같은 비시각적 요소들은 제외된다.
+* display:none이 할당된 요소는 제외된다. (visibility:hidden은 포함됨)
+* 하나의 사각형으로 표현하기 어려운 하나의 DOM 요소는 여러개의 렌더러로 구성된다.<br>
+    * \<select\> 예
+        * 표시영역 렌더러
+        * 드롭다운 목록 렌더러
+        * 버튼 렌더러
+* 한줄에 충분히 표시할 수 없는 문장의 경우, 여러줄로 변경될 때 각 줄은 새로운 렌더러로 추가된다.
+* 인라인과 블럭이 섞인 경우, 인라인을 감싸기 위한 익명 블럭 렌더러가 추가적으로 생성된다.
+* position:absolute 혹은 position:fixed인 요소들은 흐름에서 벗어나 트리의 다른 곳에 배치된다.
 
 <br><br>
 ## Reflow
