@@ -33,9 +33,9 @@ class RenderObject { virtual
     void layout(); virtual
     void paint(PaintInfo); virtual
     void rect repaintRect();
-    Node * node; //the DOM node
-    RenderStyle * style; // the computed style
-    RenderLayer * containgLayer; //the containing z-index layer
+    Node * node;                     //the DOM node
+    RenderStyle * style;             // the computed style
+    RenderLayer * containgLayer;     //the containing z-index layer
 }
 ```
 
