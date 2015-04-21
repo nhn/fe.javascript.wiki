@@ -3,30 +3,40 @@
 
 <br><br>
 ## 브라우저의 렌더링 과정
-![render](https://github.nhnent.com/github-enterprise-assets/0000/0093/0000/0446/aba291c6-e4d9-11e4-864e-4fe4c6757218.png)
+렌더링은 화면에 컨텐츠를 그리는 과정으로, 브라우저들은 각자의 렌더링 엔진으로 이를 구현해놓았다.<br>
+크롬과 사파리는 "Webkit 엔진"을 사용하며 파이어폭스는 "Gecko 엔진"을 사용한다. <br>
+아래 그림은 렌더링 엔진이 렌더링을 수행하는 과정이다.<br><br>
+![flow](https://github.nhnent.com/github-enterprise-assets/0000/0093/0000/0452/a910eccc-e7f0-11e4-9c55-725f7c78cd86.png)<br>
 
-    [Step1]        HTML, CSS 파싱
-                   HTML 과 CSS 스타일을 파싱하여, DOM Tree와 스타일 문맥을 생성한다.
+**[Step1]** 문서 파싱<br>
+HTML 문서를 파싱하여 "Content Tree"에서 태그를 DOM 노드로 변환하고, 외부 CSS 파일을 포함하여 스타일 요소도 파싱한다.<br>
 
-    [Step2]        Render Tree 생성
-                   Step1에서 생성된 DOM Tree와 스타일 문맥을 기반으로 
-                   엘리먼트의 색상, 면적 등의 정보를 가진 Render Tree(RenderObject로 구성)를 생성한다. 
+**[Step2]** 렌더 트리 생성<br>
+Step1에서 얻은 스타일 정보와 HTML 표시 규칙을 가지고 "렌더 트리"를 생성한다.<br>
+렌더 트리는 색상과 면적과 같은 시각적 속성 정보를 가지고 있다.<br>
 
-    [Step3]        Render Tree 배치 (Reflow)
-                   Step2에서 생성된 Render Tree를 기반으로 각 노드가 화면에 정확한 위치에 표시되도록 배치하는 과정이다.
+**[Step3]** 렌더 트리 배치<br>
+Step2에서 생성된 렌더 트리를 기반으로 각 노드가 화면에 정확한 위치에 표시되도록 배치하는 과정이다.<br>
 
-    [Step4]        Render Tree 그리기 (Repaint)
-                   Step3에서 배치된 노드들을 가로지르며 그리는 작업이다.
-                   visibility, outline, background-color와 같이 시각적 속성에 해당하는 정보를 입히는 과정이다.
+**[Step4]** 렌더 트리 배치<br>
+Step3에서 배치된 노드들을 가로지르며 그리는 과정으로 visibility, outline, background-color와 같이 시각적 속성에 해당하는 정보를 입힌다.<br>
 
 렌더링 엔진은 보다 나은 사용자 경험을 위해 위의 과정을 순차적으로 수행하지 않고 점진적으로 수행한다.<br>
 즉, 1번 과정인 HTML 파싱이 끝날때까지 기다리지 않고, 수행되는대로 배치와 그리기 과정을 동시에 수행하도록 되어있다.<br>
 단, TABLE의 경우는 기본적으로 점진적 렌더링이 적용되지 않는다. (table-layout:fixed일 경우에만 점진적 렌더링이 적용)
 
-<br><br>
-## Render Tree의 구조와 생성
-Render 트리는 RenderObject(Renderer)로 구성되어 있다.
+아래 그림은 렌더링 엔진 별 렌더링이 진행되는 과정이다.<br>
+**[Webkt 엔진]**<br>
+![webkitflow](https://github.nhnent.com/github-enterprise-assets/0000/0093/0000/0453/efc07212-e7f2-11e4-8341-d02e8c06c1e3.png)<br><br>
+**[Gecko 엔진]**<br>
+![image008](https://github.nhnent.com/github-enterprise-assets/0000/0093/0000/0454/f7884fd8-e7f2-11e4-8b33-9cbab6ad9176.jpg)<br>
 
+<br><br>
+## 렌더 트리의 구조와 생성
+렌더링이 시작되면 브라우저는 HTML 문서를 파싱하여 렌더 트리를 생성한다.<br>
+화면에 표시해야할 구성 요소의 위치 정보와 시각적 속성 정보로 이 구성 요소를 "형상(frames)" 또는 "렌더 객체, 렌더러(render object or renderer)"라 한다.<br>
+
+아래 코드는 웹킷 렌더러의 기본 클래스인 RenderObject 클래스의 내용이다.
 ```java
 // RenderObject 의 기본 클래스 정의
 class RenderObject { virtual
@@ -38,4 +48,83 @@ class RenderObject { virtual
     RenderLayer * containgLayer;     //the containing z-index layer
 }
 ```
+렌더러는 자신과 자식 요소를 어떻게 배치하고 그려내야 하는지 알고 있다. <br>
+크기, 위치에 대한 정보를 저장할 공간은 할당되지만, 실제 계산된 값은 할당되지 않는다.<br><br>
 
+다음은 DOM 노드를 생성하는 웹킷의 코드이다.
+```c
+RenderObject* RenderObject::createObject(Node* node, RenderStyle* style)
+{
+    Document* doc = node->document();
+    RenderArena* arena = doc->renderArena();
+    ...
+    RenderObject* o = 0;
+ 
+    switch (style->display()) {
+        case NONE:
+            //NONE 일 경우 renderer 를 생성하지 않는다.
+            break;
+        case INLINE:
+            o = new (arena) RenderInline(node);
+            break;
+        case BLOCK:
+            o = new (arena) RenderBlock(node);
+            break;
+        case INLINE_BLOCK:
+            o = new (arena) RenderBlock(node);
+            break;
+        case LIST_ITEM:
+            o = new (arena) RenderListItem(node);
+            break;
+        case RUN_IN:
+        case COMPACT:
+            o = new (arena) RenderBlock(node);
+            break;
+        case TABLE:
+        case INLINE_TABLE:
+            o = new (arena) RenderTable(node);
+            break;
+        case TABLE_ROW_GROUP:
+        case TABLE_HEADER_GROUP:
+        case TABLE_FOOTER_GROUP:
+            o = new (arena) RenderTableSection(node);
+            break;
+        case TABLE_ROW:
+            o = new (arena) RenderTableRow(node);
+            break;
+        case TABLE_COLUMN_GROUP:
+        case TABLE_COLUMN:
+            o = new (arena) RenderTableCol(node);
+            break;
+        case TABLE_CELL:
+            o = new (arena) RenderTableCell(node);
+            break;
+        case TABLE_CAPTION:
+            o = new (arena) RenderBlock(node);
+            break;
+        case BOX:
+        case INLINE_BOX:
+            o = new (arena) RenderFlexibleBox(node);
+            break;
+    }
+ 
+    return o;
+}
+```
+노드의 "display"속성에 따라 어떤 유형의 렌더러를 만들어야 할지 결정한다.
+
+<br><br>
+## Dom 트리와 렌더 트리
+
+
+
+<br><br>
+## Reflow
+
+
+<br><br>
+## Repaint
+
+
+<br><br>
+## 최적화 방법
