@@ -128,3 +128,85 @@ RenderObject* RenderObject::createObject(Node* node, RenderStyle* style)
 
 <br><br>
 ## 최적화 방법
+### 애니메이션 효과와 같이 위치와 크기의 변경이 빈번한 요소는 position:absolute 혹은 fixed로 지정하여 전체 노드에서 분리 시킨다.
+[As-Is]
+```html
+<div id="sample" style="position:relative;background:red; width:150px;height:50px">
+    animate
+</div>
+```
+```javascript
+//setInterval 을 사용하여 요소 위치를 우측으로 이동시키는 함수.
+function moveDivPosition() {
+    var sampleEl = document.getElementById('sample'),
+        left = parseInt(sampleEl.style.left, 10) || 0;
+        left += 1;
+        sampleEl.style.left = left + 'px';
+}
+setInterval(moveDivPosition, 0);
+```
+[To-Be]
+```html
+<!-- reflow를 최소화하기 위해 position을 absolute로 변경하여 전체 노드로부터 분리한다. -->
+<div id="sample" style="position:absolute;background:red;width:150px;height:50px">
+    animate
+</div>
+```
+```javascript
+//setInterval 을 사용하여 요소 위치를 우측으로 이동시키는 함수.
+function moveDivPosition() {
+    var sampleEl = document.getElementById('sample'),
+        left = parseInt(sampleEl.style.left, 10) || 0;
+        left += 1;
+        sampleEl.style.left = left + 'px';
+}
+setInterval(moveDivPosition, 10);
+```
+### 동일 요소에 스타일 변경은 가급적 한번에 처리한다.
+[As-Is]
+```html
+<div id="container">
+    <div id="sample" style="position:absolute;background:red; width:150px;height:50px">
+        Sample BOX
+    </div>
+</div>
+```
+```javascript
+// setInterval 을 사용하여 요소 위치를 우측으로 이동시키는 함수
+function changeDivStyle(){
+    var sampleEl = document.getElementById('sample');
+    sampleEl.style.left = '200px';
+    sampleEl.style.width = '200px';
+    sampleEl.style.backgroundColor = 'blue';
+}
+changeDivStyle();
+```
+[To-Be]
+```html
+<div id="container">
+    <div id="sample" style="position:absolute;background:red; width:150px;height:50px">
+        Sample BOX
+    </div>
+</div>
+```
+```javascript
+// cloneNode를 사용하는 방법
+function changeDivStyle(){
+    var sampleEl = document.getElementById("sample"),
+        clone = sampleEl.cloneNode(true);
+        clone.style.left = '200px';
+        clone.style.width = '200px';
+        clone.style.backgroundColor = 'blue';
+        document.getElementById("container").replaceChild(clone, sampleEl);
+}
+changeDivStyle();
+```
+또는 
+```javascript
+// cssText 프로퍼티를 사용하는 방법
+function changeDivStyle(){
+    var sampleEl = document.getElementById("sample");
+        sampleEl.style.cssText = 'position:absolute;background:blue; width:200px;height:50p;left:200px;';
+}
+changeDivStyle();
+```
