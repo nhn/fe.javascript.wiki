@@ -128,7 +128,8 @@ RenderObject* RenderObject::createObject(Node* node, RenderStyle* style)
 
 <br><br>
 ## 최적화 방법
-### 애니메이션 효과와 같이 위치와 크기의 변경이 빈번한 요소는 position:absolute 혹은 fixed로 지정하여 전체 노드에서 분리 시킨다.
+### 변경이 잦은 요소는 전체 노드에서 분리하다
+애니메이션과 같이 위치와 크기 등의 스타일 변경이 잦은 요소는 position:absolute 또는 position:fixed로 전체 노드에서 분리시킨다.
 [As-Is]
 ```html
 <div id="sample" style="position:relative;background:red; width:150px;height:50px">
@@ -136,7 +137,7 @@ RenderObject* RenderObject::createObject(Node* node, RenderStyle* style)
 </div>
 ```
 ```javascript
-//setInterval 을 사용하여 요소 위치를 우측으로 이동시키는 함수.
+// setInterval을 사용하여 요소 위치를 우측으로 이동시키는 함수
 function moveDivPosition() {
     var sampleEl = document.getElementById('sample'),
         left = parseInt(sampleEl.style.left, 10) || 0;
@@ -147,22 +148,12 @@ setInterval(moveDivPosition, 0);
 ```
 [To-Be]
 ```html
-<!-- reflow를 최소화하기 위해 position을 absolute로 변경하여 전체 노드로부터 분리한다. -->
+<!-- reflow를 최소화하기 위해 position:absolute를 이용하여 전체 노드로부터 분리한다 -->
 <div id="sample" style="position:absolute;background:red;width:150px;height:50px">
     animate
 </div>
 ```
-```javascript
-//setInterval 을 사용하여 요소 위치를 우측으로 이동시키는 함수.
-function moveDivPosition() {
-    var sampleEl = document.getElementById('sample'),
-        left = parseInt(sampleEl.style.left, 10) || 0;
-        left += 1;
-        sampleEl.style.left = left + 'px';
-}
-setInterval(moveDivPosition, 10);
-```
-### 동일 요소에 스타일 변경은 가급적 한번에 처리한다.
+### 동일 요소에 스타일 변경은 가급적 한번에 처리한다
 [As-Is]
 ```html
 <div id="container">
@@ -172,7 +163,6 @@ setInterval(moveDivPosition, 10);
 </div>
 ```
 ```javascript
-// setInterval 을 사용하여 요소 위치를 우측으로 이동시키는 함수
 function changeDivStyle(){
     var sampleEl = document.getElementById('sample');
     sampleEl.style.left = '200px';
@@ -210,3 +200,10 @@ function changeDivStyle(){
 }
 changeDivStyle();
 ```
+
+### 테이블 사용을 지양한다
+점진적 렌더링을 위해 테이블을 이용해서 레이아웃을 잡는 것은 가급적 지양한다. <br>
+하지만 반드시 필요한 경우라면 table-layout:fixed를 사용하여 점진적 렌더링을 방해하지 않도록 한다.
+
+### 스타일 변경은 DOM 구조상 끝단 노드에서 수행한다
+쉽지 않은 전략이지만, DOM 구조상 끝단 노드에서 위치나 크기 등의 스타일 변경을 처리하면 Reflow의 반경을 줄일 수 있다.<br>
