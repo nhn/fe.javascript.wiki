@@ -162,12 +162,14 @@ RenderObject* RenderObject::createObject(Node* node, RenderStyle* style)
 ##### Float
 Normal과 같이 배치된 후 왼쪽이나 오른쪽으로 흘러 이동한다.
 ##### Absolute
-DOM트리와는 다른 자리의 렌더트리에 렌더러가 배치된다.<br>
-position:absolute, position:fixed가 이에 해당한다.<br>
+position:absolute, position:fixed의 경우로, DOM트리와는 다른 자리의 렌더트리에 렌더러가 배치된다.<br>
 
 <br><br>
 ## Repaint
+렌더러의 시각적 요소(visibility, outline, background-color 등)가 표현되는 과정으로 렌더러의 "paint" 메서드가 호출된다.<br>
+다음과 같은 순서로 진행된다.
 
+    배경색  >  배경 이미지  >  테두리  >  자식  >  아웃라인
 
 <br><br>
 ## 최적화 방법
