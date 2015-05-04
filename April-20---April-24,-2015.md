@@ -215,7 +215,7 @@ let james = mouseFactory();
 그건 어플리케이션의 보틀넥이 아니다. 당신의 어플리케이션을 프로파일해 퍼포먼스를 저해하는 진짜 보틀넥을 발견해보자.
 아마도 micro-optimization을 생각하기 전에 해결해야할 수많은 문제점들을 발견 하게될것이다.
 
-확신 할수 없는가? micro-optimazation이 앱에 큰 영향을 주기위해서는 수만번의 작업을 반복해야 할것이고 당신은 정작 고려해야할 micro-optimization의 차이점들은 100배 이상의 차이일것이다.
+확신 할수 없는가? micro-optimazation이 앱에 큰 영향을 주기위해서는 수만번의 작업을 반복해야 할것이고 당신은 정작 고려해야할 micro-optimization의 차이점들은 100배 이상의 차이여야 할것이다.
 
 Rule of thumb: 우선 당신의 어플리케이션안에서 찾을수 있는 수많은 로딩, 네트워킹, 파일 I/O 그리고 렌더링 보틀넥을 해결한뒤에 그때 micro-optimiztion을 생각해도 늣지 않는다.
 
@@ -373,7 +373,7 @@ Prototypal OO는 간단하고, 더 유연하고 에러를 줄일수있다. 나�
 
 자바스크립트에서는 여러 프로토타입을 서로 조합해 객체를 생성하면 되므로 객체의 계층구조를 관리하는것보다 훨씬 쉽게 구현된다.
 
-예를들어 어떤 Date input도 'megaCalendarWidget'으로 만들수 있는 jQuery리 객체를 만든다고 생각해보자 여기서 'extend'나 'class'는 필요 없다.
+예를들어 어떤 Date input도 'megaCalendarWidget'으로 만들수 있는 jQuery 객체를 만든다고 생각해보자 여기서 'extend'나 'class'는 필요 없다.
 자바스크립트는 동적 객체 확장을 지원하고 jQuery는 자신의 프로토타입이 외부로 노출이 되어있으니 이를 이용해 확장하면 된다.
 
 ``` javascript
