@@ -334,9 +334,9 @@ object.on("alert", function(msg) {
 object.trigger("alert", "an event");
 ```
 
-우리의 오랜친구 concatenative 상속은 'Backbone.Events' 믹스인으로 살고있다..
+우리의 오랜친구 concatenative 상속은 'Backbone.Events'의 믹스인으로 존재하고 있다..
 어느정도 유명한 자바스크립트 라이브러리를 자세히 살펴보면 concatenation과 delegation의 예시를 찾게 될것이다.
-이것은 자바스크립트개발자가 일반적이고 습관적으로 하면서도 상속이라고 조차 생각하지 않는일이다.
+이것은 자바스크립트개발자가 일반적이고 습관적으로 하면서도 **상속이라고 조차 생각하지 않는일**이다.
 **비록 같은 목적을 달성하더라도 말이다.**
 
 > 자바스크립트에서의 상속은 쉽다. 이는 상속에 노력이 필요하기를 원하는 사람들을 사람들을 혼란시켰고
