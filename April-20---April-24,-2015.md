@@ -15,7 +15,7 @@
 https://medium.com/javascript-scene/common-misconceptions-about-inheritance-in-javascript-d5d9bab29b0a
 
 <br>
-### Q. 클래스 방식의 상속과 프로토타입의 상속은 진짜로 같은 것이고, 단지 스타일적인 취향이다?
+### Q. 클래스 방식의 상속과 프로토타입의 상속은 사실상 같은 것이고, 단지 스타일적인 취향이다?
 > ### "아니다"
 
 클래스와 프로토타입의 상속방식은 근본적으로 그리고 의미적으로 다르다
