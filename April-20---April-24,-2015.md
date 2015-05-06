@@ -11,7 +11,7 @@
     Common Misconceptions About Inheritance in JavaScript
     자바스크립트 상속에 대한 일반적인 오해들
 
-> 원문. <br>
+> 원문<br>
 https://medium.com/javascript-scene/common-misconceptions-about-inheritance-in-javascript-d5d9bab29b0a
 
 <br>
