@@ -7,7 +7,7 @@
 
 # Weekly Pick!
 
-## "프로토타입을 이해하지 못했다면 당신은 자바스크립트를 이해하지 못하는것이다."
+### "프로토타입을 이해하지 못했다면 당신은 자바스크립트를 이해하지 못하는것이다."
 
     Common Misconceptions About Inheritance in JavaScript
  
