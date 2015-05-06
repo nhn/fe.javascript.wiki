@@ -7,12 +7,12 @@
 
 # Weekly Pick!
 
+## "프로토타입을 이해하지 못했다면 당신은 자바스크립트를 이해하지 못하는것이다."
+
     Common Misconceptions About Inheritance in JavaScript
  
 > Common Misconceptions About Inheritance in JavaScript 
 > https://medium.com/javascript-scene/common-misconceptions-about-inheritance-in-javascript-d5d9bab29b0a
-
-## "프로토타입을 이해하지 못했다면 당신은 자바스크립트를 이해하지 못하는것이다."
 
 <br>
 ### Q. 클래스 방식의 상속과 프로토타입의 상속은 진짜로 같은 것이고, 단지 스타일적인 취향이다?
