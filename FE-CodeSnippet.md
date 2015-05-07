@@ -9,8 +9,8 @@ CodeSnippet 전체를 사용할 수도 있고, 필요한 모듈만을 선택적�
 **CodeSnippet이 제공하는 모든 기능들을 설명하지는 않는다.**<br>
 CodeSnippet에서 제공되는 **다양한 기능과 관련 API 등 자세한 내용은 아래 관련 문서를 참고**하기 바란다.<br>
 > 참고<br>
-[FE CodeSnippet 다운로드 및 저장소 바로가기](https://github.nhnent.com/fe/share-code-snippet)<br>
-[FE CodeSnippet API 문서 바로가기](https://github.nhnent.com/pages/fe/share-code-snippet/index.html)
+[FE CodeSnippet 다운로드 및 저장소 바로가기](https://github.com/nhnent/fe.code-snippet)<br>
+[FE CodeSnippet API 문서 바로가기](https://nhnent.github.io/fe.code-snippet/index.html)
 
 <br><br>
 ## 목차
@@ -38,9 +38,9 @@ CodeSnippet은 상속과 타입 체크, 배열 처리와 같은 유용한 기능
 특히 **FE Component를 사용한 경우는 CodeSnippet 전체 사용을 권장한다.**<br>
 
 ###### 직접 다운받기
-CodeSnippet Repository의 [Master Branch](https://github.nhnent.com/fe/share-code-snippet/tree/master)에서 code-snippet.js 또는 code-snippet.min.js를 직접 다운로드할 수 있다.
+CodeSnippet Repository의 [Master Branch](https://github.com/fe.code-snippet/tree/master)에서 code-snippet.js 또는 code-snippet.min.js를 직접 다운로드할 수 있다.
 
-    Master Branch          https://github.nhnent.com/fe/share-code-snippet/tree/master
+    Master Branch          https://github.com/fe.code-snippet/tree/master
     
                            code-snippet.js : 압축되지 않은 버전이므로 개발 시 적합
                            code-snippet.min.js : 압축된 버전으로 서비스 배포 시 적합
@@ -48,9 +48,9 @@ CodeSnippet Repository의 [Master Branch](https://github.nhnent.com/fe/share-cod
 ###### Bower로 다운받기
 bower install 명령을 통해 아래와 같이 필요한 버전을 다운받을 수 있다.
 
-    최신 버전 다운로드         bower install "git+http://70327b4564c7a80eb61724056876b960290946dd:x-oauth-basic@github.nhnent.com/fe/component-simple-grid.git#master"
+    최신 버전 다운로드         bower install "ne-code-snippet#master"
 
-    특정 버전 다운로드         bower install "git+http://70327b4564c7a80eb61724056876b960290946dd:x-oauth-basic@github.nhnent.com/fe/share-code-snippet.git#1.0.0"
+    특정 버전 다운로드         bower install "ne-code-snippet#1.0.0"
 
 <br>
 ### 필요한 모듈만 사용하기
@@ -187,7 +187,7 @@ var Parent = ne.util.defineClass({
 });
 ```
 우선 ne.util.defineClass()를 이용하여 상속을 위한 부모 클래스를 먼저 정의한다.<br>
-부모 클래스를 정의하는 방법은 일반 클래스를 정의하는 방법과 동일하며, [클래스 정의하기](https://github.nhnent.com/fe/javascript/wiki/FE-CodeSnippet#%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%A0%95%EC%9D%98%ED%95%98%EA%B8%B0)에서 이미 다루었다.
+부모 클래스를 정의하는 방법은 일반 클래스를 정의하는 방법과 동일하며, [클래스 정의하기](https://github.com/nhnent/fe.javascript/wiki/FE-CodeSnippet#%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%A0%95%EC%9D%98%ED%95%98%EA%B8%B0)에서 이미 다루었다.
 ```javascript
 // 자식 클래스 정의
 var Child = ne.util.defineClass(Parent, {
