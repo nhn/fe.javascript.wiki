@@ -1,11 +1,11 @@
 # FE Weekly
-매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
+매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다.
 
-* [April 27 - May 1, 2015](https://github.nhnent.com/fe/javascript/wiki/April-27---May-1,-2015)
-* [April 20 - April 24, 2015](https://github.nhnent.com/fe/javascript/wiki/April-20---April-24,-2015)
-* [April 13 - April 17, 2015](https://github.nhnent.com/fe/javascript/wiki/April-17,-2015)
-* [April 6 - April 10, 2015](https://github.nhnent.com/fe/javascript/wiki/April-10,-2015)
-* [March 30 - April 3, 2015](https://github.nhnent.com/fe/javascript/wiki/April-3,-2015)
-* [March 23 - March 27, 2015](https://github.nhnent.com/fe/javascript/wiki/March-27,-2015)
-* [March 16 - March 20, 2015](https://github.nhnent.com/fe/javascript/wiki/March-20,-2015)
-* [March 9 - March 13, 2015](https://github.nhnent.com/fe/javascript/wiki/March-13,-2015)
+* [April 27 - May 1, 2015](https://github.com/nhnent/fe.javascript/wiki/April-27---May-1,-2015)
+* [April 20 - April 24, 2015](https://github.com/nhnent/fe.javascript/wiki/April-20---April-24,-2015)
+* [April 13 - April 17, 2015](https://github.com/nhnent/fe.javascript/wiki/April-17,-2015)
+* [April 6 - April 10, 2015](https://github.com/nhnent/fe.javascript/wiki/April-10,-2015)
+* [March 30 - April 3, 2015](https://github.com/nhnent/fe.javascript/wiki/April-3,-2015)
+* [March 23 - March 27, 2015](https://github.com/nhnent/fe.javascript/wiki/March-27,-2015)
+* [March 16 - March 20, 2015](https://github.com/nhnent/fe.javascript/wiki/March-20,-2015)
+* [March 9 - March 13, 2015](https://github.com/nhnent/fe.javascript/wiki/March-13,-2015)
