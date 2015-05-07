@@ -38,9 +38,9 @@ CodeSnippet은 상속과 타입 체크, 배열 처리와 같은 유용한 기능
 특히 **FE Component를 사용한 경우는 CodeSnippet 전체 사용을 권장한다.**<br>
 
 ###### 직접 다운받기
-CodeSnippet Repository의 [Master Branch](https://github.com/fe.code-snippet/tree/master)에서 code-snippet.js 또는 code-snippet.min.js를 직접 다운로드할 수 있다.
+CodeSnippet Repository의 [Master Branch](https://github.com/nhnent/fe.code-snippet/tree/master)에서 code-snippet.js 또는 code-snippet.min.js를 직접 다운로드할 수 있다.
 
-    Master Branch          https://github.com/fe.code-snippet/tree/master
+    Master Branch          https://github.com/nhnent/fe.code-snippet/tree/master
     
                            code-snippet.js : 압축되지 않은 버전이므로 개발 시 적합
                            code-snippet.min.js : 압축된 버전으로 서비스 배포 시 적합
