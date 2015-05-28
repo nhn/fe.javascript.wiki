@@ -46,7 +46,7 @@ AngularJS2로 개발된 모바일 Native UI앱들은 훌륭한 성능과 사용�
 
 다음의 그림은 AngularJS2의 렌더링 아키텍쳐를 설명한다
 
-![pasted-image](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0467/e72a943c-e9a2-11e4-9542-205b09b62b4a.png)
+![1](https://cloud.githubusercontent.com/assets/11814588/7856965/0332af9e-0568-11e5-9f7c-122470652107.png)
 
 위 디자인의 주요 특징은 Application이 직접적으로 렌더링 코드에 접근할 수 없다는 점이다 (반대의 경우도 마찬가지). 서로간의 통신은 오직 Renderer를 통해서만 가능하다. 이로 인해 다음의 특징을 가진다.
 
@@ -61,8 +61,7 @@ AngularJS2로 개발된 모바일 Native UI앱들은 훌륭한 성능과 사용�
 
 개발자 관점에서는 어플리케이션의 요소들이 크게 어플리케이션 레이어와 렌더 레이어 두 가지로 나뉜다. 하나의 요소는 둘 중 하나에만 존재한다. 아래의 그림이 실제 구조도이다.
 
-![pasted-image-2](https://github.nhnent.com/github-enterprise-assets/0000/0084/0000/0468/ed0969c8-e9a2-11e4-8345-49eb731323c6.png)
-
+![2](https://cloud.githubusercontent.com/assets/11814588/7856982/16824618-0568-11e5-8689-5af4f35a20a1.png)
 
 ### 동작 원리
 
