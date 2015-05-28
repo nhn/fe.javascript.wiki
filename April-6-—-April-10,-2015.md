@@ -1,19 +1,20 @@
 # Weekly Magazine
 * [Javascript Weekly] [Issue 227 — April 10, 2015](http://javascriptweekly.com/issues/227)
-* [HTML5 Weekly] [Issue 183 — April 15, 2015](http://html5weekly.com/issues/183)
-* [Node Weekly] [Issue 81 - April 16, 2015](http://nodeweekly.com/issues/81)
+* [HTML5 Weekly] [Issue 183 — April 8, 2015](http://html5weekly.com/issues/183)
+* [Node Weekly] [Issue 81 - April 9, 2015](http://nodeweekly.com/issues/81)
 <br><br>
 
 # Weekly Pick!
+### "요즘 핫!하다는 AngularJS2는 어떻게 렌더링 될까?"
 
-    AngularJS2의 렌더링 아키텍처
+    Angular 2 Rendering Architecture
 
 
 > 원문<br>
 [https://docs.google.com/document/d/1M9FmT05Q6qpsjgvH1XvCm840yn2eWEg0PMskSQz7k4E/mobilebasic?viewopt=127](https://docs.google.com/document/d/1M9FmT05Q6qpsjgvH1XvCm840yn2eWEg0PMskSQz7k4E/mobilebasic?viewopt=127)
 
+<br>
 ### 목표
-
 AngularJS2의 런타임을 어플리케이션 레이어와 렌더 레이어로 나눈다. 어플리케이션 레이어는 어플리케이션 코드 내 API와 실행 코드들을 가지고, 렌더링 레이어는 UI업데이트를 수행하기 위한 일반적인 프로토콜을 제공한다.
 런타임을 두 가지 레이어로 분리하면 여러가지 다른 환경 또는 플랫폼에서도 같은 추상화 인터페이스를 제공할 수 있는 장점이 있다.
 
