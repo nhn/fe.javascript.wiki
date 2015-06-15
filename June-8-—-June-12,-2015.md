@@ -600,80 +600,89 @@ Debounce는 13초에 이벤트가 발생한다.<br>
   btn2.addEventListener('click', reuseFn);
   ```
 
+<br>
 #### 참고: 익명함수 관련 버그 (~IE8 - JScript 5.8)
 
+
+![image](https://cloud.githubusercontent.com/assets/12269563/8160235/e33ea6e4-13a8-11e5-94fd-2a4857750083.png)
+
+<br>
 1. 익명함수의 기명(식별자, identifier)이 Enclosing Scope에 노출된다.
   * Bug ( ~IE8 )
-  ```javascript
-  var f = function funcId(){};
-  typeof funcId;  // "function"
-  ```
+    ```javascript
+    var f = function funcId(){};
+    typeof funcId;  // "function"
+    ```
   
   * In normal operation
-  ```javascript
-  var f = function funcId(){};
-  typeof funcId;  // "undefined"
-  ```
+    ```javascript
+var f = function funcId(){};
+typeof funcId;  // "undefined"
+    ```
 
+<br>
 2. 함수 표현식임에도 불구, 기명(식별자, identifier)이 있다면 호이스팅 현상에 노출된다.
   * Bug ( ~IE8, hoisting )
-  ```javascript
-  typeof funcId; // "function"
-  var f = function funcId(){};
-  ```
+    ```javascript
+    typeof funcId; // "function"
+    var f = function funcId(){};
+    ```
 
   * In normal operation
-  ```javascript
-  typeof funcId; // "undefined"
-  var f = function funcId(){}
-  ```
+    ```javascript
+    typeof funcId; // "undefined"
+    var f = function funcId(){}
+    ```
 
+<br>
 3. 함수 표현식에서 서로다른 두개의 함수 객체를 생성한다.(중복생성)
   * Bug( ~IE8)
-  ```javascript
-  var f = function funcId(){};
-  f === funcId; // false
+    ```javascript
+    var f = function funcId(){};
+    f === funcId; // false
 
-  f.expando = 'foo';
-  funcId.expando; // undefined
-  ```
+    f.expando = 'foo';
+    funcId.expando; // undefined
+    ```
 
   * In normal operation
-  ```javascript
-  var f = function funcId(){};
-  f === funcId; // Uncaught ReferenceError
+    ```javascript
+    var f = function funcId(){};
+    f === funcId; // Uncaught ReferenceError
 
-  f.expando = 'foo';
-  funcId.expando; // Uncaught ReferenceError
-  ```
+    f.expando = 'foo';
+    funcId.expando; // Uncaught ReferenceError
+    ```
 
+<br>
 4.  Condition Block에 영향을 받지 않는다.
+
   * Bug (~IE8)
-  ```javascript
-  var f = function funcId() {
-      return 1;
-  };
-  if (false) {
-      f = function funcId(){
-          return 2;
-      };
-  }
-  funcId(); // 2
-  ```
+    ```javascript
+    var f = function funcId() {
+        return 1;
+    };
+    if (false) {
+        f = function funcId(){
+            return 2;
+        };
+    }
+    funcId(); // 2
+    ```
 
   * In normal operation
-  ```javascript
-  var f = function funcId() {
-      return 1;
-  };
-  if (false) {
-      f = function funcId(){
-          return 2;
-      };
-  }
-  funcId(); // Uncaught ReferenceError
-  f(); // 1
-  ```
+    ```javascript
+    var f = function funcId() {
+        return 1;
+    };
+    if (false) {
+        f = function funcId(){
+            return 2;
+        };
+    }
+    funcId(); // Uncaught ReferenceError
+    f(); // 1
+    ```
 
 > 출처: http://kangax.github.io/nfe/#jscript-bugs
 
