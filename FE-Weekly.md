@@ -1,5 +1,6 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
+* [June 15 - June 19, 2015](https://github.com/nhnent/fe.javascript/wiki/June-15-—-June-19,-2015)
 * [June 8 — June 12, 2015](https://github.com/nhnent/fe.javascript/wiki/June-8-—-June-12,-2015)
 * [June 1 — June 5, 2015](https://github.com/nhnent/fe.javascript/wiki/June-1-—-June-5,-2015)
 * [May 25 — May 29, 2015](https://github.com/nhnent/fe.javascript/wiki/May-25-—-May-29,-2015)
