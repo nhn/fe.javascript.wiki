@@ -34,7 +34,7 @@ ECMA 262 6th 에디션은 ECMAScript 6의 언어 스펙 명세이자, ECMAScript
 Ajax는 브라우저에서 클라이언트 어플리케이션을 구축하는데 아주 합리적이고 좋은 해결책이었다.<br>
 <br>
 그렇게 자바스크립트를 발전시키기 위한 작업은 다시 시작된다.<br>
-하지만 투입된 조직들은 2008년 [TC39](http://www.ecma-international.org/memento/TC39-M.htm)가 출범하기 전까지 기존에 정해진 대로 따르는것을 거부했다.<br>
+하지만 투입된 조직들은 2008년 [TC39](http://www.ecma-international.org/memento/TC39-M.htm)가 출범하기 전까지 기존에 정해진 대로 따르는 것을 거부했다.<br>
 <br>
 TC39는 첫번째 작은 이터레이션을 갖기위한 합의 및 결정을 위해 출범하게 되었으며,<br>
 그로인해 2009년 드디어 ECMAScrpit 5(ES5)가 빛을 보게 된다.<br>
