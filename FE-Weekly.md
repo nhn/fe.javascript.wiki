@@ -5,7 +5,7 @@
 * [June 8 — June 12, 2015](https://github.com/nhnent/fe.javascript/wiki/June-8-—-June-12,-2015) : 자바스크립트 코드의 냄새
 * [June 1 — June 5, 2015](https://github.com/nhnent/fe.javascript/wiki/June-1-—-June-5,-2015) : 오늘 당장 ES6 모듈을 선택하라!
 * [May 25 — May 29, 2015](https://github.com/nhnent/fe.javascript/wiki/May-25-—-May-29,-2015) : Reactive MVC 그리고 Virtual DOM
-* [May 18 — May 22, 2015](https://github.com/nhnent/fe.javascript/wiki/May-18-—-May-22,-2015)
+* [May 18 — May 22, 2015](https://github.com/nhnent/fe.javascript/wiki/May-18-—-May-22,-2015) : Javascript의 커플링 측정
 * [May 11 — May 15, 2015](https://github.com/nhnent/fe.javascript/wiki/May-11-—-May-15,-2015)
 * [May 4 — May 8, 2015](https://github.com/nhnent/fe.javascript/wiki/May-4-—-May-8,-2015)
 * [April 27 — May 1, 2015](https://github.com/nhnent/fe.javascript/wiki/April-27-—-May-1,-2015)
