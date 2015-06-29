@@ -7,7 +7,7 @@
 * [May 25 — May 29, 2015](https://github.com/nhnent/fe.javascript/wiki/May-25-—-May-29,-2015) : Reactive MVC 그리고 Virtual DOM
 * [May 18 — May 22, 2015](https://github.com/nhnent/fe.javascript/wiki/May-18-—-May-22,-2015) : Javascript의 커플링 측정
 * [May 11 — May 15, 2015](https://github.com/nhnent/fe.javascript/wiki/May-11-—-May-15,-2015) : 구글봇은 자바스크립트를 읽고 실행할 수 있을까?
-* [May 4 — May 8, 2015](https://github.com/nhnent/fe.javascript/wiki/May-4-—-May-8,-2015) : "Angular2" 핵심 개념 잡기!
+* [May 4 — May 8, 2015](https://github.com/nhnent/fe.javascript/wiki/May-4-—-May-8,-2015) : Angular2 핵심 개념 잡기!
 * [April 27 — May 1, 2015](https://github.com/nhnent/fe.javascript/wiki/April-27-—-May-1,-2015) : 당신은 배열을 어떻게 순회하는가?
 * [April 20 — April 24, 2015](https://github.com/nhnent/fe.javascript/wiki/April-20-—-April-24,-2015) : 자바스크립트 상속에 대한 일반적인 오해들
 * [April 13 — April 17, 2015](https://github.com/nhnent/fe.javascript/wiki/April-13-—-April-17,-2015) : ES6/Harmony의 arrow function 소개
