@@ -5,7 +5,7 @@
 <br><br>
 
 # Weekly Pick!
-### "요즘 핫!하다는 AngularJS2는 어떻게 렌더링 될까?"
+### 요즘 "핫!"하다는 AngularJS2는 어떻게 렌더링 될까?
 
     Angular 2 Rendering Architecture
 
