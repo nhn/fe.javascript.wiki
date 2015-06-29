@@ -9,7 +9,7 @@
 * [May 11 — May 15, 2015](https://github.com/nhnent/fe.javascript/wiki/May-11-—-May-15,-2015) : 구글봇은 자바스크립트를 읽고 실행할 수 있을까?
 * [May 4 — May 8, 2015](https://github.com/nhnent/fe.javascript/wiki/May-4-—-May-8,-2015) : "Angular2" 핵심 개념 잡기!
 * [April 27 — May 1, 2015](https://github.com/nhnent/fe.javascript/wiki/April-27-—-May-1,-2015) : 당신은 배열을 어떻게 순회하는가?
-* [April 20 — April 24, 2015](https://github.com/nhnent/fe.javascript/wiki/April-20-—-April-24,-2015) : 프로토타입을 이해하지 못했다면 당신은 자바스크립트를 이해하지 못하는것이다.
+* [April 20 — April 24, 2015](https://github.com/nhnent/fe.javascript/wiki/April-20-—-April-24,-2015) : 프로토타입을 이해하지 못했다면 당신은 자바스크립트를 이해하지 못하는 것이다.
 * [April 13 — April 17, 2015](https://github.com/nhnent/fe.javascript/wiki/April-13-—-April-17,-2015) : ES6 arrow functions
 * [April 6 — April 10, 2015](https://github.com/nhnent/fe.javascript/wiki/April-6-—-April-10,-2015) : 요즘 핫!하다는 AngularJS2는 어떻게 렌더링 될까?
 * [March 30 — April 3, 2015](https://github.com/nhnent/fe.javascript/wiki/March-30-—-April-3,-2015) : AngularJS? 그게 뭔데?
