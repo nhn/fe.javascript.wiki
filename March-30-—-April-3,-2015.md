@@ -5,7 +5,7 @@
 <br><br>
 
 # Weekly Pick!
-# AngularJS? 그게 뭔데?
+### AngularJS? 그게 뭔데?
 
     AngularJS is ...
 
