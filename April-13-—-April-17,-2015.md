@@ -5,6 +5,7 @@
 
 <br><br>
 # Weekly Pick!
+### ES6/Harmony의 arrow function 소개
 
     ES6 arrow functions, syntax and lexical scoping
 
