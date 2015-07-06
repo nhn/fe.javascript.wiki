@@ -45,7 +45,7 @@ render: function() {
 <a href="http://facebook.github.io/react">React</a>
 ```
 
-JAX로 동일한 앵커 태그를 렌더링 하기 위해서는 컴포넌트 기본 render 메소드 안쪽에 다음과 같은 코드를 작성하면 된다.
+JSX로 동일한 앵커 태그를 렌더링 하기 위해서는 컴포넌트 기본 render 메소드 안쪽에 다음과 같은 코드를 작성하면 된다.
 
 ```javascript
 render: function() {
