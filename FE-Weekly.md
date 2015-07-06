@@ -1,8 +1,8 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
-* [June 29 — July 3, 2015](https://github.com/nhnent/fe.javascript/wiki/June-29-—-July-3,-2015) : June 29 — July 3, 2015 : React.js에 대한 소개
-* [June 22 — June 26, 2015](https://github.com/nhnent/fe.javascript/wiki/June-22-—-June-26,-2015) : June 22 — June 26, 2015 : ECMAScript 2015 정식 발표
+* [June 29 — July 3, 2015](https://github.com/nhnent/fe.javascript/wiki/June-29-—-July-3,-2015) : React.js에 대한 소개
+* [June 22 — June 26, 2015](https://github.com/nhnent/fe.javascript/wiki/June-22-—-June-26,-2015) : ECMAScript 2015 정식 발표
 * [June 15 — June 19, 2015](https://github.com/nhnent/fe.javascript/wiki/June-15-—-June-19,-2015) : 동적인 자바스크립트 앱을 위한 ES6 사용법
 * [June 8 — June 12, 2015](https://github.com/nhnent/fe.javascript/wiki/June-8-—-June-12,-2015) : 자바스크립트 코드의 냄새
 * [June 1 — June 5, 2015](https://github.com/nhnent/fe.javascript/wiki/June-1-—-June-5,-2015) : 오늘 당장 ES6 모듈을 선택하라!
