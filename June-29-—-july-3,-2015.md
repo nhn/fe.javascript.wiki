@@ -268,4 +268,4 @@ React.renderComponent(<InputDemo />, document.body);
 
 <br><br>
 역: 원문에서 제공하는 예제 코드 실행 링크입니다.
-- [예제 코드 실행 링크](http://codepen.io/bhefter/pen/gnfew)
+- http://codepen.io/bhefter/pen/gnfew
