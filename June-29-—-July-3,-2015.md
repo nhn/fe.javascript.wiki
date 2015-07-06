@@ -66,7 +66,7 @@ render: function() {
 }
 ```
 
-코드에서 보면 이벤트 바인딩 메소드가 엘리먼트 인라인에서 수행되는 것 같지만, JSX는  단지 실제 DOM 노드의 참조를 만드는 인터프리터 역할만 한다. 거기에는 컴포넌트에 결합 가능한 원천적으로 정규화된 이벤트 핸들러들이 다양하게 존재한다. 이들은 실제 HTML로 렌더링 되지 않는다.  React에서 지원하는 이벤트의 전체 목록은 “http://facebook.github.io/react/docs/events.html” 에서 확인 할 수 있다. 
+코드에서 보면 이벤트 바인딩 메소드가 엘리먼트 인라인에서 수행되는 것 같지만, JSX는  단지 실제 DOM 노드의 참조를 만드는 인터프리터 역할만 한다. 거기에는 컴포넌트에 결합 가능한 원천적으로 정규화된 이벤트 핸들러들이 다양하게 존재한다. 이들은 실제 HTML로 렌더링 되지 않는다.  React에서 지원하는 이벤트의 전체 목록은 [http://facebook.github.io/react/docs/events.html](http://facebook.github.io/react/docs/events.html) 에서 확인 할 수 있다. 
 <br><br>
 코드 작성 시 JSX 문법 사용이 수월하다면,  환상적이면서도 빠른 컴포넌트 개발이 가능해 질 것이다.
 <br><br>
