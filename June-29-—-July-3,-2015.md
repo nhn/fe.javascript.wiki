@@ -5,7 +5,7 @@
 
 <br><br>
 # Weekly Pick!
-## React.js에 대한 소개
+## React.js를 소개합니다.
 
 An Introduction to React.js
 
