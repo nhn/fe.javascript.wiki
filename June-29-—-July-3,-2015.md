@@ -267,5 +267,5 @@ React.renderComponent(<InputDemo />, document.body);
 여기서는 React 운영 과 목적에 대한 기본적인 이해와 함께, 프로젝트를 진행하면서 필요로 하는 것에 대해 얻을 수 있었다. 다시 한번 말하지만, [React 사이트](http://facebook.github.io/react/index.html)는 프로젝트 설정과 코딩에 필요한 모든 정보를 제공하고 있다.
 
 <br><br>
-역: 원문에서 제공하는 예제 코드 실행 링크입니다.
-- http://codepen.io/bhefter/pen/gnfew
+> 역: 원문에서 제공하는 예제 코드 실행 링크입니다.<br>
+http://codepen.io/bhefter/pen/gnfew
