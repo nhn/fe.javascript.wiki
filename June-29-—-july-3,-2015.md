@@ -209,7 +209,7 @@ render: function() {
 ```
 
 #### 데이터 사용
-ContentArea 컴포넌트 안쪽에서, this.props.content를 사용하여 content라는 내부 속성에 접근할 수 있다. 이는 content 속성이 어딘가의 위로 부터 상속 받았기 때문이며, 변경 될 가능성이 있다. 컴포넌트의 속성이나 상태가 변경될 때에는 자동으로 재렌더링을 하게 된다. 이것이 입력시에 콘텐츠가 업데이트 되는 이유이다.
+ContentArea 컴포넌트 안쪽에서, this.props.content를 사용하여 content라는 내부 속성에 접근할 수 있다. 이 속성은 상위의 어딘가로부터 상속받았기 때문에, 변경될 가능성이 있다. 컴포넌트의 속성이나 상태가 변경될 때에는 자동으로 재렌더링을 하게 된다. 이것이 입력시에 콘텐츠가 업데이트 되는 이유이다.
 
 ```javascript
 var ContentArea = React.createClass({
