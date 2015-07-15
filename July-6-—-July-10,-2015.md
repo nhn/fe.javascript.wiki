@@ -18,7 +18,7 @@ https://scotch.io/tutorials/learning-react-getting-started-and-concepts
 
 - [소개](#소개)
 - [React?](#React?)
-- [Virtual DOM](#Virtual DOM)
+- [Virtual DOM](#virtual-dom)
 - [코딩해보기](#코딩해보기)
 - [기본 페이지 설정](#기본 페이지 설정)
 - [기본](#기본)
