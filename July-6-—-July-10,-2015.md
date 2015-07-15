@@ -5,7 +5,7 @@
 
 <br><br>
 # Weekly Pick!
-## React 배우기 - 1. 컨셉의 이해과 기본적인 사용법
+### React 배우기 - 1. 컨셉의 이해과 기본적인 사용법
 
 Learning React.js: Getting Started and Concepts
 
