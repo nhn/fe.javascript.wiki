@@ -14,7 +14,7 @@ https://scotch.io/tutorials/learning-react-getting-started-and-concepts
 
 <br><br>
 
-목차
+## 목차
 
 - [소개](#소개)
 - [React?](#react)
