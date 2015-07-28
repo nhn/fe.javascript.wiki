@@ -1,8 +1,6 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
-https://github.com/nhnent/fe.javascript/wiki/July-13-—-July-17,-2015
-
 * [July 13 — July 17, 2015](https://github.com/nhnent/fe.javascript/wiki/July-13-—-July-17,-2015) : React 배우기 - 2. Flux 아키텍처 알아보기
 * [July 6 — July 10, 2015](https://github.com/nhnent/fe.javascript/wiki/July-6-—-July-10,-2015) : React 배우기 - 1. 컨셉의 이해과 기본적인 사용법
 * [June 29 — July 3, 2015](https://github.com/nhnent/fe.javascript/wiki/June-29-—-July-3,-2015) : React.js에 대한 소개
