@@ -5,7 +5,7 @@
 
 <br><br>
 # Weekly Pick!
-### React 배우기 - 3. React, Flux를 이용하여 간단한 쇼핑 카트 만들기
+### React 배우기 - 3. React, Flux를 이용한 쇼핑 카트 만들기
 
 Learning React.js: Creating A Simple Shopping Cart with React.js and Flux
 
