@@ -22,7 +22,7 @@ https://scotch.io/tutorials/creating-a-simple-shopping-cart-with-react-js-and-fl
 - [Actions](#actions)
 - [Stores](#stores)
 - [Constoller View](#controller-view)
-- [Product View](#[product-view)
+- [Product View](#product-view)
 - [Cart View](#cart-view)
 - [Wrap Up](#wrap-up)
 
@@ -300,7 +300,7 @@ module.exports = keyMirror({
 ```
 
 상수들을 정의하고 나서, 이에 상응하는 Action creator methods를 구현하도록 하자.<br>
-이 메서드들은 views/components 에서 호출할 수 있으며, Dispatcher가 그 액션들을 우리의 Stroes에 전해줄 것이다.
+이 메서드들은 views/components 에서 호출할 수 있으며, Dispatcher가 그 액션들을 우리의 Stores에 전해줄 것이다.
 
 아래 코드는 Action creator methods를 정의한다.<br>
 Dispatcher의 `handleAction` 메서드에게 *actionType*과 *payload(data)*를 전달한다.
@@ -361,7 +361,7 @@ module.exports = FluxCartActions;
 ```
 
 <br>
-## Stroes
+## Stores
 
 Actions는 정의되었고 이제 Stores를 구현할 차례이다.<br>
 각 Store는 어플리케이션의 상태를 관리한다.
@@ -626,7 +626,7 @@ var FluxCartApp = React.createClass({
     CartStore.addChangeListener(this._onChange);
   },
 
-  // Stroes에서 change 이벤트 리스너를 제거한다.
+  // Stores에서 change 이벤트 리스너를 제거한다.
   componentWillUnmount: function() {
     ProductStore.removeChangeListener(this._onChange);
     CartStore.removeChangeListener(this._onChange);
