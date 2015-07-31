@@ -1,0 +1,1 @@
+IE에서 tbody의 innerHTML값을 지정할 수가 없어요
