@@ -5,15 +5,15 @@
 
 <br><br>
 # Weekly Pick!
-### ES6/Harmony의 arrow function 소개
+### "arrow function? 그게 뭐야?"
 
     ES6 arrow functions, syntax and lexical scoping
 
 > 원문<br>
 http://toddmotto.com/es6-arrow-functions-syntaxes-and-lexical-scoping/?utm_source=javascriptweekly&utm_medium=email
 
+<br>
 ### 요약 내용
-
 ES6/Harmony의 arrow function 소개.
 (`function` 키워드 없이 `=>` 를 사용하는 함수 정의 문법)
  
