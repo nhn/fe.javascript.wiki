@@ -1,6 +1,7 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
+* [August 03 — August 07, 2015](https://github.com/nhnent/fe.javascript/wiki/August-03-%E2%80%94-August-07,-2015) : ECMAScript 6를 시작하기
 * [July 20 — July 24, 2015](https://github.com/nhnent/fe.javascript/wiki/July-20-—-July-24,-2015) : React 배우기 3. React, Flux를 이용한 쇼핑 카트 만들기
 * [July 13 — July 17, 2015](https://github.com/nhnent/fe.javascript/wiki/July-13-—-July-17,-2015) : React 배우기 - 2. Flux 아키텍처 알아보기
 * [July 6 — July 10, 2015](https://github.com/nhnent/fe.javascript/wiki/July-6-—-July-10,-2015) : React 배우기 - 1. 컨셉의 이해과 기본적인 사용법
