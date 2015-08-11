@@ -3,7 +3,7 @@
 * [HTML5 Weekly] [Issue 200 — August 05, 2015](http://html5weekly.com/issues/200)
 * [Node Weekly] [Issue 98 - August 06, 2015](http://nodeweekly.com/issues/98)
 
-<br><br>
+<br>
 # Weekly Pick!
 ### ECMAScript 6를 시작하기
 
@@ -12,7 +12,7 @@ Getting started with ECMAScript 6
 > 원문<br>
 http://www.2ality.com/2015/08/getting-started-es6.html?utm_source=javascriptweekly&utm_medium=email
 
-
+<br>
 ## ECMAScript 6를 시작하기
 
 이 글은 당신이 ECMAScript 6(ES6)를 시작하는 것을 돕기 위해 작성되었다.
