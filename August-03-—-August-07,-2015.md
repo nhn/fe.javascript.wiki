@@ -73,13 +73,13 @@ Babel 웹사이트는 [Babel CLI 툴들에 대해 더 많은 정보](http://babe
 
 ES6는 변수선언을 두가지 방법으로 할 수 있다.
 
-* left 은 (대충) var 의 블록범위 버전이라고 할수 있다.
-* const는 left과 비슷하다, 하지만 상수를 생성하는 점이 다르다. const로 선언된 값들은 불변이다.
+* let 은 (대충) var 의 블록범위 버전이라고 할수 있다.
+* const는 let과 비슷하다, 하지만 상수를 생성하는 점이 다르다. const로 선언된 값들은 불변이다.
 <br>
 일반적으로 각 var를 let이나 const로 변경할 수 있다. 하지만 맹목적으로 해서는 안된다. 영역의 차이가 코드의 동작을 바꿔버릴수 있기 때문이다. 예를 들어, 다음 ES5코드를 보자.
 
 ```javascript
-  var x = 3;
+    var x = 3;
     function func(randomize) {
         if (randomize) {
             var x = Math.random(); // (A) scope: whole function
@@ -119,7 +119,7 @@ ES6는 변수선언을 두가지 방법으로 할 수 있다.
     func(false); // 3
 ``` 
 
-이렇게, 맹목적으로 var를 left, const로 변경하는것은 리스크가 따른다. 충고하자면,
+이렇게, 맹목적으로 var를 let, const로 변경하는것은 리스크가 따른다. 충고하자면,
 
 * let/const는 오직 새로짜는 코드에서만 사용
 * 오래된 코드를 버리거나, 매우 조심스럽게 래픽토링하라
