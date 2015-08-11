@@ -408,7 +408,8 @@ ES6는 좀더 좋은 문법을 가진다.
     }
 ```
 
-추가적인 이득은, 이전 ES5 코드에서는 어떤 거짓(falsy)값으로 발생되는 동안, ES6에서는 파라미터 기본값은 undefined에 의해서만 발생한다.
+추가적인 이득은, 이전 ES5 코드에서는 어떤 거짓(falsy)값이든 기본값이 적용되는 반면, ES6에서는 오직 undefined일 경우에만 적용된다는 것이다.
+
 
 더 자세한 정보 : Exploring ES6의 섹션 [Parameter default values](http://exploringjs.com/es6/ch_parameter-handling.html#sec_parameter-default-values)
 
