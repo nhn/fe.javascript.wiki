@@ -806,7 +806,7 @@ Node.js는 CommonJS를 확장하고 module.exports를 통하여 모듈들로부�
     myFunc();
 ```
 
-ES5에서는, export default를 통하여 같은 일을 할 수 있다.
+ES6에서는, export default를 통하여 같은 일을 할 수 있다.
 
 ```javascript
     //------ myFunc.js ------
