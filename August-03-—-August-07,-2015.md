@@ -766,7 +766,7 @@ CommonJS에서는, 다음과 같이 여러개의 엔티티들을 밖으로 연�
     console.log(lib.diag(4, 3)); // 5
 ```
 
-ES6에서는 다중 exports는 지정된 이름으로 불려지며 다음과 같이 처리된다.
+ES6에서는 다중 exports는 _named exports_ 라고 불리며 다음과 같이 처리된다.
 
 ```javascript
     //------ lib.js ------
