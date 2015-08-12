@@ -13,7 +13,6 @@ Getting started with ECMAScript 6
 http://www.2ality.com/2015/08/getting-started-es6.html?utm_source=javascriptweekly&utm_medium=email
 
 <br>
-## ECMAScript 6 시작하기
 
 이 글은 당신이 ECMAScript 6(ES6)를 시작하는 것을 돕기 위해 작성되었다.
 * 어떻게 ES6를 상호 작용하게 테스트하는지 설명한다.
