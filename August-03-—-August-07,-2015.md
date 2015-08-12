@@ -23,7 +23,7 @@ http://www.2ality.com/2015/08/getting-started-es6.html?utm_source=javascriptweek
 여기 ES6를 사용해 볼수 있는 3가지 간단한 방법이 있다.
 
 * 웹 브라우저 : 온라인 Babel REPL(The online Babel REPL)과 ES6를 ES5로 컴파일하는 양방향 플레이그라운드를 사용하자. 뭔가 따로 더 설치할 필요는 없다.
-* Command line : ES6를 알고 (그리고 내부적으로 ES6로 컴파일되는) 실행가능 노드버전인   Babel-node를 사용하자. via npm 으로 설치가능하다.
+* Command line : ES6를 알고 (그리고 내부적으로 ES6로 컴파일되는) 실행가능 노드버전인   Babel-node를 사용하자. npm 으로 설치가능하다.
 * 여러 자바스크립트 엔진 : [kangax의 ES6호환성 테이블](https://kangax.github.io/compat-table/es6/)을 확인하여, 어떤 ES6 기능들이 어디서 지원되는지를 확인하라.
 <br>
 
