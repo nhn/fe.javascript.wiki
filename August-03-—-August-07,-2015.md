@@ -278,7 +278,7 @@ ES6에선 arrow 함수들이 훨씬 간결하다.
     let squares = arr.map(x => x * x);
 ```
 
-파라미터들을 정의할때, 파라미터가 하나인 경우 갈호까지도 생략할수가 있다.
+파라미터들을 정의할때, 파라미터가 하나인 경우 괄호까지도 생략할수가 있다.
 ``` (x) => x * x ``` 나 ``` x => x * x ``` 모두 사용 가능하다.
 
 더 자세한 정보 : Exploring ES6의 챕터 [Arrow functions](http://exploringjs.com/es6/ch_arrow-functions.html)
