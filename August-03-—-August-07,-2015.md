@@ -338,7 +338,7 @@ ES6 에서는, 다음과 같이 구조해체를 이용 할수있다.
     console.log(writable, configurable); // true true
 ```
 
-```code {writable, configurable}``` 은 다음을 축약시킨것과 같다.
+``` {writable, configurable}``` 은 다음을 축약시킨것과 같다.
 
 ```javascript
     { writable: writable, configurable: configurable }
