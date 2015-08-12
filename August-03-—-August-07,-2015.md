@@ -89,7 +89,7 @@ ES6는 변수선언을 두가지 방법으로 할 수 있다.
     func(false); // undefined
 ```
 
-저 func()의 undefined반환은 놀라울 것이다. 그 이유를 알기위해서 다음과 같이 더 밀접하게 동작을 반영하는 코드를 작성할수 있다.
+저 func()의 undefined반환은 예상치 못했을 것이다. 이유를 알기위해서 다음과 같이 더 밀접하게 동작을 반영하는 코드를 작성할수 있다.
 
 ```javascript
     var x = 3;
@@ -289,7 +289,7 @@ ES6에선 arrow 함수들이 훨씬 간결하다.
 
 #### 6.1. 배열들을 통한 다중 반환값
 
-exec() 는 유사배열 객체를 통해 캡쳐된 그룹들을 반환한다. ES5에서는 내부값들만 필요한 경우에도, 중개변수가 필요하다(다음 예제에서의 matchObj).  
+exec() 는 유사배열 객체를 통해 캡쳐된 그룹들을 반환한다. ES5에서는 내부값들만 필요한 경우에도, 거쳐가는 중개변수가 필요하다(다음 예제에서의 matchObj).  
 
 ```javascript
     var matchObj =
@@ -347,7 +347,7 @@ ES6 에서는, 다음과 같이 구조해체를 이용 할수있다.
 
 ### 7. for 에서 forEach()로, for-of로
 
-ES5에 앞서서, 배열을 도는 반복을 다음과 같이 했었다.
+ES5에 앞서서, 배열 탐색을 다음과 같이 했었다.
 
 ```javascript
     var arr = ['a', 'b', 'c'];
@@ -535,7 +535,7 @@ ES6 - spread 연산자(...)
 
 더 자세한 정보 : Exploring ES6의 섹션 [The spread operator(...)](http://exploringjs.com/es6/ch_parameter-handling.html#sec_spread-operator)
 
-### 12. concat에서 spread 연산자로
+### 12. concat에서 spread 연산자(...)로
 
 spread 연산자는 피연산자의 컨텐츠를 배열 요소들로 변환한다. 그말은 이 연산자가 배열 메서드인 concat을 대체하게 될것이란 뜻이다.
 
@@ -565,7 +565,7 @@ ES6 - spread 연산자(...)
 
 ### 13. 생성자(constructor) 에서 클래스로
 
-ES6 클래스는 생성자 함수를 사용하는 것보다 훨씬 편리한 문법이다.
+ES6의 class는 생성자 함수를 사용하는 것보다 훨씬 편리한 문법이다.
 
 #### 13.1. 기본 클래스
 
@@ -580,7 +580,7 @@ ES5에서는 생성자 함수를 직접 사용하여 구현했다.
     };
 ```
 
-ES6에서는, 클래스가 생성자 함수보다 좀더 편리한 문법을 제공한다.
+ES6에서는, class가 생성자 함수보다 좀더 편리한 문법을 제공한다.
 
 ```javascript
     class Person {
