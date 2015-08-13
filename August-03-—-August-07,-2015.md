@@ -56,7 +56,7 @@ $ babel-node
 일단 REPL에 들어가면, ES6코드들을 수행할수 있다.
 
 ```javascript
-> let att = [1, 2, 3];
+> let arr = [1, 2, 3];
 > arr.map(x => x * x)
 [1, 4, 9]
 ```
