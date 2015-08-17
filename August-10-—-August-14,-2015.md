@@ -14,7 +14,7 @@ https://hacks.mozilla.org/2015/01/from-mapreduce-to-javascript-functional-progra
 ECMASript 5.1버전 이후로 Array.prototype.map과 Array.prototype.reduce는 주요 브라우저에서 도입하게 되었다. 이 두 함수는 개발자가 더 명확하게 연산을 표현 가능하게 할 뿐만 아니라 배열 탐색을 위한 반복문 작성을 단순화 시키는 역할을 한다. 특히 실제 반복 코드가 새로운 배열을 위해 배열에 맵핑 하는 경우나 수집(accumulation), 검사(checksum) 그리고 다른 유사한 리듀스(축소, reducing) 연산의 반복문 작성을 단순화 시킨다.
 
 ![](https://2r4s9p1yi1fa2jd7j43zph8r-wpengine.netdna-ssl.com/files/2015/01/mapreduce_vs_for1.png)<br>
-_좌측: 일반 반복문 사용; 우측: map, reduce 사용_
+_좌측: 일반적인 반복문 사용; 우측: map, reduce 사용_
 
 ### Map / Reduce
 Map은 실제로 결과를 만들기 위해 구조적인 변경 없이 원래의 배열로 계산하는 것을 의미한다. 예를들면, map이 배열을 전달 받았을 때, 결과물은 또다른 배열이 되는 것을 확인할 수 있는데, 기존 배열과의 유일한 차이는 내부요소가 원래의 값이나 타입에서 다른 값이나 타입으로 변형될 것이라는 점이다. 그래서 우리는 위의 예시로 부터 doMap 함수의 다음과 같은 타입 시그니쳐(type signature)를 말할 수 있다.
@@ -85,3 +85,49 @@ let stmts = [ "INSERT INTO Articles ('Functional JavaScript')"
             ]
 main = execute (doQuery (makeQuery stmts))`
 ```
+(이 단순한 하스켈 예제는 오직 데모를 위해서 작성었다. 실제로 실행되지 않을 수 있다.)
+
+예제에서 ```map```으로 ```makeQueries``` 함수를 생성했는데, ```IO()```에서 ```SQL```로 바뀌게된다. 이는 또한 몇몇 실행 가능한 행동들을 생성했음 의미한다.
+
+![](https://2r4s9p1yi1fa2jd7j43zph8r-wpengine.netdna-ssl.com/files/2015/01/makeQueries.png)
+
+그리고 doQuey함수는 실제로 감소 연산이며, 쿼리를 실행할 것이다.
+
+![](https://2r4s9p1yi1fa2jd7j43zph8r-wpengine.netdna-ssl.com/files/2015/01/doQueries.png)
+
+감소 연산은 특정 모나드(Monad) bind 함수(```>>```)의 도움으로 IO 행위를 수행한다. 이 주제는 이번 아티클에서 다루지는 않지만, 독자는 프라미스(Promise)를 하는 것 처럼 한단계씩 실행하며 함수를 결합하는 방법을 상상해야 한다.
+
+이 기술은 하스켈에서 뿐만이 아니라 자바스크립트에서도 유용하다. 프라미스와 유사계산을 구성하기 위한 ES6 에로우(arrow) 함수 에서 이 아이디어를 사용할 수 있다.
+
+```javascript
+// Use a Promise-based library to do IO.
+var http = require("q-io/http")
+   ,noop = new Promise(()=>{})
+   ,prepare =
+      (str)=> http.read('http://www.example.com/' + str)
+                .then((res)=> res.body.toString())
+                // the 'then' is equal to the '>>'
+   ,makeQuery = 
+      (strs)=> strs.map((str)=> prepare(str))
+   ,doQuery = 
+      (qrys)=> qrys.reduce((results, qry)=> results.then(qry), noop)
+   ,stmts = [ "articles/FunctionalJavaScript"
+            , "blob/c745ef73-ece9-46da-8f66-ebes574789b1"
+            , "books/language/Haskell"
+            ]
+   ,main = doQuery(makeQuery(stmts));
+```
+(Node.js에서 유사한 쿼리 코드...)
+
+우리가 원하는 것은 매우 가까이 있다.
+함수로 계산을 정의하는 것 그리고 늦게 수행하는 것을 결합하는 것
+비록 자바스크립트에서는 늦은 평가를 하지 않기 때문에 ‘늦는다’는 개념일 지라도 사실은 그렇지 않다.
+
+프라미스 미완료를 유지하는 속임수를 사용한다면 수행되어질 수 있다(```resolve``` 함수는 오직 우리가 원할 때에만 수행할 수 있다). 그러나 속임수를 사용한다 해도 몇몇 해결되지 않는 이슈는 여전히 남아있다.
+
+알아야할 다른 한가지는 우리 프로그램은 가변적인 변수들이 필요하지는 않지만 몇몇 계산 결과는 변형되고 프로그램의 모든 단계에서 앞에 위치하게 된다. 사실상 이것은 한가지 이유다. 함수형 언어는 순수하게 머물 수 있고 따라서 최적화와 예상치 못한 사이드이펙트를 제거하는 점에서 유용하다.
+
+### 함수형 개발에 대한 더 많은 것
+Map/reduce는 자바스크립트에서 가장 일반적인 함수형 기능이다. 프라미스 같은 다른 not-so-functional 기능들로 우리는 모나드 스타일 계산 제어와 같은 속임수를 사용할 수 있고 또는 ES6의 fat-arrow 함수로 쉽게 정의 할 수 있는 커리함수를 정의할 수 있다.
+
+또한, 좋은 함수형 기능을 제공하는 몇몇 훌륭한 라이브러리가 있다. 그리고 몇몇 DSL(Domain Specific Language)는 심지어 함수형 스피릿을 갖고 있다. 물론, 함수형 프로그래밍을 이해하는 제일 좋은 방법은 하스켈, ML이나 OCamel과 같은 함수형 프로그래밍을 위해 디자인된 언어를 배우는 것이다. 스칼라, F#, 얼랭 또한 좋은 선택이다.
