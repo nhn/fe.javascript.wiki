@@ -82,7 +82,7 @@ main = execute (doQuery (makeQuery stmts))`
 ```
 (이 단순한 하스켈 예제는 오직 데모를 위해서 작성었다. 실제로 실행되지 않을 수 있다.)
 
-예제에서는 ```map```을 사용하여 ```IO()```로 ```SQL```를 바꾸는 ```makeQueries```함수를 생성했는데, 이는 또한 몇몇 실행 가능한 행동들을 생성했음 의미한다.
+예제에서는 ```map```을 사용하여 ```IO()```로 ```SQL```를 바꾸는 ```makeQueries```함수를 생성했는데, 이는 또한 몇몇 실행 가능한 행동들을 생성했음을 의미한다.
 
 ![](https://2r4s9p1yi1fa2jd7j43zph8r-wpengine.netdna-ssl.com/files/2015/01/makeQueries.png)
 
