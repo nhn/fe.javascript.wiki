@@ -1,7 +1,7 @@
 # Weekly Magazine
-* [Javascript Weekly] [Issue 244 — August 07, 2015](http://javascriptweekly.com/issues/244)
-* [HTML5 Weekly] [Issue 200 — August 05, 2015](http://html5weekly.com/issues/200)
-* [Node Weekly] [Issue 98 - August 06, 2015](http://nodeweekly.com/issues/98)
+* [Javascript Weekly] [Issue 245 — August 14, 2015](http://javascriptweekly.com/issues/245)
+* [HTML5 Weekly] [Issue 201 — August 12, 2015](http://html5weekly.com/issues/201)
+* [Node Weekly] [Issue 99 - August 13, 2015](http://nodeweekly.com/issues/99)
 
 <br>
 # Weekly Pick!
