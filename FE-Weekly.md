@@ -1,6 +1,7 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
+* [August 10 — August 14, 2015](https://github.com/nhnent/fe.javascript/wiki/August-10-%E2%80%94-August-14,-2015) : Map / Reduce에서부터 자바스크립트 함수형 개발까지
 * [August 03 — August 07, 2015](https://github.com/nhnent/fe.javascript/wiki/August-03-%E2%80%94-August-07,-2015) : ECMAScript 6를 시작하기
 * [July 27 — July 31, 2015](https://github.com/nhnent/fe.javascript/wiki/July-27-%E2%80%94-July-31,-2015) : 자바스크립트의 커링
 * [July 20 — July 24, 2015](https://github.com/nhnent/fe.javascript/wiki/July-20-—-July-24,-2015) : React 배우기 3. React, Flux를 이용한 쇼핑 카트 만들기
