@@ -8,7 +8,7 @@
 ### Map / Reduce에서 부터 자바스크립트 함수형 개발까지
 
 > 원문<br>
-https://hacks.mozilla.org/2015/01/from-mapreduce-to-javascript-functional-programming/#cite-ref-8
+https://hacks.mozilla.org/2015/01/from-mapreduce-to-javascript-functional-programming/
 
 <br><br>
 ECMASript 5.1버전 이후로 ```Array.prototype.map```과 ```Array.prototype.reduce```는 주요 브라우저에서 도입하게 되었다. 이 두 함수는 개발자가 계산을 더 명확하게 설명하게 하는 것 뿐만 아니라 배열 탐색을 위한 반복문 작성을 단순화 시키는 역할을 한다. 이는 특히, 반복 코드가 실제로 새로운 배열에 배열을 **맵핑(mapping)** 하는 경우나 수집(accumulation), 검사(checksum) 그리고 다른 유사한 **리듀스(축소, reducing)** 연산의 반복문 작성에서 더욱 그러하다.
