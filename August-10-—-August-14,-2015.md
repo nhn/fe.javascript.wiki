@@ -86,7 +86,7 @@ main = execute (doQuery (makeQuery stmts))`
 
 ![](https://2r4s9p1yi1fa2jd7j43zph8r-wpengine.netdna-ssl.com/files/2015/01/makeQueries.png)
 
-그리고 doQuey함수는 실제 리듀스 연산이며, 쿼리를 실행할 것이다.
+그리고 ```doQuey```함수는 실제 리듀스 연산이며, 쿼리를 실행할 것이다.
 
 ![](https://2r4s9p1yi1fa2jd7j43zph8r-wpengine.netdna-ssl.com/files/2015/01/doQueries.png)
 
