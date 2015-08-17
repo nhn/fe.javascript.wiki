@@ -5,7 +5,7 @@
 
 <br>
 # Weekly Pick!
-### Map / Reduce에서 부터 자바스크립트 함수형 개발까지
+### Map / Reduce에서부터 자바스크립트 함수형 개발까지
 
 > 원문<br>
 https://hacks.mozilla.org/2015/01/from-mapreduce-to-javascript-functional-programming/
