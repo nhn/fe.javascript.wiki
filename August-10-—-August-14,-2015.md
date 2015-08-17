@@ -11,7 +11,7 @@
 https://hacks.mozilla.org/2015/01/from-mapreduce-to-javascript-functional-programming/#cite-ref-8
 
 <br><br>
-ECMASript 5.1버전 이후로 Array.prototype.map과 Array.prototype.reduce는 주요 브라우저에서 도입하게 되었다. 이 두 함수는 개발자가 계산을 더 명확하게 설명하게 하는 것 뿐만 아니라 배열 탐색을 위한 반복문 작성을 단순화 시키는 역할을 한다. 특히 반복 코드가 실제로 새로운 배열에 배열을 맵핑 하는 경우나 수집(accumulation), 검사(checksum) 그리고 다른 유사한 리듀스(축소, reducing) 연산의 반복문 작성에서 그러하다.
+ECMASript 5.1버전 이후로 Array.prototype.map과 Array.prototype.reduce는 주요 브라우저에서 도입하게 되었다. 이 두 함수는 개발자가 계산을 더 명확하게 설명하게 하는 것 뿐만 아니라 배열 탐색을 위한 반복문 작성을 단순화 시키는 역할을 한다. 특히 반복 코드가 실제로 새로운 배열에 배열을 맵핑 하는 경우나 수집(accumulation), 검사(checksum) 그리고 다른 유사한 리듀스(축소, reducing) 연산의 반복문 작성에서 더욱 그러하다.
 
 ![](https://2r4s9p1yi1fa2jd7j43zph8r-wpengine.netdna-ssl.com/files/2015/01/mapreduce_vs_for1.png)<br>
 _좌측: 일반적인 반복문 사용; 우측: map, reduce 사용_
