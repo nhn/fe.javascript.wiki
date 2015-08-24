@@ -10,8 +10,7 @@
 > 원문<br>
 http://www.toptal.com/javascript/10-most-common-javascript-mistakes
 
-<br><br>
-
+<br>
 # 서론 #
 
 오늘날 JavaScript (이하 JS)는 모던 웹 어플리케이션을 개발에 사용하는 주 언어중 하나로 자리잡았다. 특히 지난 몇년 간 JS는 SPA 개발, 그래픽, 애니메이션 심지어 서버 사이드 플랫폼에서도 사용할 수 있게 되었다. 이제는 모던 웹 어플리케이션을 구현을 위한 필수 주요 스킬이 된 것이다.
