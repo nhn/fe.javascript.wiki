@@ -355,7 +355,7 @@ Var whoAmI = obj.whoAmI.bind(obj);    // 강제로 this 컨텍스트 지정
 WhoAmI()    //  “MyObj”
 ```
 
-## 9\. setTimeout, setInterval 의 첫 번째 인자로 문자열 넘기기 #
+## 9\. setTimeout, setInterval의 첫 번째 인자로 문자열 넘기기 #
 
 문법적으로 문제가 되는 부분은 아니나 자바스크립트가 첫 번째 들어온 문자열을 파싱하여 실행가능하게 만드는 과정이 성능에 문제가 될 수 있다.
 
@@ -376,7 +376,7 @@ setTimeout(function() {       // passing an anonymous function to setTimeout
   }, 1000);
 ```
 
-## 10\. strict mode 의 오용 #
+## 10\. strict mode의 오용 #
 
 strict mode의 사용은 개발자가 자발적으로 자바스크립트 파서의 문법 허용 정도를 줄여 찾기 어려운 오류들을 사전에 방지할 수 있다는 장점이 있다.
 
