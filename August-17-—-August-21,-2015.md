@@ -200,7 +200,7 @@ console.log(isNaN(NaN));    // true
 일반적인 예로 여러 DOM 객체를 페이지 내에 추가하는 상황을 들 수 있다. DOM을 페이지에 추가하는 작업은 비용이 높다. DOM조작 코드를 최소화 하는 것이 가장 좋은 방법이지만 그렇게 하지 못할 경우 대안은 DocumentFragment 를 사용하는 방법이다.
 
 ```js
-var div = document.getElementsByTagName("my_div”),
+var div = document.getElementsByTagName("my_div"),
     fragment = document.createDocumentFragment(),
     e = 0,
     len = elems.length;
