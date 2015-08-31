@@ -49,7 +49,7 @@ if ( condition ) {
 
 **Elements** 탭에서 해당 요소에 우클릭을 하고, 메뉴에서 **"Break on..."** 항목을 선택한다.
 
-![Break on Node Change](http://www.zsoltnagy.eu/wp-content/uploads/2015/08/debug_break_on.png)
+![Break on Node Change](https://cloud.githubusercontent.com/assets/12269489/9571554/4fc835a6-4fda-11e5-9be8-79931b0aa52b.png)
 
 사용가능한 DOM 중단점 타입 :
 
@@ -74,7 +74,7 @@ setInterval( function() {
 
 로그의 두번째와 세번째 속성들은 올바른 값을 반영하는 반면, 첫번째 속성인 객체 참조*(역: 배열 참조 변수 wallets)*는 신뢰할 수 없는 값을 보여준다. `amount` 필드의 값은 개발자 도구에서 속성값을 가져오는 시점에 할당된다. 이 값은 당신이 동일한 참조를 얼마나 많이 닫고, 여는지에 관계없이 똑같이 유지된다.
 
-![Logging Reference Types](http://www.zsoltnagy.eu/wp-content/uploads/2015/08/loggingreftypes.png)
+![Logging Reference Types](https://cloud.githubusercontent.com/assets/12269489/9571566/6818451a-4fda-11e5-8a10-752bd0b49f53.png)
 
 *(역: 위의 그림에서 열려있는 객체의 amount 값이 800이라 표시되고 있는 것을 볼 수 있다. 실제 로그되는 시점의 amount 값은 100 이지만, 해당 참조 타입의 로그를 열어보는 시점의 값이 800이었기 때문에 800으로 표시된다. 실제로는 타이머를 통해 amount의 값은 계속 증가하고 있지만, 해당 로그 항목은 이후로도 계속 800으로 표시되게 된다.)
 
@@ -120,7 +120,7 @@ Chrome 개발자 도구는 모든 타입의 이벤트를 잡을 수 있어서, �
 ## 예외(exception) 멈추기
 Chrome 개발자 도구는 Javascript 코드가 예외(exception)를 던질 때에도 실행을 멈출수 있게 해준다. 이는 Error 객체가 생성되는 시점의 어플리케이션 상태를 확인할 수 있게 해 준다.
 
-![Pause on Exceptions](http://www.zsoltnagy.eu/wp-content/uploads/2015/08/pauseonexceptions.png)
+![Pause on Exceptions](https://cloud.githubusercontent.com/assets/12269489/9571570/778d5ddc-4fda-11e5-9043-862d0c8de654.png)
 
 
 ## 스니펫
@@ -167,5 +167,4 @@ Chrome 개발자 도구의 **Sources** 탭 또한 Watch 표현식 아래에 호�
 
 ## 연습이 완벽을 만든다
 몇가지 디버깅 기법들은 당신에게 이미 친숙할지도 모르지만, 다른 것들은 당신의 시간을 절약해 줄 지도 모른다. 만약 당신이 이 기법들 중 몇가지를 실제로 적용하기 시작한다면, 몇주 후에 이 글을 다시 읽어보길 권한다. 당신의 관점이 몇주만에 얼마나 변했는지에 대해 놀라게 될 것이다. 
-
 
