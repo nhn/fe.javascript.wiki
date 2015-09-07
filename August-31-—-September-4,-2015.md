@@ -219,7 +219,7 @@ connection.setRemoteDescription(new RTCSessionDescription(offer))
 
 **Constructor**
 
-`new` 연산자를 사용하여 Promise 객체를 생성한다.
+`new` 연산자를 사용하여 promise 객체를 생성한다.
 
 ```javascript
 var promise = new Promise(function(resolve, reject) {
@@ -231,7 +231,7 @@ var promise = new Promise(function(resolve, reject) {
 
 **Instance Method**
 
-Promise 객체의 `then` 메서드를 통해,<br>
+promise 객체의 `then` 메서드를 통해,<br>
  성공(resolve) 또는 실패/거절(reject)하였을때 호출할 콜백 함수들을 등록할 수 있다.
 
 ```javascript
@@ -262,7 +262,7 @@ promise.catch(errorCallback);
 
 ### Promise.prototype.then
 
-Promise의 상태 변화시 수행할 콜백들,<br>
+promise의 상태 변화시 수행할 콜백들,<br>
 `taskA`, `taskB`, `onError`, `finalTask`가 있다고 생각해보자.
 
 ```javascript
