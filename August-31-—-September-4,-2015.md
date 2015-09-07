@@ -406,6 +406,7 @@ Promise.race([promise1, promise2, promise3]).then(function(result) {
 2. Thenable
 3. [흔히 하는 실수들](http://pouchdb.com/2015/05/18/we-have-a-problem-with-promises.html)
 
+<br>
 > Reference<br>
 http://www.html5rocks.com/en/tutorials/es6/promises/ <br>
 azu, 『JavaScript Promise』, 주우영, 한빛미디어(2015)
