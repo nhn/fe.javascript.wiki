@@ -7,7 +7,7 @@
 # Weekly Pick!
 ### Javascript Promise Basic
 
-> 원문<br>
+> 출처<br>
 http://www.html5rocks.com/en/tutorials/es6/promises/ <br>
 azu, 『JavaScript Promise』, 주우영, 한빛미디어(2015)
 
