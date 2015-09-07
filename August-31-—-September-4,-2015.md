@@ -1,7 +1,7 @@
 # Weekly Magazine
 * [Javascript Weekly] [Issue 248 — September 4, 2015](http://javascriptweekly.com/issues/248)
 * [HTML5 Weekly] [Issue 204 — September 2, 2015](http://html5weekly.com/issues/204)
-* [Node Weekly] [Issue 102 - September 3, 2015](http://nodeweekly.com/issues/102)
+* [Node Weekly] [Issue 102 — September 3, 2015](http://nodeweekly.com/issues/102)
 
 <br>
 # Weekly Pick!
