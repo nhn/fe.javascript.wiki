@@ -329,7 +329,7 @@ promise.catch(function(error) {
 });
 ```
 
-IE8이하 브라우저에서 Promise 폴리필을 사용하게 된다면, 예약어 관련 문제로 sysntax error가 발생한다. 아래 방식으로 우회하도록 하자.
+IE8이하 브라우저에서 Promise 폴리필을 사용하게 된다면, 예약어 관련 문제로 syntax error가 발생한다. 아래 방식으로 우회하도록 하자.
 
 ```javascript
 var promise = Promise.reject(new Error('error message'));
