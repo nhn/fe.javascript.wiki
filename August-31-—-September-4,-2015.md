@@ -402,11 +402,10 @@ Promise.race([promise1, promise2, promise3]).then(function(result) {
     `Promise.resolve(1).then(throwError).catch(onRejected)`: **onRejected가 호출**된다.
 
 #### 함께보면 좋은 것
-1. Deferred와 Promise
-2. Thenable
-3. [흔히 하는 실수들](http://pouchdb.com/2015/05/18/we-have-a-problem-with-promises.html)
+* Deferred와 Promise
+* Thenable
+* [흔히 하는 실수들](http://pouchdb.com/2015/05/18/we-have-a-problem-with-promises.html)
 
-<br>
-> Reference<br>
-http://www.html5rocks.com/en/tutorials/es6/promises/ <br>
-azu, 『JavaScript Promise』, 주우영, 한빛미디어(2015)
+#### References
+* http://www.html5rocks.com/en/tutorials/es6/promises/ <br>
+* azu, 『JavaScript Promise』, 주우영, 한빛미디어(2015)
