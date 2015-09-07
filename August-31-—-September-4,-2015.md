@@ -392,23 +392,19 @@ Promise.race([promise1, promise2, promise3]).then(function(result) {
 
 <br><br>
 
-### 추가로..
+### 마치며
 
-기억해야할 Promise의 특징
-
+#### 기억해야할 Promise의 특징
 1. Promise는 **항상 비동기로 처리**된다.
 2. `Promise.prototype.then`은 **매번 새로운 promise객체를 반환**한다.
 3. **예외처리는 마지막에**<br>
     `Promise.resolve(1).then(throwError, onRejected)`: onRejected가 호출되지 않는다.
     `Promise.resolve(1).then(throwError).catch(onRejected)`: **onRejected가 호출**된다.
 
-<br>
-더 알아보기
-
+#### 함께보면 좋은 것
 1. Deferred와 Promise
 2. Thenable
-3. 흔히 하는 실수들
-    - http://pouchdb.com/2015/05/18/we-have-a-problem-with-promises.html
+3. [흔히 하는 실수들](http://pouchdb.com/2015/05/18/we-have-a-problem-with-promises.html)
 
 > Reference<br>
 http://www.html5rocks.com/en/tutorials/es6/promises/ <br>
