@@ -7,10 +7,6 @@
 # Weekly Pick!
 ### Javascript Promise Basic
 
-> 출처<br>
-http://www.html5rocks.com/en/tutorials/es6/promises/ <br>
-azu, 『JavaScript Promise』, 주우영, 한빛미디어(2015)
-
 <br>
 Prmoise/A+ 사양에 기반을 둔 ECMAScript6<br>
 비동기 프로그래밍을 위한 또 다른 패턴 - Promise<br>
@@ -202,7 +198,7 @@ connection.setRemoteDescription(new RTCSessionDescription(offer))
 ### Promise state
 
 아래는 promise 객체의 `[[PromiseState]]` 프로퍼티가 갖는 값들이다.<br>
-(참고로 자바스크립트에서 `[[PromiseSatte]]`에 접근할 수 있는 API는 없다.)
+(참고로 자바스크립트에서 `[[PromiseState]]`에 접근할 수 있는 API는 없다.)
 
 * "pending": 성공도 실패도 아닌 상태
 * "fulfilled": 성공(resolve)했을 때의 상태
@@ -413,3 +409,7 @@ Promise.race([promise1, promise2, promise3]).then(function(result) {
 2. Thenable
 3. 흔히 하는 실수들
     - http://pouchdb.com/2015/05/18/we-have-a-problem-with-promises.html
+
+> Reference<br>
+http://www.html5rocks.com/en/tutorials/es6/promises/ <br>
+azu, 『JavaScript Promise』, 주우영, 한빛미디어(2015)
