@@ -400,11 +400,11 @@ Promise.race([promise1, promise2, promise3]).then(function(result) {
 
 기억해야할 Promise의 특징
 
-1. Promise는 항상 비동기로 처리된다.
-2. `Promise.prototype.then`은 매번 새로운 promise객체를 반환한다.
-3. 예외처리는 마지막에<br>
+1. Promise는 **항상 비동기로 처리**된다.
+2. `Promise.prototype.then`은 **매번 새로운 promise객체를 반환**한다.
+3. **예외처리는 마지막에**<br>
     `Promise.resolve(1).then(throwError, onRejected)`: onRejected가 호출되지 않는다.
-    `Promise.resolve(1).then(throwError).catch(onRejected)`: onRejected가 호출된다.
+    `Promise.resolve(1).then(throwError).catch(onRejected)`: **onRejected가 호출**된다.
 
 <br>
 더 알아보기
