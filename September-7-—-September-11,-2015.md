@@ -10,8 +10,8 @@
 > 원문<br>
 https://medium.com/javascript-scene/what-every-unit-test-needs-f6cd34d9836d
 
+<br>
 ## 대부분의 개발자들은 어떻게 테스트 해야하는지 모른다.
-
 모든 개발자들을 프로덕션으로 디플로이할때 발생할수있는 결함을 방지하기위해 유닛테스트를 해야한다고 알고있지만,
 대부분의 개발자들은 유닛테스트의 필수적인 요소를 모른다.
 
@@ -26,6 +26,7 @@ https://medium.com/javascript-scene/what-every-unit-test-needs-f6cd34d9836d
 
 이 일이 당신에게도 일어나지 않도록 해야한다.
 
+<br>
 ## 왜 이런 테스트 규칙이 필요한걸까
 
 당신의 테스트는 소프트웨어의 결함을 방어하는 처음이자 최선의 라인이다.
@@ -47,6 +48,7 @@ https://medium.com/javascript-scene/what-every-unit-test-needs-f6cd34d9836d
 
 TDD가 효과가 있다는 의미있고 경험적인 증거들은 충분히 있다.
 
+<br>
 ## 테스트를 먼저 작성 한다.
 
 Microsoft Research, IBM, Springer의 test-first와 test-after의 효율성에 대한 연구들에 의하면
@@ -55,6 +57,7 @@ Microsoft Research, IBM, Springer의 test-first와 test-after의 효율성에 �
 
 > 구현을 작성하기전에 테스트를 먼저 작성한다.
 
+<br>
 ## 좋은 유닛테스트는 무엇인가?
 
 자 TDD는 효과가 있다는게 입증되었다. 테스트를 먼저 작성하고 더 훈련하고, 이과정을 믿는다. 알겠다.
@@ -71,6 +74,7 @@ Stamp 구현의 `compose()` 펑션이다.
 * **기능 문서화 및 개발자의 이해에대한 테스트**: 테스트는 테스트될 기능에 대한 명확한 설명이 제공되야한다.
 * **QA/지속적인 배포**: 테스트는 배포중에 에러시 배포를 중단시키고 좋은 버그 리포트를 제공한다.
 
+<br>
 ## 유닛테스트를 버그리포트로 활용
 
 테스트가 실패하게되면 테스트 리포트는 어떤게 잘못되었는지 단서를 제공한다. 근본적인 원인을 빠르게 찾아내는 비밀은
@@ -136,6 +140,7 @@ test("Compose함수의 리턴 타입"), assert => {
 });
 ```
 
+<br>
 ## 아웃풋이 무엇인가?(예측한 아웃풋과 실제 아웃풋)
 
 `equal()`은 내가 좋아하는 assertion이다. 만약에 ‘equal()’만이 모든 테스트에서 유일한 assertion이라면 거이 대부분의 이세상의 테스트는 더 나아질것이다. 왜냐면?
@@ -219,7 +224,7 @@ test('Compose function output type', assert => {
 
 마지막 질문에 대한 대답은 `actual`값을 얻어오는 부분에서 확인할수있다.
 
-
+<br>
 ## 유닛테스트 템플릿
 
 ``` javascript
