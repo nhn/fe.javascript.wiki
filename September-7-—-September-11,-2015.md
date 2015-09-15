@@ -50,7 +50,7 @@ https://medium.com/javascript-scene/what-every-unit-test-needs-f6cd34d9836d
 TDD가 효과가 있다는 의미있고 경험적인 증거들은 충분히 있다.
 
 <br>
-## 테스트를 먼저 작성 한다.
+## 테스트를 먼저 작성해라.
 
 Microsoft Research, IBM, Springer의 test-first와 test-after의 효율성에 대한 연구들에 의하면
 일관적으로 test-first가 테스트를 나중에 추가하는 것보다 더 좋은 결과를 가져온다고 한다.
