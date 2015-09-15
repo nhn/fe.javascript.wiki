@@ -117,21 +117,21 @@ Stamp 구현의 `compose()` 펑션이다.
 이 내용을 질문으로 바로 테스트 코드에 작성해보자. 대답은 테스트의 설명으로 들어간다. 이 단계에서 테스트를 위한 펑션을 실행하고 콜백을 넘겨 테스트러너가 테스트 할때 실행할수 있게한다.
 
 ``` javascript
-test(‘<컴포넌트의 어떤 측면을 테스트하지?>'), assert => {
+test("<컴포넌트의 어떤 측면을 테스트하지?>"), assert => {
 });
 ```
 
 지금 우리는 compose 함수의 리턴값을 테스트한다.
 
 ``` javascript
-test(‘Compose함수의 리턴 타입'), assert => {
+test("Compose함수의 리턴 타입"), assert => {
 });
 ```
 
 그리고 콜백안에서 첫번째 테스트의 설명이 들어가게된다.
 
 ``` javascript
-test(‘Compose함수의 리턴 타입'), assert => {
+test("Compose함수의 리턴 타입"), assert => {
      `compose()는 함수를 리턴한다'
 });
 ```
