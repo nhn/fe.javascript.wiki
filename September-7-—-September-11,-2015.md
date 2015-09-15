@@ -220,7 +220,7 @@ test('Compose function output type', assert => {
 마지막 질문에 대한 대답은 `actual`값을 얻어오는 부분에서 확인할수있다.
 
 
-### 유닛테스트 템플릿
+## 유닛테스트 템플릿
 
 ``` javascript
 import test from 'tape';
