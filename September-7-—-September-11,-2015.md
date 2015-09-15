@@ -5,7 +5,7 @@
 
 <br>
 # Weekly Pick!
-### 유닛테스트가 해야할 5가지 답변(테스트를 잘 작성하는 방법)
+### 유닛테스트가 해야할 5가지 답변 - 테스트를 잘 작성하는 방법
 
 > 원문<br>
 https://medium.com/javascript-scene/what-every-unit-test-needs-f6cd34d9836d
