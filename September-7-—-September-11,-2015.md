@@ -158,7 +158,7 @@ test('Compose함수의 리턴 타입'), assert => {
 
 강력한 기능을 가진 대부분의 assertion 라이브러리들의 다양한 assertion들은 테스트의 질을 떨어뜨린다.
 
-### 도전
+#### 도전
 
 유닛테스트를 더 잘 작성하고 싶은가? 앞으로는 모든 테스트의 assertion 으로 'equal()'이나 'deepEqual()'을 사용해봐라 (아니면 당신 선택한 라이브러리중 가장 비슷한것) 테스트에 해가 되지 않을까 걱정하지 않아도 된다. 장담컨데 이런 연습이 극적으로 도움이 될것이다.
 
@@ -225,8 +225,7 @@ test('Compose function output type', assert => {
 
 마지막 질문에 대한 대답은 'actual' 값을 얻어오는 부분에서 확인할 수 있다.
 
-<br>
-## 유닛테스트 템플릿
+#### 유닛테스트 템플릿
 
 ``` javascript
 import test from 'tape';
