@@ -17,7 +17,7 @@ http://www.2ality.com/2015/08/object-literals-es5.html?utm_source=javascriptweek
 1. [ES5는 getter와 setter를 다룬다.](#user-content-1-es5는-getter-들과-setter들을-가지고있다)
 2. [마지막 속성 뒤 콤마는 맞는 문법이다.](#user-content-2-마지막-속성-뒤-콤마는-맞는-문법이다)
 3. [가끔 속성키에 쿼테이션을 사용할 필요가 없다.](#user-content-3-가끔-속성키에-쿼테이션을-사용할-필요가-없다)
-4. [예약어들을 따옴표로 감싸진 속성키로 사용할수 있다.](#user-content-4-예약어를-쿼테이션-처리가-되지-않은-속성키로-사용할수 있다)
+4. [예약어들을 따옴표로 감싸진 속성키로 사용할수 있다.](#user-content-4-예약어를-쿼테이션-처리가-되지-않은-속성키로-사용할수-있다)
 5. [사전들 처럼 객체를 사용하는 것은 놀랍도록 까다롭다.](#user-content-5-사전들-처럼-객체를-사용하는-것은-놀랍도록-까다롭다)
 
 
@@ -225,5 +225,4 @@ ES6는 임의의 키를 가진 데이터를 위해 사용할수 있는, 내장�
 
 * ES5의 객테리터럴 : "말하는 자바스크립트"의 "[객체 리터럴](http://speakingjs.com/es5/ch17.html#object_literals)"
 * ES6의 객체리터럴 : "Exploring ES6"의 "[New OOP features besides classes](http://exploringjs.com/es6/ch_oop-besides-classes.html)"
-
 
