@@ -129,11 +129,11 @@ ES5 명세의 속성 문법룰은 객체리터럴의 속성명은 다음과 같�
 * JSON 데이터 포맷은 필수적으로 더블 쿼테이션 처리를 해야 한다. 
 
 ```javascript
-    > JSON.parse('{ hello: 3 }')
+    > JSON.parse('{ hello: 3 }');
     SyntaxError: Unexpected token h
-    > JSON.parse("{ 'hello': 3 }")
+    > JSON.parse("{ 'hello': 3 }");
     SyntaxError: Unexpected token '
-    > JSON.parse('{ "hello": 3 }')
+    > JSON.parse('{ "hello": 3 }');
     { hello: 3 }
 ```
 
