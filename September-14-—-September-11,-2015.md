@@ -21,7 +21,7 @@ http://www.2ality.com/2015/08/object-literals-es5.html?utm_source=javascriptweek
 5. [딕셔너리 처럼 객체를 사용하는 것은 놀랍도록 까다롭다.](#user-content-5-딕셔너리-처럼-객체를-사용하는-것은-놀랍도록-까다롭다)
 
 
-### 1. ES5는 getter 들과 setter들을 가지고있다.
+### 1. ES5는 getter들과 setter들을 가지고있다.
 
 ES5는 getter들과 setter들을 지원한다. [속성 디스크립터](http://speakingjs.com/es5/ch17.html#_defining_accessors_via_property_descriptors)나 객체 리터럴을 통해 생성할 수 있다.
 
@@ -111,7 +111,7 @@ ES5 명세의 속성 문법룰은 객체리터럴의 속성명은 다음과 같�
     [ '100', '255', '0.01', '0.234' ]
 ```
 
-식별자들에 반해서, 숫자 리터럴들은 점(dot) 연산자 뒤에 사용될수 없습니다.
+식별자들에 반해서, 숫자 리터럴들은 점(dot) 연산자 뒤에 사용될수 없다.
 
 ```javascript
     > obj.0xFF
