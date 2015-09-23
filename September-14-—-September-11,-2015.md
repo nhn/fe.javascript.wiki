@@ -5,14 +5,14 @@
 
 <br>
 # Weekly Pick!
-### 거의 알려지지않은 ES5 객체 리터럴에 대한 사실
+### ES5 객체 리터럴에 대해 잘 알려지지 않은 사실
 
 > 원문<br>
 http://www.2ality.com/2015/08/object-literals-es5.html?utm_source=javascriptweekly&utm_medium=email
 
 <br>
 
-이 포스트는 다음과 같은, ES5객체에 대해 거의 알려지지 않은 사실들을 다룬다.
+이 포스트는 다음과 같은, ES5객체에 대해 잘 알려지지 않은 사실들을 다룬다.
 
 1. [ES5는 getter와 setter를 다룬다.](#user-content-1-es5는-getter-들과-setter들을-가지고있다)
 2. [마지막 속성 뒤 콤마는 맞는 문법이다.](#user-content-2-마지막-속성-뒤-콤마는-맞는-문법이다)
