@@ -1,5 +1,6 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
+* [September 11 - September 18, 2015](https://github.com/nhnent/fe.javascript/wiki/September-14-%E2%80%94-September-11,-2015) : ES5 객체 리터럴에 대해 잘 알려지지 않은 사실
 * [September 7 — September 11, 2015](https://github.com/nhnent/fe.javascript/wiki/September-7-%E2%80%94-September-11,-2015) : 유닛테스트가 해야할 5가지 답변 - 테스트를 잘 작성하는 방법
 * [August 31 — September 4, 2015](https://github.com/nhnent/fe.javascript/wiki/August-31-%E2%80%94-September-4,-2015) : JavaScript Promise Basic
 * [August 24 — August 28, 2015](https://github.com/nhnent/fe.javascript/wiki/August-24-%E2%80%94-August-28,-2015) : Javascript 디버깅 팁과 기법들
