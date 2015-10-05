@@ -12,9 +12,9 @@ http://www.smashingmagazine.com/2015/09/eslint-the-next-generation-javascript-li
 
 <br><br>
 
-2013년 여름에 진행했던 프로젝트에서, JSDoc의 nightly build 버전에 T3 패턴을 인식하고 문서를 자동으로 생성할 수 있도록 플러그인을 만들었다. (역자 주: JSLint를 썼다는 이야가 같다) 하지만 원하는 결과가 나오지 않아 이리저리 방법을 찾아 보다가 결국 JSHint 로 바꿨다. 하지만 JSHint는 플러그인을 지원하지 않았다.
+2013년 여름에 진행했던 프로젝트에서, [JSDoc](http://usejsdoc.org/)의 nightly build 버전에 [T3](http://t3js.org/) 패턴을 인식하고 문서를 자동으로 생성할 수 있도록 플러그인을 만들었다. (역자 주: JSLint를 썼다는 이야가 같다) 하지만 원하는 결과가 나오지 않아 이리저리 방법을 찾아 보다가 결국 [JSHint](http://jshint.com/) 로 바꿨다. 하지만 JSHint는 플러그인을 지원하지 않았다.
 
-그때까지 나는 linter에 플러그인 형태로 런타임 규칙을 추가한다는 생각을 하지 못했다. Esprima 추상 구문 트리를 익히는데 많은 시간을 할애하면서 생각했다. "AST를 사용해서 런타임을 쉽게 설정할 수 있는 정적 코드 분석기를 만드는 게 어려울까?" 이 생각이 ESLint를 만들게 된 계기가 되었다.
+그때까지 나는 linter에 플러그인 형태로 런타임 규칙을 추가한다는 생각을 하지 못했다. [Esprima](http://esprima.org/) 추상 구문 트리를 익히는데 많은 시간을 할애하면서 생각했다. "AST를 사용해서 런타임을 쉽게 설정할 수 있는 정적 코드 분석기를 만드는 게 어려울까?" 이 생각이 [ESLint](http://eslint.org/)를 만들게 된 계기가 되었다.
 
 Note: ESlint의 ES는 "ECMAScript"의 머릿글자를 땄다. "ECMAScript"는 자바스크립트 코어 기능의 이름이다.
 
@@ -22,7 +22,7 @@ Note: ESlint의 ES는 "ECMAScript"의 머릿글자를 땄다. "ECMAScript"는 �
 
 ## 기존 방법의 문제
 
-나는 몇년간에 걸쳐 JSHint 리포지토리에 컨트리뷰팅도 하고 개인적으로도 CSSLint를 만들고 있었다. 양쪽을 오가며 작업을 하는 것은 매우 짜증나는 일이었다. 문제는 CSSLint를 만들면서 이 기능으로는 내가 생각했던 linter의 모습이 아니라는 것을 느꼈다는 점이다. 어쨌든 JSHint와 CSSLint를 통해 나는 기존 방법에 문제점들을 볼 수 있었고 새 linter를 만든다면 반드시 해결해야겠다고 생각했다.
+나는 몇년간에 걸쳐 JSHint 리포지토리에 컨트리뷰팅도 하고 개인적으로도 [CSSLint](http://csslint.net/)를 만들고 있었다. 양쪽을 오가며 작업을 하는 것은 매우 짜증나는 일이었다. 문제는 CSSLint를 만들면서 이 기능으로는 내가 생각했던 linter의 모습이 아니라는 것을 느꼈다는 점이다. 어쨌든 JSHint와 CSSLint를 통해 나는 기존 방법에 문제점들을 볼 수 있었고 새 linter를 만든다면 반드시 해결해야겠다고 생각했다.
 
 기존의 방법에는 많은 문제점이 있다. JSHint는 JSLint의 방법을 따르면서 기능을 추가했기 때문에 그 문제점들을 그대로 가져오게 되었다고 생각한다. 새 linter를 위한 첫 번째 빈 소스 코드 파일을 작성하면서 이런 문제를 해결하는 방법에 대해 생각해볼 수 있었다. 아래는 내가 생각한 해결 방법들이다.
 
@@ -36,7 +36,7 @@ JSHint를 썼을 때 규칙명이 코드로 되어있어 비활성화하기 어�
 
 ### 3. 괜찮은 문서를 제공하자
 
-JSHint는 그나마 괜찮지만 JSLint는 거의 문서가 없다고 봐도 된다. 하지만 JSHint도 앞서 설명한 W030이 뭔지 알기 위해서는 문서를 한참 봐야 한다. CSSLint는 문서가 괜찮은데 새 linter를 만들때 꼭 필요한 부분이라 생각했다.
+JSHint는 그나마 괜찮지만 JSLint는 거의 문서가 없다고 봐도 된다. 하지만 JSHint도 앞서 설명한 W030이 뭔지 알기 위해서는 문서를 한참 봐야 한다. [CSSLint 문서](https://github.com/CSSLint/csslint/wiki)는 괜찮은데 새 linter를 만들때 꼭 필요한 부분이라 생각했다.
 
 ### 4. 직관적인 규칙 설정파일
 
@@ -90,7 +90,7 @@ $ eslint test.js src/
 
 ## 설정 파일
 
-설정 파일을 통해 ESLint의 규칙을 유연하게 바꿀 수 있다. `.eslintrc` 파일 안에 다음의 항목에 대한 설정을 기술할 수 있다.
+[설정 파일](http://eslint.org/docs/user-guide/configuring)을 통해 ESLint의 규칙을 유연하게 바꿀 수 있다. `.eslintrc` 파일 안에 다음의 항목에 대한 설정을 기술할 수 있다.
 
 - 소스 파일에 적용하고 싶은 규칙
 - 소스 파일에서 사용하는 전역 변수에 대한 프리셋
@@ -128,11 +128,11 @@ extends: 'eslint:recommended'
 
 각 숫자는 eslint의 exit code에 사용된다. 오류가 없다면 0으로 종료되고 아니면 1로 오류와 함께 종료된다. 이 동작을 응용하면 번들 프로세스를 중간에 취소시킬 수 있다.
 
-각 규칙은 몇 가지 옵션을 가지고 있을 수 있다. 이전의 예제에서 indent는 tab이라는 옵션을 적용하도록 되어 있는데, 이는 들여쓰기를 공백이 아닌 탭으로 하겠다는 이야기이다. 다른 규칙들도 옵션을 가지고 있다. 이는 문서에서 확인 가능하다.
+각 규칙은 몇 가지 옵션을 가지고 있을 수 있다. 이전의 예제에서 indent는 tab이라는 옵션을 적용하도록 되어 있는데, 이는 들여쓰기를 공백이 아닌 탭으로 하겠다는 이야기이다. 다른 규칙들도 옵션을 가지고 있다. 이는 [문서](http://eslint.org/docs/rules/)에서 확인 가능하다.
 
-env 키를 동해 소스 코드가 동작할 환경을 미리 정해줄 수 있다. "browser", "node" 가 일반적으로 많이 사용된다.
+env 키를 동해 소스 코드가 동작할 [환경](http://eslint.org/docs/user-guide/configuring#specifying-environments)을 미리 정해줄 수 있다. "browser", "node" 가 일반적으로 많이 사용된다.
 
-아마 가장 강력한 기능이 아닐까 생각하는 부분이 바로 extends 키워드이다. eslint:recommended는 ESLint가 가진 기본적인 규칙 파일로 이를 상속받겠다는 이야기이다. 이 기능을 이용하면 특정 폴더에서는 상속받아서 다른 룰을 적용할수도 있다.
+아마 가장 강력한 기능이 아닐까 생각하는 부분이 바로 extends 키워드이다. eslint:recommended는 ESLint가 가진 기본적인 규칙 파일로 이를 [상속](http://eslint.org/docs/user-guide/configuring#extending-configuration-files)받겠다는 이야기이다. 이 기능을 이용하면 특정 폴더에서는 상속받아서 다른 룰을 적용할수도 있다.
 
 ## 출력 결과 보기
 
