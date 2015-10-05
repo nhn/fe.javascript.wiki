@@ -12,7 +12,7 @@ http://www.smashingmagazine.com/2015/09/eslint-the-next-generation-javascript-li
 
 <br><br>
 
-2013년 여름에 진행했던 프로젝트에서, [JSDoc](http://usejsdoc.org/)의 nightly build 버전에 [T3](http://t3js.org/) 패턴을 인식하고 문서를 자동으로 생성할 수 있도록 플러그인을 만들었다. (역자 주: JSLint를 썼다는 이야가 같다) 하지만 원하는 결과가 나오지 않아 이리저리 방법을 찾아 보다가 결국 [JSHint](http://jshint.com/) 로 바꿨다. 하지만 JSHint는 플러그인을 지원하지 않았다.
+2013년 여름에 진행했던 프로젝트에서, [JSDoc](http://usejsdoc.org/)의 nightly build 버전에 [T3](http://t3js.org/) 패턴을 인식하고 문서를 자동으로 생성할 수 있도록 플러그인을 만들었다. (역자 주: JSLint를 썼다는 이야기 같다) 하지만 원하는 결과가 나오지 않아 이리저리 방법을 찾아 보다가 결국 [JSHint](http://jshint.com/) 로 바꿨다. 하지만 JSHint는 플러그인을 지원하지 않았다.
 
 그때까지 나는 linter에 플러그인 형태로 런타임 규칙을 추가한다는 생각을 하지 못했다. [Esprima](http://esprima.org/) 추상 구문 트리를 익히는데 많은 시간을 할애하면서 생각했다. "AST를 사용해서 런타임을 쉽게 설정할 수 있는 정적 코드 분석기를 만드는 게 어려울까?" 이 생각이 [ESLint](http://eslint.org/)를 만들게 된 계기가 되었다.
 
