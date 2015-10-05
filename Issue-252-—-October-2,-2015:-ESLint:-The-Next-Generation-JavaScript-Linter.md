@@ -156,13 +156,13 @@ test.js
 3. 메시지
 4. 메시지에 대한 규칙 이름
 
-eslint는 other formatter를 사용하면 다른 형태의 결과로도 출력할 수 있다.
+eslint는 [other fomatter](http://eslint.org/docs/user-guide/command-line-interface#f-format)를 사용하면 다른 형태의 결과로도 출력할 수 있다.
 
 ## 플러그인
 
-앞서 언급한 대로 ESLint의 초기 목적은 개발자가 자신의 플러그인을 개발해 적용할 수 있게 한다는 점이다.
+앞서 언급한 대로 ESLint의 초기 목적은 개발자가 자신의 [플러그인](http://eslint.org/docs/developer-guide/working-with-plugins)을 개발해 적용할 수 있게 한다는 점이다.
 
-예를 들어 `eslint-plugin-react` 는 유명한 ESLint플러그인으로 React 라이브러리를 쓸 때 유용한 규칙들을 추가해준다. 이 규칙을 사용하려면 먼저 npm을 통해 설치해야 한다.
+예를 들어 [eslint-plugin-react](https://www.npmjs.com/package/eslint-plugin-react) 는 유명한 ESLint플러그인으로 React 라이브러리를 쓸 때 유용한 규칙들을 추가해준다. 이 규칙을 사용하려면 먼저 npm을 통해 설치해야 한다.
 
 ```bash
 $ npm install eslint-plugin-react --save-dev
@@ -196,11 +196,13 @@ extends: 'eslint:recommended'
 
 `eslint-plugin-` 프리픽스를 뺀 플러그인 이름을 적어준다. 규칙 `react/display-name` 은 원래 플러그인이 없으면 오류가 발생해야 하지만 룰이 있기 때문에 인식하여 동작하게 된다.
 
-npm을 통해 80개 이상의 ESLint 플러그인이 배포되어 있고. 여러 회사 자체적으로도 규칙을 만들어서 사용하고 있다. 누구라도 이 플러그인을 만들 수 있고 ESLint Yeoman Generator를 사용하면 쉽게 플러그인을 만들 수 있다.
+npm을 통해 80개 이상의 [ESLint 플러그인](https://www.npmjs.com/browse/keyword/eslintplugin)이 배포되어 있고. 여러 회사 자체적으로도 규칙을 만들어서 사용하고 있다. 누구라도 이 [커스텀 규칙](http://eslint.org/docs/developer-guide/working-with-rules)을 적용한 플러그인을 만들 수 있고 [ESLint Yeoman Generator](https://npmjs.com/package/generator-eslint)를 사용하면 쉽게 플러그인을 만들 수 있다.
 
 ## 커스텀 파서
 
-ESLint의 파서도 설정할 수 있다. 기본적으로 ESLint는 ECMAScript6와 JSX를 파싱할 수 있는 Espree 라는 파서 (Esprima의 fork 버전)를 사용한다. 그 외에도 ESTree 호환 AST를 생성하는 파서는 모두 사용할 수 있다. ESLint는 Babel을 지원하는 첫 번째 linter인데,  babal-eslint 파서를 통해 가능하다.
+ESLint의 [커스텀 파서](http://eslint.org/docs/user-guide/configuring#specifying-parser)도 설정할 수 있다. 기본적으로 ESLint는 ECMAScript6와 JSX를 파싱할 수 있는 [Espree](https://github.com/eslint/espree) 라는 파서 (Esprima의 fork 버전)를 사용한다. 그 외에도 ESTree 호환 AST를 생성하는 파서는 모두 사용할 수 있다. ESLint는 [Babel](http://www.babeljs.io/)을 지원하는 첫 번째 linter인데,  [babel-eslint](https://npmjs.com/package/babel-eslint) 파서를 통해 가능하다. 
+
+> 역자 주: Babel은 아직 구현되지 않은 JavaScript 최신 버전의 구문을 소스코드에서 사용할 수 있게 해주는 일종의 트랜스파일러이다
 
 babel-eslint는 Babel이 만든 AST포멧 문서를 ESLint가 이해할 수 있는 문서로 바꿔준다. (아직 이슈가 있긴 하다) babel-eslint를 사용하기 위해서는 먼저 설치한다.
 
