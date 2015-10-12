@@ -1,6 +1,7 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
-* [October 5 - October 2, 2015](https://github.com/nhnent/fe.javascript/wiki/Issue-252-%E2%80%94-October-2,-2015:-ESLint:-The-Next-Generation-JavaScript-Linter) : ESLint: The Next Generation JavaScript Linter
+* [October 5 - October 9, 2015](https://github.com/nhnent/fe.javascript/wiki/October-5--—-October-9,-2015) : 바보들을 위한 자바스크립트 엔진 가이드
+* [September 29 - October 2, 2015](https://github.com/nhnent/fe.javascript/wiki/Issue-252-%E2%80%94-October-2,-2015:-ESLint:-The-Next-Generation-JavaScript-Linter) : ESLint: The Next Generation JavaScript Linter
 * [September 21 - September 25, 2015](https://github.com/nhnent/fe.javascript/wiki/September-21-%E2%80%94-September-25,-2015) : 자바스크립트 생성자(constructors) 이해하기
 * [September 14 - September 18, 2015](https://github.com/nhnent/fe.javascript/wiki/September-14-%E2%80%94-September-18,-2015) : ES5 객체 리터럴에 대해 잘 알려지지 않은 사실
 * [September 7 — September 11, 2015](https://github.com/nhnent/fe.javascript/wiki/September-7-%E2%80%94-September-11,-2015) : 유닛테스트가 해야할 5가지 답변 - 테스트를 잘 작성하는 방법
