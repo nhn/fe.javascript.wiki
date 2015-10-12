@@ -28,7 +28,7 @@ http://developer.telerik.com/featured/a-guide-to-javascript-engines-for-idiots/?
 
 자바스크립트 엔진은 자바스크립트 코드를 해석하고 실행하기 위해 만들어진 일종의 프로세스 가상 머신이다.
 
-> **주의**: [레이아웃 엔진](https://en.wikipedia.org/wiki/Comparison_of_layout_engines_ECMAScript)과 자바스크립트 엔진은 다르다. 레이아웃 엔진은 브라우저가 웹페이지의 레이아웃을 배치할 때 사용되는 반면, 더 하위레벨인 자바스크립트 엔진은 코드를 해석하고 실행한다. [여기](http://www.html5rocks.com/en/tutorials/internals/howbrowserswork/)에 좋은 설명이 있다. 
+> **주의**: [레이아웃 엔진](https://en.wikipedia.org/wiki/Comparison_of_layout_engines_(ECMAScript))과 자바스크립트 엔진은 다르다. 레이아웃 엔진은 브라우저가 웹페이지의 레이아웃을 배치할 때 사용되는 반면, 더 하위레벨인 자바스크립트 엔진은 코드를 해석하고 실행한다. [여기](http://www.html5rocks.com/en/tutorials/internals/howbrowserswork/)에 좋은 설명이 있다. 
 
 ## 그래서 자바스크립트 엔진은 정확히 어떤 일을 하는걸까?
 
