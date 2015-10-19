@@ -8,7 +8,7 @@
 ### Javascript의 Iterator와 Generator
 
 > 원문<br>
-http://www.ociweb.com/resources/publications/sett/javascript-iterators-and-generators/?utm_source=javascriptweekly&utm_medium=email
+http://www.ociweb.com/resources/publications/sett/javascript-iterators-and-generators
 
 <br>
 ECMAScript 2015(a.k.a. ES6)에서 새롭고 많은 기능들이 추가되었다. 대부분은 이해하기 쉽지만, iterator와 generator는 좀더 이해하기 위한 노력이 필요하다.<br>
