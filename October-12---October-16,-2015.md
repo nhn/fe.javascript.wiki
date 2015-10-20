@@ -109,7 +109,7 @@ function objectEntries(obj) {
 }
 
 let obj = {foo: 1, bar: 2, baz: 3};
-for (const pair of objectEntries(obj)) { // for (let [k, v] of objectEntries(obj))
+for (const pair of objectEntries(obj)) { // for (const [k, v] of objectEntries(obj))
     console.log(pair[0], 'is', pair[1]); // console.log(k, 'is', v);
 }
 ```
@@ -282,7 +282,7 @@ Generator Methods
 ```
 
 * `return(value)`<br>
-이 메서드는 매개변수로 온 값을 value로써 반환하고, Generator를 종료시킨다. `{value: value, done: true}`
+이 메서드는 매개변수로 온 값을 value로써 반환하고, Generator를 종료시킨다.<br>`{value: value, done: true}`
 
 * `throw(exception)`<br>
 이 메서드는 인자로 받은 에러 발생시키고, Generator를 종료시킨다. generator함수 내부의 catch 구문을 통해 처리할 수도 있다. 또한 내부에서 catch 구문으로 처리한 경우 Generator는 종료되지 않는다.<br>
