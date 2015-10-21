@@ -31,7 +31,7 @@ Iterator는 `next`메서드를 가지고있는 객체이다. 이 메서드는 �
 Iterable은 `Symbol.iterator`라는 메서드를 가지고있는 객체이다. 이 메서드가 Iterator를 반환한다.
 
 #### Iterable/Iterator Example
-피보나치 수열을 생성하는 코드를 작성하였다. `fibonacci`가 참조하고 있는 객체는 Iterable이다.<br>
+피보나치 수열을 생성하는 코드를 작성하였다. `fibonacci`변수가 참조하고 있는 객체는 Iterable이다.<br>
 
 ```javascript
 const fibonacci = {
