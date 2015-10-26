@@ -78,7 +78,7 @@ note: 이것은 내가 대화를 통해 얻어는 정보로 간단하게 구현�
 
 ### 액션 크리에이터(The action creator)
 
-첫번째 케릭터는 액션 크리에이터이다. 모든 변화와 인터렉션이 거쳐가는 통로가 되는 액션을 만드는 일을 담당한다. 앱의 스테이트를 변경하거나 뷰를 다르게 그리려면 액션을 만들어야 한다.
+첫번째 케릭터는 액션 크리에이터이다. 모든 변화와 인터렉션이 거쳐가는 통로의 시작이 되는 액션을 만드는 일을 담당한다. 앱의 스테이트를 변경하거나 뷰를 다르게 그리려면 액션을 만들어야 한다.
 
 ![The action creator is like a telegraph operator. It formats your message for you.](https://cdn-images-1.medium.com/max/600/1*DATbW4s4Ls6UPieavtdB7w.png)
 
