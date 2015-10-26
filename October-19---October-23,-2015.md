@@ -175,7 +175,7 @@ note: 이것은 내가 대화를 통해 얻어는 정보로 간단하게 구현�
 
 ![](https://cdn-images-1.medium.com/max/800/1*RLrImTDeArSMoA4kZsajLQ.png)
 
-4) 스테이트가 변경이 되면 스토어는 자신을 subscribe하고있는 뷰 컨트롤러에게 알려준다.
+4) 스테이트가 변경이 되면 스토어는 자신을 subscribe하고있는 뷰 컨트롤러에게 알려준다.  
 5) 뷰 컨트롤러는 스토어에게 업데이트된 스테이트를 요청한다.
 
 ![](https://cdn-images-1.medium.com/max/800/1*5SXO2eftdQveFqImGDVB9A.png)
