@@ -1,5 +1,6 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
+* [October 19 - October 23, 2015](https://github.com/nhnent/fe.javascript/wiki/October-19---October-23,-2015) : Flux 카툰가이드
 * [October 12 - October 16, 2015](https://github.com/nhnent/fe.javascript/wiki/October-12---October-16,-2015) : Javascript의 Iterator와 Generator
 * [October 5 - October 9, 2015](https://github.com/nhnent/fe.javascript/wiki/October-5--—-October-9,-2015) : 바보들을 위한 자바스크립트 엔진 가이드
 * [September 29 - October 2, 2015](https://github.com/nhnent/fe.javascript/wiki/Issue-252-%E2%80%94-October-2,-2015:-ESLint:-The-Next-Generation-JavaScript-Linter) : ESLint: The Next Generation JavaScript Linter
