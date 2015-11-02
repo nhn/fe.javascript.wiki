@@ -40,9 +40,9 @@ setTimeout(function() {
 1. Intent URI 스펙을 통한 지원 시작.
 2. 그러나 `S.browser_fallback_url` 스펙은 지원되지 않음.
 3. fallback url 지원을 위해서는 특별한 우회방법이 필요.
-  1. 먼저 iframe에 scheme 값이 null인 intent uri를 집어넣어봄. (`intent://open#Intent;scheme=;end`)
+  1. iframe.src에 scheme 값이 없는 intent uri를 대입. (`intent://open#Intent;scheme=;end`)
   2. fallback url 스펙을 지원하지 않으면 iframe이 에러페이지로 redirect됨
-  3. iframe에서 load 이벤트가 발생하므로 에러페이지 redirect를 감지할 수 있음.
+  3. iframe에서 `load`이벤트가 발생하므로 에러페이지 redirect를 감지할 수 있음.
   4. fallback url 스펙을 지원하지 않는다는것을 확인하면, 실제 intent를 popup으로 수행함. (이때 사용자 팝업 수락 필요)
   5. 앱이 설치된경우 popup이 close된다. 설치되지 않은경우 popup이 에러페이지로 이동한다.
   6. 앱이 설치되지 않은 경우에는 popup.opener가 살아있으므로 opener의 location을 fallback url로 바꿔준다.
@@ -52,7 +52,7 @@ setTimeout(function() {
 ```js
 var SCHEME_FOR_TEST = 'intent://open#Intent;scheme=;end';
 
-//.... Check whether the "S.browser_fallback_url" of intent is supported or not
+//.... "S.browser_fallback_url"이 지원되는지 확인한다.
 var iframe = document.createElement('IFRAME'),
     self = this;
 
@@ -79,16 +79,17 @@ setTimeout(function() {
 var popup,
     self = this;
 
-if (!this.isPrepared) {
+if (!this.isPrepared) { // check가 다 끝나지 않았으므로 load를 연기시킴
     setTimeout(this.load.bind(this), 10);
     return;
 }
 
+// fallback url을 지원하지 않는경우 팝업을 통한 우회 처리
 if (this.isNotSupportedFallbackURL) {
     popup = window.open('');
     if (popup) {
         popup.addEventListener('unload', function onUnload() {
-            setTimeout(function() {
+            setTimeout(function () {
                 if (popup.opener) {
                     popup.opener.location.href = self.fallbackURL;
                 }
@@ -98,7 +99,7 @@ if (this.isNotSupportedFallbackURL) {
         });
         popup.location.href = this.intentURI;
     } else {
-        alert ('팝업을 허용해주세요');
+        alert('팝업 허용해주세요');
     }
 }
 ```
@@ -108,11 +109,18 @@ if (this.isNotSupportedFallbackURL) {
 IntentURI에서 `S.browser_fallback_url`이라는 파라메타를 지원하여 별다른 처리를 하지 않아도 된다.<br>
 > https://developer.chrome.com/multidevice/android/intents
 
-#### 주의할점은 S.browser_fallback_url은 절대경로로 작성해주어야 한다.
+> 주의: `S.browser_fallback_url`은 절대경로로 작성해주어야 한다.
 
 유니코드 인코딩은 테스트해보았을때는 안해도 문제 없었지만 Intent URI 소개 페이지에서는 인코딩하여 작성하였음.
 
 ```js
-var intentURI = 'intent://open#Intent;scheme=payco;package=com.nhnent.payapp;S.browser_fallback_url=http%3A%2F%2Fwww.payco.com';
+var intentURI = [
+    'intent://open#Intent',
+    'scheme=payco',
+    'package=com.nhnent.payapp',
+    'S.browser_fallback_url=http%3A%2F%2Fwww.payco.com',
+    'end'
+].join(';');
+
 window.location.href = intentURI;
 ```
