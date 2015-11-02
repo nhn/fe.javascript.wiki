@@ -1,0 +1,113 @@
+# App 실행 또는 스토어 이동
+이 스펙에는 이슈 없음.
+
+<br><br>
+# APP 실행 또는 특정 url로 페이지 이동
+크롬의 버전에 따라 이슈가 있음.<br>
+일반 크롬만 사용한다면 거의 대부분이 최신 버전에 가깝에 사용하기에 문제가 없으나,<br>
+`제조사 브라우저`는 특정 크롬 버전을 커스터마이징하여 구현하고 업데이트가 거의 없어서 문제가 됨.
+
+<br>
+## Chrome for Android ~25버전
+
+Iframe의 src속성을 이용하여 app을 실행시키거나 fallback url로 이동시킨다.<br>
+어플리케이션이 실행되면 그 이후 실행컨텍스트는 프리징된다.<br>
+따라서 어플리케이션 실행 이후 다시 웹으로 돌아왔을때는<br>
+실행 전과 실행 이후의 스크립트 수행 시간차이가 적어도 1초이상 나는 원리를 이용함.<br>
+
+```js
+var scheme = 'androidScheme://host?parameter=10',
+    fallbackURL = 'http://naver.com';
+
+//...
+var iframe = document.createElement('IFRAME'),
+    start;
+
+iframe.style.display = 'none';
+iframe.src = scheme;
+document.body.appendChild(iframe);
+
+start = +new Date();
+setTimeout(function() {
+    var now = +new Date();
+    if (now - start < 1000) {
+        location.href = fallbackURL;
+    }
+}, 500);
+```
+
+## Chrome for Android 26~40(?)버전 (ex - 제조사(삼성, LG, ...) 브라우저)
+1. Intent URI 스펙을 통한 지원 시작.
+2. 그러나 `S.browser_fallback_url` 스펙은 지원되지 않음.
+3. fallback url 지원을 위해서는 특별한 우회방법이 필요.
+  1. 먼저 iframe에 scheme 값이 null인 intent uri를 집어넣어봄. (`intent://open#Intent;scheme=;end`)
+  2. fallback url 스펙을 지원하지 않으면 iframe이 에러페이지로 redirect됨
+  3. iframe에서 load 이벤트가 발생하므로 에러페이지 redirect를 감지할 수 있음.
+  4. fallback url 스펙을 지원하지 않는다는것을 확인하면, 실제 intent를 popup으로 수행함. (이때 사용자 팝업 수락 필요)
+  5. 앱이 설치된경우 popup이 close된다. 설치되지 않은경우 popup이 에러페이지로 이동한다.
+  6. 앱이 설치되지 않은 경우에는 popup.opener가 살아있으므로 opener의 location을 fallback url로 바꿔준다.
+  7. 앱이 설치된 경우에는 popup이 닫히고 popup.opener가  null이 된다.
+
+#### Check
+```js
+var SCHEME_FOR_TEST = 'intent://open#Intent;scheme=;end';
+
+//.... Check whether the "S.browser_fallback_url" of intent is supported or not
+var iframe = document.createElement('IFRAME'),
+    self = this;
+
+iframe.style.display = 'none';
+iframe.addEventListener('load', function onload(e) {
+    if (e.target.src === SCHEME_FOR_TEST) {
+        self.isNotSupportedFallbackURL = true;
+    } else {
+        e.target.removeEventListener('load', onload);
+        document.body.removeChild(e.target);
+        self.isPrepared = true;
+    }
+});
+iframe.src = SCHEME_FOR_TEST;
+
+document.body.appendChild(iframe);
+setTimeout(function() {
+    iframe.src = '';
+}, 100);
+```
+
+#### Load
+```js
+var popup,
+    self = this;
+
+if (!this.isPrepared) {
+    setTimeout(this.load.bind(this), 10);
+    return;
+}
+
+if (this.isNotSupportedFallbackURL) {
+    popup = window.open('');
+    if (popup) {
+        popup.addEventListener('unload', function() {
+            setTimeout(function() {
+                if (popup.opener) {
+                    popup.opener.location.href = self.fallbackURL;
+                }
+            }, 10);
+            popup.close();
+        });
+        popup.location.href = this.intentURI;
+    } else {
+        alert ('팝업을 허용해주세요');
+    }
+}
+```
+
+## Chrome for Android 40(?)~ 버전
+
+IntentURI에서 `S.browser_fallback_url`이라는 파라메타를 지원하여 별다른 처리를 하지 않아도 된다.<br>
+> https://developer.chrome.com/multidevice/android/intents
+
+```js
+var intentURI = 'intent://open#Intent;scheme=payco;package=com.nhnent.payapp;S.browser_fallback_url=http%3A%2F%2Fwww.payco.com';
+window.location.href = intentURI;
+```
