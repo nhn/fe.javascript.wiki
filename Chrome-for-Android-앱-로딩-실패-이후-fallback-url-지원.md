@@ -127,8 +127,8 @@ var intentURI = [
 window.location.href = intentURI;
 ```
 
-
-## 안드로이드 지원 프로토타이핑 전체 코드
+<br><br>
+# 안드로이드 앱로더 프로토타이핑 전체 코드
 
 dependency: code-snippet
 ```js
