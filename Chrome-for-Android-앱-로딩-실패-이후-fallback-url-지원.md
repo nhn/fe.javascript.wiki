@@ -45,7 +45,7 @@ setTimeout(function() {
   3. iframe에서 `load`이벤트가 발생하므로 에러페이지 redirect를 감지할 수 있음.
   4. fallback url 스펙을 지원하지 않는다는것을 확인하면, 실제 intent를 popup으로 수행함. (이때 사용자 팝업 수락 필요)
   5. 앱이 설치된경우 popup이 close된다. 설치되지 않은경우 popup이 에러페이지로 이동한다.
-  6. 앱이 설치되지 않은 경우에는 popup.opener가 살아있으므로 opener의 location을 fallback url로 바꿔준다.
+  6. 앱이 설치되지 않은 경우에는 `unload`이벤트에서 popup.opener가 살아있으므로,<br> opener의 location을 fallback url로 바꿔준다.
   7. 앱이 설치된 경우에는 popup이 닫히고 popup.opener가  null이 된다.
 
 #### Check
