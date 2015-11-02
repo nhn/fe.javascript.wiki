@@ -12,6 +12,5 @@ Windows7 - IE11 에서는 버그 없음<br>
 #### Windows10 - IE11
 ![image](https://cloud.githubusercontent.com/assets/12269563/8176295/dc116920-1433-11e5-81d6-03e93addd01f.gif)
 
-> Solution:<br>
-정확히 어떤 상황에서 이런 버그가 발생하는지 일반화가 되어있지 않아서 해결법을 찾기 어려움<br>
-***Windows 10 정식 버전이 릴리즈될 때 다시 확인 필요***
+> 원인:<br>
+스크롤바영역에서 mousedown 이벤트가 발생하지 않았음.
