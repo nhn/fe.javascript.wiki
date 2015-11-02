@@ -8,7 +8,7 @@
 `제조사 브라우저`는 특정 크롬 버전을 커스터마이징하여 구현하고 업데이트가 거의 없어서 문제가 됨.
 
 <br>
-## Chrome for Android ~25버전
+## Chrome for Android ~24버전
 
 Iframe의 src속성을 이용하여 app을 실행시키거나 fallback url로 이동시킨다.<br>
 어플리케이션이 실행되면 그 이후 실행컨텍스트는 프리징된다.<br>
@@ -36,7 +36,7 @@ setTimeout(function() {
 }, 500);
 ```
 
-## Chrome for Android 26~40(?)버전<br>(ex - 제조사(삼성, LG, ...) 브라우저)
+## Chrome for Android 25~40(?)버전<br>(ex - 제조사(삼성, LG, ...) 브라우저)
 1. Intent URI 스펙을 통한 지원 시작.
 2. 그러나 `S.browser_fallback_url` 스펙은 지원되지 않음.
 3. fallback url 지원을 위해서는 특별한 우회방법이 필요.
@@ -138,7 +138,7 @@ var ua = navigator.userAgent,
     isIOS = /iphone|ipad|ipod/i.test(ua),
     isSupportingIntent = (
         tui.util.browser.chrome &&
-        +(tui.util.browser.version) > 25 &&
+        +(tui.util.browser.version) > 24 &&
         !(/firefox|opr|fb_iab/i.test(ua))
     );
 
