@@ -36,7 +36,7 @@ setTimeout(function() {
 }, 500);
 ```
 
-## Chrome for Android 26~40(?)버전 (ex - 제조사(삼성, LG, ...) 브라우저)
+## Chrome for Android 26~40(?)버전<br>(ex - 제조사(삼성, LG, ...) 브라우저)
 1. Intent URI 스펙을 통한 지원 시작.
 2. 그러나 `S.browser_fallback_url` 스펙은 지원되지 않음.
 3. fallback url 지원을 위해서는 특별한 우회방법이 필요.
@@ -111,7 +111,7 @@ IntentURI에서 `S.browser_fallback_url`이라는 파라메타를 지원하여 �
 
 > 주의: `S.browser_fallback_url`은 절대경로로 작성해주어야 한다.
 
-유니코드 인코딩은 테스트해보았을때는 안해도 문제 없었지만 Intent URI 소개 페이지에서는 인코딩하여 작성하였음.
+테스트에서 유니코드 인코딩 여부는 문제 없었지만, Intent URI 소개 페이지에서는 fallback_url을 인코딩하여 적용하였음.
 
 ```js
 var intentURI = [
