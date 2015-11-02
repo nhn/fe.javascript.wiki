@@ -94,9 +94,9 @@ if (this.isNotSupportedFallbackURL) {
                 }
             }, 10);
             popup.close();
+            popup.removeEventListener('unload', onUnload);
         });
         popup.location.href = this.intentURI;
-        popup.removeEventListener('unload', onUnload);
     } else {
         alert ('팝업을 허용해주세요');
     }
