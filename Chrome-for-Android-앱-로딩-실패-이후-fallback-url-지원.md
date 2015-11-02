@@ -108,6 +108,10 @@ if (this.isNotSupportedFallbackURL) {
 IntentURI에서 `S.browser_fallback_url`이라는 파라메타를 지원하여 별다른 처리를 하지 않아도 된다.<br>
 > https://developer.chrome.com/multidevice/android/intents
 
+#### 주의할점은 S.browser_fallback_url은 절대경로로 작성해주어야 한다.
+
+유니코드 인코딩은 테스트해보았을때는 안해도 문제 없었지만 Intent URI 소개 페이지에서는 인코딩하여 작성하였음.
+
 ```js
 var intentURI = 'intent://open#Intent;scheme=payco;package=com.nhnent.payapp;S.browser_fallback_url=http%3A%2F%2Fwww.payco.com';
 window.location.href = intentURI;
