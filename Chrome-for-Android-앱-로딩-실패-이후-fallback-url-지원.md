@@ -87,7 +87,7 @@ if (!this.isPrepared) {
 if (this.isNotSupportedFallbackURL) {
     popup = window.open('');
     if (popup) {
-        popup.addEventListener('unload', function() {
+        popup.addEventListener('unload', function onUnload() {
             setTimeout(function() {
                 if (popup.opener) {
                     popup.opener.location.href = self.fallbackURL;
@@ -96,6 +96,7 @@ if (this.isNotSupportedFallbackURL) {
             popup.close();
         });
         popup.location.href = this.intentURI;
+        popup.removeEventListener('unload', onUnload);
     } else {
         alert ('팝업을 허용해주세요');
     }
