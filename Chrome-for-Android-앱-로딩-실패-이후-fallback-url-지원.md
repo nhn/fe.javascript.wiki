@@ -57,13 +57,13 @@ var iframe = document.createElement('IFRAME'),
     self = this;
 
 iframe.style.display = 'none';
-iframe.addEventListener('load', function onload(e) {
-    if (e.target.src === SCHEME_FOR_TEST) {
+iframe.addEventListener('load', function onload() {
+    if (iframe.src === SCHEME_FOR_TEST) {
         self.isNotSupportedFallbackURL = true;
     } else {
-        e.target.removeEventListener('load', onload);
-        document.body.removeChild(e.target);
         self.isPrepared = true;
+        iframe.removeEventListener('load', onload);
+        document.body.removeChild(iframe);
     }
 });
 iframe.src = SCHEME_FOR_TEST;
