@@ -2,6 +2,10 @@
 [기존 앱로더 컴포넌트](https://github.com/nhnent/tui.component.m-app-loader)를 사용하면 이슈 없음.
 
 <br><br>
+*기존 앱로더 컴포넌트는 앱 실행 또는 스토어 이동 기능만을 목적으로하고 있어서,<br>
+앱 미설치시 스토어가 아닌 특정 fallback url 이동은 아래와 같은 방식의 별도 구현이 필요하게 됨.*
+
+<br><br>
 # APP 실행 또는 특정 url로 페이지 이동
 
 #### 기본 아이디어
