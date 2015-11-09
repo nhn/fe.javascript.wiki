@@ -162,7 +162,7 @@ var loader = tui.util.defineModule('appLoader', {
     initialize: function() {
         if (isAndroid) {
             if (isSupportingIntent) {
-                this._checkIfChromeForAndroid();
+                this._checkWhetherChromeForAndroid();
                 this.load = this._launchAppViaIntent;
             } else {
                 this.load = this._launchAppViaIframe;
@@ -206,7 +206,7 @@ var loader = tui.util.defineModule('appLoader', {
         }, 500);
     },
 
-    _checkIfChromeForAndroid: function() {
+    _checkWhetherChromeForAndroid: function() {
         var iframe = this._createHiddenIframe(),
             self = this;
 
