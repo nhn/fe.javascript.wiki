@@ -1,5 +1,5 @@
 # App 실행 또는 스토어 이동
-기존 앱로더 컴포넌트를 사용하면 이슈 없음.
+[기존 앱로더 컴포넌트](https://github.com/nhnent/tui.component.m-app-loader)를 사용하면 이슈 없음.
 
 <br><br>
 # APP 실행 또는 특정 url로 페이지 이동
