@@ -13,7 +13,7 @@ http://developer.telerik.com/featured/jquerys-relevancy-there-and-back-again/?ut
 
 <br>
 
-> 역자 주: 이 글은 최근 jQuery의 적절성에 대한 여러 의견에 대해 Telerik 의 Front Endj 개발자 Cody Lindley 가 작성한 의견에 대한 번역입니다. (Telerik 은 유명한 WEB UI 컨트롤 개발사입니다)
+> 역자 주: 이 글은 최근 jQuery의 적절성에 대한 여러 의견에 대해 Telerik 의 Front End 개발자 Cody Lindley 가 작성한 의견에 대한 번역입니다. (Telerik 은 유명한 WEB UI 컨트롤 개발사입니다)
 >
 > 글을 번역하며 생각보다 이 주제가 과열되어있다는 느낌을 받았습니다. 특정 문구에서 때에 따라 약간 공격적으로 보일 수 있는 부분도 있는데요. (글 내용은 jQuery는 적절하다는 내용입니다)
 >
