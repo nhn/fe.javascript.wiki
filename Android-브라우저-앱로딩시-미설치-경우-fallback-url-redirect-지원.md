@@ -46,21 +46,22 @@ setTimeout(function() {
 <br><br>
 ## Chrome for Android 25~40(?)버전<br>(ex - 제조사(삼성, LG, ...) 브라우저)
 > https://developer.chrome.com/multidevice/android/intents <br>
-> `S.browser_fallback_url` 지원 X
+> Intent URI 스펙을 통한 지원 시작.<br>
+> ***그러나 `S.browser_fallback_url` 스펙은 지원되지 않음.***<br>
 
-1. Intent URI 스펙을 통한 지원 시작.
-2. 그러나 `S.browser_fallback_url` 스펙은 지원되지 않음.
-3. fallback url 지원을 위해서는 특별한 우회방법이 필요.
-  1. iframe.src에 scheme 값이 없는 intent uri를 대입. (`intent://open#Intent;scheme=;end`)
-  2. fallback url 스펙을 지원하지 않으면 iframe이 에러페이지로 redirect됨
-  3. iframe에서 `load`이벤트가 발생하므로 에러페이지 redirect를 감지할 수 있음.
-  4. fallback url 스펙을 지원하지 않는다는것을 확인하면, 실제 intent를 popup으로 수행함.
-    1. ***package 파라메타를 제외시켜야함.*** (`intentURI.replace(/package=.*?;/, '')`);
-    2. ***사용자 팝업 수락 필요***
-  5. 앱이 설치된경우 popup이 close된다.<br>설치되지 않은경우 popup이 에러페이지로 이동한다.
-  6. 앱이 설치되지 않은 경우에는 `unload`이벤트에서 popup.opener가 살아있으므로,<br> opener의 location을 fallback url로 바꿔준다.
-  7. 앱이 설치된 경우에는 popup이 닫히고 popup.opener가  null이 된다.
+fallback url 지원을 위해서는 별도 우회방법이 필요하게 됨.
 
+1. iframe.src에 scheme 값이 없는 intent uri를 대입. (`intent://open#Intent;scheme=;end`)
+2. fallback url 스펙을 지원하지 않으면 iframe이 에러페이지로 redirect됨
+3. iframe에서 `load`이벤트가 발생하므로 에러페이지 redirect를 감지할 수 있음.
+4. fallback url 스펙을 지원하지 않는다는것을 확인하면, 실제 intent를 popup으로 수행함.
+  1. ***package 파라메타를 제외시켜야함.*** (`intentURI.replace(/package=.*?;/, '')`);
+  2. ***사용자 팝업 수락 필요***
+5. 앱이 설치된경우 popup이 close된다.<br>설치되지 않은경우 popup이 에러페이지로 이동한다.
+6. 앱이 설치되지 않은 경우에는 `unload`이벤트에서 popup.opener가 살아있으므로,<br> opener의 location을 fallback url로 바꿔준다.
+7. 앱이 설치된 경우에는 popup이 닫히고 popup.opener가  null이 된다.
+
+<br>
 #### Check (`S.browser_fallback_url` 지원여부를 먼저 확인)
 ```js
 var SCHEME_FOR_TEST = 'intent://open#Intent;scheme=;end';
@@ -121,6 +122,8 @@ if (this.isNotSupportedFallbackURL) {
 ## Chrome for Android 40(?)~ 버전
 > https://developer.chrome.com/multidevice/android/intents <br>
 > `S.browser_fallback_url` 지원 O
+
+<br>
 
 별다른 구현 없이 현제 페이지의 주소를 Intent URI로 변경하면 된다.<br>
 > 주의: `S.browser_fallback_url`은 절대경로로 작성해주어야 한다.
