@@ -22,7 +22,7 @@ https://medium.com/@collardeau/intro-to-functional-programming-concepts-in-javas
 <br>
 ## Getting Our Feet Wet
 
-우선 "Doc Emmett Brown"이라는 사람이 있다 생각하고, 우리는 이 사람의 First name의 첫 이니셜을 얻어내는 일을 할 것인데, 결과적으로 단순하게 "E"을 만들어내면 된다.
+우선 "Doc Emmett Brown"이라는 사람이 있다 생각하고, 우리는 이 사람의 First name의 첫 이니셜을 얻어내는 일을 할 것인데, 결과적으로 단순하게 "E"를 만들어내면 된다.
 
 아마 여러분은 하나의 책임만을 갖는 작은 단위의 함수에 익숙할 것이다. ES6 문법으로 구현을 시작해보자.
 
