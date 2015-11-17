@@ -38,8 +38,17 @@ const getFirstInitial = person => {
 getFirstInitial("Doc Emmett Brown");  // "E"
 ```
 
-메인 함수는 `getFirstInitial`이다. 여기에서 **functional programming**(함수 리턴)과 **composition**(중첩 함수)의 기본적인 측면을 볼 수 있다. 우리는 두 개의 작은 함수들(테스트와 디버깅이 쉬운)로 조금 더 복잡한 함수를 만들었으며, 이는 바람직한 방식이라고 확신한다. 
+메인 함수는 `getFirstInitial`이다. 여기에서 **functional programming**(함수 반환)과 **composition**(중첩 함수)의 기본적인 측면을 볼 수 있다. 우리는 두 개의 작은 함수들(테스트와 디버깅이 쉬운)로 조금 더 복잡한 함수를 만들었으며, 이는 바람직한 방식이라고 확신한다. 
 
+> 역: <br>
+> 본문에서 **functional programming - 함수 반환**에 관련하여, 다음과 같이 표현되어 있다: <br>
+> —> *essential aspect of functional programming (we return a function)*<br>
+> <br>
+> 그러나 실제 `getFirstInitial`메인 함수에서 보면 결국 중첩된 함수 호출의 결과를 반환할 뿐이지, ***함수 자체를 반환하지는 않는다.***<br>
+> 개인적으로 이 형태는 단순한 반환문일 뿐이지, 함수형 프로그래밍의 개념은 아니라고 생각한다.<br>
+> *return getFirstLetter(getFirstName(person));*
+
+<br>
 아직 위의 중첩 함수가 그리 좋아 보이지 않는다는 것에(비록 ES6는 조금 더 괜찮게 만들 수 있지만) 동의할 것이다. 그렇지만, 이는 매우 일부분이기도 하고 일할 때 별로 볼 일도 없기도 하고, 나름 로직을 간단하게 보여주기도 한다.
 
 > *`return getFirstLetter(getFirstName(person));`*
