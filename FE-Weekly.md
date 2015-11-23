@@ -1,5 +1,6 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
+* [November 16 - November 20, 2015](https://github.com/nhnent/fe.javascript/wiki/November-16---November-20,-2015) : 클로저는 마법이 아니다.
 * [November 9 - November 13, 2015](https://github.com/nhnent/fe.javascript/wiki/November-9---November-13,-2015) : 자바스크립트의 함수형 프로그래밍 컨셉
 * [November 2 - November 6, 2015](https://github.com/nhnent/fe.javascript/wiki/November-2---November-6,-2015) : jQuery의 적절성 - 또 다른 시작
 * [October 26 - October 30, 2015](https://github.com/nhnent/fe.javascript/wiki/October-26---October-30,-2015) : CSS에서의 유사 주석 (브라우저가 스타일을 해석하는 방법)
