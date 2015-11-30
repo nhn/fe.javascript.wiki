@@ -1,5 +1,7 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
+* [November 23 - November 27, 2015](https://github.com/nhnent/fe.javascript/wiki/November-23---November-27,-2015) : 노드의 메모리릭 이해하기
+
 * [November 16 - November 20, 2015](https://github.com/nhnent/fe.javascript/wiki/November-16---November-20,-2015) : 클로저는 마법이 아니다.
 * [November 9 - November 13, 2015](https://github.com/nhnent/fe.javascript/wiki/November-9---November-13,-2015) : 자바스크립트의 함수형 프로그래밍 컨셉
 * [November 2 - November 6, 2015](https://github.com/nhnent/fe.javascript/wiki/November-2---November-6,-2015) : jQuery의 적절성 - 또 다른 시작
