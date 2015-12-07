@@ -146,7 +146,7 @@ h1, .h1 {
     font-family: "Nocturno Display Medium 3";
   }
 }
-``
+```
 
 #### 스타일되지 않은 텍스트의 깜빡임 최소화 하기
 
