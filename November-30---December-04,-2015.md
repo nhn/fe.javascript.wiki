@@ -55,7 +55,7 @@ https://css-tricks.com/loading-web-fonts-with-the-web-font-loader/?utm_source=ht
 })(document);
 ```
 
-페이지에 스크립트를 비동기로 로드하는 부분은 body가 끝나기 직전이나 head에 추가할 수 있는데 이로인해 나머지 리소스는 차단되지 않을 것이다. 이 기법은 [IE9](http://caniuse.com/#feat=script-async)에서 유용하지만 IE9지원이 프로젝트에 중요한 부분이 아니라면 대신 다음의 방법을 사용할 수 있다.
+페이지에 스크립트를 비동기로 로드하는 이 코드는 body가 끝나기 직전이나 head에 추가할 수 있는데 이로인해 나머지 리소스는 차단되지 않을 것이다. 이 기법은 [IE9](http://caniuse.com/#feat=script-async)에서 유용하지만 IE9지원이 프로젝트에 중요한 부분이 아니라면 대신 다음의 방법을 사용할 수 있다.
 
 ```html
 <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.5.18/webfont.js" async></script>
