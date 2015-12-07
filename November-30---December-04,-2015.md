@@ -72,6 +72,7 @@ https://css-tricks.com/loading-web-fonts-with-the-web-font-loader/?utm_source=ht
 
 이제 우리는 ```WebFontConfig``` 객체를 사용하여 폰트가 페이지에 로드되었는지 여부 확인이 가능하다.
 
+```javascript
 WebFontConfig = {
   custom: {
     families: [
@@ -88,7 +89,7 @@ WebFontConfig = {
   },
   timeout: 2000
 };
-
+```
 
 ```custom``` 객체는 웹폰트 로더(Web Font Loader)가 우리가 사용할 수 있는 Typekit이나 구글, FontDesk, Fonts.com등의 폰트가 아닌 외부 스타일시트로부터 로딩하는 것을 허락한다. ```families``` 배열로 우리는 다른 CSS에서 직접 사용할 수 있는 font-family명 모두를 식별할 수 있다.<br>
 
