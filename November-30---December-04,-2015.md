@@ -18,7 +18,7 @@ https://css-tricks.com/loading-web-fonts-with-the-web-font-loader/?utm_source=ht
 
 사실, 브라우저가 사용자 정의 폰트로 스타일되어야 하는 모든 텍스트를 숨기게 허락하는 이 방법은 FOIT(Flash of Invisible Text, 텍스트를 잠깐 보이지 않게 하는 것)라고 하며, 종종 가능한 모든 옵션의 최악으로 간주된다. [스캇 젤(Scott Jehl)](https://www.filamentgroup.com/lab/font-events.html)은 이것이 성능과 사용성에 매우 좋지 않은 의견이라고 주장해 왔다.
 
-> FOIT은 중단되고 기본 폰트로 렌더링하기 전 최대 30초 동안 텍스트를 숨기는 iOS 사파리와 같은 브라우저에 뿐만 아니라 크롬, 파이어폭스, 오페라와 같이 짧은 기간 숨겨지는 브라우저에서도 문제가 될 소지가 있다.
+> FOIT은 최대 30초까지만 기다리다가 중단하고 기본 폰트로 렌더링하는 iOS 사파리와 같은 브라우저 뿐만 아니라 크롬, 파이어폭스, 오페라와 같이 짧은 기간 숨겨지는 브라우저에서도 문제가 될 소지가 있다.
 
 마찬가지로 이 문제에 대해 Typekit [도움말 페이지](http://help.typekit.com/customer/portal/articles/6852)에서는 "FOUT 접근방식은 특히 느린 네트워크 연결에서 조금 더 즉각적으로 사용가능한 페이지로 만든다"라고 말하고 있다. 그래서 디자이너와 개발자인 우리는 FOUT이나 FOIT 사이에서 결정을 해야 한다.
 
@@ -55,7 +55,7 @@ https://css-tricks.com/loading-web-fonts-with-the-web-font-loader/?utm_source=ht
 })(document);
 ```
 
-페이지에 스크립트를 비동기로 로드하는 부분은 body의 마지막 이전이나 head에 추가할 수 있는데 이로인해 나머지 리소스는 차단되지 않을 것이다. 이 기법은 [IE9](http://caniuse.com/#feat=script-async)에서 유용하지만 IE9지원이 프로젝트에 중요한 부분이 아니라면 대신 다음의 방법을 사용할 수 있다.
+페이지에 스크립트를 비동기로 로드하는 부분은 body가 끝나기 직전이나 head에 추가할 수 있는데 이로인해 나머지 리소스는 차단되지 않을 것이다. 이 기법은 [IE9](http://caniuse.com/#feat=script-async)에서 유용하지만 IE9지원이 프로젝트에 중요한 부분이 아니라면 대신 다음의 방법을 사용할 수 있다.
 
 ```html
 <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.5.18/webfont.js" async></script>
