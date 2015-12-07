@@ -16,7 +16,7 @@ https://css-tricks.com/loading-web-fonts-with-the-web-font-loader/?utm_source=ht
 
 그러나 오늘날은 그렇지 않다.
 
-사실, 브라우저가 사용자 정의 폰트로 스타일되어야 하는 모든 텍스트를 숨기게 허락하는 이 방법은 FOIT(Flash of Invisible Text, 텍스트를 잠깐 보이지 않게 하는 것)라고 하며, 종종 가능한 모든 옵션의 최악으로 간주된다. [스캇 젤(Scott Jehl)](https://www.filamentgroup.com/lab/font-events.html)은 이것이 성능과 사용성에 매우 좋지 않은 의견이라고 주장해 왔다.
+사실, 브라우저가 사용자 정의 폰트로 스타일되어야 하는 모든 텍스트를 숨기도록 하는 이 방법은 FOIT(Flash of Invisible Text, 텍스트를 잠깐 보이지 않게 하는 것)라고 하며, 종종 가능한 모든 옵션의 최악으로 간주된다. [스캇 젤(Scott Jehl)](https://www.filamentgroup.com/lab/font-events.html)은 이것이 성능과 사용성에 매우 좋지 않은 의견이라고 주장해 왔다.
 
 > FOIT은 최대 30초까지만 기다리다가 중단하고 기본 폰트로 렌더링하는 iOS 사파리와 같은 브라우저 뿐만 아니라 크롬, 파이어폭스, 오페라와 같이 짧은 기간 숨겨지는 브라우저에서도 문제가 될 소지가 있다.
 
