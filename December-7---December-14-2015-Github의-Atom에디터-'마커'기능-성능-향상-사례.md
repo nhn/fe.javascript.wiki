@@ -78,7 +78,7 @@
 
 ![l](https://cloud.githubusercontent.com/assets/12269564/11770752/c44a8700-a249-11e5-9f6e-62d995270e36.png)
 
-언급한 내용들은 전체 최적화 과정에서 일부 내용일 뿐이다. 하지만 전체 구현의 기본적인 아이디어라고 볼 수 있다. marker-index 클래스가 B+Tree를 구현하고 있고, marker-store-wrapper 클래스에서 상세 구현을 볼 수 있다.
+언급한 내용들은 전체 최적화 과정에서 일부 내용일 뿐이다. 하지만 전체 구현의 기본적인 아이디어라고 볼 수 있다. [marker-index Class](https://github.com/atom/text-buffer/blob/0855c8c5e36faf252b8be467a8a67c2dce28bafa/src/marker-index.coffee)가 B+Tree를 구현하고 있고, [marker-store-wrapper Class](https://github.com/atom/text-buffer/blob/0855c8c5e36faf252b8be467a8a67c2dce28bafa/src/marker-store.coffee)에서 상세 구현을 볼 수 있다.
 
 ## 결론
 
