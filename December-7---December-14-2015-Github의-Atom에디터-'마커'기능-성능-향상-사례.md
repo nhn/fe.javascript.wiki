@@ -1,6 +1,6 @@
 지난 몇 달 동안 에디터의 성능 최적화 작업을 진행했다. 진행 도중 '마커' 기능 개선하는 약간은 어려운 이슈를 해결하는 작업이 계획되었다. '마커'는 논리적 영역을 지정하여 수정과 상관 없이 계속 추적하는 기능이다. 예를 들어 아래 gif 에서 녹색 영역이 '마커' 인데 텍스트가 변경되어도 계속 녹색으로 지정되어 있다.
 
-![Marker example](https://cloud.githubusercontent.com/assets/1789/8137921/10846602-1147-11e5-8116-f21101af20c5.gif)
+![Marker example](https://cloud.githubusercontent.com/assets/12269564/11770582/991c3fb4-a245-11e5-99f1-2086b9128748.gif)
 
 '마커'는 에디터에서 가장 많이 쓰는 기본적인 기능이다. 하이라이팅 된 검색 결과를 변경할때에도 쓰고, Snippet기능에선 텍스트가 변경될때마다 tap stop 을 추적하는데 쓰이고, 철자 검사 기능에서 문제가 된 단어를 마킹하고 다시 검사할때도 쓰이고, 에디터 자체에서도 selection과 cursor를 구현하는데 쓴다. '마커'는 지금 나열한 기능들 외에도 상당히 많이 쓰는 기능이다.
 
@@ -12,7 +12,7 @@
 
 '마커'가 그렇게 많지 않을때는 이 방법의 성능은 어느정도 괜찮았다. 하지만 '마커'가 굉장히 많이 나타날 수 있는 특정 상황에서는 심각한 문제가 되었다. 예를 들어 대용량의 문서에서 사용자가 '찾아 바꾸기' 로 'e'를 타이핑했을 때 하이라이팅을 위해 '마커'를 만든다. 매 키스트로크때마다 '마커' 업데이트에 기다리기 어려운 고통스러운 시간이 흘렀다. 다음 스크린샷은 Atom 0.198.0 버전에서 jQuery 소스 파일의 'e'에 개행을 할 때의 CPU 프로파일이다.
 
-![CPU profile before refactoring marker feature](https://cloud.githubusercontent.com/assets/1789/8119828/fdac3f36-1098-11e5-807d-19387a441aad.png)
+![CPU profile before refactoring marker feature](https://cloud.githubusercontent.com/assets/12269564/11770591/d53635cc-a245-11e5-9cb8-e554edb51381.png)
 
 ## 성능 개선
 
@@ -20,4 +20,4 @@
 
 '마커'의 가장 큰 문제점은 위치를 단순한 절대값으로 만들어 두고 각 '마커'들이 업데이트 될 때 강제적으로 계산한다는 점이었다. 하지만 모든 '마커'의 위치를 매번 전부 계산할 필요는 없다. 대부분의 경우 화면에 실제로 보이는 '마커'의 위치만 알면 되고, 그렇게 되면 화면을 다시 그릴때까지의 시간동안 계산하게 할 수 있게 되었다.
 
-![https://cloud.githubusercontent.com/assets/1789/8166960/7ce2ab0a-139b-11e5-8a30-430ef077dff9.png](Update markers that only visible on screen)
+![https://cloud.githubusercontent.com/assets/12269564/11770592/e4371488-a245-11e5-8c26-5b5b4c8bafbb.png](Update markers that only visible on screen)
