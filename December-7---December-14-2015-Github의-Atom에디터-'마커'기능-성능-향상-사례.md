@@ -1,3 +1,18 @@
+# Weekly Magazine
+* [Javascript Weekly] [Issue 262 — December 11, 2015](http://javascriptweekly.com/issues/262)
+* [HTML5 Weekly] [Issue 218 — December 9, 2015](http://html5weekly.com/issues/218)
+* [Node Weekly] [Issue 116 — December 10, 2015](http://nodeweekly.com/issues/116)
+
+<br>
+
+# Weekly Pick!
+### Github의 Atom에디터 '마커'기능 성능 향상 사례
+
+> 원문<br>
+http://blog.atom.io/2015/06/16/optimizing-an-important-atom-primitive.html
+
+<br><br>
+
 지난 몇 달 동안 에디터의 성능 최적화 작업을 진행했다. 진행 도중 '마커' 기능 개선하는 약간은 어려운 이슈를 해결하는 작업이 계획되었다. '마커'는 논리적 영역을 지정하여 수정과 상관 없이 계속 추적하는 기능이다. 예를 들어 아래 gif 에서 녹색 영역이 '마커' 인데 텍스트가 변경되어도 계속 녹색으로 지정되어 있다.
 
 ![Marker example](https://cloud.githubusercontent.com/assets/12269564/11770582/991c3fb4-a245-11e5-99f1-2086b9128748.gif)
