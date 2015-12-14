@@ -1,7 +1,7 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
-* [December 7 - December 14, 2015](https://github.com/nhnent/fe.javascript/wiki/December-7---December-14-2015-Github의-Atom에디터-'마커'기능-성능-향상-사례) : Github의 Atom 에디터 '마커'기능 성능 향상 기법
+* [December 7 - December 14, 2015](https://github.com/nhnent/fe.javascript/wiki/December-7---December-14-2015-Github의-Atom-에디터-'마커'기능-성능-향상-기법) : Github의 Atom 에디터 '마커'기능 성능 향상 기법
 * [November 30 - December 04, 2015](https://github.com/nhnent/fe.javascript/wiki/November-30---December-04,-2015) : 웹폰트 로더(Web Font Loader)로 웹 폰트(Web Fonts) 로딩하기
 * [November 23 - November 27, 2015](https://github.com/nhnent/fe.javascript/wiki/November-23---November-27,-2015) : 노드의 메모리 릭 이해하기
 * [November 16 - November 20, 2015](https://github.com/nhnent/fe.javascript/wiki/November-16---November-20,-2015) : 클로저는 마법이 아니다.
