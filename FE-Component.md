@@ -23,6 +23,13 @@ FE개발팀에서 배포/관리하는 **컴포넌트의 목록**은 [\[FE개발�
 README의 Feature 항목에서 컴포넌트의 기능을 확인할 수 있다.<br>
 Feature는 사용자 기능 단위로 정의되어 있으며, 구현 단위의 상세한 내용은 API 문서를 통해 확인할 수 있다.
 
+## 버전 정책
+컴포넌트의 버전 정책은 다음과 같다.<br>
+**[Compatible].[Major].[Minor]**
+- **Compatible** : 이전버전 호환 지원 없는 업데이트
+- **Major** : 주요기능 추가 및 변경 (API변경)
+- **Minor** : 버그 수정 등의 API 변경 없는 수정 
+
 <br><br>
 ## Documentation
 README 내의 Documentation 항목은 Sample, API, Tutorial 등의 문서 정보를 제공한다.
