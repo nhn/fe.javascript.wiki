@@ -6,7 +6,7 @@
 <br>
 
 # Weekly Pick!
-### 데카르트, 버틀리 그리고 함수-반응형 프로그래밍
+### 데카르트, 버클리 그리고 함수-반응형 프로그래밍
 
 > 원문<br>
 https://gist.github.com/dmvaldman/f957dd9a8ed3f6edf35d
