@@ -3,7 +3,7 @@
 
 <br>
 # Weekly Pick!
-Composition and Compose
+###Composition and Compose
 
 > 원문<br>
 http://www.chrisstead.com/archives/1026/composition-and-compose/
