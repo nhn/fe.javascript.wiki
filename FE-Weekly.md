@@ -1,6 +1,7 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
+* [December 21 - December 24, 2015](https://github.com/nhnent/fe.javascript/wiki/December-21---December-24,-2015) : Composition and Compose
 * [December 14 - December 21, 2015](https://github.com/nhnent/fe.javascript/wiki/December-14---December-21,-2015-:-데카르트,-버클리-그리고-함수-반응형-프로그래밍) : 데카르트, 버클리 그리고 함수-반응형 프로그래밍
 * [December 7 - December 14, 2015](https://github.com/nhnent/fe.javascript/wiki/December-7---December-14-2015-Github의-Atom-에디터-'마커'기능-성능-향상-기법) : Github의 Atom 에디터 '마커'기능 성능 향상 기법
 * [November 30 - December 04, 2015](https://github.com/nhnent/fe.javascript/wiki/November-30---December-04,-2015) : 웹폰트 로더(Web Font Loader)로 웹 폰트(Web Fonts) 로딩하기
