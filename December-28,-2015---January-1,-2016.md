@@ -141,7 +141,7 @@ console.log(child.otherVar); // prints 'undefined'
 
 ## 스코프 체인의 변수 조회
 
-자바스크립트의 또다른 조회 메커니즘은 스코프를 통해 의뤄진다.
+자바스크립트의 또다른 조회 메커니즘은 스코프를 통해 이뤄진다.
 
 이게 어떻게 동작하는지 제대로 이해하기 위해서는 [실행 컨텍스트](http://davidshariff.com/blog/what-is-the-execution-context-in-javascript/) 에 대한 이해가 필요하다.
 
