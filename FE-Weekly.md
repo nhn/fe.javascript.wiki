@@ -1,7 +1,7 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
-* [December 28, 2015 January 1, 2016](https://github.com/nhnent/fe.javascript/wiki/) : 자바스크립트 프로토타입 체인, 스코프체인 그리고 성능
+* [December 28, 2015 - January 1, 2016](https://github.com/nhnent/fe.javascript/wiki/) : 자바스크립트 프로토타입 체인, 스코프체인 그리고 성능
 * [December 21 - December 24, 2015](https://github.com/nhnent/fe.javascript/wiki/December-21---December-24,-2015) : Composition and Compose
 * [December 14 - December 21, 2015](https://github.com/nhnent/fe.javascript/wiki/December-14---December-21,-2015-:-데카르트,-버클리-그리고-함수-반응형-프로그래밍) : 데카르트, 버클리 그리고 함수-반응형 프로그래밍
 * [December 7 - December 14, 2015](https://github.com/nhnent/fe.javascript/wiki/December-7---December-14-2015-Github의-Atom-에디터-'마커'기능-성능-향상-기법) : Github의 Atom 에디터 '마커'기능 성능 향상 기법
