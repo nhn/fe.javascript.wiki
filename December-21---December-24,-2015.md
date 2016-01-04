@@ -65,7 +65,7 @@ function multiply(a, b) {
     return a * b;
 }
 function multiplySumByX(x) {
-    return simpleCompose(multiply.bind(nulll, x), add);
+    return simpleCompose(multiply.bind(null, x), add);
 }
 
 multiplySumByX(5)(6, 7); // 65
@@ -278,7 +278,6 @@ function reducingCompose(fns) {
 4. **예외처리**
 
 예외처리는 단순하게 매개변수들에서 함수가 아닌 타입이 있는지만 확인하면 된다.
-reduce를 적극적으로 활용하면 손쉽게 예외처리를 할 수 있다.
 
 ```js
 function identity(value) {
