@@ -1,5 +1,7 @@
 # Weekly Magazine
-* HTML, Node, Javascript 위클리는 연말 연휴로 발행되지 않았습니다.
+* [Javascript Weekly] [Issue 264 — January 1, 2016](http://javascriptweekly.com/issues/264)
+* [HTML5 Weekly] [Issue 220 — December 30, 2015](http://html5weekly.com/issues/220)
+* [Node Weekly] [Issue 118 — December 31, 2015](http://nodeweekly.com/issues/118)
 
 <br>
 
