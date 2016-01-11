@@ -18,7 +18,7 @@ https://hacks.mozilla.org/2015/09/flash-free-clipboard-for-the-web
 
 ![](https://2r4s9p1yi1fa2jd7j43zph8r-wpengine.netdna-ssl.com/files/2015/08/github-copy-250x70.png)
 
-불행하게도 웹 api들은 자바스크립트를 통해 클립보드에 텍스트 복사 기능을 제공해오지 않았다. 다행히 우린 해결책을 가지고 있다. 에디터 api들은 편집기 명령어 실행을 위한 진입점으로서 ```document.execCommand``` 를 제공한다. 카피와 컷 명령어는 웹페이지에서 이전부터 비활성화 되어왔다. 그러나 파이어폭스 41에서는 사용자 액션 초기화 콜백으로 자바스크립트에서 이용 가능하게 되었다.
+불행하게도 웹 api들은 자바스크립트를 통해 클립보드에 텍스트 복사 기능을 제공해오지 않았다. 다행히 우린 해결책을 가지고 있다. 에디터 api들은 편집기 명령어 실행을 위한 진입점으로서 [document.execCommand](https://developer.mozilla.org/en-US/docs/Web/API/Document/execCommand) 를 제공한다. 카피와 컷 명령어는 웹페이지에서 이전부터 비활성화 되어왔다. 그러나 파이어폭스 41에서는 사용자 액션 초기화 콜백으로 자바스크립트에서 이용 가능하게 되었다.
 
 #### ```execCommand("cut"/"copy")``` 사용하기
 
