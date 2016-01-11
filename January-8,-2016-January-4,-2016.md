@@ -71,8 +71,8 @@ button.addEventListener("click", function(event) {
 
 #### 기능 테스트
 
-편집기 API는 브라우저에서의 command 지원여부를 확인하기 위한 ```document.queryCommandSupported("copy")``` 메소드를 제공한다. 불행히도 파이어폭스41 이전 버전에서는 웹페이지가 복사 기능을 정상 수행하지 않을 때에도 ```document.queryCommandSupported("copy")```로부터 ```true```값을 얻게 된다.
-하지만 ```document.execCommand("copy")``` 실행 시도는 SecurityException 발생 시킬 것이다. 그에따라 onload에서 복사를 시도하는 것 그리고 이 예외를 체킹하는 것은 아마도 파이어폭스에서 ```document.execCommand("copy")``` 를 위한 기능을 감지하는 가장 쉬운 방법일 것이다.
+편집기 API는 브라우저에서의 command 지원 여부를 확인하기 위한 ```document.queryCommandSupported("copy")``` 메소드를 제공한다. 불행히도 파이어폭스41 이전 버전에서는 웹페이지가 복사 기능을 정상 수행하지 않을 때에도 ```document.queryCommandSupported("copy")```로부터 ```true``` 값을 얻게 된다.
+하지만 ```document.execCommand("copy")``` 실행 시도는 SecurityException 발생시킬 것이다. 그에 따라 onload에서 복사를 시도하는 것 그리고 이 예외를 체킹 하는 것은 아마도 파이어폭스에서 ```document.execCommand("copy")```를 위한 기능을 감지하는 가장 쉬운 방법일 것이다.
 
 ```javascript
 var supported = document.queryCommandSupported("copy");
