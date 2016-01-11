@@ -39,7 +39,7 @@ button.addEventListener("click", function(event) {
 });
 ```
 
-위의 코드는 firefox41 이후 버전에서 버튼 클릭 시 클립보드에 ```input```에서의 텍스트의 복사를 작동시킬 것이다. 하지만 당신은 아마도 실패 상황을 잠재적으로 ZeroClipboard와 같은 또다른 플래시 기반으로 접근하는 폴백(fallback)을하거나 심지어 사용자에게 기능을 지원하지 않는 브라우저라고 말하는 처리하기를 원할 것이다. 
+위의 코드는 firefox41 이후 버전에서 버튼 클릭 시 클립보드에 ```input```에서의 텍스트의 복사를 작동시킬 것이다. 하지만 당신은 아마도 실패 상황에서 잠재적으로 [ZeroClipboard](http://zeroclipboard.org/)와 같은 또다른 플래시 기반으로 접근하는 폴백(fallback)을 수행 하거나 심지어는 사용자에게 기능을 지원하지 않는 브라우저라고 말해주는 것을 원할 것이다. 
 
 사용자 초기화 콜백이 밖으로 불려지는 것 때문에 수행이 실패하게 된다면 execCommand는 false를 반환할 것이다. 하지만 구버전 파이어폭스에서는 "cut"이나 "copy" API들을 사용하는 시도를 하게 된다면, 보안 예외를 발생시킬 것이다. 따라서 만약 당신이 모든 실패를 캡쳐하기를 원한다면 반드시 try-catch 블럭 안에서 호출해야하고 또한 실패에 대한 예외도 해석해야 한다.
 
@@ -72,7 +72,7 @@ button.addEventListener("click", function(event) {
 #### 기능 테스트
 
 편집기 API는 브라우저에서의 command 지원여부를 확인하기 위한 ```document.queryCommandSupported("copy")``` 메소드를 제공한다. 불행히도 파이어폭스41 이전 버전에서는 웹페이지가 복사 기능을 정상 수행하지 않을 때에도 ```document.queryCommandSupported("copy")```로부터 ```true```값을 얻게 된다.
-하지만 ```document.execCommand("copy")``` 실행 시도는 SecurityException 발생 시킬 것이다. 그래서 onload에서 복사를 시도하는 것 그리고 이 예외를 체킹하는 것은 아마도 파이어폭스에서 ```document.execCommand("copy")``` 를 위한 기능을 감지하는 가장 쉬운 방법일 것이다.
+하지만 ```document.execCommand("copy")``` 실행 시도는 SecurityException 발생 시킬 것이다. 그에따라 onload에서 복사를 시도하는 것 그리고 이 예외를 체킹하는 것은 아마도 파이어폭스에서 ```document.execCommand("copy")``` 를 위한 기능을 감지하는 가장 쉬운 방법일 것이다.
 
 ```javascript
 var supported = document.queryCommandSupported("copy");
