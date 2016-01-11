@@ -67,7 +67,7 @@ button.addEventListener("click", function(event) {
 });
 ```
 
-"cut" API는 또한 같은 매커니즘을 통해 웹 페이지에 노출되었다.
+"cut" API 또한 같은 메커니즘(mechanism)으로 웹 페이지에 공개되어 있다.
 
 #### 기능 테스트
 
