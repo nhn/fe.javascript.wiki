@@ -1,6 +1,7 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
+* [January 4, 2016 - January 8, 2016](https://github.com/nhnent/fe.javascript/wiki/January-8,-2016---January-4,-2016) : 웹에서 플래시 없이 클립보드 사용하기
 * [December 28, 2015 - January 1, 2016](https://github.com/nhnent/fe.javascript/wiki/December-28,-2015---January-1,-2016) : 자바스크립트 프로토타입 체인, 스코프체인 그리고 성능
 * [December 21 - December 24, 2015](https://github.com/nhnent/fe.javascript/wiki/December-21---December-24,-2015) : Composition and Compose
 * [December 14 - December 21, 2015](https://github.com/nhnent/fe.javascript/wiki/December-14---December-21,-2015-:-데카르트,-버클리-그리고-함수-반응형-프로그래밍) : 데카르트, 버클리 그리고 함수-반응형 프로그래밍
