@@ -11,7 +11,7 @@
 > 원문<br>
 http://www.sitepoint.com/parallel-javascript-with-paralleljs/?utm_source=javascriptweekly&utm_medium=email
 
-새로운 가능성을 열어 줄 HTML5의 추가 스펙 중 Web Workers API의 Worker 인터페이스가 있다. 이전엔 JavaScript로 무거운 연산을 하는 동안 UI스레드를 멈추지 않게 하기 위해 여러 꼼수를 적용해야만 했다. Worker 인터페이스는 긴 런타임 기능과 비용이 큰 계산을 할 수 있는 함수를 만들수 있게 해 줄 뿐만 아니라 동시에 여러 연산을 수행할 수 있는 기능도 제공한다.
+새로운 가능성을 열어 줄 HTML5의 추가 스펙 중 [Web Workers API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API)의 Worker 인터페이스가 있다. 이전엔 JavaScript로 무거운 연산을 하는 동안 UI스레드를 멈추지 않게 하기 위해 여러 꼼수를 적용해야만 했다. Worker 인터페이스는 긴 런타임 기능과 비용이 큰 계산을 할 수 있는 함수를 만들수 있게 해 줄 뿐만 아니라 동시에 여러 연산을 수행할 수 있는 기능도 제공한다.
 
 이 글에서 멀티 스레딩의 중요성과 사용법 그리고 ParallelJS 라이브러리를 이용해 쉽게 구현하는 방법에 대해 다루려 한다.
 
@@ -167,6 +167,6 @@ reduce 함수는 파편화된 결과를 단일 결과로 집합해 주는 헬퍼
 
 ParallelJS 는 웹 워커를 사용할 때 겪는 여러 불편한 점 들을 세련된 방법으로 해결할 수 있도록 해 준다. 추가적으로 유용한 추상 기능과 헬퍼 메서드를 제공한다. 앞으로 더 개선될 것이다.
 
-JavaScript 에서 SMT를 다룰 수 있는 능력과 함께 벡터화 기능을 사용할 수 있다. SIMD.js 프로젝트가 현재 진행 중이다. 또 빠른 미래에 GPU연산을 이용할 수도 있을 것이다. CUDA의 NodeJS Wrapper 도 존재하지만 아직 raw JavaScript를 돌릴 수는 없는 것으로 안다.
+JavaScript 에서 [SMT](https://hacks.mozilla.org/2014/10/introducing-simd-js/)를 다룰 수 있는 능력과 함께 벡터화 기능을 사용할 수 있다. SIMD.js 프로젝트가 현재 진행 중이다. 또 빠른 미래에 GPU연산을 이용할 수도 있을 것이다. CUDA의 NodeJS Wrapper 도 존재하지만 아직 raw JavaScript를 돌릴 수는 없는 것으로 안다.
 
 그때까지 ParallelJS를 이용한 연산이 멀티 코어의 성능을 활용하는 좋은 방법이 될 것이다. 한번 실무에 적용해 보는 건 어떤가?
