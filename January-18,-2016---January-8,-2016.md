@@ -112,7 +112,7 @@ var worker = new Worker(url);
 
 ## ParallelJS
 
-이제 ParallelJS 가 등장할 차례가 되었다. ParallelJS는 웹 워커를 쉽게 다룰 수 있는 깔끔한 API를 제공한다. 또 많은 헬퍼와 유용한 추상화 기능을 제공한다. 몇가지 데이터를 제공하는 것으로 시작한다.
+이제 [ParallelJS](http://adambom.github.io/parallel.js/) 가 등장할 차례가 되었다. ParallelJS는 웹 워커를 쉽게 다룰 수 있는 깔끔한 API를 제공한다. 또 많은 헬퍼와 유용한 추상화 기능을 제공한다. 몇가지 데이터를 제공하는 것으로 시작한다.
 
 ```js
 var p = new Parallel([1, 2, 3, 4, 5]);
