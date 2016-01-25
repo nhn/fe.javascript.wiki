@@ -1,6 +1,7 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
+* [Januray 18 - January 25, 2016](https://github.com/nhnent/fe.javascript/wiki/January-18-~-January-25,-2015) : UI 프로젝트 테스트: 우리는 잘못하고 있다
 * [January 18, 2016 January 8, 2016](https://github.com/nhnent/fe.javascript/wiki/January-18,-2016---January-8,-2016) : ParallelJS를 이용한 JavaScript 병렬 프로그래밍
 * [January 4, 2016 - January 8, 2016](https://github.com/nhnent/fe.javascript/wiki/January-8,-2016---January-4,-2016) : 웹에서 플래시 없이 클립보드 사용하기
 * [December 28, 2015 - January 1, 2016](https://github.com/nhnent/fe.javascript/wiki/December-28,-2015---January-1,-2016) : 자바스크립트 프로토타입 체인, 스코프체인 그리고 성능
