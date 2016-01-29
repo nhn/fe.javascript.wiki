@@ -22,6 +22,12 @@
     </div>
 </div>
 ```
+#### 일반 브라우저
+![screen shot 2016-01-29 at 11 58 50 am](https://cloud.githubusercontent.com/assets/12269489/12666081/7302f32c-c680-11e5-9f6f-3821fb1ffd95.png)
+
+#### IE7
+![screen shot 2016-01-29 at 12 00 20 pm](https://cloud.githubusercontent.com/assets/12269489/12666083/763ca65a-c680-11e5-90e5-61cc4796a04c.png)
+
 
     발생환경        IE7
 
