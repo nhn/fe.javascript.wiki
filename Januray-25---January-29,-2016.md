@@ -18,7 +18,7 @@ https://medium.com/javascript-scene/the-heart-soul-of-prototypal-oo-concatenativ
 _jQuery_, _Underscore_, _Lodash_, _ES6-Object_ 유틸리티들의 공통점은?
 
 1. 자바스크립트에서 제일 많이 사용되는 라이브러리이다.
-2. 모두 `concatenative inheritance`(역: 편의상 `수평적 상속`이라 명명)를 제공하기 위한 유틸리티를 포함하고 있다.
+2. 모두 `concatenative inheritance`(___역: 편의상 `수평적 상속`이라 명명___)를 제공하기 위한 유틸리티를 포함하고 있다.
 
 나(Eric Elliott)는 최근 ["Master the JavaScript Interview: What's the Difference Between Class and Prototypal Inheritance?"](https://medium.com/javascript-scene/master-the-javascript-interview-what-s-the-difference-between-class-prototypal-inheritance-e4cd0a7562e9)라는 글을 작성하였다. 이후 수평적 상속에 관한 더 자세한 내용을 묻는 질문들을 많이 받았는데, 이 수평적 상속은 자바스크립트에서 프로토타입형 객체지향의 심장이고, 많이 사용하고 있으며, 이에 대한 깊은 이해는 매우 중요하기 때문인듯 하다.
 
