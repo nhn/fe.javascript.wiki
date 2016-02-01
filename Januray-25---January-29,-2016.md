@@ -6,14 +6,14 @@
 <br>
 
 # Weekly Pick!
-### 프로토타입형 객체지향의 심장: Concatenative Inheritance
+### The Heart & Soul of Prototypal OO: Concatenative Inheritance
 
 > 원문<br>
 https://medium.com/javascript-scene/the-heart-soul-of-prototypal-oo-concatenative-inheritance-a3b64cb27819
 
 <br><br>
 
-## The Heart & Soul of Prototypal OO: Concatenative Inheritance
+##
 
 _jQuery_, _Underscore_, _Lodash_, _ES6-Object_ 유틸리티들의 공통점은?
 
