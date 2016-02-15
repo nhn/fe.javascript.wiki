@@ -6,7 +6,10 @@
 <br>
 
 # Weekly Pick!
-### Webpack으로 자바스크립트 모듈관리 하기(by 김성호)
+### Webpack으로 자바스크립트 모듈관리 하기
+
+> 원문<br>
+김성호 Fe개발팀
 
 <br><br>
 
