@@ -118,7 +118,7 @@ ES6와 ES7문법으로 작업하고 바벨 로더를 이용해 번들링 하는 
 * Watch모드의 캐싱으로 개발시 변환속도가 매우 빠르다.
 * 특별한 자동화도구 없이 로더를 이용해 기능을 확장할 수 있다.
 * Karma, Babel등 최신 자바스크립트 도구들과의 연동성이 좋다.
-* 개발용 서버를 따로 구성할 필요 없이 바로 사용한 [webpakc-dev-server](http://webpack.github.io/docs/webpack-dev-server.html)가 있다.
+* 개발용 서버를 따로 구성할 필요 없이 바로 사용 가능한 [webpack-dev-server](http://webpack.github.io/docs/webpack-dev-server.html)가 있다.
 
 ### Quick start!
 
