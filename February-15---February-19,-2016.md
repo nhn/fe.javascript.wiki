@@ -15,7 +15,7 @@ https://jakearchibald.com/2016/streams-ftw/?utm_source=javascriptweekly&utm_medi
 
 그렇다. 신년 초부터 한해의 일에 대해 이야기한다는 것은 가벼운 일은 아니다. 그러나 웹 스트림 API의 잠재력은 나를 매우 흥분 시켰기에 그런 일을 가능하게 했다.
 
-요약하면, 스트림은 [클라우드(cloud)를 버트(butt)으로 변경](#%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9Ccloud%EC%97%90%EC%84%9C-%EB%B2%84%ED%8A%B8butt%EB%A1%9C) 하거나 [MPEG를 GIF로 변환](#mpeg%EC%97%90%EC%84%9C-gif%EB%A1%9C) 하는 작업과 같이 익숙한 일들을 할 수있다. 그러나 가장 중요한것은 제공 내용을 가장 빠르게 서비스 워커로 결합시킬 수 있다는 것이다.
+요약하면, 스트림은 [클라우드(cloud)를 버트(butt)으로 변경](#%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9Ccloud%EC%97%90%EC%84%9C-%EB%B2%84%ED%8A%B8butt%EB%A1%9C) 하거나 [MPEG를 GIF로 변환](#mpeg%EC%97%90%EC%84%9C-gif%EB%A1%9C) 하는 작업과 같이 익숙한 일들을 할 수있다. 그러나 가장 중요한것은 [제공 내용을 가장 빠르게](#fastest) 서비스 워커로 결합시킬 수 있다는 것이다.
 
 
 ## 스트림, 과연 뭐가 좋은겁니까?
@@ -321,7 +321,7 @@ OSX 의 네트워크 연결 컨디셔너를 사용하여 시뮬레이션한 손�
 
 이것은 스트림 단계다. 빈 쉘과 허용된 JS를 대신하여 캐시로 부터 온 헤더에서 서비스워커가 구성하는 스트림을 허용했다. 그러나 본문은 네트워크로 부터 온다. 그것은 서버 렌더링과 같지만 서비스 워커를 이용한 것이다.
 
-![4](https://cloud.githubusercontent.com/assets/2888775/13210636/730f8194-d974-11e5-816c-eea3c17ada9c.png)
+<a name="fastest"></a>![4](https://cloud.githubusercontent.com/assets/2888775/13210636/730f8194-d974-11e5-816c-eea3c17ada9c.png)
 
 [데모 보기](https://wiki-offline.jakearchibald.com/wiki/Google?sw-stream) (알림: 결과를 보려면 크롬 카나리아에서 chrome://flags/#enable-experimental-web-platform-features 옵션을 활성화시켜야 함)
 
