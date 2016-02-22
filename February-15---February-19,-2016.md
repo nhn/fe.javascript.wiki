@@ -15,7 +15,7 @@ https://jakearchibald.com/2016/streams-ftw/?utm_source=javascriptweekly&utm_medi
 
 그렇다. 신년 초부터 한해의 일에 대해 이야기한다는 것은 가벼운 일은 아니다. 그러나 웹 스트림 API의 잠재력은 나를 매우 흥분 시켰기에 그런 일을 가능하게 했다.
 
-요약하면, 스트림은 [클라우드(cloud)를 버트(butt)으로 변경](#%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9Ccloud%EC%97%90%EC%84%9C-%EB%B2%84%ED%8A%B8butt%EB%A1%9C) 하거나 [MPEG를 GIF로 변환](#mpeg%EC%97%90%EC%84%9C-gif%EB%A1%9C) 하는 작업과 같이 익숙한 일들을 할 수있다. 그러나 가장 중요한것은 [제공 내용을 가장 빠르게](#fastest) 서비스 워커로 결합시킬 수 있다는 것이다.
+요약하면, 스트림은 [클라우드(cloud)를 버트(butt)으로 변경](#cloud-to-butt) 하거나 [MPEG를 GIF로 변환](#mpeg-to=gif) 하는 작업과 같이 익숙한 일들을 할 수있다. 그러나 가장 중요한것은 [제공 내용을 가장 빠르게](#fastest) 서비스 워커로 결합시킬 수 있다는 것이다.
 
 
 ## 스트림, 과연 뭐가 좋은겁니까?
@@ -262,7 +262,7 @@ self.addEventListener('fetch', event => {
 
 이미 말했듯이 변환 스트림은 아직 정의되지 않았다. 그러나 다른 스트림에서 데이터 소스를 공급하는 읽을 수 있는 스트림(readable stream)을 생성하여 비슷한 결과를 얻을 수 있다.
 
-#### "클라우드(Cloud)"에서 "버트(butt)"로
+#### <a name="cloud-to-butt"></a>"클라우드(Cloud)"에서 "버트(butt)"로
 
 [데모 보기](https://jakearchibald.github.io/isserviceworkerready/demos/transform-stream/) (알림: 결과를 보려면 크롬 카나리아에서 chrome://flags/#enable-experimental-web-platform-features 옵션을 활성화시켜야 함)
 
@@ -271,7 +271,7 @@ self.addEventListener('fetch', event => {
 다음은 엣지 케이스 일부분의 상세내용을 포함한 코드가 있는 링크다.
 https://github.com/jakearchibald/isserviceworkerready/blob/master/src/demos/transform-stream/sw.js
 
-#### MPEG에서 GIF로
+#### <a name="mpeg-to-gif"></a>MPEG에서 GIF로
 
 비디오 코덱은 정말 효율적이지만, 모바일에서 자동실행은 불가능하다. GIF는 자동실행이 가능하지만 비용이 크다. 진짜로 멍청한 솔루션이 여기에 있다.
 
