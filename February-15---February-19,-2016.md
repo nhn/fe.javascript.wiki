@@ -15,7 +15,7 @@ https://jakearchibald.com/2016/streams-ftw/?utm_source=javascriptweekly&utm_medi
 
 그렇다. 신년 초부터 한해의 일에 대해 이야기한다는 것은 가벼운 일은 아니다. 그러나 웹 스트림 API의 잠재력은 나를 매우 흥분 시켰기에 그런 일을 가능하게 했다.
 
-요약하면, 스트림은 ["cloud"를 "butt"로 변경](#cloud-to-butt) 하거나 [MPEG를 GIF로 변환](#mpeg-to-gif) 하는 작업과 같이 익숙한 일들을 할 수있다. 그러나 가장 중요한것은 [제공 내용을 가장 빠르게](#fastest) 서비스 워커로 결합시킬 수 있다는 것이다.
+요약하면, 스트림은 ["cloud"라는 단어를 "butt"로 변경](#cloud-to-butt) 하거나 [MPEG를 GIF로 변환](#mpeg-to-gif) 하는 작업과 같이 익숙한 일들을 할 수있다. 그러나 가장 중요한것은 [제공 내용을 가장 빠르게](#fastest) 서비스 워커로 결합시킬 수 있다는 것이다.
 
 
 ## 스트림, 과연 뭐에 좋은가?
