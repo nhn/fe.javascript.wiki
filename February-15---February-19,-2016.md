@@ -162,5 +162,234 @@ controller에 대해서는
 * ```controller.error(e)``` - 터미널 에러 신호
 * ```controller.desiredSize``` - 남아있는 버퍼의 총량(버퍼가 가득차면 음수일 수 있음). 이 숫자는 ```queuingStrategy```를 사용하여 계산된다.
 
+그래서 나는 다음 예제와 같이 0.9보다 큰 숫자가 나올때 까지 매 초마다 랜덤 숫자가 생성되는 스트림 생성을 원했다.
 
+```javascript
+var interval;
+var stream = new ReadableStream({
+  start(controller) {
+    interval = setInterval(() => {
+      var num = Math.random();
 
+      // Add the number to the stream
+      controller.enqueue(num);
+
+      if (num > 0.9) {
+        // Signal the end of the stream
+        controller.close();
+        clearInterval(interval);
+      }
+    }, 1000);
+  },
+  cancel() {
+    // This is called if the reader cancels,
+    //so we should stop generating numbers
+    clearInterval(interval);
+  }
+});
+```
+
+[실행 결과를 보자.](https://jsbin.com/fahavoz/edit?js,console) (알림: 결과를 보려면 크롬 카나리아에서 ```chrome://flags/#enable-experimental-web-platform-features``` 옵션을 활성화시켜야 함)
+
+```controller.enqueue```로 데이터를 통과 시키는 것은 직접 해보길 바란다. 위의 예제와 같이 보낼 데이터가 있을 때,  직접 만든 "push source" 스트림을 단순히 호출할 수 있다.<br>
+그대신에 ```pull```이 호출될 때 까지 기다릴 수 있다. 그런 후 기반 소스로 부터 수집한 데이타 신호를 사용한 다음 직접 만든 "pull source" 스트림을 대기열에 추가한다. 또는 원한다면, 두가지 방법을 조합할 수 도 있다.
+
+```controller.desiredSize```를 따르는 것은 가장 스트림이 효율적인 속도에 따라 데이터를 전달하는 것을 의미한다.  이것은 "백프레셔(backpressure) 지원"를 가지고 있다고 알려져 있는데, 이는 당신의 스트림이 리더의 읽는 속도에 반응한다는 것을 의미한다(이전의 비디오 디코딩 예제와 비슷함). 그러나 기기 메모리를 다 사용하지 않는 한 어떤 것도 ```desiredSize```를 무시하는 것은 중단시킬 수 없다. 해당 스펙은 [백프레셔와 스트림 생성하기](https://streams.spec.whatwg.org/#example-rs-push-backpressure)라는 좋은 예제를 갖고있다.
+
+그 자체로 스트림을 생성하는 것은 특히나 재미없다. 그리고 처음 사용하기 때문에,  지원하는 API들도 많지 않다. 그런것들 중 하나가 다음의 ```Response```다.
+
+```javascript
+new Response(readableStream);
+```
+
+본문(```body```)이 스트림인 HTTP 응답 객체를 생성할 수 있고, 서비스 워커로 부터 응답받은 것을 사용할 수 있다.
+
+## 천천히 문자열 제공하기
+
+[데모 보기](https://jakearchibald.github.io/isserviceworkerready/demos/simple-stream/) (알림: 결과를 보려면 크롬 카나리아에서 ```chrome://flags/#enable-experimental-web-platform-features``` 옵션을 활성화시켜야 함) 
+
+당신은 HTML 페이지가 천천히(계획적으로) 렌더링 되는것을 볼 수 있을 것이다. 이 응답은 전적으로 서비스 워커에서 발생시킨 것이다. 여기 그 코드가 있다.
+
+```javascript
+// In the service worker:
+self.addEventListener('fetch', event => {
+  var html = '…html to serve…';
+
+  var stream = new ReadableStream({
+    start(controller) {
+      var encoder = new TextEncoder();
+      // Our current position in `html`
+      var pos = 0;
+      // How much to serve on each push
+      var chunkSize = 1;
+
+      function push() {
+        // Are we done?
+        if (pos >= html.length) {
+          controller.close();
+          return;
+        }
+
+        // Push some of the html,
+        // converting it into an Uint8Array of utf-8 data
+        controller.enqueue(
+          encoder.encode(html.slice(pos, pos + chunkSize))
+        );
+
+        // Advance the position
+        pos += chunkSize;
+        // push again in ~5ms
+        setTimeout(push, 5);
+      }
+
+      // Let's go!
+      push();
+    }
+  });
+
+  return new Response(stream, {
+    headers: {'Content-Type': 'text/html'}
+  });
+});
+```
+
+브라우저에서 응답 본문을 읽을 때 ```Unit8Array```의 조각으로 얻을 것을 기대한다. 만일 플레인 문자열과 같이 어떤 다른것이 통과 된다면 그것을 실패한다. 고맙게도 ```TextEncoder```는 문자열을 가지고 문자열을 표현하는 바이트의 ```Unit8Array```로 반환할 수 있다.
+
+```TextDecode``` 처럼, ```TextEncoder```는 앞으로 스트림으로 변환 될 것이다.
+
+## 변환된 스트림 제공하기
+
+이미 말했듯이 변환 스트림은 아직 정의되지 않았다. 그러나 다른 스트림에서 데이터 소스를 공급하는 읽을 수 있는 스트림(readable stream)을 생성하여 비슷한 결과를 얻을 수 있다.
+
+#### "클라우드(Cloud)"에서 "버트(butt)"로
+
+[데모 보기](https://jakearchibald.github.io/isserviceworkerready/demos/transform-stream/) (알림: 결과를 보려면 크롬 카나리아에서 chrome://flags/#enable-experimental-web-platform-features 옵션을 활성화시켜야 함)
+
+당신이 볼 수 있는 것은 [이 페이지](https://jakearchibald.github.io/isserviceworkerready/demos/transform-stream/cloud.html)(위키피디아에있는 클라우드 컴퓨팅 아티클에서 얻은)이지만 "클라우드"의 모든 인스턴스는 "버트"로 대체된 것이다. 스트림으로 하는 것의 이점은 원본을 다운로드 하는 동안 화면에 변환된 콘텐츠를 얻을 수 있다는 것이다.
+
+다음은 엣지 케이스 일부분의 상세내용을 포함한 코드가 있는 링크다.
+https://github.com/jakearchibald/isserviceworkerready/blob/master/src/demos/transform-stream/sw.js
+
+#### MPEG에서 GIF로
+
+비디오 코덱은 정말 효율적이지만, 모바일에서 자동실행은 불가능하다. GIF는 자동실행이 가능하지만 비용이 크다. 진짜로 멍청한 솔루션이 여기에 있다.
+
+[데모 보기](https://jakearchibald.github.io/isserviceworkerready/demos/gif-stream/) (알림: 결과를 보려면 크롬 카나리아에서 chrome://flags/#enable-experimental-web-platform-features 옵션을 활성화시켜야 함)
+
+MPEG 프레임 디코딩을 하는 동안 GIF의 첫번째 프레임이 표시될 수 있는 지금의 상황에는 스트리밍은 유용하다.
+
+그렇기 때문에 사용해야 하는 것이다! 26mb GIF를 오로지 0.9mb의 MPEG를 사용하여 전달하는데, 실시간으로 되지 않고 CPU를 많이 사용한다는 것을 제외하면 완벽하다! 브라우저는 모바일에서 비디오 자동실행을 정말 허용해야한다. 음소거를 사용할 경우는 특히나 그렇다. 이것은 크롬이 지금 당장 노력해야 핸다.
+ 
+완전 공개:  나는 데모에서 꼼수를 부렸다. 모든 MPEG를 시작전에 다운로드 받아놨다. 나는 네트워크로 부터 스트리밍을 얻길 원했지만 스킬이 부족하여(원문: ```OutOfSkillError```)로 실행할 수 없었다. 또한 GIF는 정말이지 다운로드 동안 반복하면 않아야 하지만, 지금은 반복되고 있다.
+
+## 페이지 렌더 시간을 소모하여 멀티 소스로부터 하나의 스트림 생성하기
+
+이것은 아마도 서비스워크 + 스트림 조합의 가장 현실적인 적용이다. 장점은 성능면에서 크다.
+
+몇개월 전에 나는 [오프라인 우선 위키피디아](https://wiki-offline.jakearchibald.com/)의 데모를 개발했다. 나는 빠르게 동작하며 현대적인 확장 기능이 추가된 정말 혁신적인 웹앱을 만들기를 원했다.
+
+OSX 의 네트워크 연결 컨디셔너를 사용하여 시뮬레이션한 손실 3G 연결 기반에 대해 성능과 수치적인 부분에 대해서 이야기하겠다.
+
+서비스 워커 없이 표현 컨텐츠는 서버로 보내졌다. 여기 성능에 많은 노력을 기울였고 그에 대한 성과를 얻었다.
+
+![1](https://cloud.githubusercontent.com/assets/2888775/13210633/73055a16-d974-11e5-9383-b6fb29b5ffaf.png)
+
+[데모 보기](https://wiki-offline.jakearchibald.com/wiki/Google?use-url-flags&prevent-sw=1)
+
+나쁘지는 않았다. 약간의 오프라인 우선에 좋은 부분을 혼합하여 성능 더욱을 향상시킬 수 있는 서비스 워커를 추가했다. 그리고 결과는?
+
+![2](https://cloud.githubusercontent.com/assets/2888775/13210634/730669c4-d974-11e5-9641-5bcd2911aeef.png)
+
+[데모 보기](https://wiki-offline.jakearchibald.com/wiki/Google?use-url-flags&client-render=1&prevent-streaming=1&no-prefetch)
+
+음... 우선 렌더링이 더 빨라졌다. 그러나 컨텐츠 렌더링 시에 큰 퇴보가 발생했다.
+
+가장 빠른 방법은 캐쉬에서 진입 페이지를 제공하는 것이다. 그러나 그것은 위키피디아의 모든 캐싱을 가지고 있어야 한다. 그대신에 나는 CSS, 자바스크립트 그리고 헤더를 제공했다. 빠른 초기 렌더링을 얻고 그런 후 문서의 내용을 가져오는 것에 대한 페이지의 자바스크립트 설정을 했다. 그리고 그곳이 내가 모든 성능을 잃어버린 클라이언트 사이드 렌더링이다.
+
+서버로부터 직접 제공받든 아니면 서비스 워커를 통하든, 다운로드된 HTML을 렌더링 한다. 그러나 나는 자바스크립트를 사용한 페이지로부터 내용을 가져왔다. 그런 후 스트리밍 파서를 우회하여 ```innerHTML```로 추가했다. 이 때문에 내용이 표시되기 전에 완전히 다운로드 되었고, 2초 더 느려졌다. 다운로드하는 컨텐츠가 많아질 수 록 스트리밍 성능 손해는 더 늘어날 것이다. 그러나 나에게는 불행하게도 위키피디아 문서는 매우 크다(구글 문서는 100k).
+
+이것이 내가 자바스크립트 기반의 웹 앱과 프레임워크에 대해 투털되는 이유다 - 그들은 0단계로 스트리밍을 버리는 경향이 있고 그 결과 성능이 더 안좋아진다.
+
+나는 프리패칭(prefetching)과 가짜 스트리밍을 사용하여 성능을 되돌리기 위해 노렸했다. 가짜 스트리밍은 특히나 더한 해키(hacky)다. 페이지는 문서의 내용 가져와 스트림으로 읽는다. 먼저 내용의 9k를 받아 ```innerHTML```로 추가하고 다시 나머지 내용을 추가한다. 이것은 엘리먼트를 두배로 생성하기 때문에 끔찍하지만, 그만큼의 가치는 있다.
+
+![3](https://cloud.githubusercontent.com/assets/2888775/13210635/7307b8e2-d974-11e5-9c9a-ec28f078eea3.png)
+
+[데모 보기](https://wiki-offline.jakearchibald.com/wiki/Google?use-url-flags&client-render=1)
+
+핵(hacks)은 문서 내용이 보여지는 시간을 개선하지만, 여전히 납득하기 힘들 만큼 서버 렌더링에 비해 뒤쳐진다. 뿐만아니라 innerHTML을 사용하여 페이지에 추가된 내용은 일반적으로 구문 분석된 내용과 동일하게 동작하지 않는다. 특히 인라인 <script>는 실행되지 않는다.
+
+이것은 스트림 단계다. 빈 쉘과 허용된 JS를 대신하여 캐시로 부터 온 헤더에서 서비스워커가 구성하는 스트림을 허용했다. 그러나 본문은 네트워크로 부터 온다. 그것은 서버 렌더링과 같지만 서비스 워커를 이용한 것이다.
+
+![4](https://cloud.githubusercontent.com/assets/2888775/13210636/730f8194-d974-11e5-816c-eea3c17ada9c.png)
+
+[데모 보기](https://wiki-offline.jakearchibald.com/wiki/Google?sw-stream) (알림: 결과를 보려면 크롬 카나리아에서 chrome://flags/#enable-experimental-web-platform-features 옵션을 활성화시켜야 함)
+
+서비스 워크 + 스트림 조합을 사용하는 것은 거의 짧은 순간에 첫번째 렌더링을 할 수 있다는 것을 의미한다. 그런다음 네트워크로 부터 내용의 작은양만 파이핑하여 일반 서버 렌더링을 수행하면 된다.
+
+내용은 일반적인 HTML 파서로 통과된다. 그래서 당신은 스트리밍을 얻게되고 그것은 수동으로 DOM으로 부터 추가된 컨텐츠를 얻는 것과 다르지 않다.
+
+동영상
+https://youtu.be/Cjo9iq8k-bc
+###### Render time comparison
+
+#### 스트림 교차 지점
+결합된 스트림은 파이핑(piping)을 지원하지 않기 때문에, 스트림을 결합하는 것은 조금 지저분하게 수동으로 수행해야 한다.
+
+```javascript
+var stream = new ReadableStream({
+  start(controller) {
+    // Get promises for response objects for each page part
+    // The start and end come from a cache
+    var startFetch = caches.match('/page-start.inc');
+    var endFetch = caches.match('/page-end.inc');
+    // The middle comes from the network, with a fallback
+    var middleFetch = fetch('/page-middle.inc')
+      .catch(() => caches.match('/page-offline-middle.inc'));
+
+    function pushStream(stream) {
+      // Get a lock on the stream
+      var reader = stream.getReader();
+
+      return reader.read().then(function process(result) {
+        if (result.done) return;
+        // Push the value to the combined stream
+        controller.enqueue(result.value);
+        // Read more & process
+        return read().then(process);
+      });
+    }
+
+    // Get the start response
+    startFetch
+      // Push its contents to the combined stream
+      .then(response => pushStream(response.body))
+      // Get the middle response
+      .then(() => middleFetch)
+      // Push its contents to the combined stream
+      .then(response => pushStream(response.body))
+      // Get the end response
+      .then(() => endFetch)
+      // Push its contents to the combined stream
+      .then(response => pushStream(response.body))
+      // Close our stream, we're done!
+      .then(() => controller.close());
+  }
+});
+```
+
+출력물을 스트림하고 템플릿 안에 포함된 값을 스트림으로 처리하며 내용에 대한 파이핑(piping)과 심지어 즉석에서 HTML 이스케이핑하는 [Dust.js](http://www.dustjs.com/)와 같은 일부 템플릿팅 언어가 있다. 모든 것들은 실종된 웹스트림을 지원한다.
+
+## 스트림을 위한 미래
+
+읽을 수 있는 스트림 외의 스트림 스펙은 아직 개발되고 있음에도 이미 할 수 있다는 것은 매우 놀라운 일이다. 만약 사이트의 무거운 내용 성능을 개선하면서 구조의 근본적인 변화 없는 오프라인 우선 경험을 제공하기 원한다면,  서비스 워커로 스트림을 구성하는 것이 가장 쉬운 방법이 될 것이다. 그것은 어쨌든 내가 생각하는 블로그가 오프라인 우선 작업을 하게하는 방법이다!
+
+웹에서 초기의 스트림을 갖는 것은 우리가 브라우저가 이미 보유하고 있는 스트리밍 능력에 대해 스크립트로의 접근을 시작할 수 있다는 것을 의미한다. 다음과 같이…
+
+* Gzip/무손실 압축(deflate)
+* 오디오/비디오 코덱
+* 이미지 코덱
+* HTMl/XML 스트리밍 파서
+
+아직은 초기지만 만약 당신이 스트림에 대해 자신의 API를 준비하기 시작한다면, 일부 경우에 대해서 폴리필(polyfill)을 사용할 수 있는 [참조 구현(reference implementation)](https://github.com/whatwg/streams/tree/master/reference-implementation/)은 있다.
+
+스트리밍은 브라우저의 가장 큰 자산 중 하나다. 그리고 2016년은 자바스크립트로 잠금 해제되는 해이다.
