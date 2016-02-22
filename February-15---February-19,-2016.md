@@ -18,7 +18,7 @@ https://jakearchibald.com/2016/streams-ftw/?utm_source=javascriptweekly&utm_medi
 요약하면, 스트림은 [클라우드(cloud)를 버트(butt)으로 변경](#cloud-to-butt) 하거나 [MPEG를 GIF로 변환](#mpeg-to-gif) 하는 작업과 같이 익숙한 일들을 할 수있다. 그러나 가장 중요한것은 [제공 내용을 가장 빠르게](#fastest) 서비스 워커로 결합시킬 수 있다는 것이다.
 
 
-## 스트림, 과연 뭐가 좋은겁니까?
+## 스트림, 과연 뭐에 좋은가?
 
 좋은 것은 분명한데...
 
