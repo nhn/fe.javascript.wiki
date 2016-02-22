@@ -1,5 +1,6 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
+* [February 15 - February 19, 2016](https://github.com/nhnent/fe.javascript/wiki/February-15---February-19,-2016) : 2016년은 웹 스트림(web stream)의 해다.
 * [January 25 - January 29, 2016](https://github.com/nhnent/fe.javascript/wiki/Januray-25---January-29,-2016) : The Heart & Soul of Prototypal OO: Concatenative Inheritance
 * [Januray 18 - January 25, 2016](https://github.com/nhnent/fe.javascript/wiki/January-18-~-January-25,-2015) : UI 프로젝트 테스트: 우리는 잘못하고 있다
 * [January 18, 2016 January 8, 2016](https://github.com/nhnent/fe.javascript/wiki/January-18,-2016---January-8,-2016) : ParallelJS를 이용한 JavaScript 병렬 프로그래밍
