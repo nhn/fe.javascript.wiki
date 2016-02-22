@@ -332,7 +332,7 @@ OSX 의 네트워크 연결 컨디셔너를 사용하여 시뮬레이션한 손�
 ###### 렌더링 시간 비교
 [![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/Cjo9iq8k-bc/0.jpg)](http://www.youtube.com/watch?v=Cjo9iq8k-bc)
 
-#### 스트림 교차 지점
+#### 스트림 교차하기
 결합된 스트림은 파이핑(piping)을 지원하지 않기 때문에, 스트림을 결합하는 것은 조금 지저분하게 수동으로 수행해야 한다.
 
 ```javascript
