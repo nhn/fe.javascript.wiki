@@ -15,7 +15,7 @@ https://jakearchibald.com/2016/streams-ftw/?utm_source=javascriptweekly&utm_medi
 
 그렇다. 신년 초부터 한해의 일에 대해 이야기한다는 것은 가벼운 일은 아니다. 그러나 웹 스트림 API의 잠재력은 나를 매우 흥분 시켰기에 그런 일을 가능하게 했다.
 
-요약하면, 스트림은 [클라우드(cloud)를 버트(butt)으로 변경](#cloud-to-butt) 하거나 [MPEG를 GIF로 변환](#mpeg-to-gif) 하는 작업과 같이 익숙한 일들을 할 수있다. 그러나 가장 중요한것은 [제공 내용을 가장 빠르게](#fastest) 서비스 워커로 결합시킬 수 있다는 것이다.
+요약하면, 스트림은 ["cloud"를 "butt"로 변경](#cloud-to-butt) 하거나 [MPEG를 GIF로 변환](#mpeg-to-gif) 하는 작업과 같이 익숙한 일들을 할 수있다. 그러나 가장 중요한것은 [제공 내용을 가장 빠르게](#fastest) 서비스 워커로 결합시킬 수 있다는 것이다.
 
 
 ## 스트림, 과연 뭐에 좋은가?
@@ -262,11 +262,11 @@ self.addEventListener('fetch', event => {
 
 이미 말했듯이 변환 스트림은 아직 정의되지 않았다. 그러나 다른 스트림에서 데이터 소스를 공급하는 읽을 수 있는 스트림(readable stream)을 생성하여 비슷한 결과를 얻을 수 있다.
 
-#### <a name="cloud-to-butt"></a>"클라우드(Cloud)"에서 "버트(butt)"로
+#### <a name="cloud-to-butt"></a>"cloud"에서 "butt"로
 
 [데모 보기](https://jakearchibald.github.io/isserviceworkerready/demos/transform-stream/) (알림: 결과를 보려면 크롬 카나리아에서 chrome://flags/#enable-experimental-web-platform-features 옵션을 활성화시켜야 함)
 
-당신이 볼 수 있는 것은 [이 페이지](https://jakearchibald.github.io/isserviceworkerready/demos/transform-stream/cloud.html)(위키피디아에있는 클라우드 컴퓨팅 아티클에서 얻은)이지만 "클라우드"의 모든 인스턴스는 "버트"로 대체된 것이다. 스트림으로 하는 것의 이점은 원본을 다운로드 하는 동안 화면에 변환된 콘텐츠를 얻을 수 있다는 것이다.
+당신이 볼 수 있는 것은 [이 페이지](https://jakearchibald.github.io/isserviceworkerready/demos/transform-stream/cloud.html)(위키피디아에있는 클라우드 컴퓨팅 아티클에서 얻은)이지만, 모든 "cloud"라는 단어가 "butt"로 대체된 것이다. 스트림으로 하는 것의 이점은 원본을 다운로드 하는 동안 화면에 변환된 콘텐츠를 얻을 수 있다는 것이다.
 
 다음은 엣지 케이스 일부분의 상세내용을 포함한 코드가 있는 링크다.
 https://github.com/jakearchibald/isserviceworkerready/blob/master/src/demos/transform-stream/sw.js
@@ -319,7 +319,7 @@ OSX 의 네트워크 연결 컨디셔너를 사용하여 시뮬레이션한 손�
 
 꼼수들은 문서 내용이 보여지는 시간을 개선하지만, 여전히 납득하기 힘들 만큼 서버 렌더링에 비해 뒤쳐진다. 뿐만아니라 ```innerHTML```을 사용하여 페이지에 추가된 내용은 일반적으로 구문 분석된 내용과 동일하게 동작하지 않는다. 특히 인라인 ```<script>```는 실행되지 않는다.
 
-이것은 스트림 단계다. 빈 쉘과 허용된 JS를 대신하여 캐시로 부터 온 헤더에서 서비스워커가 구성하는 스트림을 허용했다. 그러나 본문은 네트워크로 부터 온다. 그것은 서버 렌더링과 같지만 서비스 워커를 이용한 것이다.
+여기가 스트림이 개입 할 곳이다. 빈 껍데기만 제공하고 JS에게 만드는 역할을 맡기는 대신 캐시로 부터 온 헤더에서 서비스 워커에게 스트림을 생성하도록 했다.그러나 본문은 네트워크로 부터 온다. 그것은 서버 렌더링과 같지만 서비스 워커를 이용한 것이다.
 
 <a name="fastest"></a>![4](https://cloud.githubusercontent.com/assets/2888775/13210636/730f8194-d974-11e5-816c-eea3c17ada9c.png)
 
@@ -381,7 +381,7 @@ var stream = new ReadableStream({
 
 ## 스트림을 위한 미래
 
-읽을 수 있는 스트림 외의 스트림 스펙은 아직 개발되고 있음에도 이미 할 수 있다는 것은 매우 놀라운 일이다. 만약 사이트의 무거운 내용 성능을 개선하면서 구조의 근본적인 변화 없는 오프라인 우선 경험을 제공하기 원한다면,  서비스 워커로 스트림을 구성하는 것이 가장 쉬운 방법이 될 것이다. 그것은 어쨌든 내가 생각하는 블로그가 오프라인 우선 작업을 하게하는 방법이다!
+읽을 수 있는 스트림 외의 스트림 스펙은 아직 개발되고 있음에도 이미 할 수 있다는 것은 매우 놀라운 일이다. 만약 컨텐츠가 많은 사이트의  성능을 개선하면서 구조의 근본적인 변화 없는 오프라인 우선 경험을 제공하기 원한다면,  서비스 워커로 스트림을 구성하는 것이 가장 쉬운 방법이 될 것이다. 그것은 어쨌든 내가 생각하는 블로그가 오프라인 우선 작업을 하게하는 방법이다!
 
 웹에서 초기의 스트림을 갖는 것은 우리가 브라우저가 이미 보유하고 있는 스트리밍 능력에 대해 스크립트로의 접근을 시작할 수 있다는 것을 의미한다. 다음과 같이…
 
