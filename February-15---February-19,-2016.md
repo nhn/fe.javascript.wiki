@@ -329,9 +329,8 @@ OSX 의 네트워크 연결 컨디셔너를 사용하여 시뮬레이션한 손�
 
 내용은 일반적인 HTML 파서로 통과된다. 그래서 당신은 스트리밍을 얻게되고 그것은 수동으로 DOM으로 부터 추가된 컨텐츠를 얻는 것과 다르지 않다.
 
-동영상
-https://youtu.be/Cjo9iq8k-bc
 ###### Render time comparison
+[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/Cjo9iq8k-bc/0.jpg)](http://www.youtube.com/watch?v=Cjo9iq8k-bc)
 
 #### 스트림 교차 지점
 결합된 스트림은 파이핑(piping)을 지원하지 않기 때문에, 스트림을 결합하는 것은 조금 지저분하게 수동으로 수행해야 한다.
