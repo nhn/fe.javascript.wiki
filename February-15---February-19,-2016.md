@@ -262,7 +262,7 @@ self.addEventListener('fetch', event => {
 
 이미 말했듯이 변환 스트림은 아직 정의되지 않았다. 그러나 다른 스트림에서 데이터 소스를 공급하는 읽을 수 있는 스트림(readable stream)을 생성하여 비슷한 결과를 얻을 수 있다.
 
-#### <a name="cloud-to-butt"></a>"cloud"에서 "butt"로
+#### <a name="cloud-to-butt"></a>"cloud"를 "butt"로
 
 [데모 보기](https://jakearchibald.github.io/isserviceworkerready/demos/transform-stream/) (알림: 결과를 보려면 크롬 카나리아에서 chrome://flags/#enable-experimental-web-platform-features 옵션을 활성화시켜야 함)
 
