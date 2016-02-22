@@ -392,4 +392,4 @@ var stream = new ReadableStream({
 
 아직은 초기지만 만약 당신이 스트림에 대해 자신의 API를 준비하기 시작한다면, 일부 경우에 대해서 폴리필(polyfill)을 사용할 수 있는 [참조 구현(reference implementation)](https://github.com/whatwg/streams/tree/master/reference-implementation/)은 있다.
 
-스트리밍은 브라우저의 가장 큰 자산 중 하나다. 그리고 2016년은 자바스크립트로 잠금 해제되는 해이다.
+스트리밍은 브라우저의 가장 큰 자산 중 하나다. 그리고 2016년은 자바스크립트에 의해 잠금 해제되는 해이다.
