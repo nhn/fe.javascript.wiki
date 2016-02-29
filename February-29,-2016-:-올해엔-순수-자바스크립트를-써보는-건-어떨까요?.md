@@ -18,13 +18,13 @@
 
 Update 1: 이 글은 브라우저 기반의 프론트엔드 개발자를 대상으로 작성했다. 때문에 이 글에서 언급하는 '바닐라' 자바스크립트는 DOM을 다루는 브라우저의 API 등과 같은 기본 코드들을 포함하고 있다. ('바닐라' 가 의미하는 바가 nodejs 쪽과 조금 다른듯 하다.)
 
-Update 2: 라이브러리를 사용하는 것이 잘못되었다는 이야기가 아니라는것을 드러내고 싶어 세부 내용을 너무 디테일하게 언급하지 않았다. 제목과 같이. 글의 초점은 무거운 라이브러리나 프레임웍을 쓰는 개발자들에게 ECMAScript와 웹 플랫폼에 추가될 새로운 기능을 살펴보고 재조명하는 시간이 되었으면 하는 바람이다.
+Update 2: 라이브러리를 사용하는 것이 잘못되었다는 이야기가 아니라는것을 드러내고 싶어 세부 내용을 너무 디테일하게 언급하지 않았다. 제목과 같이 글의 초점은 무거운 라이브러리나 프레임웍을 쓰는 개발자들이 ECMAScript와 웹 플랫폼에 추가될 새로운 기능을 살펴보고 도입을 검토하는 데 있다.
 
 ----
 
 ECMAScript 의 최근 스펙들을 이용하면 프레임웍이나 무거운 라이브러리를 쓰지 않고 개발할 수 있다.
 
-나는 거대한 라이브러리나 프레임웍에 의존하지 않고 자바스크립트를 사용하는 개발 형태와 [바닐라 자바스크립트](http://vanilla-js.com)를 선호한다. [내 직장](http://www.nanigans.com)에서는 다음의 기술을 사용하고 있다.
+나는 무거운 라이브러리나 프레임웍에 의존하지 않고 자바스크립트를 사용하는 개발 형태와 [바닐라 자바스크립트](http://vanilla-js.com)를 선호한다. [내 직장](http://www.nanigans.com)에서는 다음의 기술을 사용하고 있다.
 
 - jQuery (크로스 브라우저 DOM조작, 애니메이션, AJAX)
 - Twig.js (HTML 템플릿)
@@ -33,9 +33,9 @@ ECMAScript 의 최근 스펙들을 이용하면 프레임웍이나 무거운 라
 
 나는 위의 기능들을 순수 자바스크립트로 대체하는 흥미로운 시도에 대해 다루려 한다.
 
-Note: 항상 JavaScript의 새로운 기능에 대해 언급하려 하면, 그 기능에 대해 '구형 브라우저에서 (트랜스파일러 없인)아직 사용할 수 없어요' 라는 의견이 있다. 개인적으로 그런 의견들에 일일이 대응하는것이 이젠 지겹다. (특히 글에서 빠진 내용에 대해 '찾아냈다' 라는 코멘트 말이다)
+Note: 항상 JavaScript의 새로운 기능에 대해 언급하려 하면, '구형 브라우저에서 (트랜스파일러 없인)아직 사용할 수 없어요' 라는 코멘트가 달리곤 한다. 개인적으로 그런 코멘트들에 일일이 대응하는것이 이젠 지겹다. (특히 글에서 빠진 내용에 대해 '찾아냈다!' 라는 코멘트 말이다)
 
-브라우저는 이전보다 빠른 속도로 업데이트되고 있다. 크롬과 파이어폭스의 릴리즈 주기가 빨라졌고 심리스 업데이트 프로세스를 적용하고 있다. 마이크로소프트는 엣지 브라우저가 evergreen 배포 형태를 지키겠다고 엄숙히 선언했다. (당장은 [논쟁의 여지](https://www.scirra.com/blog/173/just-how-evergreen-is-microsoft-edge)가 있긴 하다) 남은 건 사파리 브라우저인데, [이 글](http://nolanlawson.com/2015/06/30/safari-is-the-new-ie/) 을 봤을 때 걱정하지 않아도 될 것으로 보인다.
+브라우저는 이전보다 빠른 속도로 업데이트되고 있다. 크롬과 파이어폭스의 릴리즈 주기가 빨라졌고 심리스 업데이트 프로세스를 적용하고 있다. 마이크로소프트는 엣지 브라우저가 evergreen 배포 형태를 지키겠다고 선언했다. (당장은 [논쟁의 여지](https://www.scirra.com/blog/173/just-how-evergreen-is-microsoft-edge)가 있긴 하다) 남은 건 사파리 브라우저인데, [이 글](http://nolanlawson.com/2015/06/30/safari-is-the-new-ie/) 을 봤을 때 걱정하지 않아도 될 것으로 보인다.
 
 > evergreen 은 새 버전을 배포하는 것이 아니고 기존 버전을 계속 업데이트하는 배포 형태를 말합니다.
 
@@ -43,15 +43,15 @@ Note: 항상 JavaScript의 새로운 기능에 대해 언급하려 하면, 그 �
 
 ## 기본: querySelectorAll 과 Promises
 
-이 기능은 언급할 기능 중에 가장 폭넓게 구현된 기능이지만, 모던 자바스크립터의 툴박스에서 언급할 가치가 있다고 생각한다.
+가장 폭넓게 구현된 기능이다, 그래도 다시 언급할 가치가 있다고 생각한다.
 
-초보 코더와 DOM을 다룰 때 거의 jQuery를 쓰는 개발자를 위해 [document.querySelector](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector) 와 [document.querySelectorAll](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll)은 jQuery의 [Sizzle selector engine](https://sizzlejs.com/)의 90%이상의 기능을 제공한다. 과거 DOM은 jQuery의 API보다 별로였지만 최근 몇년 새 굉장히 좋아졌다.
+'초보 코더'와 'DOM을 다룰 때 거의 jQuery를 쓰는 개발자'를 위해 [document.querySelector](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector) 와 [document.querySelectorAll](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll)은 jQuery의 [Sizzle selector engine](https://sizzlejs.com/)의 90%이상의 기능을 제공한다. 과거 DOM은 jQuery의 API보다 별로였지만 최근 몇년 새 굉장히 좋아졌다.
 
 ### 사용 가능 브라우저
 
 - IE8을 포함해 거의 모두 쓸 수 있다.
 
-말하기 조금 애매하지만 Promises는 아직 이 글에서 언급하기 이른거 같다. 하지만 글을 쓰는 시점에 크롬은 15가지의 전체 버전에서 지원하기 시작했다.
+Promises는 아직 이 글에서 언급하기 애매한거 같다. 하지만 글을 쓰는 시점에 크롬은 15가지의 전체 버전에서 지원하기 시작했다.
 
 ```js
 var message = new Promise(function (resolve, reject) {
@@ -82,7 +82,7 @@ message.then(function (message) {
 ## Fetch API를 이용한 쉬운 비동기 통신
 XMLHttpRequest를 사용하는 데 신비로운 비밀 같은건 없다. 그냥 완전 별로다. [속편](http://www.html5rocks.com/en/tutorials/file/xhr2/)은 조금 나을지 몰라도 코드가 참 못났다.
 
-Fetch API는 jQuery와 같은 고수준의 AJAX가 구현된 Promises라고 보면 된다.
+Fetch API는 jQuery와 같은 고수준의 AJAX가 구현된 Promises 라고 생각하면 된다.
 
 XMLHttpRequest Level2:
 
@@ -123,12 +123,12 @@ fetch('/user/1')
 - Chrome 42+ / Opera 29+
 - Firefox 39+
 
-[마이크로소프트는 올해에 Fetch API를 구현하겠다고 했다.](https://dev.windows.com/en-us/microsoft-edge/platform/status/fetchapi) Safari의 지원에 관한 내용은 찾을 수 없었다.
+[마이크로소프트는 올해에 Fetch API를 구현하겠다고 했다.](https://dev.windows.com/en-us/microsoft-edge/platform/status/fetchapi) 안타깝지만 Safari의 지원에 관한 내용은 찾을 수 없었다.
 
 
 ## \<template\>, ECMAScript 2015 템플릿 스트링을 이용한 HTML템플리팅
 
-[HTML5의 <template>태그](http://www.html5rocks.com/en/tutorials/webcomponents/template/)는 몇 년전에 추가되어 많이 알려져 있고 구현되어 있다. <template> 태그 안의 엘리먼트는 존재하기만 하고 초기화, 렌더링이 되지 않는다. 다음의 코드로 template 태그 내의 엘리먼트를 복제해 원하는 곳에 사용할 수 있다.
+[HTML5의 <template>태그](http://www.html5rocks.com/en/tutorials/webcomponents/template/)는 몇 년전에 추가되어 널리 알려졌고 또 구현되어 있다. <template> 태그 안의 엘리먼트는 존재하기만 하고 초기화, 렌더링이 되지 않는다. 아래의 코드로 template 태그 내의 엘리먼트를 복제해 원하는 곳에 사용할 수 있다.
 
 ```html
 <template class="hello-template">
@@ -143,7 +143,7 @@ fetch('/user/1')
 </script>
 ```
 
-템플릿 스트링은 다음의 이유로 매우 유용하다.
+템플릿 스트링의 장점은 다음과 같다.
 
 1. JavaScript 핵 없이 멀티라인 문자열을 사용할 수 있다.
 2. 문자열 연산 없이 쉽게 변수를 사용할 수 없다.
@@ -151,7 +151,7 @@ fetch('/user/1')
 
 필자는 아직 템플릿 스트링을 깊이 사용해보진 않았지만 handlebars를 대체하기가 그리 어렵지 않을 것이라 생각한다. 서버 사이드 스크립트에서 `${}` 치환자를 사용하는 HTML파일을 받고, 이를 백틱(\`)으로 감싸고, 웹 상에서 바로 사용할 수 있는 자바스크립트 모듈을 출력할 수 있다.
 
-(Update: )
+(Update: 일부 코멘터가 XSS에 대해 언급하고 있다. 내가 말하고 싶은 내용이다. 새로운 기술을 도입할 땐 항상 꼼꼼하게 보안 이슈가 없는지 확인해야 한다.)
 
 이 기능은 브라우저가 네이티브에 가까워지는 만큼 모든 주요 브라우저에서 지원이 되고 있다. 개발 스택의 일부분으로써 자리잡고 있다고 생각한다.
 
@@ -166,7 +166,7 @@ fetch('/user/1')
 
 ## ECMAScript 2015모듈을 이용한 패키지 관리
 
-모듈은 필자가 이 글을 쓰기로 결심한 가장 큰 기능이다. (아직 지원 브라우저가 많이 없어 대체 기능을 쓰고 있더라도 말이다) JavaScript의 모듈은 현재까지 두 가지 종류가 있다.
+모듈은 필자가 이 글을 쓰기로 결심한 정말 좋은 기능이다. (아직 지원 브라우저가 많이 없어 대체 기능을 쓰고 있더라도 말이다) JavaScript의 모듈 구현은 현재 두 가지 종류가 있다.
 
 - Asynchronous Module Definition (AMD.) RequestJS가 구현하고 있다. 브라우저 환경에 좀 더 적합하다.
 - CommonJS 포멧. NodeJS 패키지들이 이 포멧으로 개발되어 있다. 브라우저 환경과는 비교적 적합하지 않다.
