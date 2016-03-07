@@ -18,7 +18,7 @@ http://jlongster.com/Using-Immutable-Data-Structures-in-JavaScript
 
 > [1] [mori](http://swannodette.github.io/mori/)는 영구적 데이터 구조에 대한 또다른 구현이며(ClosureScript에서 나왔다), [React's immutablility helpers](https://facebook.github.io/react/docs/update.html)는 네이티브 자바스크립트 객체를 얇게 복사하는 또다른 라이브러리이다.
 
-이 글의 아주 조금은 [Redux](https://github.com/rackt/redux)에 한해서만 다룰 것이다. 전반적으로 불변 데이터 구조를 사용하는 것에 대해 이야기를 하지만, 그것을 Redux에 사용할 수 있는 방법도 조금 제공할 것이다. Redux에서는 단일 요소 앱 상태 객체를 갖고 그것을 불변적으로(immutably) 갱신하는데, 이렇게 할 수 있는 다양한 방식이 있고 각각의 장단점이 있다. 이에 대해서는 아래에서 살펴보겠다.
+이 글의 아주 조금은 [Redux](https://github.com/rackt/redux)에 한정된 내용일 것이다. 전반적으로는 불변 데이터 구조를 사용하는 것에 대해 이야기를 하지만, 그것을 Redux에 사용할 수 있는 방법도 조금 제공할 것이다. Redux에서는 단일 요소 앱 상태 객체를 갖고 그것을 불변적으로(immutably) 갱신하는데, 이렇게 할 수 있는 다양한 방식이 있고 각각의 장단점이 있다. 이에 대해서는 아래에서 살펴보겠다.
 
 Redux에 대해서 한가지 고려해야 할 것은 단일 요소 앱 상태를 만들기 위해 [reducer](http://rackt.github.io/redux/docs/basics/Reducers.html)를 어떻게 결합할 것인가이다. Redux가 기본으로 제공하는 메소드인 `combineReducers`는 당신이 여러 값들을 하나의 자바스크립트 객체로 결합한다고 가정한다. 만약 당신이 그 값들을 하나의 Immutable.js 객체로 결합하려 한다면, 자신만의 `combineReducers`를 작성해야 할 것이다. 만약 당신이 앱 상태를 직렬화해야 하고, 그 결과가 온전히 Immutable.js 객체로 만들어지기 원한다면 이 과정이 필요할 것이다.
 
