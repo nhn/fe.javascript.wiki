@@ -3,7 +3,6 @@
 * [HTML5 Weekly] [Issue 229 — Mar 2, 2016](http://html5weekly.com/issues/229)
 * [Node Weekly] [Issue 127 — Mar 3, 2016](http://nodeweekly.com/issues/127)
 
-<br>
 
 ## Weekly Pick!
 ### 불변(Immutable) 데이터 구조와 자바스크립트
@@ -11,7 +10,7 @@
 > 원문<br>
 http://jlongster.com/Using-Immutable-Data-Structures-in-JavaScript
 
-<br><br>
+<br>
 
 [얼마전에](http://jlongster.com/The-Seasonal-Blog-Redux) 나는 현재의 내 블로그를 재작성할 것이라 말하면서, 내가 배운 것들에 대해 좀더 깊이 들어가 보기로 약속했다. 오늘 나는 자바스크립트에서의 불변 데이터 구조, 특히 [immutable.js](https://github.com/facebook/immutable-js) 와 [seamless-immutable](https://github.com/rtfeldman/seamless-immutable) 라이브러리에 대해 이야기할 것이다. 다른 라이브러리들도 있지만, 개념적으로는 완전히 영구적인 데이터 구조이거나
 네이티브 자바스크립트 객체를 복사한 것 중의 하나일 것이고, 당신이 어떤 라이브러리를 선택하든 간에*[1]* 이들 두 라이브러리를 비교해 보는것으로 각자의 장단점을 잘 알게 될 것이다.  또한 [transit-js](https://github.com/cognitect/transit-js) 에 대해서도 조금 언급할 예정인데, 이는 직렬화를 할 때에 매우 유용할 것이다.
