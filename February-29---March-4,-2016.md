@@ -1,11 +1,11 @@
-# Weekly Magazine
+## Weekly Magazine
 * [Javascript Weekly] [Issue 273 — Mar 4, 2016](http://javascriptweekly.com/issues/273)
 * [HTML5 Weekly] [Issue 229 — Mar 2, 2016](http://html5weekly.com/issues/229)
 * [Node Weekly] [Issue 127 — Mar 3, 2016](http://nodeweekly.com/issues/127)
 
 <br>
 
-# Weekly Pick!
+## Weekly Pick!
 ### 불변(Immutable) 데이터 구조와 자바스크립트
 
 > 원문<br>
