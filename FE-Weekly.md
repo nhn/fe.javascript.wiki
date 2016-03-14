@@ -1,5 +1,6 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
+* [March 7 - March 11, 2016](https://github.com/nhnent/fe.javascript/wiki/March-7---March-11,-2016) : 자바스크립트의 스코프와 클로저
 * [February 29 - March 4, 2016](https://github.com/nhnent/fe.javascript/wiki/February-29---March-4,-2016) : 불변(Immutable) 데이터 구조와 자바스크립트
 * [February 15 - February 19, 2016](https://github.com/nhnent/fe.javascript/wiki/February-15---February-19,-2016) : 2016년은 웹 스트림(web stream)의 해다.
 * [January 25 - January 29, 2016](https://github.com/nhnent/fe.javascript/wiki/Januray-25---January-29,-2016) : The Heart & Soul of Prototypal OO: Concatenative Inheritance
