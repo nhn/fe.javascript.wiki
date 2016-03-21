@@ -32,7 +32,7 @@ https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API
 2. 컨텍스트안에서 소스를 만든다.(<audio>, 오실레이터, 스트림)
 3. 이팩트 노드를 만든다.(리버브, 바이쿼드필터, 패너, 컴프레서)
 4. 최종 destination을 선택한다.(예를들면 스피커)
-5. 소스와 이팩트 긜고 destination을 연결한다.
+5. 소스와 이팩트 걸고 destination을 연결한다.
 
 ![오디오컨텍스트](https://mdn.mozillademos.org/files/12241/webaudioAPI_en.svg)
 
