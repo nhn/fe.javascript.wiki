@@ -202,8 +202,6 @@ AudioWorkerGlobalScope에게 오디오 처리를 수행하도록 발생되는 �
 이 예제는 웹오디오API의 다양한 기능들을 확인할 수 있고 [Voice-change-o-matic](http://mdn.github.io/voice-change-o-matic/) 데모에서 동작하는 모습을 볼 수 있다.
 이 데모는 목소리의 음을 낮추는 실험적인 목소리 변환기이다.
 
-웹오디오API 라인들은 하일라이트되었다. 만약 메소드의 더 자세한 내용을 알고 싶으면 레퍼런스 페이지를 참고하면 된다.
-
 ``` javascript
 var audioCtx = new (window.AudioContext || window.webkitAudioContext)(); // define audio context
 // Webkit/blink browsers need prefix, Safari won't work without window.
