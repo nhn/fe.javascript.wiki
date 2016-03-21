@@ -16,13 +16,13 @@ https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API
 
 ### 웹오디오 컨셉과 사용법
 
-웹오디오API는 오디오 처리를 오디오 컨텍스트안에하게 되고 모듈러 라우티이 가능하도록 설계되어있다. 기본 오디오 처리는 오디오 라우팅 그래프의 형태로 서로 연결된 오디오 노드들을 이용해 수행된다.
+웹오디오API는 오디오 처리를 오디오 컨텍스트 안에 하게 되고 모듈러 라우티이 가능하도록 설계되어 있다. 기본 오디오 처리는 오디오 라우팅 그래프의 형태로 서로 연결된 오디오 노드들을 이용해 수행된다.
 다른 타입의 채널 레이아웃을 가진 몇개의 소스들이 한개의 컨텍스트에서라도 제공된다. 이런 모듈라 디자인은 다이나믹 이펙트들을 이용해 복잡한 오디오 기능을 만드는데 유연함을 제공한다.
 
 오디오 노드들은 체인과 인풋과 아웃풋들의해 간단한 웹(그래프)에 연결된다. 일반적으로 하나이상의 소스로 시작되는데 소스는 매우 작은 시간단위의 소리의 세기(샘플)의 배열을 제공하는데 보통 초당 수만개이다.
 이것들은  수학적으로 계산될 수 있고([OscillatorNode](https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode)), 사운드나 비디오 파일([AudioBufferSourceNode](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode), [MediaElementAudioSourceNode](https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode))
 그리고 오디오 스트림([MediaStreamAudioSourceNode](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode))에서 녹음될 수 있다.
-사실 사운드 파일은 마이크나 전자악기를 통해 얻어지고 하나의 복잡한 웨이브로 섞여진 소리의 세기들의 기록이다. 이런 노드들의 아웃풋은 다른 노드의 인풋에 연결되어 믹스되거나 사운드 샘플의 스트림을 수정해 다른 스트림으로 바꾸게된다.
+사실 사운드 파일은 마이크나 전자악기를 통해 얻어지고 하나의 복잡한 웨이브로 섞여진 소리의 세기들의 기록이다. 이런 노드들의 아웃풋은 다른 노드의 인풋에 연결되어 믹스되거나 사운드 샘플의 스트림을 수정해 다른 스트림으로 바꾸게 된다.
 가장 일반적인 수정은 시끄럽거나 조용하게 만들기위해 값으로 샘플을 증감시키는 것이다([GainNode](https://developer.mozilla.org/en-US/docs/Web/API/GainNode)). 사운드가 충분히 의도된 효과로 처리가 되면 destination([AudioContext.destination](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/destination))의 인풋에 링크되어 스피커나 해드폰으로 출력되게 된다.
 유저가 오디오를 듣게 하려면 이 마지막 연결이 필요하다.
 
@@ -45,16 +45,16 @@ https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API
 
 ### 웹오디오 API 인터페이스
 
-웹오디오API는 총 28개의 인터페이스와 연관된 이벤트들이 있다. 기능별로 9개의 카테로기로 구분해봤다.
+웹오디오API는 총 28개의 인터페이스와 연관된 이벤트들이 있다. 기능별로 9개의 카테고리로 구분해봤다.
 
 #### 일반적인 오디오 그래프
 
-웹오디오API에서 오디오 그래프를 만들때 필요한 일반적인 컨테이너와 정의
+웹오디오API에서 오디오 그래프를 만들 때 필요한 일반적인 컨테이너와 정의
 
 ###### AudioContext
 AudioContext 인터페이스는 AudioNode로 표현되는 오디오 모듈들이 서로 연결되어 구성된 오디오 프로세싱 그래프를 뜻한다.
-오디오컨텍스트는 보유하고 노드들의 생성과 오디오 처리의 실행 혹은 디코딩을 컨트롤한다.
-컨텍스트를 이용해 어떤일을 하려고 한다면 무엇보다 먼저 AudioContext를 생성해야 한다.
+오디오 컨텍스트는 보유하고 노드들의 생성과 오디오 처리의 실행 혹은 디코딩을 컨트롤한다.
+컨텍스트를 이용해 어떤 일을 하려고 한다면 무엇보다 먼저 AudioContext를 생성해야 한다.
 
 ###### AudioNode
 AudioNode 인터페이스는 audio source(HTML <audio>혹은 <video> 엘리먼트), audio destination, 중간 처리 모듈(BiquadFilterNode나 GainNode같은 불륨 컨트롤)등과 같은 오디오 처리 모듈을 뜻한다.
@@ -63,7 +63,7 @@ AudioNode 인터페이스는 audio source(HTML <audio>혹은 <video> 엘리먼�
 AudioParam 인터페이스는 AudioNode와 같이 오디오와 관련된 파라메터를 뜻한다. 명확한 값이나 값의 변화가 될 수 있고 특정한 시간에 동작하게 하거나 특정한 패턴을 따르도록 설정될 수 있다.
 
 ###### ended(event)
-ended이벤트는 미디어가 끝까지 재생되어 재생이 멈춰졌을때 발생한다.
+ended이벤트는 미디어가 끝까지 재생되어 재생이 멈춰졌을 때 발생한다.
 
 #### 오디오 소스
 웹오디오API에서 사용되는 오디오 소스들을 정의한 인터페이스
@@ -125,19 +125,19 @@ audio destination역할을 하는 AudioNode이다.
 오디오에서 시간, 주파수등 추가 데이터를 얻어내고 싶다면 AnalyserNode를 이용할 수 있다.
 
 ###### AnalyserNode
-데이터 분석과 시각화를 위해 실시간 주파수나 시간기준 분석 정보를 제공해주는 노드이다
+데이터 분석과 시각화를 위해 실시간 주파수나 시간기준 분석 정보를 제공해주는 노드이다.
 
 #### 오디오채널의 분할과 합병
 오디오 채널을 합치거나 분할하고자 할때는 아래와 같은 인터페이스를 이용하면 된다.
 
 ###### ChannelSplitterNode
-오디오 소스의 각각의 다른 채널을 분리하여 개별적인 모노아웃풋으로 만든다
+오디오 소스의 각각의 다른 채널을 분리하여 개별적인 모노아웃풋으로 만든다.
 
 ###### ChannelMergerNode
 분리된 다른 모노인풋들을 하나의 아웃풋으로 다시 합친다. 각각의 인풋은 아웃풋의 채널을 채우는데 사용된다.
 
 #### 오디오 공간화
-오디오에 공간감을 제공하기위해 제공되는 이팩터
+오디오에 공간감을 제공하기위해 제공되는 이팩터.
 
 ###### AudioListener
 오디오 공간감을 위해 오디오 씬을 듣는 고유한 사람의 방향과 위치를 뜻한다.
@@ -148,11 +148,11 @@ audio destination역할을 하는 AudioNode이다.
 #### 자바스크립트를 통한 오디오 처리
 외부의 스크립트를 통해 오디오소스를 처리하고자 한다면 아래의 노드와 이벤트를 이용하면 된다.
 
-> Note: 2014년 8월 29일 웹오디오 API 스펙에 따르면 이기능은 deprecated되는것으로 표시됬다. 이기능은 곧 AudioWorker로 대체된다.
+> Note: 2014년 8월 29일 웹오디오 API 스펙에 따르면 이 기능은 deprecated되는것으로 표시됬다. 이 기능은 곧 AudioWorker로 대체된다.
 
 ###### ScriptProcessorNode
 자바스크립트를 이용해 오디오의 생성, 처리 분석을 제공한다 현재의 인풋을 포함하는 버퍼와 아웃풋을 포함하는 버퍼로 연결되는 AudioNode다.
-인풋버퍼에 새로운 데이터가 들어올때마다 객체에 AudioProcessingEvent 인터페이스의 이벤트가 전달되고 이벤트 핸들러는 아웃풋 핸들러에 데이터를 채우고 종료한다.
+인풋버퍼에 새로운 데이터가 들어올 때마다 객체에 AudioProcessingEvent 인터페이스의 이벤트가 전달되고 이벤트 핸들러는 아웃풋 핸들러에 데이터를 채우고 종료한다.
 
 ###### audioprocess(event)
 웹오디오API의 ScriptProcessorNode의 인풋버퍼가 처리를 할 준비가 되면 발생한다.
@@ -169,10 +169,10 @@ OfflineAudioContext도 AudioContext와 동일하게 AudioNode로 연결된 오�
 일반 AudioContext와의 차이점은 OfflineAudioContext는 실제 오디오로 렌더링 되는것이 아니라 최대한 빠르게 버퍼로 만들어낸다.
 
 ###### complete(event)
-complete이벤트는 OfflineAudioContext의 렌더링이 중단되었을때 발생한다.
+complete이벤트는 OfflineAudioContext의 렌더링이 중단되었을 때 발생한다.
 
 ###### OfflineAudioCompletionEvent
-OfflineAudioCompletionEvent는 OfflineAudioContext의 렌더링이 종료되었을때 발생하는 이벤트들로 complete이벤트가 이 인터페이스를 구현한다.
+OfflineAudioCompletionEvent는 OfflineAudioContext의 렌더링이 종료되었을 때 발생하는 이벤트들로 complete이벤트가 이 인터페이스를 구현한다.
 
 #### 오디오 워커
 오디오워커는 웹워커 컨텍스트에서 오디오 프로세싱을 직접 처리하는 방법을 제공한다. 몇개의 인터페이스로 구현 됬는데(2014년 8월 29일부터) 아직 브라우저에서 구현되진 않았다.
@@ -189,7 +189,7 @@ AudioWorkerGlobalScope 인터페이스는 오디오 처리 스크립트가 실�
 AudioWorkerGlobalScope에게 오디오 처리를 수행하도록 발생되는 이벤트이다.
 
 #### 없어진 인터페이스들
-아래의 인터페이서는 오래된 웹오디오 API 스펙에 정의 되었다가 다른 인터페이스에 의해 더이상 사용 하지 않는 인터페이스이다.
+아래의 인터페이서는 오래된 웹오디오 API 스펙에 정의 되었다가 다른 인터페이스에 의해 더이상 사용하지 않는 인터페이스이다.
 
 ###### JavaScriptNode
 자바스크립트로 오디오 프로세스를 다루기 위해 사용 되었다가 ScriptProcessorNode로 대체되었다.
@@ -202,7 +202,7 @@ AudioWorkerGlobalScope에게 오디오 처리를 수행하도록 발생되는 �
 이 예제는 웹오디오API의 다양한 기능들을 확인할 수 있고 [Voice-change-o-matic](http://mdn.github.io/voice-change-o-matic/) 데모에서 동작하는 모습을 볼 수 있다.
 이 데모는 목소리의 음을 낮추는 실험적인 목소리 변환기이다.
 
-웹오디오API 라인들은 하일라이트되었다 만약 메소드의 더 자세한 내용을 알고 싶으면 레퍼런스페이지을 참고하면 된다.
+웹오디오API 라인들은 하일라이트되었다. 만약 메소드의 더 자세한 내용을 알고 싶으면 레퍼런스 페이지를 참고하면 된다.
 
 ``` javascript
 var audioCtx = new (window.AudioContext || window.webkitAudioContext)(); // define audio context
