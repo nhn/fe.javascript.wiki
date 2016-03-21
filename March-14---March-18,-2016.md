@@ -19,7 +19,7 @@ https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API
 웹오디오API는 오디오 처리를 오디오 컨텍스트 안에 하게 되고 모듈러 라우팅이 가능하도록 설계되어 있다. 기본 오디오 처리는 오디오 라우팅 그래프의 형태로 서로 연결된 오디오 노드들을 이용해 수행된다.
 다른 타입의 채널 레이아웃을 가진 몇개의 소스들이 한개의 컨텍스트에서라도 제공된다. 이런 모듈러 디자인은 다이나믹 이펙트들을 이용해 복잡한 오디오 기능을 만드는데 유연함을 제공한다.
 
-오디오 노드들은 체인과 인풋과 아웃풋들의해 간단한 웹(그래프)에 연결된다. 일반적으로 하나이상의 소스로 시작되는데 소스는 매우 작은 시간단위의 소리의 세기(샘플)의 배열을 제공하는데 보통 초당 수만개이다.
+오디오 노드들은 체인과 인풋과 아웃풋들의해 간단한 웹(그래프)에 연결된다. 일반적으로 하나 이상의 소스로 시작되는데 소스는 매우 작은 시간 단위의 소리의 세기(샘플)의 배열을 제공하는데 보통 초당 수만개이다.
 이것들은  수학적으로 계산될 수 있고([OscillatorNode](https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode)), 사운드나 비디오 파일([AudioBufferSourceNode](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode), [MediaElementAudioSourceNode](https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode))
 그리고 오디오 스트림([MediaStreamAudioSourceNode](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode))에서 녹음될 수 있다.
 사실 사운드 파일은 마이크나 전자악기를 통해 얻어지고 하나의 복잡한 웨이브로 섞여진 소리의 세기들의 기록이다. 이런 노드들의 아웃풋은 다른 노드의 인풋에 연결되어 믹스되거나 사운드 샘플의 스트림을 수정해 다른 스트림으로 바꾸게 된다.
