@@ -172,7 +172,7 @@ OfflineAudioContext도 AudioContext와 동일하게 AudioNode로 연결된 오�
 complete이벤트는 OfflineAudioContext의 렌더링이 중단되었을때 발생한다.
 
 ###### OfflineAudioCompletionEvent
-OfflineAudioCompletionEvent는 OfflineAudioContext의 렌더링이 종료되었을대 발생하는 이벤트들로 complete이벤트가 이 인터페이스를 구현한다.
+OfflineAudioCompletionEvent는 OfflineAudioContext의 렌더링이 종료되었을때 발생하는 이벤트들로 complete이벤트가 이 인터페이스를 구현한다.
 
 #### 오디오 워커
 오디오워커는 웹워커 컨텍스트에서 오디오 프로세싱을 직접 처리하는 방법을 제공한다. 몇개의 인터페이스로 구현 됬는데(2014년 8월 29일부터) 아직 브라우저에서 구현되진 않았다.
