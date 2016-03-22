@@ -323,7 +323,8 @@ function voiceChange() {
   console.log(voiceSetting);
 
   if(voiceSetting == "distortion") {
-    distortion.curve = makeDistortionCurve(400); // apply distortion to sound using waveshaper node
+    // apply distortion to sound using waveshaper node
+    distortion.curve = makeDistortionCurve(400);
   } else if(voiceSetting == "biquad") {
     biquadFilter.type = "lowshelf";
     biquadFilter.frequency.value = 1000;
