@@ -203,11 +203,14 @@ AudioWorkerGlobalScope에게 오디오 처리를 수행하도록 발생되는 �
 이 데모는 목소리의 음을 낮추는 실험적인 목소리 변환기이다.
 
 ``` javascript
-var audioCtx = new (window.AudioContext || window.webkitAudioContext)(); // define audio context
+// define audio context
+var audioCtx = new (window.AudioContext || window.webkitAudioContext)(); 
 // Webkit/blink browsers need prefix, Safari won't work without window.
 
-var voiceSelect = document.getElementById("voice"); // select box for selecting voice effect options
-var visualSelect = document.getElementById("visual"); // select box for selecting audio visualization options
+// select box for selecting voice effect options
+var voiceSelect = document.getElementById("voice");
+// select box for selecting audio visualization options 
+var visualSelect = document.getElementById("visual"); 
 var mute = document.querySelector('.mute'); // mute button
 var drawVisual; // requestAnimationFrame
 
