@@ -41,7 +41,7 @@ https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API
 
 웹오디오API는 오디오의 공간에 대한 컨트롤이 가능하다. 소스-리스너 모델을 이용하면 패닝을 조절하거나 거리에 의한 변화 혹은 움직이난 소스(혹은 움직이는 리스너)에 의한 도플러 효과를 적용 할수 있다.
 
->Note: 웹오디오API의 이론에 관한 더 자세한 내용은 (Basic concepts behind Web Audio API)[https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Basic_concepts_behind_Web_Audio_API] 아티클에서 확인 할 수 있다.
+>Note: 웹오디오API의 이론에 관한 더 자세한 내용은 [Basic concepts behind Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Basic_concepts_behind_Web_Audio_API) 아티클에서 확인 할 수 있다.
 
 ### 웹오디오 API 인터페이스
 
