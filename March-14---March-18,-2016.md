@@ -216,7 +216,8 @@ var distortion = audioCtx.createWaveShaper();
 var gainNode = audioCtx.createGain();
 var biquadFilter = audioCtx.createBiquadFilter();
 
-function makeDistortionCurve(amount) { // function to make curve shape for distortion/wave shaper node to use
+// function to make curve shape for distortion/wave shaper node to use
+function makeDistortionCurve(amount) { 
   var k = typeof amount === 'number' ? amount : 50,
     n_samples = 44100,
     curve = new Float32Array(n_samples),
@@ -243,7 +244,8 @@ navigator.getUserMedia (
     analyser.connect(distortion);
     distortion.connect(biquadFilter);
     biquadFilter.connect(gainNode);
-    gainNode.connect(audioCtx.destination); // connecting the different audio graph nodes together
+    // connecting the different audio graph nodes together
+    gainNode.connect(audioCtx.destination);
 
     visualize(stream);
     voiceChange();
@@ -273,8 +275,9 @@ function visualize(stream) {
     function draw() {
 
       drawVisual = requestAnimationFrame(draw);
-
-      analyser.getByteTimeDomainData(dataArray); // get waveform data and put it into the array created above
+ 
+      // get waveform data and put it into the array created above
+      analyser.getByteTimeDomainData(dataArray); 
 
       canvasCtx.fillStyle = 'rgb(200, 200, 200)'; // draw wave with canvas
       canvasCtx.fillRect(0, 0, WIDTH, HEIGHT);
@@ -317,7 +320,8 @@ function visualize(stream) {
 
 function voiceChange() {
   distortion.curve = new Float32Array;
-  biquadFilter.gain.value = 0; // reset the effects each time the voiceChange function is run
+  // reset the effects each time the voiceChange function is run
+  biquadFilter.gain.value = 0; 
 
   var voiceSetting = voiceSelect.value;
   console.log(voiceSetting);
