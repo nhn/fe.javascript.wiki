@@ -122,7 +122,7 @@ console.log(parseInt(-3.14159, 10)); // -3
 
 ```javascript
 var num = 1000000000000000000000;
-parseInt(num, 10) // 1;
+console.log(parseInt(num, 10)) // 1;
 ```
 1. parseInt 과정에서 num값이 문자열로 변함
   * 1000000000000000000000 --> '1e+21'
@@ -196,7 +196,7 @@ function getRandom(start, end) {
     return start + (Math.floor(Math.random() * (end - start + 1)));
 }
 
-getRandom(1, 10); // 1 ~ 10사이의 random 숫자 반환
+console.log(getRandom(1, 10)); // 1 ~ 10사이의 random 숫자 반환
 ```
 <br>
 
