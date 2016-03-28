@@ -156,6 +156,8 @@ console.log(parseFloat(1.4142.toFixed(2))); // 1.41
 Math객체를 활용하는것이 형변환을 하지 않기 때문에, toFixed를 사용하는 것 보다 성능면에서는 이득을 준다.
 다음은 두가지 방법의 성능 테스트 예제다.<br>
 http://jsperf.com/truncate-decimal-until-limit
+<br><br>
+
 
 ### 배열의 min, max 구하기
 
@@ -181,6 +183,8 @@ var arr = [10, 3, 2, 8, 4, 6, 5],
 console.log(min) // 2
 console.log(max) // 10
 ```
+<br><br>
+
 
 ### 원하는 범위의 랜덤 숫자 구하기
 
@@ -195,8 +199,7 @@ function getRandom(start, end) {
 
 getRandom(1, 10); // 1 ~ 10사이의 random 숫자 반환
 ```
-
-
+<br><br>
 
 
 ### 결론
