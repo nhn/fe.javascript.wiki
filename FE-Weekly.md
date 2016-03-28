@@ -1,5 +1,6 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
+* [March-21 - March-25, 2016](https://github.com/nhnent/fe.javascript/wiki/March-21---March-25,-2016) 자바스트립트의 Math 객체(Object):
 * [March 14 - March 18, 2016](https://github.com/nhnent/fe.javascript/wiki/March-14---March-18,-2016) : Web Audio API
 * [March 7 - March 11, 2016](https://github.com/nhnent/fe.javascript/wiki/March-7---March-11,-2016) : 자바스크립트의 스코프와 클로저
 * [February 29 - March 4, 2016](https://github.com/nhnent/fe.javascript/wiki/February-29---March-4,-2016) : 불변(Immutable) 데이터 구조와 자바스크립트
