@@ -96,7 +96,7 @@ function truncateDecimal (value) {
     if (value < 0) {
         int = Math.ceil(value);
     } else {
-        int = Math.ceil(value);
+        int = Math.floor(value);
     }
     
     return int;
