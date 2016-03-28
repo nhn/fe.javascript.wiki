@@ -188,7 +188,7 @@ console.log(max) // 10
 ### 원하는 범위의 랜덤 숫자 구하기
 
 ```Math.random```이라는 함수는 0 ~ 1 사이의 숫자를 랜덤하게 반환한다.<br>
-```Math.random```과 ```Math.floor``를 이용하면, 원하는 범위의 랜덤 숫자를 구할 수 있다.
+```Math.random```과 ```Math.floor```를 이용하면, 원하는 범위의 랜덤 숫자를 구할 수 있다.
 
 ```javascript
 
