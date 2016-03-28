@@ -183,8 +183,7 @@ var arr = [10, 3, 2, 8, 4, 6, 5],
 console.log(min) // 2
 console.log(max) // 10
 ```
-<br><br>
-
+<br>
 
 ### 원하는 범위의 랜덤 숫자 구하기
 
