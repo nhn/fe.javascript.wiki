@@ -225,7 +225,3 @@ console.log(getRandom(1, 10)); // 1 ~ 10사이의 random 숫자 반환
 * 나라얀 프루스티, ECMAScript 6 길들이기(2106)
 
 
-
-이 외에도 새롭게 추가된 메소드들이 궁금하다면 [MDN Math](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Math)를 참고하길 바란다.
-
-
