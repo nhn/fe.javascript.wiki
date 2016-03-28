@@ -42,7 +42,7 @@ Math 객체는 다양한 삼각함수들(Math.sin, Math.cos,...)을 지원한다
 
 > ##### 도(degree)와 라디안(radian)
 > 도는 우리가 흔하게 사용하는 각도를 말하며 원을 360등분한 60분법을 사용한다.<br>
-> 라디안은 원의 반지름과 같은 길이를 갖는 호에 대응하는 중심각의 크기를 나타내는 호도법을 사용한다.<br><br>
+> 반면에, 라디안은 반지름과 호의 길이가 같을 때의 중심각의 크기를 나타내는 호도법을 사용한다.<br><br>
 >![degree](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/%C4%90%E1%BB%99_%28g%C3%B3c%29-Degree_%28angle%29.jpg/220px-%C4%90%E1%BB%99_%28g%C3%B3c%29-Degree_%28angle%29.jpg)
 >  &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp;
 >![radian](https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Angle_radian.svg/200px-Angle_radian.svg.png)<br>
@@ -223,5 +223,4 @@ console.log(getRandom(1, 10)); // 1 ~ 10사이의 random 숫자 반환
 * http://darkpgmr.tistory.com/26
 * https://ko.wikipedia.org/wiki/%EB%9D%BC%EB%94%94%EC%95%88
 * 나라얀 프루스티, ECMAScript 6 길들이기(2106)
-
 
