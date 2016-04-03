@@ -129,18 +129,37 @@ defineModule은 사실 한 페이지 단위의 JavaScript소스를 만드는 데
 <body>
 <script>
 var Comment = tui.util.defineClass({
-    init: function() {
-        this.content = '';
+    init: function(content) {
+        this.content = content;
         this.like = 0;
     },
     likeIt: function() {
         this.like += 1;
     }
 });
+
+var comment1 = new Comment('I like it!');
+var comment2 = new Comment('I hate it!');
 </script>
 </body>
 ```
 
+`defineClass`는 내부적으로 prototype 패턴을 이용해 클래스를 시뮬레이팅한다. 따라서 프로퍼티는 인스턴스에, 메서드는 prototype객체에 추가하므로 쓰는 것만으로 효율적으로 개발할 수 있도록 해 준다. 물론 상속도 가능하다.
+
+```html
+<body>
+<script>
+var PhotoComment = tui.util.defineClass(Comment, {
+    init: function(content) {
+        Comment.call(this, content);
+        this.photoUrl = '';
+    }
+});
+
+var comment1 = new PhotoComment('I like it!');
+</script>
+</body>
+```
 
 # 실무 예제
 
