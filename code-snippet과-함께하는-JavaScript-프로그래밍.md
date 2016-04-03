@@ -1,0 +1,149 @@
+## 소개
+
+CodeSnippet은 JavaScript 개발을 조금 더 안전하게, 재사용하기 쉽게, 체계적인 구조를 쉽게 만들수 있는 유틸리티 메서드의 모음이다.
+
+애플리케이션을 개발할 때 소스 디렉토리 구조, 전체 설계의 구조, 외부에 노출되는 API구조를 정리하는 것이 중요하듯이 JavaScript코드도 체계적으로 구조화하여 사용할 수 있도록 정리하는 것이 중요하다.
+
+이 글에서는 CodeSnippet을 이용해 서비스에 포함되는 JavaScript코드를 어떻게 계획적으로 구조화 할 수 있는지에 대해 다룬다.
+
+## 기존의 방식과 문제점
+
+전역을 오염시킨다라는 문제점으로 즉시실행 함수를 사용해야 한다는 점에 대해서는 다들 알고 있을 것이다.
+
+간단히 소개하면 아래의 코드는 `login()`으로 실행할수도 있지만 `window.login()`으로도 사용할 수 있으므로 다른 코드와 섞여 문제를 발생시킬 수 있는 여지가 있다.
+
+```html
+<body>
+<script>
+function login() {/* ... */}
+</script>
+</body>
+```
+
+그래서 아래와 같이 즉시실행함수(IIFE)를 사용해 전역을 오염시키는 것을 방지했다.
+
+```html
+<body>
+<script>
+(function() {
+    function login() {/* ... */}
+})();
+</script>
+</body>
+```
+
+문제는 외부에서 접근할 수 없다는 것이다. 때문에 `window`에 수동으로 외부에서 접근 가능해야 하는것들을 추가하기 시작했다.
+
+```html
+<body>
+<script>
+(function(w) {
+    function login() {/* ... */}
+    
+    w.myProject = {
+        login: login
+    };
+})(window);
+
+w.myProject.login();
+</script>
+</body>
+```
+
+너무 불편하다. 이렇게 되면 함수가 추가될 때 마다 선언, 외부 노출을 각각 수정해야 한다. 이런 파일이 한두개가 아닐텐데, 다른 파일에서 myProject안에 무언가를 만들 경우 파일 순서로 인해 없어 오류가 나거나, 실수로 덮어쓰지 않도록 방어 코드를 작성해야 한다.
+
+```html
+<body>
+<script>
+(function(w) {
+    function saveData() {/* ... */}
+    
+    if (w.myProject) {
+        if (w.myProject.user) {
+            w.myProject.user.saveData = saveData;
+        } else {
+            w.myProject.user = {
+                saveData: saveData
+            };
+        }
+    }
+})(window);
+
+w.myProject.login();
+</script>
+</body>
+```
+
+
+## defineNamespace
+
+CodeSnippet의 defindNamespace는 window에 JavaScript 기능들을 쉽게 체계적으로 구조화하는 기능을 제공한다. 말그대로 Namespace를 정의하는 기능을 제공하는 유틸리티 메서드다.
+
+이 메서드를 사용하면 앞서 이야기했던 불편한 문제 없이 계획적으로 기능들을 쉽게 추가할 수 있다.
+
+```html
+<body>
+<script>
+tui.util.defineNamespace('ne.myNote.common', {
+    trim: function() {/* ... */}
+});
+
+tui.util.defineNamespace('ne.myNote', {
+    login: function() {/* ... */}
+});
+
+ne.myNote.login();
+ne.myNode.common.trim('test');
+</script>
+</body>
+```
+
+심지어 namspace의 선언 순서가 맞지 않아도 자동으로 처리해 준다. (사실 `ne.`로 시작하는 namespace는 사내 표준 가이드다.)
+
+`defineNamspace`를 사용해 JavaScript 메서드들을 구조적으로 노출시키는 것만으로도 굉장히 깔끔한 산출물을 만들어 낼 수 있다.
+
+혹시 여기서 더 나아가 스크립트가 로드되는 시점에 초기화 메서드를 실행하고 싶다면 `defineModule` 메서드를 사용할 수 있다.
+
+```html
+<body>
+<script>
+tui.util.defineModule('ne.myNote.settings', {
+    memberID: '',
+    initialize: function() {
+        this.memberID = '<%= memberID %>';
+    }
+});
+
+ne.myNote.settings.memberID;    // 사용자 ID
+</script>
+</body>
+```
+
+`defineNamespace`와 `defineModule`의 차이는 `initialize`라는 이름의 메서드 실행 여부 뿐이다.
+
+defineModule은 사실 한 페이지 단위의 JavaScript소스를 만드는 데 쓸 수 있다. `initialize`에서 페이지에서 사용하는 엘리먼트를 프로퍼티로 저장하고 각 메서드에서 쓰는 형태로 사용할 수 있다. (실무 예제에서 다룬다)
+
+여기까지만 해도 충분하지만. 혹시, 만약, 클래스 시뮬레이션이 필요하다면 `defineClass`를 사용할 수 있다. `defineClass`는 결과가 생성자 함수이므로, 인스턴스화 하여 사용할 수 있다.
+
+```html
+<body>
+<script>
+var Comment = tui.util.defineClass({
+    init: function() {
+        this.content = '';
+        this.like = 0;
+    },
+    likeIt: function() {
+        this.like += 1;
+    }
+});
+</script>
+</body>
+```
+
+
+# 실무 예제
+
+# 결론
+
+전체 파일의 용량은 23KB이며 GZIP 압축 후 약 6.94KB이므로 부담없이 사용하실 수 있는 크기이며, 원하는 기능의 파일만 사용할 경우 크기는 더 작아집니다.
