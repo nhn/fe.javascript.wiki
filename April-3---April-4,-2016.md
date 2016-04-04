@@ -1,4 +1,12 @@
-## 소개
+## Weekly Magazine
+* [Javascript Weekly] [Issue 277 — April 1, 2016](http://javascriptweekly.com/issues/277)
+* [HTML5 Weekly] [Issue 233 — March 30, 2016](http://html5weekly.com/issues/233)
+* [Node Weekly] [Issue 131 — March 31, 2016](http://nodeweekly.com/issues/131)
+
+<br>
+
+## Weekly Pick!
+## CodeSnippet과 함께하는 JavaScript 프로그래밍
 
 CodeSnippet은 JavaScript 개발을 조금 더 안전하게, 재사용하기 쉽게, 체계적인 구조를 쉽게 만들수 있는 유틸리티 메서드의 모음이다.
 
