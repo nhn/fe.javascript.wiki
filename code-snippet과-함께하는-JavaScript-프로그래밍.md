@@ -10,8 +10,6 @@ CodeSnippet은 JavaScript 개발을 조금 더 안전하게, 재사용하기 쉽
 
 전역을 오염시킨다라는 문제점으로 즉시실행 함수를 사용해야 한다는 점에 대해서는 다들 알고 있을 것이다.
 
-간단히 소개하면 아래의 코드는 `login()`으로 실행할수도 있지만 `window.login()`으로도 사용할 수 있으므로 다른 코드와 섞여 문제를 발생시킬 수 있는 여지가 있다.
-
 ```html
 <body>
 <script>
@@ -19,6 +17,8 @@ function login() {/* ... */}
 </script>
 </body>
 ```
+
+위의 코드는 `login()`으로 실행할수도 있지만 `window.login()`으로도 사용할 수 있으므로 다른 코드와 섞여 문제를 발생시킬 수 있는 여지가 있다. (이런 코드를 '전역을 오염시키는 코드' 라고 한다)
 
 그래서 아래와 같이 즉시실행함수(IIFE)를 사용해 전역을 오염시키는 것을 방지했다.
 
@@ -74,7 +74,6 @@ w.myProject.login();
 </body>
 ```
 
-
 ## defineNamespace
 
 CodeSnippet의 defindNamespace는 window에 JavaScript 기능들을 쉽게 체계적으로 구조화하는 기능을 제공한다. 이름 그대로 Namespace를 정의하는 기능을 제공하는 유틸리티 메서드다.
@@ -84,12 +83,12 @@ CodeSnippet의 defindNamespace는 window에 JavaScript 기능들을 쉽게 체�
 ```html
 <body>
 <script>
-tui.util.defineNamespace('ne.myNote.common', {
-    trim: function() {/* ... */}
-});
-
 tui.util.defineNamespace('ne.myNote', {
     login: function() {/* ... */}
+});
+
+tui.util.defineNamespace('ne.myNote.common', {
+    trim: function() {/* ... */}
 });
 
 ne.myNote.login();
@@ -98,7 +97,7 @@ ne.myNode.common.trim('test');
 </body>
 ```
 
-심지어 namspace의 선언 순서가 맞지 않아도 자동으로 처리해 준다. (사실 `ne.`로 시작하는 namespace는 사내 표준 가이드다.)
+'ne.myNote'와 'ne.myNote.common'네임스페이스를 정의했다. (사실 `ne.`로 시작하는 namespace는 사내 표준 가이드다.)
 
 `defineNamspace`를 사용해 JavaScript 메서드들을 구조적으로 노출시키는 것만으로도 굉장히 깔끔한 산출물을 만들어 낼 수 있다.
 
@@ -108,9 +107,9 @@ ne.myNode.common.trim('test');
 <body>
 <script>
 tui.util.defineModule('ne.myNote.settings', {
-    memberID: '',
+    memberID: '<%= memberID %>',
     initialize: function() {
-        this.memberID = '<%= memberID %>';
+        $.ajax(/* ... */);
     }
 });
 
@@ -119,7 +118,7 @@ ne.myNote.settings.memberID;    // 사용자 ID
 </body>
 ```
 
-`defineNamespace`와 `defineModule`의 차이는 `initialize`라는 이름의 메서드 실행 여부 뿐이다.
+`defineNamespace`와 `defineModule`의 차이는 페이지 로딩 시점에 `initialize`라는 이름의 메서드 실행 여부 뿐이다.
 
 defineModule은 사실 한 페이지 단위의 JavaScript소스를 만드는 데 쓸 수 있다. `initialize`에서 페이지에서 사용하는 엘리먼트를 프로퍼티로 저장하고 각 메서드에서 쓰는 형태로 사용할 수 있다. (실무 예제에서 다룬다)
 
@@ -220,6 +219,6 @@ JS에서 문서에 바인딩하는 폼 엘리먼트 이벤트를 `onSubmit`에 �
 
 CodeSnippt의 `defineNamespace`, `defineModule`, `defineClass`를 사용하면 서비스의 JS코드를 쉽게 계획적으로 구조화할 수 있다. 방어 코드 없이 쉽게 `ne.myNote.util`, `ne.myNote.userLogin`과 같이 코드를 정리해 외부에 노출할 수 있으므로 유지보수하기 쉬워진다.
 
-CodeSnippet은 위의 기능 말고 여러 유용한 기능이 있다. JS의 모호한 타입 체킹을 회피할 수 있는 유틸리티 메서드 부터, 사용하기 불편했던 `window.open`을 통한 팝업을 쉽게 사용하고 관리할 수 있는 메서드까지 말이다. 기능 목록은 [CodeSnippet Github Repository](https://github.com/nhnent/tui.code-snippet#feature)에서 확인할 수 있다.
+CodeSnippet은 위의 기능 외에 여러 유용한 기능이 있다. JS의 모호한 타입 체킹을 회피할 수 있는 유틸리티 메서드 부터, 사용하기 불편했던 `window.open`을 통한 팝업을 쉽게 사용하고 관리할 수 있는 메서드까지 말이다. 기능 목록은 [CodeSnippet Github Repository](https://github.com/nhnent/tui.code-snippet#feature)에서 확인할 수 있다.
 
 끝으로 스크립트의 전체 용량은 23KB이며 GZIP 압축 후 약 6.94KB이므로 부담없는 크기이다. 또 원하는 기능의 파일만 개별로 사용할수도 있다. 사용 중 발생하는 문제에 대해 github이나 dl_javascript@nhnent.com으로 리포팅하면 큰 이슈가 없는 한 즉각 피드백을 받을 수 있다.
