@@ -220,6 +220,6 @@ JS에서 문서에 바인딩하는 폼 엘리먼트 이벤트를 `onSubmit`에 �
 
 CodeSnippt의 `defineNamespace`, `defineModule`, `defineClass`를 사용하면 서비스의 JS코드를 쉽게 계획적으로 구조화할 수 있다. 방어 코드 없이 쉽게 `ne.myNote.util`, `ne.myNote.userLogin`과 같이 코드를 정리해 외부에 노출할 수 있으므로 유지보수하기 쉬워진다.
 
-CodeSnippet은 위의 기능 말고 여러 유용한 기능이 있다. JS의 모호한 타입 체킹을 회피할 수 있는 유틸리티 메서드 부터, 사용하기 불편했던 `window.open`을 통한 팝업을 쉽게 사용하고 관리할 수 있는 메서드까지 말이다.
+CodeSnippet은 위의 기능 말고 여러 유용한 기능이 있다. JS의 모호한 타입 체킹을 회피할 수 있는 유틸리티 메서드 부터, 사용하기 불편했던 `window.open`을 통한 팝업을 쉽게 사용하고 관리할 수 있는 메서드까지 말이다. 기능 목록은 [CodeSnippet Github Repository](https://github.com/nhnent/tui.code-snippet#feature)에서 확인할 수 있다.
 
-전체 파일의 용량은 23KB이며 GZIP 압축 후 약 6.94KB이므로 부담없이 사용하실 수 있는 크기이며, 원하는 기능의 파일만 사용할 경우 크기는 더 작아집니다.
+끝으로 스크립트의 전체 용량은 23KB이며 GZIP 압축 후 약 6.94KB이므로 부담없는 크기이다. 또 원하는 기능의 파일만 개별로 사용할수도 있다. 사용 중 발생하는 문제에 대해 github이나 dl_javascript@nhnent.com으로 리포팅하면 큰 이슈가 없는 한 즉각 피드백을 받을 수 있다.
