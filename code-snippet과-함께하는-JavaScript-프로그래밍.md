@@ -77,7 +77,7 @@ w.myProject.login();
 
 ## defineNamespace
 
-CodeSnippet의 defindNamespace는 window에 JavaScript 기능들을 쉽게 체계적으로 구조화하는 기능을 제공한다. 말그대로 Namespace를 정의하는 기능을 제공하는 유틸리티 메서드다.
+CodeSnippet의 defindNamespace는 window에 JavaScript 기능들을 쉽게 체계적으로 구조화하는 기능을 제공한다. 이름 그대로 Namespace를 정의하는 기능을 제공하는 유틸리티 메서드다.
 
 이 메서드를 사용하면 앞서 이야기했던 불편한 문제 없이 계획적으로 기능들을 쉽게 추가할 수 있다.
 
@@ -161,8 +161,65 @@ var comment1 = new PhotoComment('I like it!');
 </body>
 ```
 
-# 실무 예제
+## 실무 예제
 
-# 결론
+로그인 페이지에서 사용할 모듈을 만들어 보자. 추가적으로 email 에 trim을 적용해야 하는 경우를 가정한다.
+
+```js
+// util.js
+tui.util.defineNamespace('ne.myNote.util', {
+    trim: function(str) {
+        if (str.trim) {
+            return str.trim();
+        }
+
+        return str.replace(/^[\s]+|[\s]+$/g, '');
+    },
+
+    getElement: function(selector) {
+        return document.querySelector(selector);
+    }
+});
+```
+
+util.js는 프로젝트 전체에서 사용할 유틸리티 메서드를 모은 모듈이다. getElement는 jQuery의 $()와 같은 것이라고 보면 된다.
+
+```html
+<body>
+<form>
+<input type="text" name="email" placeholder="Enter email address" />
+<input type="password" name="password" placeholder="Enter password" />
+<input type="submit" value="login" />
+</form>
+<script src="./util.js"></script> <!-- ne.myNote.util -->
+<script>
+tui.util.defineModule('ne.myNote.page.login', {
+    $email: ne.myNote.util.getElement('input[name=email]'),
+    $form: ne.myNote.util.getElement('form'),
+
+    initialize: function() {
+        this.$form.addEventListener('submit', this.onSubmit.bind(this));
+    },
+
+    onSubmit: function(e) {
+        this.$email.value = ne.myNote.util.trim(this.$email.value);
+    }
+});
+</script>
+</body>
+```
+
+각 페이지에서 사용하는 엘리먼트에 대해 모듈의 프로퍼티로 정의했다 ($email, $form) JavaScript가 사용하는 페이지 내 엘리먼트를 한눈에 볼 수 있어 관리하기 용이해졌다.
+
+`initialize` 에서 페이지 초기에 실행되어야하는 스크립트를 구현했다. 이제 페이지 전체 JS를 훑지 않아도 로딩 시점의 스크립트를 관리할 수 있게 되었다.
+
+JS에서 문서에 바인딩하는 폼 엘리먼트 이벤트를 `onSubmit`에 설정했다. 이와 같이 이벤트 메서드의 컨벤션을 정의할 경우 페이지 내에서 어떤 이벤트를 구현하는지 쉽게 알아볼 수 있다.
+
+
+# 요약 및 결론
+
+CodeSnippt의 `defineNamespace`, `defineModule`, `defineClass`를 사용하면 서비스의 JS코드를 쉽게 계획적으로 구조화할 수 있다. 방어 코드 없이 쉽게 `ne.myNote.util`, `ne.myNote.userLogin`과 같이 코드를 정리해 외부에 노출할 수 있으므로 유지보수하기 쉬워진다.
+
+CodeSnippet은 위의 기능 말고 여러 유용한 기능이 있다. JS의 모호한 타입 체킹을 회피할 수 있는 유틸리티 메서드 부터, 사용하기 불편했던 `window.open`을 통한 팝업을 쉽게 사용하고 관리할 수 있는 메서드까지 말이다.
 
 전체 파일의 용량은 23KB이며 GZIP 압축 후 약 6.94KB이므로 부담없이 사용하실 수 있는 크기이며, 원하는 기능의 파일만 사용할 경우 크기는 더 작아집니다.
