@@ -120,7 +120,7 @@ ne.myNote.settings.memberID;    // 사용자 ID
 
 `defineNamespace`와 `defineModule`의 차이는 페이지 로딩 시점에 `initialize`라는 이름의 메서드 실행 여부 뿐이다.
 
-defineModule은 사실 한 페이지 단위의 JavaScript소스를 만드는 데 쓸 수 있다. `initialize`에서 페이지에서 사용하는 엘리먼트를 프로퍼티로 저장하고 각 메서드에서 쓰는 형태로 사용할 수 있다. (실무 예제에서 다룬다)
+defineModule은 사실 한 페이지 단위의 JavaScript소스를 만드는 데 쓸 수 있다. `initialize`에서 페이지 로딩과 함께 실행되어야 하는 구현을 하는 형태로 사용할 수 있다. (실무 예제에서 다룬다)
 
 여기까지만 해도 충분하지만. 혹시, 만약, 클래스 시뮬레이션이 필요하다면 `defineClass`를 사용할 수 있다. `defineClass`는 결과가 생성자 함수이므로, 인스턴스화 하여 사용할 수 있다.
 
