@@ -275,9 +275,9 @@ co(function* () {
 		const id = yield getId(‘010-1234-5678’);
 		const email = yield getEmail(id);
 		const name = yield getName(email);
-	  result = yield order(name, ‘coffee’);
+		result = yield order(name, ‘coffee’);
 	} catch(err) {
-		console.log(‘이 또한 지나가리라…’, err);
+		console.log('이 또한 지나가리라…', err);
 		// 에러처리 로직
 	}
 	return result;
@@ -306,18 +306,18 @@ router.post(‘/login’, function*() {
 ```javascript
 router.post(‘/login’, function(req, res, next) {
 	const {email, password} = req.body;
-	userDB.get(email).then(user => {
-		return crypter.compare(password, user.password);
-	}).then(valid => {
-		// …
-		next();
-	});
+	return userDB.get(email)
+		.then(user => crypter.compare(password, user.password))
+		.then(valid => {
+			// …
+			next();
+		});
 });
 ```
 
 단순히 function() 뒤에 * 하나 추가했을 뿐인데 코드가 이렇게 달라진다. 여기에 예외처리를 더한다고 생각해보자(아… 아, 앙돼!). 이쯤하면 인정. Koa 승.
 
-(Node.js의 변절자로 불리는 TJ가 [바이바이- Node.js](https://medium.com/@tjholowaychuk/farewell-node-js-4ba9e7f3e52b#.12w9o3lpp) 하실 때 계속 메인테인 하겠다고 언급했던 프로젝트가 바로 Koa이다 (co도 마찬가지). 차마 버릴 수 없는 그런 매력덩어리란 의미이지 않을까.)
+*Node.js의 변절자로 불리는 TJ가 [바이바이- Node.js](https://medium.com/@tjholowaychuk/farewell-node-js-4ba9e7f3e52b#.12w9o3lpp) 하실 때 계속 메인테인 하겠다고 언급했던 프로젝트가 바로 Koa이다 (co도 마찬가지). 차마 버릴 수 없는 그런 매력덩어리란 의미이지 않을까.*
 
  
 ### One More Thing
@@ -346,5 +346,4 @@ orderCoffee(‘011-1234-5678’).then(result => {
 지금까지 자바스크립트에서 제너레이터로 비동기 프로그래밍을 하는 방법에 대해 알아보았다. 제너레이터와 프라미스를 같이 사용하면 비동기 코드를 마치 동기식 코드를 작성하는 것처럼 작성할 수 있다. 실제 사용해보면 알겠지만, 복잡한 비동기 코드를 다룰 때 활용하면 이전과 비교할 수 없이 편하게 코드를 작성할 수 있을 것이다. (그리고 많은 자바스크립트 개발자들이 async-await가 표준스펙이 되길 기다리고 있다)
 
 쓰고 보니 무슨 '찬양하라 제너레이터' 정도가 되어 버린 것 같지만, 프라미스가 만병 통치약이 아니듯이 제너레이터도 마찬가지다. 모두가 아는 사실이지만 (그리고 자주 까먹는 사실이지만), 프로그래밍에서 만병 통치약(a.k.a 은총알)은 없다. 콜백도 잘 쓰면 약이 될 것이고, 제너레이터도 못 쓰면 독이 될 것이다. 훌륭한 도구가 주어지면 그것을 상황에 맞게 잘 활용하는 것은 프로그래머의 몫이다. 그리고 훌륭한 도구가 있는데도 사용하지 않고 방치해 둔다면 그 또한 프로그래머의 도리가 아닐 것이다. 이제, 새로운 도구를 손에 넣었으니 마음껏 활용해 보자 :)
-
 
