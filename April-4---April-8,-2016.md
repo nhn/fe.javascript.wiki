@@ -88,7 +88,7 @@ function orderCoffee(phoneNumber, callback) {
 	getId(phoneNumber, function(id) {
 		getEmail(id, function(email) {
 			getName(email, function(name) {
-				order(name, ‘coffee’, function(result) {
+				order(name, 'coffee', function(result) {
 					callback(result);
 				});
 			});
