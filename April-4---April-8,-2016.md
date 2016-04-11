@@ -194,7 +194,6 @@ function order(name, menu) {
 	iterator.next(result);
 }
 
-iterator.next();
 ```
 
 *(실제로 `iterator.next()`는 등의 함수 내부에서 의존하고 있는 사용하는 라이브러리에 따라 콜백 형식으로 호출되겠지만, 여기서는 설명을 위해 단순하게 제일 아랫줄에 추가했다.)*
