@@ -236,13 +236,13 @@ $ npm install co
 당연한 얘기지만, 이미 이러한 기능을 구현해 놓은 라이브러리가 여럿 있다. 그중 가장 널리 쓰이는(것 같은…) [co](https://github.com/tj/co)를 살펴보자. co는 200라인 정도 밖에 안되는 아주 작은 라이브러리인데(이름도 귀엽다. 코-라니), 제너레이터를 쉽게 사용할 수 있는 아주 편리한 두 가지 함수를 제공한다. 먼저, 다음과 같이 co 함수에 제너레이터를 인수로 넘기면 제너레이터를 마지막까지 실행하고, 실행결과로 프라미스를 반환해 준다.
 
 ```javascript
-import co from ‘co’;
+import co from 'co';
 
 co(function* () {
-	const id = yield getId(‘010-1234-5678’);
+	const id = yield getId('010-1234-5678');
 	const email = yield getEmail(id);
 	const name = yield getName(email);
-	return yield order(name, ‘coffee’); // 사실 이렇게 result 변수없이 바로 return 할 수도 있다
+	return yield order(name, 'coffee'); // 사실 이렇게 result 변수없이 바로 return 할 수도 있다
 }).then(result => {
 	console.log(result);
 });
@@ -252,10 +252,10 @@ co(function* () {
 
 ```javascript
 const orderCoffee = co.wrap(function *() {
-	const id = yield getId(‘010-1234-5678’);
+	const id = yield getId('010-1234-5678');
 	const email = yield getEmail(id);
 	const name = yield getName(email);
-	return yield order(name, ‘coffee’);
+	return yield order(name, 'coffee');
 });
 
 orderCoffee.then(result => {
@@ -272,10 +272,10 @@ co(function* () {
 	let result = false;
 	
 	try {
-		const id = yield getId(‘010-1234-5678’);
+		const id = yield getId('010-1234-5678');
 		const email = yield getEmail(id);
 		const name = yield getName(email);
-		result = yield order(name, ‘coffee’);
+		result = yield order(name, 'coffee');
 	} catch(err) {
 		console.log('이 또한 지나가리라…', err);
 		// 에러처리 로직
@@ -293,7 +293,7 @@ co(function* () {
 사실 글의 첫부분에서 말했듯이, 이 글을 처음 쓰게 된 동기는 바로 [Koa](http://koajs.com)였다. Koa는 [Express](http://expressjs.com)의 업그레이드 버전이라고 보면 되는데, Express와 동일한 기능이 제너레이터 기반으로 작성되었기 때문에 아주 편하게 비동기 코드를 작성할 수 있다. 예를 들어 [koa-router](https://github.com/alexmingoia/koa-router)를 사용해서 특정 URL을 핸들링 할 때 제너레이터를 사용해서 다음과 같이 작성할 수 있다.
 
 ```javascript
-router.post(‘/login’, function*() {
+router.post('/login', function*() {
 	const {email, password} = this.request.body;
 	const user = yield userDB.get(email);
 	const valid = yield crypter.compare(password, user.password);
@@ -326,13 +326,13 @@ router.post(‘/login’, function(req, res, next) {
 
 ```javascript
 async function orderCoffee() {
-	const id = await getId(‘010-1234-5678’);
+	const id = await getId('010-1234-5678');
 	const email = await getEmail(id);
 	const name = await getName(email);
-	result = await order(name, ‘coffee’)
+	result = await order(name, 'coffee')
 }
 
-orderCoffee(‘011-1234-5678’).then(result => {
+orderCoffee('011-1234-5678').then(result => {
 	console.log(result);
 });
 ```
