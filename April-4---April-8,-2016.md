@@ -304,7 +304,7 @@ router.post('/login', function*() {
 저기 저 `yield`의 자태를 보라. Koa가 제너레이터를 기반으로 미들웨어에 대한 제어를 해 주기 때문에, 우리는 굳이 다른 것 신경 쓸 필요 없이 `yield` 를 사용해서 아주 간편하게 비동기 코드를 작성할 수 있다. 기존 Express의 router를 사용할 때와 비교해 보면 차이를 알 수 있을 것이다.
 
 ```javascript
-router.post(‘/login’, function(req, res, next) {
+router.post('/login', function(req, res, next) {
 	const {email, password} = req.body;
 	return userDB.get(email)
 		.then(user => crypter.compare(password, user.password))
@@ -315,7 +315,7 @@ router.post(‘/login’, function(req, res, next) {
 });
 ```
 
-단순히 function() 뒤에 * 하나 추가했을 뿐인데 코드가 이렇게 달라진다. 여기에 예외처리를 더한다고 생각해보자(아… 아, 앙돼!). 이쯤하면 인정. Koa 승.
+단순히 function 뒤에 * 하나 추가했을 뿐인데 코드가 이렇게 달라진다. 여기에 예외처리를 더한다고 생각해보자(아… 아, 앙돼!). 이쯤하면 인정. Koa 승.
 
 *Node.js의 변절자로 불리는 TJ가 [바이바이- Node.js](https://medium.com/@tjholowaychuk/farewell-node-js-4ba9e7f3e52b#.12w9o3lpp) 하실 때 계속 메인테인 하겠다고 언급했던 프로젝트가 바로 Koa이다 (co도 마찬가지). 차마 버릴 수 없는 그런 매력덩어리란 의미이지 않을까.*
 
@@ -337,7 +337,7 @@ orderCoffee('011-1234-5678').then(result => {
 });
 ```
 
-바뀐 건 `co.wrap(function *()`이 `async function`이 되고, `yield`가  `await`가 되었을 뿐. 나머지는 그대로다. 오 세상에!! (이런거 까지 바란 건 아닌데… 그래도 주신다면 감사 감사 덥썩). 이 async-await가 바로 자바스크립트 개발자들이 눈빠지게 기다리고 있는 바로 그 [스펙](http://tc39.github.io/ecmascript-asyncawait/)이다. 현재 Stage 3 단계로써 아직 표준의 반열에 올라서진 못했지만, 이미 [regenerator](https://github.com/facebook/regenerator) 같은 라이브러리에 구현되어 있으며, Babel이나 TypeScript 같은 트랜스파일러에서도 지원하고 있다. 그리고 위에서 Koa의 링크를 타고 문서를 확인해 보신 분들은 이미 알겠지만, Koa도 2.0에서부터 async/await 기반으로 완전히 변경될 예정이다(이미 개발은 완료되었지만 [node.js가 정식 지원하기 전까지 Alpha를 달고 있을 것으로 보인다](https://github.com/koajs/koa/issues/533)). 
+바뀐 건 `co.wrap(function *()` -> `async function` 그리고  `yield` -> `await` 이 두 가지 뿐이다. 나머지는 그대로다. 라이브러리 도움 없이도 이런식의 코드를 작성할 수 있다. 오 세상에!! (이런거 까지 바란 건 아닌데… 그래도 주신다면 감사 감사 덥썩). 이 async-await가 바로 자바스크립트 개발자들이 눈빠지게 기다리고 있는 바로 그 [스펙](http://tc39.github.io/ecmascript-asyncawait/)이다. 현재 Stage 3 단계로써 아직 표준의 반열에 올라서진 못했지만, 이미 [regenerator](https://github.com/facebook/regenerator) 같은 라이브러리에 구현되어 있으며, Babel이나 TypeScript 같은 트랜스파일러에서도 지원하고 있다. 그리고 위에서 Koa의 링크를 타고 문서를 확인해 보신 분들은 이미 알겠지만, Koa도 2.0에서부터 async/await 기반으로 완전히 변경될 예정이다(이미 개발은 완료되었지만 [node.js가 정식 지원하기 전까지 Alpha를 달고 있을 것으로 보인다](https://github.com/koajs/koa/issues/533)). 
 
 이미 마음만 먹으면 얼마든지 사용할 수 있다는 얘기다. 단지 아직 표준이 아니라는 것을 염두에 두고, 선택과 그에 따른 책임은 각자의 몫이다. 
 
