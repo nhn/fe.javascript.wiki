@@ -1,5 +1,6 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
+* [April 4 - April 8, 2016](https://github.com/nhnent/fe.javascript/wiki/April-4---April-8,-2016) : ES6의 제너레이터를 사용한 비동기 프로그래밍
 * [April 3 - April 4, 2016](https://github.com/nhnent/fe.javascript/wiki/April-3---April-4,-2016) : CodeSnippet과 함께하는 JavaScript 프로그래밍
 * [March 21 - March 25, 2016](https://github.com/nhnent/fe.javascript/wiki/March-21---March-25,-2016) : 자바스트립트의 Math 객체(Object):
 * [March 14 - March 18, 2016](https://github.com/nhnent/fe.javascript/wiki/March-14---March-18,-2016) : Web Audio API
