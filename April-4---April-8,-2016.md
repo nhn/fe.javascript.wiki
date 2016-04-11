@@ -330,7 +330,7 @@ async function orderCoffee(phoneNumber) {
 	const id = await getId(phoneNumber);
 	const email = await getEmail(id);
 	const name = await getName(email);
-	result = await order(name, 'coffee')
+	return await order(name, 'coffee')
 }
 
 orderCoffee('011-1234-5678').then(result => {
