@@ -72,7 +72,6 @@ function orderCoffee(phoneNumber) {
 	const email = getEmail(id);
 	const name = getName(email);
 	const result = order(name, 'coffee');
-	
 	return result;
 }
 ```
@@ -102,7 +101,7 @@ function orderCoffee(phoneNumber, callback) {
 
 ### 프라미스의 구원
 
-하지만 알다시피, 프라미스의 등장으로 인해 이러한 문제는 상당부분 완화되었다. 위의 슬픈 예제를 달래기 위해 프라미스를 구원투수로 등판시켜 보자. 
+하지만 알다시피, 프라미스의 등장으로 인해 이러한 문제는 상당부분 완화되었다. 위의 슬픈 예제를 달래기 위해 프라미스를 구원투수로 등판시켜 보자. 일단 모든 getXXX 함수는 콜백함수 없이 실행 결과로 프라미스를 반환한다고 가정하자.
 
 ```javascript
 function getId(phoneNumber) { /* … */ }
