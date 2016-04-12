@@ -6,7 +6,7 @@
 
 ## ES6의 제너레이터를 사용한 비동기 프로그래밍
 
-![generator](https://cloud.githubusercontent.com/assets/12269489/14451353/6db26580-00c1-11e6-90bc-668f732433e9.png)
+![generator](https://cloud.githubusercontent.com/assets/12269489/14451455/3ae6b3c6-00c2-11e6-8438-c6c55fac7ca1.png)
 
 자바스크립트가 다른 언어들과 구분되는 큰 특징중의 하나는 바로 싱글스레드를 기반으로 하는 비동기 방식의 언어라는 점이다. 이런 특징에 힘입어 Non-blocking IO을 사용하는 Node.js의 언어로 사용되면서 최근에는 서버사이드에서도 큰 인기를 얻고 있다. 하지만 이런 구조적 특징에서 오는 단점도 적지 않은데, 대표적인 것이 바로 연속적 전달 방식([CPS](https://en.wikipedia.org/wiki/Continuation-passing_style))로 인한 콜백 지옥이다 (굳이 설명 안해도 알 거라 믿는다. 밑에서 지옥을 한번 소환할 예정이니 혹시 몰라도 일단 넘어가자).
 
