@@ -234,7 +234,7 @@ JS에서 문서에 바인딩하는 폼 엘리먼트 이벤트를 `onSubmit`에 �
 CodeSnippet의 `defineNamespace`, `defineModule`, `defineClass`를 사용하면 서비스의 JS코드를 쉽게 계획적으로 구조화할 수 있다.
 
 - `defineNamespace`: 예외처리 없이 window에 객체 형태의 네임스페이스를 쉽게 만들 수 있다.
-- `defineModule`: `defineNamespace`와 같지만 페이지 로딩과 동시에 `initialize` 메서드를 실행한다.
+- `defineModule`: 페이지 로드 시점에 `initialize` 메서드를 실행하는것 빼고 `defineNamespace`와 같다
 - `defineClass`: 클래스 시뮬레이팅 유틸리티 메서드다.
 
 서비스 개발 초기에 namespace 목록과 그 용도를 정리해 공유한다면 이미 있는 로직을 중복으로 추가한다거나, 같은 기능을 하는 다른 벤더의 프레임웍을 중복으로 추가한다거나 하는 불상사를 예방할 수 있다 (jQuery와 prototype 라이브러리를 한페이지에 같이 쓰는 프로젝트를 간간히 볼 수 있다)
