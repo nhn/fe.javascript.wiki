@@ -96,7 +96,7 @@ CodeSnippet의 `defindNamespace`는 window에 자바스크립트 기능들을 �
 ```html
 <body>
 <script>
-tui.util.defineNamespace('ne.myNote.common', {
+var common = tui.util.defineNamespace('ne.myNote.common', {
     trim: function() {/* ... */}
 });
 
@@ -106,6 +106,7 @@ tui.util.defineNamespace('ne.myNote', {
 
 ne.myNote.login();
 ne.myNode.common.trim('test');
+common.trim('test');  // 변수에 할당해 사용이 가능하다
 </script>
 </body>
 ```
