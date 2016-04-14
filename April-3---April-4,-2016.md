@@ -8,7 +8,8 @@
 # Weekly Pick!
 ## CodeSnippet과 함께하는 JavaScript 프로그래밍
 
-![codesnippet](https://cloud.githubusercontent.com/assets/12269564/14520751/332f011a-0261-11e6-9b61-9c5b23680396.jpg)
+![codesnippet](https://cloud.githubusercontent.com/assets/12269564/14520869/a160e220-0261-11e6-9e16-80dbda9d63b4.jpg)
+
 
 
 
