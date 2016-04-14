@@ -1,11 +1,11 @@
-## Weekly Magazine
+# Weekly Magazine
 * [Javascript Weekly] [Issue 277 — April 1, 2016](http://javascriptweekly.com/issues/277)
 * [HTML5 Weekly] [Issue 233 — March 30, 2016](http://html5weekly.com/issues/233)
 * [Node Weekly] [Issue 131 — March 31, 2016](http://nodeweekly.com/issues/131)
 
 <br>
 
-## Weekly Pick!
+# Weekly Pick!
 ## CodeSnippet과 함께하는 JavaScript 프로그래밍
 
 웹 서비스에서 자바스크립트의 의존도는 계속 증가하는 추세다. 
