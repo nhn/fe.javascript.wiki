@@ -8,15 +8,15 @@
 ## Weekly Pick!
 ## CodeSnippet과 함께하는 JavaScript 프로그래밍
 
-CodeSnippet은 JavaScript (이하 JS) 개발을 조금 더 안전하게, 재사용하기 쉽게, 체계적인 구조를 쉽게 만들수 있는 유틸리티 메서드의 모음이다.
+CodeSnippet은 자바스크립트 개발을 조금 더 안전하게, 재사용하기 쉽게, 체계적인 구조를 쉽게 만들수 있는 유틸리티 메서드의 모음이다.
 
-웹 서비스의 JS의존도는 점점 증가하는 추세다. 때문에 일반 소스의 디렉토리 구조, 전체 설계의 구조, 외부에 노출되는 API구조를 정리하는 것이 중요하듯이 JS도 체계적으로 구조화하여 사용할 수 있도록 정리하는 것이 중요하다.
+웹 서비스의 자바스크립트 의존도는 점점 증가하는 추세다. 때문에 일반 소스의 디렉토리 구조, 전체 설계의 구조, 외부에 노출되는 API구조를 정리하는 것이 중요하듯이 자바스크립트도 체계적으로 구조화하여 사용할 수 있도록 정리하는 것이 중요하다.
 
-이 글에서는 CodeSnippet을 이용해 서비스에 포함되는 JS를 어떻게 계획적으로 구조화 할 수 있는지에 대해 다룬다.
+이 글에서는 CodeSnippet을 이용해 서비스에 포함되는 자바스크립트를 어떻게 계획적으로 구조화 할 수 있는지에 대해 다룬다.
 
 ## 기존의 방식과 문제점
 
-전역을 오염시킨다라는 문제점으로 즉시실행 함수를 사용해야 한다는 점에 대해서는 다들 알고 있을 것이다.
+전역을 오염시키는 문제점으로 즉시실행 함수를 사용해야 한다는 점에 대해서는 다들 알고 있을 것이다.
 
 ```html
 <body>
@@ -26,7 +26,7 @@ function login() {/* ... */}
 </body>
 ```
 
-위의 코드는 `login()`으로 실행할수도 있지만 `window.login()`으로도 사용할 수 있으므로 다른 JS와 섞여 문제를 발생시킬 수 있는 여지가 있다. (이런 코드를 '전역을 오염시키는 코드' 라고 한다)
+위의 코드는 `login()`으로 실행할수도 있지만 `window.login()`으로도 사용할 수 있으므로 다른 자바스크립트와 섞여 문제를 발생시킬 수 있는 여지가 있다. (이런 코드를 '전역을 오염시키는 코드' 라고 한다)
 
 그래서 아래와 같이 즉시실행함수(IIFE)를 사용해 전역을 오염시키는 것을 방지했다.
 
@@ -89,7 +89,7 @@ w.myProject.user.saveData();
 
 ## defineNamespace
 
-CodeSnippet의 `defindNamespace`는 window에 JS기능들을 쉽게 체계적으로 구조화하는 기능을 제공한다. 이름 그대로 Namespace를 정의하는 기능을 제공하는 유틸리티 메서드다.
+CodeSnippet의 `defindNamespace`는 window에 자바스크립트 기능들을 쉽게 체계적으로 구조화하는 기능을 제공한다. 이름 그대로 Namespace를 정의하는 기능을 제공하는 유틸리티 메서드다.
 
 이 메서드를 사용하면 앞서 이야기했던 불편한 문제 없이 계획적으로 기능들을 쉽게 추가할 수 있다.
 
@@ -112,7 +112,7 @@ ne.myNode.common.trim('test');
 
 `ne.myNote`와 `ne.myNote.common`네임스페이스를 정의했다. (사실 `ne.`로 시작하는 namespace는 사내 표준 가이드다.) 심지어 `ne.myNote.common`을 먼저 선언하더라도 문제 없이 동작한다.
 
-`defineNamspace`를 사용해 JS 메서드들을 구조적으로 노출시키는 것만으로도 굉장히 깔끔한 산출물을 만들어 낼 수 있다.
+`defineNamspace`를 사용해 자바스크립트 메서드들을 구조적으로 노출시키는 것만으로도 굉장히 깔끔한 산출물을 만들어 낼 수 있다.
 
 혹시 여기서 더 나아가 스크립트가 로드되는 시점에 초기화 메서드를 실행하고 싶다면 `defineModule` 메서드를 사용할 수 있다.
 
@@ -134,7 +134,7 @@ ne.myNote.settings.memberID;    // 사용자 ID
 
 `defineNamespace`와 `defineModule`의 차이는 페이지 로딩 시점에 `initialize`라는 이름의 메서드 실행 여부 뿐이다.
 
-`defineModule`은 한 페이지 단위의 JS 파일을 만드는 데 쓸 수 있다. `initialize`에서 페이지 로딩과 함께 실행되어야 하는 구현을 하는 형태로 사용할 수 있다. (실무 예제에서 다룬다)
+`defineModule`은 한 페이지 단위의 자바스크립트 파일을 만드는 데 쓸 수 있다. `initialize`에서 페이지 로딩과 함께 실행되어야 하는 구현을 하는 형태로 사용할 수 있다. (실무 예제에서 다룬다)
 
 여기까지만 해도 충분하지만. 혹시, 만약, 클래스 시뮬레이션이 필요하다면 `defineClass`를 사용할 수 있다. `defineClass`는 결과가 생성자 함수이므로, 인스턴스화 하여 사용할 수 있다.
 
@@ -157,7 +157,7 @@ var comment2 = new Comment('I hate it!');
 </body>
 ```
 
-`defineClass`는 내부적으로 prototype 패턴을 이용해 클래스를 시뮬레이팅한다. 따라서 프로퍼티는 인스턴스에, 메서드는 prototype객체에 추가하므로 브라우저 기반이라는 한정적인 자원을 가진 JS를 효율적으로 다룰 수 있도록 해 준다. 물론 상속도 가능하다.
+`defineClass`는 내부적으로 prototype 패턴을 이용해 클래스를 시뮬레이팅한다. 따라서 프로퍼티는 인스턴스에, 메서드는 prototype객체에 추가하므로 브라우저 기반의 한정적인 자원에서 동작하는 자바스크립트를 효율적으로 다룰 수 있도록 해 준다. 물론 상속도 가능하다.
 
 ```html
 <body>
@@ -222,16 +222,16 @@ tui.util.defineModule('ne.myNote.page.login', {
 </body>
 ```
 
-각 페이지에서 사용하는 엘리먼트에 대해 모듈의 프로퍼티로 정의했다 ($email, $form) JS가 사용하는 페이지 내 엘리먼트를 한눈에 볼 수 있어 관리하기 용이해졌다.
+각 페이지에서 사용하는 엘리먼트에 대해 모듈의 프로퍼티로 정의했다 ($email, $form) 자바스크립트가 사용하는 페이지 내 엘리먼트를 한눈에 볼 수 있어 관리하기 용이해졌다.
 
 `initialize` 에서 페이지 초기에 실행되어야하는 스크립트를 구현했다. 이제 페이지 전체파일을 훑지 않아도 로딩 시점의 스크립트를 관리할 수 있게 되었다.
 
-JS에서 문서에 바인딩하는 폼 엘리먼트 이벤트를 `onSubmit`에 설정했다. 이와 같이 이벤트 메서드의 컨벤션을 정의할 경우 페이지 내에서 어떤 이벤트를 구현하는지 쉽게 알아볼 수 있다.
+자바스크립트에서 문서에 바인딩하는 폼 엘리먼트 이벤트를 `onSubmit`에 설정했다. 이와 같이 이벤트 메서드의 컨벤션을 정의할 경우 페이지 내에서 어떤 이벤트를 구현하는지 쉽게 알아볼 수 있다.
 
 
 # 요약 및 결론
 
-CodeSnippet의 `defineNamespace`, `defineModule`, `defineClass`를 사용하면 서비스의 JS코드를 쉽게 계획적으로 구조화할 수 있다.
+CodeSnippet의 `defineNamespace`, `defineModule`, `defineClass`를 사용하면 서비스의 자바스크립트 코드를 쉽게 계획적으로 구조화할 수 있다.
 
 - `defineNamespace`: 예외처리 없이 window에 객체 형태의 네임스페이스를 쉽게 만들 수 있다.
 - `defineModule`: 페이지 로드 시점에 `initialize` 메서드를 실행하는것 빼고 `defineNamespace`와 같다
@@ -239,6 +239,6 @@ CodeSnippet의 `defineNamespace`, `defineModule`, `defineClass`를 사용하면 
 
 서비스 개발 초기에 namespace 목록과 그 용도를 정리해 공유한다면 이미 있는 로직을 중복으로 추가한다거나, 같은 기능을 하는 다른 벤더의 프레임웍을 중복으로 추가한다거나 하는 불상사를 예방할 수 있다 (jQuery와 prototype 라이브러리를 한페이지에 같이 쓰는 프로젝트가 아직 많다...)
 
-CodeSnippet은 이 외에도 여러 유용한 기능이 있다. JS의 모호한 타입 체킹을 회피할 수 있는 유틸리티 메서드 부터, 사용하기 불편했던 `window.open`을 통한 팝업을 쉽게 사용하고 관리할 수 있는 메서드까지 말이다. 기능 목록은 [CodeSnippet Github Repository](https://github.com/nhnent/tui.code-snippet#feature)에서 확인할 수 있다.
+CodeSnippet은 이 외에도 여러 유용한 기능이 있다. 자바스크립트의 모호한 타입 체킹을 회피할 수 있는 유틸리티 메서드 부터, 사용하기 불편했던 `window.open`을 통한 팝업을 쉽게 사용하고 관리할 수 있는 메서드까지 말이다. 기능 목록은 [CodeSnippet Github Repository](https://github.com/nhnent/tui.code-snippet#feature)에서 확인할 수 있다.
 
 끝으로 스크립트의 전체 용량은 23KB이며 GZIP 압축 후 약 6.94KB이므로 부담없는 크기이다. 또 원하는 기능의 파일만 개별로 사용할수도 있다. 사용 중 발생하는 문제에 대해 github이나 dl_javascript@nhnent.com으로 리포팅하면 큰 이슈가 없는 한 즉각 피드백을 받을 수 있다.
