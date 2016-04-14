@@ -8,7 +8,7 @@
 # Weekly Pick!
 ## CodeSnippet과 함께하는 JavaScript 프로그래밍
 
-![codesnippet](https://cloud.githubusercontent.com/assets/12269564/14518577/bdb32388-0253-11e6-8441-6abd29fc3222.jpg)
+![codesnippet](https://cloud.githubusercontent.com/assets/12269564/14518715/b585791c-0254-11e6-9c45-bc108ec3e0fd.jpg)
 
 웹 서비스에서 자바스크립트의 의존도는 계속 증가하는 추세다. 
 github에 등록된 프로젝트들([2015년도 조사 자료](https://github.com/blog/2047-language-trends-on-github))만 봐도 자바스크립트의 비중이 가장 높고, 실제로 여러분의 프로젝트들도 대부분이 그럴 것이다.
