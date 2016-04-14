@@ -8,7 +8,7 @@
 ## Weekly Pick!
 ## CodeSnippet과 함께하는 JavaScript 프로그래밍
 
-웹 서비스에서 자바스크립트의 의존도는 계속 증가하는 추세다. github에 등록된 모든 프로젝트에 대해 조사한 [2015년도 측정치](https://github.com/blog/2047-language-trends-on-github)를 보면 자바스크립트의 비중이 높고 실제로 여러분의 프로젝트 대부분이 그럴 것이다.
+웹 서비스에서 자바스크립트의 의존도는 계속 증가하는 추세다. github에 등록된 모든 프로젝트에 대해 조사한 [2015년도 자료](https://github.com/blog/2047-language-trends-on-github)를 보면 자바스크립트의 비중이 높고 실제로 여러분의 프로젝트 대부분이 그럴 것이다.
 
 여러분은 혹시 다음의 경우를 겪지 않았는지 궁금하다.
 
