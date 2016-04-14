@@ -8,7 +8,8 @@
 # Weekly Pick!
 ## CodeSnippet과 함께하는 JavaScript 프로그래밍
 
-![codesnippet](https://cloud.githubusercontent.com/assets/12269564/14520727/0104585c-0261-11e6-9397-cb7483afc8aa.jpg)
+![codesnippet](https://cloud.githubusercontent.com/assets/12269564/14520751/332f011a-0261-11e6-9b61-9c5b23680396.jpg)
+
 
 
 웹 서비스에서 자바스크립트의 의존도는 계속 증가하는 추세다. 
