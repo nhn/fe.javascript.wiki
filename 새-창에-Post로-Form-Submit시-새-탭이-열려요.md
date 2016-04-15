@@ -1,7 +1,7 @@
 ## 새 창에 Post로 Form Submit시 새 탭이 열려요<br>
-E11에서 새 창으로 팝업을 열고, 열린 팝업에 Post로 Form Submit을 하면 팝업엔 아무런 반응이 없고, 새 탭이 열리는 현상이 있다.<br>
+IE11에서 새 창으로 팝업을 열고, 열린 팝업에 Post로 Form Submit을 하면 팝업엔 아무런 반응이 없고, 새 탭이 열리는 현상이 있다.<br>
 
-    발생환경        E11
+    발생환경        IE11
 
 > Solution:<br>
 Post로 Form Submit이 필요한 경우, LocalStorage를 이용하여 별도의 루틴으로 처리한다.<br>
