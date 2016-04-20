@@ -164,7 +164,7 @@ $('.outer-container $inner');
 
 <br><br>
 ## DOM 조작
-#### 이미 존재하는 element를 조적하기 전에는 항상 detach하라.
+#### 이미 존재하는 element를 조작하기 전에는 항상 detach하라.
 ```javascript
 var $myList = $('#list-container > ul').detach();
 //...a lot of complicated things on $myList
