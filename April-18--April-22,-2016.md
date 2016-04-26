@@ -119,7 +119,7 @@ NODE_MODULE(addon, Init);
 ```
 
 위 코드는 추후 노드에서 사용될수 있도록 노출해준다. [NODE_MODULE](https://github.com/nodejs/node/blob/master/src/node.h#L457)과 [NODE_SET_METHOD](https://github.com/nodejs/node/blob/master/src/node.h#L244-L255) 메소드의 소스코드는 한번 살펴보도록 하자.
-다른 흥미로운 코드는 아래와 같다.
+다음으로 확인해야할 코드는 아래와 같다.
 
 ``` c++
 void IsPalindrome(const FunctionCallbackInfo<Value>& info) {
@@ -172,7 +172,7 @@ Slowest: Javascript palindrome
 ```
 
 C palindrome이 자바스크립트 구현보다 460%빠르다.
-미친 성능 향상이 아닌가? 하지만 여기엔 한가지 놓친 부분이 있다. 두가지 다른 구현을 이용했는데 자바스크립트의 구현이 C++의 구현보다 조금 더 비용이 비싼 구현이다.
+미친 성능 향상이 아닌가? 하지만 여기엔 한가지 놓친 부분이 있다. 비교된 코드의 구현의 다르다. 자바스크립트의 구현이 C++의 구현보다 조금 더 비용이 비싼 구현이다.
 C++과 정확하게 같은 구현으로 자바스크립트 코드를 다시 만들어보자.
 
 ``` javascript
@@ -222,7 +222,7 @@ Slowest: C palindrome
 >> 노드의 네이티브 추상화
 >>
 >> V8(그리고 약간의 노드코어)의 미친듯한 변경 사항때문에 네티이브 애드온을 버전별로 컴파일을 해야한다.
->> nan의 목적은 네이티브 노드 애드온에는 필요한 로직만 담아두고 NODE_MODULE_VERSION을 따로 조회하지 않아도 되게 하는것이다.(버전별로 if조건이 늘어나지 않게)
+>> nan의 목적은 매번 NODE_MODULE_VERSION을 따로 조회하지 않고 네이티브 노드 애드온에는 필요한 로직만 담아 개발하게 하는것이다.
 
 우리의 네이티브 구현이 자바스크립트의 구현보다 느렸던 이유는 바로 아래의 코드 때문이다.
 
@@ -232,7 +232,7 @@ std::string str = std::string(*sentence);
 ```
 
 여기서는 첫번째 인자를 *std string*으로 캐스팅하는것 외엔 아무것도 하지 않는다.
-하지만 *Utf8Value*의 내부 동작때문에 이 변경에 높은 비용을 지불하게 된다.
+하지만 *Utf8Value*의 특별한 내부 동작때문에 이 변경에 비용을 높아지게 된다.
 자 이제 nan을 이용하면 어떻게 되는지 살펴 보자.
 
 ``` c++
@@ -241,7 +241,7 @@ char *str = *arg0;
 ```
 
 이제 v8의 Utf8Value대신 *nan의 Uft8String*을 사용하고 이후에 char의 array로 캐스팅할것이다.
-그리고 char array와 동작하도록 코드의 몇몇 작은 부분을 수정했다.
+그외 char array와 동작하도록 코드의 몇몇 작은 부분을 수정했다.
 
 ``` c++
 #include <nan.h>
