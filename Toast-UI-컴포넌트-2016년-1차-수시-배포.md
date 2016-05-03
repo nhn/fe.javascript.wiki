@@ -27,7 +27,9 @@ tree.sort(function(nodeA, nodeB) {
 // http://nhnent.github.io/tui.component.tree/latest/
 ```
 * **Selection, Drag&Drop, Edit 기능들 enable/disable**
-![tree](http://whatsup.nhnent.com/owfs/read/109312/a807647d-3172-4152-b9f0-7673ac776f64)
+
+![tree-example](https://cloud.githubusercontent.com/assets/12269563/14977856/b3f92b86-1152-11e6-960e-96eed857367c.gif)
+
 
 **[버그 수정]**
 * Drag&Drop 코드 에러 수정
