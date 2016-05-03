@@ -1,6 +1,8 @@
 # Toast UI Component
 * [컴포넌트 소개](https://github.com/nhnent/fe.javascript/wiki/Toast-UI-Component)
 * [컴포넌트 목록](https://github.com/nhnent/fe.javascript#component)
+* 기능 추가/수정 요청 및 버그는<br>
+  각 컴포넌트의 Github 이슈 또는 자바스크립트 DL(dl_javascript@nhnent.com)을 이용한다.
 
 ## 컴포넌트 배포 내역
 
