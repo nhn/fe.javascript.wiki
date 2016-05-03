@@ -1,5 +1,5 @@
-# FE Component
-FE Component(이하 컴포넌트)는 달력, 페이지네이션, 롤링 등 서비스의 일부분으로 동작하지만 재활용이 가능한 독립적인 기능을 갖춘 모듈셋이다.<br>
+# Toast UI Component
+Toast UI Component(이하 컴포넌트)는 달력, 페이지네이션, 롤링 등 서비스의 일부분으로 동작하지만 재활용이 가능한 독립적인 기능을 갖춘 모듈셋이다.<br>
 컴포넌트는 기본적으로 FE CodeSnippet을 기반으로 개발되어 있으며, jQuery와의 의존성 여부는 컴포넌트에 따라 다르다.<br>
 모든 컴포넌트는 bower를 통해 버전별로 다운로드가 가능하며, 각 컴포넌트의 저장소(GitHub 페이지)에서도 직접 다운로드할 수 있다.<br>
 각 컴포넌트는 모두 Sample 페이지, API 문서, 적용 Tutorial을 제공하고 있으므로, 그 기능을 쉽게 확인하고 서비스에 적용할 수 있다.<br>
@@ -40,7 +40,7 @@ README 내의 Documentation 항목은 Sample, API, Tutorial 등의 문서 정보
 <br><br>
 ## Dependency
 README의 Dependency 항목은 해당 컴포넌트가 갖고 있는 외부 코드와의 의존성 정보를 제공한다.<br>
-FE개발팀에서 배포하는 모든 컴포넌트는 기본적으로 FE CodeSnippet와 의존성을 가지고 있으며, 그 외 jQuery 등과의 의존성은 각 컴포넌트의 성격에 따라 다르므로 사용전 반드시 이 부분을 확인해야 한다.
+FE개발팀에서 배포하는 모든 컴포넌트는 기본적으로 Toast UI CodeSnippet 의존성을 가지고 있으며, 그 외 jQuery 등과의 의존성은 각 컴포넌트의 성격에 따라 다르므로 사용전 반드시 이 부분을 확인해야 한다.
 
 <br><br>
 ## Download/Install
@@ -50,13 +50,13 @@ Bower를 이용하거나 Repository에서 직접 다운로드할 수 있으며, 
 ### Bower 이용하기
 Bower로 소스코드를 가져올 경우 아래와 같이 커맨트 라인 명령을 이용할 수 있다.
 ```
-bower install "git+http://3c672057a1ac16c4e6f1baaba73e24d5270ef453:x-oauth-basic@github.nhnent.com/fe/component-name.git#version"
+bower install tui-component-name
 ```
 name에 "Component 이름"을, version에 "배포 버전"을 넣으면 특정 컴포넌트의 특정 버전을 다운로드할 수 있다.<br>
 최신 버전이 필요한 경우라면, version에 "master"를 넣으면 된다.<br>
 아래는 Tree Component의 최신 버전을 다운로드하는 예이다.<br>
 ```
-bower install "git+http://3c672057a1ac16c4e6f1baaba73e24d5270ef453:x-oauth-basic@github.nhnent.com/fe/component-tree.git#master"
+bower install tui-component-tree
 ```
 ### 직접 다운로드하기
 직접 Respository로 접근하여 Master 브랜치에서 최신 버전의 소스코드를 다운로드할 수 있다.<br>
