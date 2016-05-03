@@ -1,16 +1,16 @@
-# FE CodeSnippet
+# Toast UI CodeSnippet
 CodeSnippet은 타입 체크나 배열 처리와 같이 자주 사용되는 코드 조각들의 모음으로, <br>
 다른 라이브러리와의 의존성 없이 순수 자바스크립트로만 작성된 코드이다.<br>
 CodeSnippet은 코드의 성격에 따라 여러 개의 모듈로 분리되어 있어, <br>
 CodeSnippet 전체를 사용할 수도 있고, 필요한 모듈만을 선택적으로 사용할 수도 있다.<br>
-진행하는 프로젝트의 성격에 맞게 선택하여 사용할 수 있지만, FE Component를 사용하고 있다면 CodeSnippet 전체를 사용할 것을 권장한다.<br><br>
+진행하는 프로젝트의 성격에 맞게 선택하여 사용할 수 있지만, Toast UI Component를 사용하고 있다면 CodeSnippet 전체를 사용할 것을 권장한다.<br><br>
 
 이 문서는 CodeSnippet 사용이 익숙치 않은 사용자들이 쉽게 따라할 수 있는 가이드 제공이 목적이기 때문에,<br>
 **CodeSnippet이 제공하는 모든 기능들을 설명하지는 않는다.**<br>
 CodeSnippet에서 제공되는 **다양한 기능과 관련 API 등 자세한 내용은 아래 관련 문서를 참고**하기 바란다.<br>
 > 참고<br>
-[FE CodeSnippet 다운로드 및 저장소 바로가기](https://github.com/nhnent/fe.code-snippet)<br>
-[FE CodeSnippet API 문서 바로가기](https://nhnent.github.io/fe.code-snippet/1.0.0/)
+[Toast UI CodeSnippet 다운로드 및 저장소 바로가기](https://github.com/nhnent/tui.code-snippet)<br>
+[Toast UI CodeSnippet API 문서 바로가기](https://nhnent.github.io/tui.code-snippet/latest/)
 
 <br><br>
 ## 목차
@@ -35,22 +35,22 @@ CodeSnippet에서 제공되는 **다양한 기능과 관련 API 등 자세한 �
 <br>
 ### 전체 사용하기
 CodeSnippet은 상속과 타입 체크, 배열 처리와 같은 유용한 기능을 다양하게 제공하고 있기 때문에 CodeSnippet 전체를 받아 사용하면 번거로운 작업들을 줄 일 수 있다.<br>
-특히 **FE Component를 사용한 경우는 CodeSnippet 전체 사용을 권장한다.**<br>
+특히 **Toast UI Component를 사용한 경우는 CodeSnippet 전체 사용을 권장한다.**<br>
 
 ###### 직접 다운받기
-CodeSnippet Repository의 [Master Branch](https://github.com/nhnent/fe.code-snippet/tree/master)에서 code-snippet.js 또는 code-snippet.min.js를 직접 다운로드할 수 있다.
+CodeSnippet Repository의 [Master Branch](https://github.com/nhnent/tui.code-snippet/tree/master)에서 code-snippet.js 또는 code-snippet.min.js를 직접 다운로드할 수 있다.
 
-    Master Branch          https://github.com/nhnent/fe.code-snippet/tree/master
-    
+    Master Branch          https://github.com/nhnent/tui.code-snippet/tree/master
+
                            code-snippet.js : 압축되지 않은 버전이므로 개발 시 적합
                            code-snippet.min.js : 압축된 버전으로 서비스 배포 시 적합
 
 ###### Bower로 다운받기
 bower install 명령을 통해 아래와 같이 필요한 버전을 다운받을 수 있다.
 
-    최신 버전 다운로드         bower install "ne-code-snippet#master"
+    최신 버전 다운로드         bower install "tui-code-snippet#master"
 
-    특정 버전 다운로드         bower install "ne-code-snippet#1.0.0"
+    특정 버전 다운로드         bower install "tui-code-snippet#1.0.0"
 
 <br>
 ### 필요한 모듈만 사용하기
@@ -70,7 +70,7 @@ CodeSnippet은 기본적으로 code-snippet.js와 code-snippet.min.js 두가지 
 
 <br>
 ### 네임스페이스
-CodeSnippet은 기본적으로 **ne.util**를 네임스페이스로 갖는다.<br>
+CodeSnippet은 기본적으로 **tui.util**을 네임스페이스로 갖는다.<br>
 하지만 **프로젝트의 성격에 따라 이를 재정의하여 사용할 수 있다.**<br>
 ```html
 <!DOCTYPE html>
@@ -90,11 +90,11 @@ CodeSnippet은 기본적으로 **ne.util**를 네임스페이스로 갖는다.<b
   * @fileoverview 서비스 Entry Point
   */
 'use strict';
-var ne = window.ne || {};
-var common = ne.util;
+var tui = window.tui || {};
+var common = tui.util;
 
-ne.serviceName = ne.serviceName || {};
-ne.serviceName.main = {
+tui.serviceName = tui.serviceName || {};
+tui.serviceName.main = {
     /**
      * 초기화 함수
      * @param {object} options 초기화 옵션
@@ -110,7 +110,7 @@ ne.serviceName.main = {
 
 <br><br>
 ## 클래스 정의하기
-ne.util.defineClass를 이용하면 클래스 생성 및 상속을 구현할 수 있다.<br>
+tui.util.defineClass를 이용하면 클래스 생성 및 상속을 구현할 수 있다.<br>
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
@@ -125,7 +125,7 @@ ne.util.defineClass를 이용하면 클래스 생성 및 상속을 구현할 수
 우선 다운받은 CodeSnippet을 \<script\> 태그를 이용하여 로드하고,
 ```javascript
 // 클래스 정의하기
-var Klass = ne.util.defineClass({
+var Klass = tui.util.defineClass({
     // 인스턴스 생성시 자동으로 실행되는 함수
     init: function(options) {
         this.name = 'made by ' + options;
@@ -151,7 +151,7 @@ var Klass = ne.util.defineClass({
     ...
 });
 ```
-스크립트 코드에서 ne.util.defineClass()에 클래스로 생성할 객체를 넘겨 클래스를 생성할 수 있다.<br>
+스크립트 코드에서 tui.util.defineClass()에 클래스로 생성할 객체를 넘겨 클래스를 생성할 수 있다.<br>
 이때 init는 인스턴스가 생성될때 자동으로 실행되는 함수로 초기화시 수행될 코드를 정의하고, static은 생성자의 클래스 멤버로 들어갈 멤버들을 정의한다.<br>
 그 외 메서드와 변수는 생성자의 프로토타입에 들어간다.
 ```javascript
@@ -165,7 +165,7 @@ klass.method();
 
 <br><br>
 ## 상속 구현하기
-상속은 클래스를 정의할때 이용했던 ne.util.defineClass에 추가 파라메터를 넘겨 구현할 수 있다.<br>
+상속은 클래스를 정의할때 이용했던 tui.util.defineClass에 추가 파라메터를 넘겨 구현할 수 있다.<br>
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
@@ -180,17 +180,17 @@ klass.method();
 클래스를 정의할 때와 마찬가지로 필요한 CodeSnippet 파일을 HTML 문서에서 로드한다.
 ```javascript
 // 부모 클래스 정의하기
-var Parent = ne.util.defineClass({
+var Parent = tui.util.defineClass({
     print: function() {
         console.log(this.name);
     }
 });
 ```
-우선 ne.util.defineClass()를 이용하여 상속을 위한 부모 클래스를 먼저 정의한다.<br>
-부모 클래스를 정의하는 방법은 일반 클래스를 정의하는 방법과 동일하며, [클래스 정의하기](https://github.com/nhnent/fe.javascript/wiki/FE-CodeSnippet#%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%A0%95%EC%9D%98%ED%95%98%EA%B8%B0)에서 이미 다루었다.
+우선 tui.util.defineClass()를 이용하여 상속을 위한 부모 클래스를 먼저 정의한다.<br>
+부모 클래스를 정의하는 방법은 일반 클래스를 정의하는 방법과 동일하며, [클래스 정의하기](https://github.com/nhnent/fe.javascript/wiki/Toast-UI-CodeSnippet#%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%A0%95%EC%9D%98%ED%95%98%EA%B8%B0)에서 이미 다루었다.
 ```javascript
 // 자식 클래스 정의
-var Child = ne.util.defineClass(Parent, {
+var Child = tui.util.defineClass(Parent, {
    init: function(name) {
        this.name = name;
    }
@@ -210,7 +210,7 @@ Child 클래스는 Parent 클래스를 상속받았기 때문에 자신에게는
 
 <br><br>
 ## 브라우저 판별하기
-CodeSnippet은 브라우저를 판별을 할 수 있는 ne.util.browser 객체를 제공한다.<br>
+CodeSnippet은 브라우저를 판별을 할 수 있는 tui.util.browser 객체를 제공한다.<br>
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
@@ -221,28 +221,28 @@ CodeSnippet은 브라우저를 판별을 할 수 있는 ne.util.browser 객체�
 ...
 ```
 다른 예제와 마찬가지로 필요한 CodeSnippet 파일을 HTML 문서에서 로드한다.<br>
-browser.js가 로드되면 따로 실행하지 않아도, ne.util.browser 객체의 속성으로 현재 브라우저의 정보가 자동으로 세팅되고 이 값들을 이용하여 브라우저 별로 필요한 처리를 할 수 있다.<br>
+browser.js가 로드되면 따로 실행하지 않아도, tui.util.browser 객체의 속성으로 현재 브라우저의 정보가 자동으로 세팅되고 이 값들을 이용하여 브라우저 별로 필요한 처리를 할 수 있다.<br>
 ````javascript
-var browser = ne.util.browser,
+var browser = tui.util.browser,
     sayBrowserName = function(name) {
 	alert('You use ' + name + 'browser.');
     };
 
 if (browser.msie) {
-	sayBrowserName = ne.util.bind(sayBrowserName, null, 'Internet Explorer');
+	sayBrowserName = tui.util.bind(sayBrowserName, null, 'Internet Explorer');
 } else if (browser.chrome) {
-	sayBrowserName = ne.util.bind(sayBrowserName, null, 'Chrome');
+	sayBrowserName = tui.util.bind(sayBrowserName, null, 'Chrome');
 } else if (browser.firefox) {
-	sayBrowserName = ne.util.bind(sayBrowserName, null, 'FireFox');
+	sayBrowserName = tui.util.bind(sayBrowserName, null, 'FireFox');
 } else if (browser.safari) {
-	sayBrowserName = ne.util.bind(sayBrowserName, null, 'Safari');
+	sayBrowserName = tui.util.bind(sayBrowserName, null, 'Safari');
 } else if (browser.others) {
-	sayBrowserName = ne.util.bind(sayBrowserName, null, 'Unknown');
+	sayBrowserName = tui.util.bind(sayBrowserName, null, 'Unknown');
 }
 ````
 브라우저 버전 별로 다른 처리가 필요한 경우라면 version 속성을 사용할 수 있다.<br>
 ````javascript
-var browser = ne.util.browser;
+var browser = tui.util.browser;
 if (browser.msie) {
    if(browser.version < 8) {
        alert('plz, upgrade your browser');
@@ -266,16 +266,16 @@ CodeSnippet은 데이터의 타입을 확인할 수 있는 메서드들을 제�
 ```
 다른 예제와 마찬가지로 필요한 CodeSnippet 파일을 HTML 문서에서 로드한다.<br>
 타입 체크 메소드의 이름은 모두 접두어 "is"와 "데이터 타입"으로 조합되어 있다.<br>
-예를 들어 숫자형 데이터인지 판별하는 메소드는  "is"와 "Number"가 조합된 형태로 ne.util.isNumber(var) 형식으로 사용하면 된다.<br>
+예를 들어 숫자형 데이터인지 판별하는 메소드는  "is"와 "Number"가 조합된 형태로 tui.util.isNumber(var) 형식으로 사용하면 된다.<br>
 ```javascript
 var exam = 'fe';
 
-ne.util.isString(exam);          // true
-ne.util.isNumber(exam);          // false
-ne.util.isExisty(exam);          // false
+tui.util.isString(exam);          // true
+tui.util.isNumber(exam);          // false
+tui.util.isExisty(exam);          // false
 ```
 이 외에도 isArray, isObject, isFunction 등등 다양한 타입체크 메소드들을 제공한다.<br>
-자세한 내용은 관련 [\[API 문서\]](https://nhnent.github.io/fe.code-snippet/1.0.0/)를 참고하기 바란다.<br>
+자세한 내용은 관련 [\[API 문서\]](https://nhnent.github.io/tui.code-snippet/1.0.0/)를 참고하기 바란다.<br>
 
 <br><br>
 ## 문자열 다루기
@@ -294,11 +294,11 @@ CodeSnippet에서는 문자열을 태그로, 태그를 문자열로 전환하는
 
 ````javascript
 var htmlEntityString = "&lt;div&gt;A &#39;quote&#39; is &lt;b&gt;bold&lt;/b&gt;&lt;/div&gt;";
-var result = ne.util.decodeHTMLEntity(htmlEntityString); 
+var result = tui.util.decodeHTMLEntity(htmlEntityString);
 // "<div>FE devleopment Team <b>CodeSnippet</b></div>";
 
 var htmlEntityString = "<div>FE devleopment Team <b>CodeSnippet</b></div>";
-var result = ne.util.encodeHTMLEntity(htmlEntityString); 
+var result = tui.util.encodeHTMLEntity(htmlEntityString);
 // "&lt;div&gt;A &#39;quote&#39; is &lt;b&gt;bold&lt;/b&gt;&lt;/div&gt;"
 
 ````
@@ -341,7 +341,7 @@ forEach(obj, function(value){
 // 유사 배열 순회
 function sum(){
     //arguments(유사 배열)를 배열로 변환
-    var factors = Array.prototype.slice.call(arguments);    
+    var factors = Array.prototype.slice.call(arguments);
     forEach(factors, function(value, index){
         ......
     });
@@ -356,10 +356,10 @@ var nArr,
 for(nArr = [], i = 0; i < 100; i++) {
 	nArr.push(i);
 }
-ne.util.reduce(nArr, function(stored, value) {
+tui.util.reduce(nArr, function(stored, value) {
 	if(value && (value % 3 === 0)) {
     	return stored + value;
-    } 
+    }
     return stored;          // 1683;
 });
 ````
@@ -373,14 +373,14 @@ var result,
         2: 'three',
         3: 'four'
     };
-result = ne.util.toArray(similarArray);          // ['one', 'two', 'three', 'four'];
+result = tui.util.toArray(similarArray);          // ['one', 'two', 'three', 'four'];
 ````
 
 filter를 이용하면 조건에 맞는 요소로만 추출된 부분 집합을 얻을 수 있다.<br>
 첫 번째 인자에 배열과 유사 배열을 모두 사용할 수 있으며, 두 번째 인자에 조건 비교를 수행할 함수를 넣는다.<br>
 ```javascript
 var original = [100, 111, 23, 99, 101, 203, 1, 50];
-ne.util.filter(original, function(value) {
+tui.util.filter(original, function(value) {
     return value > 100;          // [111, 101, 203];
 });
 ```
@@ -395,7 +395,7 @@ var placeCode = {
     '400': 'LOCKER ROOM',
     '500': 'CAFE'
 };
-ne.util.map([100, 200, 300, 400, 500], function(value) {
+tui.util.map([100, 200, 300, 400, 500], function(value) {
     return placeCode[value];          // ["INTERENCE", "HELP DESK", "RESTAURANT", "LOCKER ROOM", "CAFE"];
 });
 ````
@@ -403,7 +403,7 @@ ne.util.map([100, 200, 300, 400, 500], function(value) {
 <br><br>
 ## 객체 확장하기
 CodeSnippet은 extend를 이용하여 객체를 확장하는 기능을 제공한다.<br>
-extend는 FE CodeSnippet과 FE Component에서도 자주 사용되는 기본적인 기능이다.<br>
+extend는 Toast UI CodeSnippet과 Toast UI Component에서도 자주 사용되는 기본적인 기능이다.<br>
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
@@ -422,7 +422,7 @@ var def = {
     b: 20000,
     c: 30000
 };
-ne.util.extend(def, {
+tui.util.extend(def, {
     d: 40000,
     e: 50000,
     f: 60000
@@ -434,14 +434,14 @@ ne.util.extend(def, {
 // CustomEvent mixin
 ...
 CustomEvents.mixin = function(func) {
-        ne.util.extend(func.prototype, CustomEvents.prototype);
+        tui.util.extend(func.prototype, CustomEvents.prototype);
 };
 ...
 
 // defineClass static
 ...
 if (props.hasOwnProperty('static')) {
-	ne.util.extend(obj, props.static);
+	tui.util.extend(obj, props.static);
 	delete props.static;
 }
 ...
@@ -468,7 +468,7 @@ CodeSnippet를 이용하여 사용자 이벤트를 처리할 수 있는 두 가�
 ### 믹스인으로 처리하기
 사용자 이벤트가 필요한 객체와 사용자 이벤트를 직접 믹스인하는 방법으로, 이렇게 믹스인된 객체는 인스턴스를 통해 필요한 이벤트를 발생시킬 수 있다.<br>
 ````javascript
-var Model = ne.util.defineClass({
+var Model = tui.util.defineClass({
     init: function() {
         this.status = 'stop';
     },
@@ -481,7 +481,7 @@ var Model = ne.util.defineClass({
        return this.status;
     }
 });
-ne.util.CustomEvents.mixin(Model);
+tui.util.CustomEvents.mixin(Model);
 ```
 
 ````javascript
@@ -496,10 +496,10 @@ m.getStatus();               // run
 다른 방법은 사용자 이벤트 객체를 대상 객체의 내부 요소로 할당하여 이벤트를 처리하는 방법이다.<br>
 init에서 이벤트 객체를 생성하여 내부 요소로 할당하면 해당 요소를 통해 event를 통해 이벤트를 발생시킬 수 있다.<br>
 ````javascript
-var Model = ne.util.defineClass({
+var Model = tui.util.defineClass({
     init: function() {
         this.status = 'stop';
-        this.event = new ne.util.CustomEvents();          // 이벤트 객체를 생성하여 내부 요소로 할당
+        this.event = new tui.util.CustomEvents();          // 이벤트 객체를 생성하여 내부 요소로 할당
     },
 
     run: function() {
@@ -529,7 +529,7 @@ m.event.on('run', m.run, m);     // 사용자 이벤트 attach
 
 // invoke로 발생시킨 이벤트의 결과에 따라 분기 처리
 if(m.event.invoke('ready')) {
-    ...                     
+    ...
 } else {
     ...
 }
@@ -553,7 +553,7 @@ Enum은 각기 다른 의미를 갖는 숫자들의 나열을 가독성 있게 �
 아래는 에러 타입들을 Enum을 이용하여 사용하는 예제이다.<br>
 ````javascript
 // Enum 객체에 각 에러 코드를 순차적으로 넣어 ERRORCODE를 생성
-var ERRORCODE = new ne.util.Enum([
+var ERRORCODE = new tui.util.Enum([
     'TYPE',
     'VALUE',
     'OPERATION',
@@ -566,7 +566,7 @@ var ERRORCODE = new ne.util.Enum([
 // 에러를 출력하는 함수
 function printError(code) {
     switch(code) {
-        case 0: 
+        case 0:
             alert('타입 에러!');
             break;
         case 1:
@@ -611,10 +611,10 @@ CodeSnippet은 해시 데이터를 설정하고 관리할 수 있는 해시맵�
 ...
 ```
 
-필요한 CodeSnippet 파일을 로드한 후, 아래와 같이 해시맵을 생성할 수 있다.<br> 
+필요한 CodeSnippet 파일을 로드한 후, 아래와 같이 해시맵을 생성할 수 있다.<br>
 ````javascript
 var data = [{
-    value: 'apple', 
+    value: 'apple',
     type: 'fruit'
 }, {
     value: 'mercedes',
@@ -636,12 +636,12 @@ var i = 0,
     len = data.length,
     cell,
     type;
-    food = new ne.util.HashMap();          // 해시맵 생성
+    food = new tui.util.HashMap();          // 해시맵 생성
 
 for(; i < len; i++) {
     cell = data[i];
     type = food.get(cell.type);
-    
+
     // 이미 존재하면 추가, 아니면 새로 생성한다.
     if(food.has(cell.type)) {
     	type.push(cell.value);
@@ -654,10 +654,10 @@ for(; i < len; i++) {
 위의 코드가 수행되면 아래와 같은 해시맵을 얻을 수 있다.
 ```javascript
 {
-    length: 3, 
-    fruit: ['apple'], 
-    car: ['mercedes', 'truck'], 
-    beverage: ['lemonade', 'coke'] 
+    length: 3,
+    fruit: ['apple'],
+    car: ['mercedes', 'truck'],
+    beverage: ['lemonade', 'coke']
 }
 ```
 
@@ -673,8 +673,8 @@ food.each(function(value, key) {
 위의 each가 수행되면 아래와 같은 결과 값을 얻을 수 있다.
 ```javascript
 {
-    length: 2, 
-    car: ['mercedes', 'truck'], 
-    beverage: ['lemonade', 'coke'] 
+    length: 2,
+    car: ['mercedes', 'truck'],
+    beverage: ['lemonade', 'coke']
 }
 ```
