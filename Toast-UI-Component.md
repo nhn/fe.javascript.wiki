@@ -3,7 +3,15 @@ Toast UI Component(이하 컴포넌트)는 달력, 페이지네이션, 롤링 �
 컴포넌트는 기본적으로 FE CodeSnippet을 기반으로 개발되어 있으며, jQuery와의 의존성 여부는 컴포넌트에 따라 다르다.<br>
 모든 컴포넌트는 bower를 통해 버전별로 다운로드가 가능하며, 각 컴포넌트의 저장소(GitHub 페이지)에서도 직접 다운로드할 수 있다.<br>
 각 컴포넌트는 모두 Sample 페이지, API 문서, 적용 Tutorial을 제공하고 있으므로, 그 기능을 쉽게 확인하고 서비스에 적용할 수 있다.<br>
-배포된 컴포넌트 외에 새로운 컴포넌트가 필요하거나, 기존 컴포넌트에 기능 추가 및 수정이 필요한 경우 [\[FE개발팀 DL\]](mailto:dl_javascript@nhnent.com)을 이용하면 된다.
+
+컴포넌트 사용 문의, 기능 추가/수정 요청 및 버그는<br>
+각 컴포넌트의 Github 이슈 또는 자바스크립트 DL(dl_javascript@nhnent.com)을 이용한다.
+
+<br><br>
+## 배포
+Toast UI Component는 2016년부터 수시배포로 변경 되었으며,
+
+배포 내역은 [Toast UI Component 배포 내역](https://github.com/nhnent/fe.javascript/wiki/Toast-UI-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8-%EB%B0%B0%ED%8F%AC-%EB%82%B4%EC%97%AD) 페이지를 참고한다.
 
 <br><br>
 ## README
