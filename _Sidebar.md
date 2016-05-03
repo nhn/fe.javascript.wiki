@@ -9,8 +9,8 @@
 * [의존성 관리](의존성-관리)
 * [정적 분석](정적-분석)
 * [압축과 난독화](압축과-난독화)
-* [FE CodeSnippet](FE-CodeSnippet)
-* [FE Component](FE-Component)
+* [Toast UI CodeSnippet](Toast-UI-CodeSnippet)
+* [Toast UI Component](Toast-UI-Component)
 
 ###### _Appendix
 * [안티 패턴](안티-패턴)
