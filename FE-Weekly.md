@@ -2,7 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2016
-* [May 9 May 13, 2016](https://github.com/nhnent/fe.javascript/wiki/FE-Weekly/_edit) : 지금 바로 시작하는 ES6
+* [May 9 May 13, 2016](https://github.com/nhnent/fe.javascript/wiki/May-9--May-13,-2016) : 지금 바로 시작하는 ES6
 * [April 25 April 29, 2016](https://github.com/nhnent/fe.javascript/wiki/April-25--April-29,-2016) : ES6 Symbols: Drumroll Please!
 * [April 18 April 22, 2016](https://github.com/nhnent/fe.javascript/wiki/April-18--April-22,-2016) : 네이티브 애드온으로 Node.js의 성능을 향상 시키는 방법
 * [April 11 - April 15, 2016](https://github.com/nhnent/fe.javascript/wiki/April-11---April-15,-2016) : 자바스크립트: 순수 함수
