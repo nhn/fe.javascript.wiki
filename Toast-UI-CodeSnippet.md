@@ -80,8 +80,8 @@ CodeSnippet은 기본적으로 **tui.util**을 네임스페이스로 갖는다.<
     </head>
     <body>
         ...
-        <script type="text/javascript" src="../js/lib/code-snippet.js"></script>
-        <script type="text/javascript" src="../js/app.js"></script>
+        <script type="text/javascript" scr="../js/lib/code-snippet.js"></script>
+        <script type="text/javascript" scr="../js/app.js"></script>
     </body>
 </html>
 ```
@@ -114,12 +114,12 @@ tui.util.defineClass를 이용하면 클래스 생성 및 상속을 구현할 �
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
-<script type="text/javascript" src="../...path.../code-snippet.js"></script>
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
 
 <!-- defineClass 모듈만 선택적으로 사용할 경우 -->
-<script type="text/javascript" src="../...path.../defineClass.js"></script>
-<script type="text/javascript" src="../...path.../inheritance.js"></script>
-<script type="text/javascript" src="../...path.../object.js"></script>
+<script type="text/javascript" scr="../...path.../defineClass.js"></script>
+<script type="text/javascript" scr="../...path.../inheritance.js"></script>
+<script type="text/javascript" scr="../...path.../object.js"></script>
 ...
 ```
 우선 다운받은 CodeSnippet을 \<script\> 태그를 이용하여 로드하고,
@@ -169,12 +169,12 @@ klass.method();
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
-<script type="text/javascript" src="../...path.../code-snippet.js"></script>
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
 
 <!-- defineClass 모듈만 선택적으로 사용할 경우 -->
-<script type="text/javascript" src="../...path.../defineClass.js"></script>
-<script type="text/javascript" src="../...path.../inheritance.js"></script>
-<script type="text/javascript" src="../...path.../object.js"></script>
+<script type="text/javascript" scr="../...path.../defineClass.js"></script>
+<script type="text/javascript" scr="../...path.../inheritance.js"></script>
+<script type="text/javascript" scr="../...path.../object.js"></script>
 ...
 ```
 클래스를 정의할 때와 마찬가지로 필요한 CodeSnippet 파일을 HTML 문서에서 로드한다.
@@ -214,10 +214,10 @@ CodeSnippet은 브라우저를 판별을 할 수 있는 tui.util.browser 객체�
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
-<script type="text/javascript" src="../...path.../code-snippet.js"></script>
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
 
 <!-- browser 객체만 선택적으로 사용할 경우 -->
-<script type="text/javascript" src="../...path.../browser.js"></script>
+<script type="text/javascript" scr="../...path.../browser.js"></script>
 ...
 ```
 다른 예제와 마찬가지로 필요한 CodeSnippet 파일을 HTML 문서에서 로드한다.<br>
@@ -257,11 +257,11 @@ CodeSnippet은 데이터의 타입을 확인할 수 있는 메서드들을 제�
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
-<script type="text/javascript" src="../...path.../code-snippet.js"></script>
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
 
 <!-- type 모듈만 선택적으로 사용할 경우 -->
-<script type="text/javascript" src="../...path.../collection.js"></script>
-<script type="text/javascript" src="../...path.../type.js"></script>
+<script type="text/javascript" scr="../...path.../collection.js"></script>
+<script type="text/javascript" scr="../...path.../type.js"></script>
 ...
 ```
 다른 예제와 마찬가지로 필요한 CodeSnippet 파일을 HTML 문서에서 로드한다.<br>
@@ -283,10 +283,10 @@ CodeSnippet에서는 문자열을 태그로, 태그를 문자열로 전환하는
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
-<script type="text/javascript" src="../...path.../code-snippet.js"></script>
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
 
 <!-- string 모듈만 선택적으로 사용할 경우 -->
-<script type="text/javascript" src="../...path.../string.js"></script>
+<script type="text/javascript" scr="../...path.../string.js"></script>
 ...
 ```
 다른 예제와 마찬가지로 필요한 CodeSnippet 파일을 HTML 문서에서 로드한다.<br>
@@ -309,12 +309,12 @@ CodeSnippet에서는 배열 및 유사 배열을 다룰 수 있는 메서드들�
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
-<script type="text/javascript" src="../...path.../code-snippet.js"></script>
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
 
 <!-- collection 모듈만 선택적으로 사용할 경우 -->
-<script type="text/javascript" src="../...path.../type.js"></script>
-<script type="text/javascript" src="../...path.../object.js"></script>
-<script type="text/javascript" src="../...path.../collection.js"></script>
+<script type="text/javascript" scr="../...path.../type.js"></script>
+<script type="text/javascript" scr="../...path.../object.js"></script>
+<script type="text/javascript" scr="../...path.../collection.js"></script>
 ...
 ```
 가장 많이 사용되는 메서드로 forEach를 이용하면 배열 및 객체를 순회할 수 있다.<br>
@@ -407,11 +407,11 @@ extend는 Toast UI CodeSnippet과 Toast UI Component에서도 자주 사용되�
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
-<script type="text/javascript" src="../...path.../code-snippet.js"></script>
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
 
 <!-- object 모듈만 선택적으로 사용할 경우 -->
-<script type="text/javascript" src="../...path.../type.js"></script>
-<script type="text/javascript" src="../...path.../object.js"></script>
+<script type="text/javascript" scr="../...path.../type.js"></script>
+<script type="text/javascript" scr="../...path.../object.js"></script>
 ...
 ```
 
@@ -455,13 +455,13 @@ CodeSnippet를 이용하여 사용자 이벤트를 처리할 수 있는 두 가�
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
-<script type="text/javascript" src="../...path.../code-snippet.js"></script>
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
 
 <!-- customEvent 모듈만 선택적으로 사용할 경우 -->
-<script type="text/javascript" src="../...path.../type.js"></script>
-<script type="text/javascript" src="../...path.../object.js"></script>
-<script type="text/javascript" src="../...path.../collection.js"></script>
-<script type="text/javascript" src="../...path.../customEvent.js"></script>
+<script type="text/javascript" scr="../...path.../type.js"></script>
+<script type="text/javascript" scr="../...path.../object.js"></script>
+<script type="text/javascript" scr="../...path.../collection.js"></script>
+<script type="text/javascript" scr="../...path.../customEvent.js"></script>
 ...
 ```
 
@@ -541,12 +541,12 @@ Enum은 각기 다른 의미를 갖는 숫자들의 나열을 가독성 있게 �
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
-<script type="text/javascript" src="../...path.../code-snippet.js"></script>
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
 
 <!-- enum 모듈만 선택적으로 사용할 경우 -->
-<script type="text/javascript" src="../...path.../type.js"></script>
-<script type="text/javascript" src="../...path.../collection.js"></script>
-<script type="text/javascript" src="../...path.../enum.js"></script>
+<script type="text/javascript" scr="../...path.../type.js"></script>
+<script type="text/javascript" scr="../...path.../collection.js"></script>
+<script type="text/javascript" scr="../...path.../enum.js"></script>
 ...
 ```
 
@@ -602,12 +602,12 @@ CodeSnippet은 해시 데이터를 설정하고 관리할 수 있는 해시맵�
 ```html
 ...
 <!-- CodeSnippet 전체를 사용할 경우 -->
-<script type="text/javascript" src="../...path.../code-snippet.js"></script>
+<script type="text/javascript" scr="../...path.../code-snippet.js"></script>
 
 <!-- hashMap 모듈만 선택적으로 사용할 경우 -->
-<script type="text/javascript" src="../...path.../type.js"></script>
-<script type="text/javascript" src="../...path.../collection.js"></script>
-<script type="text/javascript" src="../...path.../hashMap.js"></script>
+<script type="text/javascript" scr="../...path.../type.js"></script>
+<script type="text/javascript" scr="../...path.../collection.js"></script>
+<script type="text/javascript" scr="../...path.../hashMap.js"></script>
 ...
 ```
 
@@ -678,4 +678,3 @@ food.each(function(value, key) {
     beverage: ['lemonade', 'coke']
 }
 ```
-s
