@@ -678,4 +678,3 @@ food.each(function(value, key) {
     beverage: ['lemonade', 'coke']
 }
 ```
-s
