@@ -2,7 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2016
-* [May 23 May 27, 2016](https://github.com/nhnent/fe.javascript/wiki/May-23-May-27,-2016): 웹 개발자를 위한 크롬 개발자 도구
+* [May 23 May 27, 2016](https://github.com/nhnent/fe.javascript/wiki/May-23-May-27,-2016) : 웹 개발자를 위한 크롬 개발자 도구
 * [May 16 - May 20, 2016](https://github.com/nhnent/fe.javascript/wiki/May-16---May-20,-2016) : 리액트 렌더링 최적화
 * [May 9 - May 13, 2016](https://github.com/nhnent/fe.javascript/wiki/May-9---May-13,-2016) : 자바스크립트 테스팅 : 단위 vs 기능 vs 통합 테스트
 * [May 2 May 6, 2016](https://github.com/nhnent/fe.javascript/wiki/May-2--May-6,-2016) : 지금 바로 시작하는 ES6
