@@ -28,7 +28,7 @@ jQuery는 하나의 js 파일로 구성되어 다운로드 및 사용이 쉽다.
 필요한 버전의 jQuery를 [공식 사이트](http://jquery.com)에서 다운로드하여 사용하다.<br>
 jQuery에서 제공하는 외부 URL을 이용하는 방법도 있으나, 지양해야 한다.<br>
 > 참고<br>
-[안티패턴 - jQuery 같은 외부 소스는 다운로드해서 사용하라](https://github.nhnent.com/fe/javascript/wiki/%EC%95%88%ED%8B%B0-%ED%8C%A8%ED%84%B4#jquery-%EA%B0%99%EC%9D%80-%EC%99%B8%EB%B6%80-%EC%86%8C%EC%8A%A4%EB%8A%94-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C%ED%95%B4%EC%84%9C-%EC%82%AC%EC%9A%A9%ED%95%98%EB%9D%BC)
+[안티패턴 - jQuery 같은 외부 소스는 다운로드해서 사용하라](https://github.com/nhnent/fe.javascript/wiki/%EC%95%88%ED%8B%B0-%ED%8C%A8%ED%84%B4#jquery-%EA%B0%99%EC%9D%80-%EC%99%B8%EB%B6%80-%EC%86%8C%EC%8A%A4%EB%8A%94-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C%ED%95%B4%EC%84%9C-%EC%82%AC%EC%9A%A9%ED%95%98%EB%9D%BC)
 
 <br><br>
 ## 버전 선택하기
