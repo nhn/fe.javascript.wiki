@@ -2,7 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2016
-* [June 6 June 10, 2016](#) : 순수 함수로 만드세요!
+* [June 6 June 10, 2016](https://github.com/nhnent/fe.javascript/wiki/June-6-June-10,-2016) : 순수 함수로 만드세요!
 * [May 30 June 3, 2016](https://github.com/nhnent/fe.javascript/wiki/May-30-June-3,-2016) : 프로토타입 기반 언어, 자바스크립트
 * [May 23 May 27, 2016](https://github.com/nhnent/fe.javascript/wiki/May-23-May-27,-2016) : 웹 개발자를 위한 크롬 개발자 도구
 * [May 16 - May 20, 2016](https://github.com/nhnent/fe.javascript/wiki/May-16---May-20,-2016) : 리액트 렌더링 최적화
