@@ -6,6 +6,9 @@
 ## Weekly Pick!
 ## 순수 함수로 만드세요!
 
+> 원문
+> http://alistapart.com/article/making-your-javascript-pure?utm_source=javascriptweekly&utm_medium=email
+
 웹사이트나 애플리케이션의 코드 줄 수가 증가하면 필연적으로 버그가 생긴다. 자바스크립트 뿐만 아니라 모든 언어가 버그 없이 무언가를 만드는것은 매우 어렵고, 불가능하다. 하지만 그것이 버그를 생기지 않도록 주의조차 할 수 없는 것을 의미하는 것은 아니다.
 
 ### 순수 함수와 비순수 함수
