@@ -17,7 +17,7 @@
 
 마우스 이벤트를 받아 페이지를 세로로 2등분했을 때 왼쪽 영역인지를 감지하는 함수가 있다. 왼쪽이면 `true`를, 오른쪽이면 `false`를 반환한다. 실무 코드는 예제보다 조금 더 복잡하겠지만, 순수, 비순수 함수를 설명하기에 적합하다.
 
-```
+```js
 function mouseOnLeftSide(mouseX) {
   return mouseX < window.innerWidth / 2;
 }
@@ -29,7 +29,7 @@ document.onmousemove = function(e) {
 
 `mouseOnLeftSide`는 x좌표를 받아 윈도우를 세로로 2등분 했을 때 좌측 영역에 포함되는지를 확인한다. 하지만, `mouseOnLeftSide()` 는 순수 함수가 아니다. 함수의 코드를 보면 내부에서 명시적으로 전달하지 않은 값을 참조하는 것을 알 수 있다.
 
-```
+```js
 return mouseX < window.innerWidth / 2;
 ```
 
@@ -52,7 +52,7 @@ return mouseX < window.innerWidth / 2;
 
 아래와 같이 코드를 리펙토링했다.
 
-```
+```js
 function mouseOnLeftSide(mouseX, windowWidth) {
   return mouseX < windowWidth / 2;
 }
@@ -66,7 +66,7 @@ document.onmousemove = function(e) {
 
 기능상으로 이전 예제와 같지만 유지보수성이 좋아졌고 테스트하기 역시 쉬워졌다. 이제 테스트를 위해 `window.innerHTML`를 조작하는 찜찜한 준비를 안해도 된다. 대신 두 가지 인자를 넘기기만 하면 된다.
 
-```
+```js
 mouseOnLeftSide(5, 499)  // 500보다 작을때도 동작한다.
 ```
 
@@ -74,7 +74,7 @@ mouseOnLeftSide(5, 499)  // 500보다 작을때도 동작한다.
 
 테스트가 쉬워졌을 뿐만 아니라 순수함수는 코드 자체만으로 자신이 어떤 동작을 하는지 설명하기 더 수월하다. 파라미터로 넘겨진 변수만 신경쓰면 된다. 반면에 비순수 함수는 코드에 외부의 변수를 참조하기 때문에 그 변수를 알지 못하는 이상 코드를 이해하기 어렵다. 다음의 예제를 보자
 
-```
+```js
 function mouseOnLeftSide(mouseX, windowWidth)
 ```
 
@@ -86,7 +86,7 @@ function mouseOnLeftSide(mouseX, windowWidth)
 
 순수함수의 또 다른 장점은 바로 `참조 투명성` 이다. 어려워 보이는 단어지만 뜻은 간단하다. 입력이 같으면 출력은 항상 같다는 뜻이다. `mouseOnLeftSide`를 보자
 
-```
+```js
 function mouseOnLeftSide(mouseX) {
   return mouseX < window.innerWidth / 2;
 }
@@ -96,7 +96,7 @@ function mouseOnLeftSide(mouseX) {
 
 한편으로, 리펙토링한 `mouseOnLeftSide`는 외부 변수에 영향을 받지 않기 때문에 참조 투명적이다.
 
-```
+```js
 function mouseOnLeftSide(mouseX, windowWidth) {
   return mouseX < windowWidth / 2;
 }
@@ -110,7 +110,7 @@ function mouseOnLeftSide(mouseX, windowWidth) {
 
 아래의 코드를  보자/ DOM엘리먼트를 찾아서 배경색을 붉게 만드는 함수다.
 
-```
+```js
 function changeElementToRed() {
   var foo = document.getElementById('foo');
   foo.style.backgroundColor = 'red';
@@ -126,7 +126,7 @@ changeElementToRed();
 
 위의 두 개선점으로 리펙토링해 보았다.
 
-```
+```js
 function changeElementToRed(elem) {
   elem.style.backgroundColor = 'red';
 }
