@@ -6,7 +6,11 @@
 렌더링은 화면에 컨텐츠를 그리는 과정으로, 브라우저들은 각자의 렌더링 엔진으로 이를 구현해놓았다.<br>
 크롬과 사파리는 "Webkit 엔진"을 사용하며 파이어폭스는 "Gecko 엔진"을 사용한다. <br>
 아래 그림은 렌더링 엔진이 렌더링을 수행하는 과정이다.<br><br>
-![flow](https://github.nhnent.com/github-enterprise-assets/0000/0093/0000/0452/a910eccc-e7f0-11e4-9c55-725f7c78cd86.png)<br>
+
+![render](https://cloud.githubusercontent.com/assets/12269489/16250639/0de707ca-385a-11e6-94b4-59b98bbd2c4a.png)<br>
+
+*(출처 : http://www.phpied.com/rendering-repaint-reflowrelayout-restyle/)*
+
 
 **[Step1]** 문서 파싱<br>
 HTML 문서를 파싱하여 "Content Tree"에서 태그를 DOM 노드로 변환하고, 외부 CSS 파일을 포함하여 스타일 요소도 파싱한다.<br>
@@ -25,13 +29,17 @@ Step3에서 배치된 노드들을 가로지르며 그리는 과정으로 visibi
 즉, 1번 과정인 HTML 파싱이 끝날때까지 기다리지 않고, 수행되는대로 배치와 그리기 과정을 동시에 수행하도록 되어있다.<br>
 단, TABLE의 경우는 기본적으로 점진적 렌더링이 적용되지 않는다. (table-layout:fixed일 경우에만 점진적 렌더링이 적용)
 
-아래 그림은 렌더링 엔진 별 렌더링이 진행되는 과정이다.<br>
+아래 그림은 렌더링 엔진 별 렌더링이 진행되는 과정이다.<br><br>
 **[Webkt 엔진]**<br>
-![webkitflow](https://github.nhnent.com/github-enterprise-assets/0000/0093/0000/0453/efc07212-e7f2-11e4-8341-d02e8c06c1e3.png)<br><br>
+![webkitflow](https://cloud.githubusercontent.com/assets/12269489/16250793/4b560696-385b-11e6-8706-e30da99f8195.png)<br><br>
+
 **[Gecko 엔진]**<br>
-![image008](https://github.nhnent.com/github-enterprise-assets/0000/0093/0000/0454/f7884fd8-e7f2-11e4-8b33-9cbab6ad9176.jpg)<br>
+![geckoflow](https://cloud.githubusercontent.com/assets/12269489/16250804/5d499958-385b-11e6-9b84-9c0115923ba0.jpg)<br>
+
+*(출처: http://taligarsiel.com/Projects/howbrowserswork1.htm)*
 
 <br><br>
+
 ## 렌더트리의 구조와 생성
 렌더링이 시작되면 브라우저는 HTML 문서를 파싱하여 렌더트리를 생성한다.<br>
 화면에 표시해야할 구성 요소의 위치 정보와 시각적 속성 정보로 이 구성 요소를 "형상(frames)" 또는 "렌더 객체, 렌더러(render object or renderer)"라 한다.<br>
