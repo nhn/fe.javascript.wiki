@@ -126,7 +126,11 @@ RenderObject* RenderObject::createObject(Node* node, RenderStyle* style)
 렌더러는 DOM 요소에 부합하지만, 1:1로 대응하는 것은 아니다.<br>
 예를 들어, \<head\>와 같은 비시각적인 요소나 "disply:none;"과 같은 요소는 렌더트리에 표현되지 않는다.<br>
 반대로 하나의 DOM 요소가 여러 개의 렌더러로 구성될 수도 있는데 \<select\>가 한 예이다.<br><br>
-![image025](https://github.nhnent.com/github-enterprise-assets/0000/0093/0000/0455/6d9d82fa-e7f9-11e4-937a-604579528917.png)<br>
+
+![rendertree](https://cloud.githubusercontent.com/assets/12269489/16250862/e454f21c-385b-11e6-8d36-5be4d7574ca9.png)
+
+*(출처: http://taligarsiel.com/Projects/howbrowserswork1.htm)*
+
 
 간단히 정리하면 아래와 같다.<br>
 * \<head\>와 같은 비시각적 요소들은 제외된다.
@@ -189,7 +193,7 @@ position:absolute, position:fixed의 경우로, DOM트리와는 다른 자리의
 var sample = document.getElementById('sample');
 sample.style.backgroundColor = 'blue';
 ```
-![repaint](https://github.nhnent.com/github-enterprise-assets/0000/0093/0000/0456/2a80349a-e7fe-11e4-97ac-ba0a944a0e48.png)
+![repaint](https://cloud.githubusercontent.com/assets/12269489/16250888/300ffe86-385c-11e6-8cf5-ab5871967b62.png)
 * Recalculate : 변경된 스타일 수치 계산 수행
 * Paint : Repaint 수행
 
@@ -207,7 +211,7 @@ sample.style.backgroundColor = 'blue';
 var sample = document.getElementById('sample');
 sample.style.width = '400px';
 ```
-![reflow](https://github.nhnent.com/github-enterprise-assets/0000/0093/0000/0457/b8d75674-e7fe-11e4-8fe0-f527a5491824.png)
+![reflow](https://cloud.githubusercontent.com/assets/12269489/16250894/33d2862e-385c-11e6-8e44-1a676a9643b7.png)
 * Recalculate : 변경된 스타일 수치 계산 수행
 * Layout : Refolw 수행
 * Paint : Repaint 수행
