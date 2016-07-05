@@ -2,7 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2016
-* [June 27 June 30, 2016](https://github.com/nhnent/fe.javascript/wiki/June-27-June-30,-2016) : 클로저를 이용한 캡슐화와 은닉화
+* [June 27 June 30, 2016](https://github.com/nhnent/fe.javascript/wiki/June-27-June-30,-2016) : 클로저, 그리고 캡슐화와 은닉화
 * [June 20 June 24, 2016](https://github.com/nhnent/fe.javascript/wiki/June-20-June-24,-2016) : React 리팩토링: HOC - High Order Components
 * [June 13 June 17, 2016](https://github.com/nhnent/fe.javascript/wiki/June-13-June-17,-2016) : 자바스크립트와 이벤트 루프
 * [June 6 June 10, 2016](https://github.com/nhnent/fe.javascript/wiki/June-6-June-10,-2016) : 순수 함수로 만드세요!
