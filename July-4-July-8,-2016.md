@@ -9,8 +9,8 @@
 > 원문
 > http://cultureofdevelopment.com/blog/build-your-first-thing-with-web-assembly/?utm_source=javascriptweekly&utm_medium=email
 
-처음으로 [웹어셈블리(WebAssembly)](https://webassembly.github.io/)에 대해 들었을때 그것은 확실히 멋져 보였고 시도해 본다는 것에 매우 흥분했다.
-그래서 곧바로 시작했지만 수많은 좌절을 격게되었다. 이 글의 목표는 당신에게 내가 격었던 좌절의 일부만이라도 격지 않게 하는 것이다.
+처음으로 [웹어셈블리(WebAssembly)](https://webassembly.github.io/)에 대해 들었을 때 그것은 확실히 멋져 보였고 시도해 본다는 것에 매우 흥분했다.
+그래서 곧바로 시작했지만 수많은 좌절을 겪게되었다. 이 글의 목표는 당신에게 내가 겪었던 좌절의 일부만이라도 격지 않게 하는 것이다.
 
 
 ![image](http://cultureofdevelopment.com/img/cliff.jpg)
