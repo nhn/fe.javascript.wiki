@@ -96,7 +96,7 @@ _윈도우에서 binaryen 생성 하기_
 첫번째 도구는 ```asm2wasm.exe``` 실행 파일이다. 이 도구는 asm.js 코드를 ```.s``` 포맷 코드로 컴파일하는데, 이는 웹어셈블리 출력을 위한 추상 구문 트리(AST, Abstract Syntax Tree)의 텍스트 표현이다.
 
 유틸리티를 실행 하면, 결국 다음과 같은 코드를 보게 된다.<br>
-(역자주: 위의 ```MyMathModule``` 함수 생성 예제로 ```[모듈명].asm.js``` 파일 생성후 ```asm2wasm [모듈명].asm.js```과 같이 실행해봅니다.)
+(역자주: 위의 ```MyMathModule``` 함수 생성 예제로 ```[모듈명].asm.js``` 파일 생성 후 ```asm2wasm [모듈명].asm.js```과 같이 실행해봅니다.)
 ```
 (module
   (memory 256 256)
