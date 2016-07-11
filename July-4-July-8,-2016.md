@@ -126,10 +126,10 @@ _ams.js를 웹어셈블리 바이너리로 변환_
 ![image](http://cultureofdevelopment.com/img/wasm-bytecode.png)<br>
 _웹어셈블리 바이트코드_
 
-다음으로, [파이어폭스](https://www.mozilla.org/en-US/firefox/new/) 마지막 버전이나 [크롬 카나리](https://www.google.com/chrome/browser/canary.html)에서 웹어셈블리를 활성화 한다.
+다음으로, [파이어폭스](https://www.mozilla.org/en-US/firefox/new/) 마지막 버전이나 [크롬 카나리](https://www.google.com/chrome/browser/canary.html)에서 웹어셈블리를 활성화한다.
 
-파이어폭스의 경우 url영역에 ```about:config```를 입력하여 이동한 후 검색 바에 ```wasm```을 입력하고 결과로 나오는 ```javascript.options.wasm```을 더블클릭 하여 ```true```로 설정한 후 브라우저를 재시작 하면 설정이 완료된다.
-크롬 카나리의 경우 ```chrome://flags```를 입력하여 설정화면으로 이동한 뒤 스크롤을 내려 ```Experimental WebAssembly```찾은 후 '사용'링크를 클릭하여 활성화 시킨 후 브라우저를 재시작하면 설정이 완료된다.
+파이어폭스의 경우 url 영역에 ```about:config```를 입력하여 이동한 후 검색 바에 ```wasm```을 입력하고 결과로 나오는 ```javascript.options.wasm```을 더블클릭하여 ```true```로 설정한 후 브라우저를 재시작 하면 설정이 완료된다.
+크롬 카나리의 경우 ```chrome://flags```를 입력하여 설정화면으로 이동한 뒤 스크롤을 내려 ```Experimental WebAssembly```를 찾은 후 '사용'링크를 클릭하여 활성화 시킨 후 브라우저를 재시작하면 설정이 완료된다.
 
 마지막 단계는 브라우저에서 실행 할 모듈을 얻는 것이다. 이것은 내가 최초로 시작했을 때 완전히 숨겨져 있었기 때문에 나에게 또 다른 고통을 주었다. 웹어셈블리 모듈을 사용하기 위한 자바스크립트 API와 관련된 스팩의 어떤 것도 할 수 없었다. 크롬 카나리에서 콘솔창을 열고 ```WebAsse```라고 입력했을때 어떤 자동완성 팝업도 뜨지 않았다.(역자주: 현재는 WebAssembly라는 항목이 뜸)
 이어서 Was라고 다시 입력했고 드디어 자동완성 팝업이 떳다! 인스펙터에서 해당 객체의 내용은 너무 빈약했지만 그것이 웹어셈블리로 컴파일하는 몇몇 다른 도구(emscripten)를 사용하게 된 계기가 되었다.
