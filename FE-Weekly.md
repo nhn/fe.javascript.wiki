@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2016
+* [July 11 July 15, 2016](https://github.com/nhnent/fe.javascript/wiki/July-11-July-15,-2016) : ES6 매개변수 초기화 & 프로퍼티 약칭(Property Shorthands)으로 클린 코드 만들기
 * [July 4 July 8, 2016](https://github.com/nhnent/fe.javascript/wiki/July-4-July-8,-2016) : 당신의 첫 웹어셈블리 컴포넌트를 만들어보자
 * [June 27 June 30, 2016](https://github.com/nhnent/fe.javascript/wiki/June-27-June-30,-2016) : 클로저, 그리고 캡슐화와 은닉화
 * [June 20 June 24, 2016](https://github.com/nhnent/fe.javascript/wiki/June-20-June-24,-2016) : React 리팩토링: HOC - High Order Components
