@@ -2,7 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2016
-* [July 25 - July 29, 2016](https://github.com/nhnent/fe.javascript/wiki/Aug-1-Aug-5) : Generator in Practice - 1
+* [July 25 - July 29, 2016](https://github.com/nhnent/fe.javascript/wiki/July-25---July-29) : Generator in Practice - 1
 
 * [July 25, 2016](https://github.com/nhnent/fe.javascript/wiki/July-25,-2016) : JavaScript 객체 리터럴은 멋지다
 
