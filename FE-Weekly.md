@@ -4,7 +4,7 @@
 ### 2016
 * [July 25 - July 29, 2016](https://github.com/nhnent/fe.javascript/wiki/July-25---July-29) : Generator in Practice - 1
 
-* [July 25, 2016](https://github.com/nhnent/fe.javascript/wiki/July-25,-2016) : JavaScript 객체 리터럴은 멋지다
+* [July 18 - July 22, 2016](https://github.com/nhnent/fe.javascript/wiki/July-25,-2016) : JavaScript 객체 리터럴은 멋지다
 
 * [July 11 July 15, 2016](https://github.com/nhnent/fe.javascript/wiki/July-11-July-15,-2016) : ES6 매개변수 초기화 & 프로퍼티 약칭(Property Shorthands)으로 클린 코드 만들기
 * [July 4 July 8, 2016](https://github.com/nhnent/fe.javascript/wiki/July-4-July-8,-2016) : 당신의 첫 웹어셈블리 컴포넌트를 만들어보자
