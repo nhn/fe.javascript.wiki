@@ -211,4 +211,4 @@ async function getData() {
 }
 ```
 
-Generator는 Low Level API다. Promise 외에 다른 값에 대해 처리할 수도 있고, 앞서 설명했던 것 처럼 비용이 있는 리소스를 읽는 코드를 필요한 시점에 읽는 Lazy evalution에도 응용할 수 있다. 처음에 Generator를 접했을 때는 async/await보다 쓸모없게 느껴졌지만, 지금은 Runner와 조합으로 조금 더 선호하는 패턴이 되었다. (모던 브라우저에서 지원되는 점도 한몫했다. async/await은 현재 Microsoft Edge 최신 버전에서만 지원된다)
+Generator는 Low Level API다. Promise 외에 다른 값에 대해 처리할 수도 있고, 앞서 설명했던 것 처럼 비용이 있는 리소스를 읽는 코드를 필요한 시점에 실행하는 Lazy evalution에도 응용할 수 있다. 처음에 Generator를 접했을 때는 async/await보다 쓸모없게 느껴졌지만, 지금은 Runner와 조합으로 조금 더 선호하는 패턴이 되었다. (모던 브라우저에서 지원되는 점도 한몫했다. async/await은 현재 Microsoft Edge 최신 버전에서만 지원된다)
