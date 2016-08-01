@@ -131,7 +131,6 @@ function getLatestData() {
     url: '/api/latest-data',
     success: function(data) {
       console.log(data);
-      
     }
   });
 }
