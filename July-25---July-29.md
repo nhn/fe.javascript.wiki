@@ -4,7 +4,7 @@
 * [Node Weekly] [Issue 148 — July 28, 2016](http://nodeweekly.com/issues/148)
 
 ## Weekly Pick!
-## Generator in Practice - (1부) 기본 속성과 Runner
+## Generator in Practice - [1부] 기본 속성과 Runner
 
 ## 서론
 
