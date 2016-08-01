@@ -135,8 +135,7 @@ function getLatestData() {
   $.get({
     url: '/api/latest-data',
     success: function(data) {
-      console.log(data);
-      
+      console.log(data); 
     }
   });
 }
@@ -154,18 +153,26 @@ function getData() {
   $.get({
     url: '/api/a',
     success: function(data) {
+      console.log('API1 done');
+
       // API 2
       $.get({
         url: '/api/b',
         success: function(data2) {
+          console.log('API2 done');
+
           // Result
           console.log(data2);
         }
       });
+
     }
   });
 }
 getData();
+// API1 done
+// API2 done
+// log data
 ```
 
 Runner 패턴
@@ -174,14 +181,19 @@ Runner 패턴
 function* getData() {
   // API 1
   let data = yield axios.get('/api/a');
+  console.log('API1 done');
 
   // API 2
   data = yield axios.get('/api/b');
+  console.log('API2 done');
 
   // Result
   console.log(data);
 }
 run(getData);
+// API1 done
+// API2 done
+// log data
 ```
 
 ## 결론
