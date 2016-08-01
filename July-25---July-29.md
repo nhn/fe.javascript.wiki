@@ -6,6 +6,9 @@
 ## Weekly Pick!
 ## Generator in Practice - [1부] 기본 속성과 Runner
 
+![generator-in-practice](https://cloud.githubusercontent.com/assets/12269564/17282719/c773edae-57e3-11e6-8ea8-c3a0e0afc860.jpg)
+
+
 ## 서론
 
 근래에 자바스크립트 프로그래밍의 패러다임에 큰 변화를 준 명세는 바로 Generator 명세다. 올해 2월 미국 샌프란시스코에서 열렸던 FORWARDJS4 콘퍼런스에서 유명 패널들이 무대에서 ES6와 ES7에 대한 이야기를 주고받는 시간이 있었다. (https://javascriptair.com/episodes/2016-02-10/)
