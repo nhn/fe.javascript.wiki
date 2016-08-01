@@ -2,7 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2016
-* [July 29 Aug 1, 2016](https://github.com/nhnent/fe.javascript/wiki/July-11-July-15,-2016) : ES6 매개변수 초기화 & 프로퍼티 약칭(Property Shorthands)으로 클린 코드 만들기
+* [July 29 Aug 1, 2016](https://github.com/nhnent/fe.javascript/wiki/July-11-July-15,-2016) : Generator in Practice - 1
 
 * 정환이
 
