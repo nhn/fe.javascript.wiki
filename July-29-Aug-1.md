@@ -57,11 +57,11 @@ function run(gen) {
 ```js
 function* twoTimesNumber() {
   console.log(yield 10);
-  console.log('hello');
+  console.log(yield 'hello');
 }
 
 run(twoTimesNumber);
-// 100
+// 20
 // 'hello'
 ```
 
