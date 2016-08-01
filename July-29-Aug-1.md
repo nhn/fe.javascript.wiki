@@ -91,7 +91,7 @@ function run(gen) {
 
 위의 Runner는 아래의 Generator를 처리할 수 있다.
 
-```
+```js
 function* getLatestData() {
   var promise = new Promise(resolve => {
     $.get({url: '/api/latest-data', success: function(data) {
