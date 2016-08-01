@@ -6,19 +6,19 @@
 
 * [July 18 - July 22, 2016](https://github.com/nhnent/fe.javascript/wiki/July-25,-2016) : JavaScript 객체 리터럴은 멋지다
 
-* [July 11 July 15, 2016](https://github.com/nhnent/fe.javascript/wiki/July-11-July-15,-2016) : ES6 매개변수 초기화 & 프로퍼티 약칭(Property Shorthands)으로 클린 코드 만들기
-* [July 4 July 8, 2016](https://github.com/nhnent/fe.javascript/wiki/July-4-July-8,-2016) : 당신의 첫 웹어셈블리 컴포넌트를 만들어보자
-* [June 27 June 30, 2016](https://github.com/nhnent/fe.javascript/wiki/June-27-June-30,-2016) : 클로저, 그리고 캡슐화와 은닉화
-* [June 20 June 24, 2016](https://github.com/nhnent/fe.javascript/wiki/June-20-June-24,-2016) : React 리팩토링: HOC - High Order Components
-* [June 13 June 17, 2016](https://github.com/nhnent/fe.javascript/wiki/June-13-June-17,-2016) : 자바스크립트와 이벤트 루프
-* [June 6 June 10, 2016](https://github.com/nhnent/fe.javascript/wiki/June-6-June-10,-2016) : 순수 함수로 만드세요!
-* [May 30 June 3, 2016](https://github.com/nhnent/fe.javascript/wiki/May-30-June-3,-2016) : 프로토타입 기반 언어, 자바스크립트
-* [May 23 May 27, 2016](https://github.com/nhnent/fe.javascript/wiki/May-23-May-27,-2016) : 웹 개발자를 위한 크롬 개발자 도구
+* [July 11 - July 15, 2016](https://github.com/nhnent/fe.javascript/wiki/July-11-July-15,-2016) : ES6 매개변수 초기화 & 프로퍼티 약칭(Property Shorthands)으로 클린 코드 만들기
+* [July 4 - July 8, 2016](https://github.com/nhnent/fe.javascript/wiki/July-4-July-8,-2016) : 당신의 첫 웹어셈블리 컴포넌트를 만들어보자
+* [June 27 - June 30, 2016](https://github.com/nhnent/fe.javascript/wiki/June-27-June-30,-2016) : 클로저, 그리고 캡슐화와 은닉화
+* [June 20 - June 24, 2016](https://github.com/nhnent/fe.javascript/wiki/June-20-June-24,-2016) : React 리팩토링: HOC - High Order Components
+* [June 13 - June 17, 2016](https://github.com/nhnent/fe.javascript/wiki/June-13-June-17,-2016) : 자바스크립트와 이벤트 루프
+* [June 6 - June 10, 2016](https://github.com/nhnent/fe.javascript/wiki/June-6-June-10,-2016) : 순수 함수로 만드세요!
+* [May 30 - June 3, 2016](https://github.com/nhnent/fe.javascript/wiki/May-30-June-3,-2016) : 프로토타입 기반 언어, 자바스크립트
+* [May 23 - May 27, 2016](https://github.com/nhnent/fe.javascript/wiki/May-23-May-27,-2016) : 웹 개발자를 위한 크롬 개발자 도구
 * [May 16 - May 20, 2016](https://github.com/nhnent/fe.javascript/wiki/May-16---May-20,-2016) : 리액트 렌더링 최적화
 * [May 9 - May 13, 2016](https://github.com/nhnent/fe.javascript/wiki/May-9---May-13,-2016) : 자바스크립트 테스팅 : 단위 vs 기능 vs 통합 테스트
-* [May 2 May 6, 2016](https://github.com/nhnent/fe.javascript/wiki/May-2--May-6,-2016) : 지금 바로 시작하는 ES6
-* [April 25 April 29, 2016](https://github.com/nhnent/fe.javascript/wiki/April-25--April-29,-2016) : ES6 Symbols: Drumroll Please!
-* [April 18 April 22, 2016](https://github.com/nhnent/fe.javascript/wiki/April-18--April-22,-2016) : 네이티브 애드온으로 Node.js의 성능을 향상 시키는 방법
+* [May 2 - May 6, 2016](https://github.com/nhnent/fe.javascript/wiki/May-2--May-6,-2016) : 지금 바로 시작하는 ES6
+* [April 25 - April 29, 2016](https://github.com/nhnent/fe.javascript/wiki/April-25--April-29,-2016) : ES6 Symbols: Drumroll Please!
+* [April 18 - April 22, 2016](https://github.com/nhnent/fe.javascript/wiki/April-18--April-22,-2016) : 네이티브 애드온으로 Node.js의 성능을 향상 시키는 방법
 * [April 11 - April 15, 2016](https://github.com/nhnent/fe.javascript/wiki/April-11---April-15,-2016) : 자바스크립트: 순수 함수
 * [April 4 - April 8, 2016](https://github.com/nhnent/fe.javascript/wiki/April-4---April-8,-2016) : ES6의 제너레이터를 사용한 비동기 프로그래밍
 * [April 3 - April 4, 2016](https://github.com/nhnent/fe.javascript/wiki/April-3---April-4,-2016) : CodeSnippet과 함께하는 JavaScript 프로그래밍
