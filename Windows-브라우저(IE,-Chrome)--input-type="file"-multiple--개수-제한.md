@@ -37,6 +37,8 @@ https://bugs.chromium.org/p/chromium/issues/detail?id=112538
 `mockFile0 ~ mockFile2700 선택한 경우 파일 선택이 무시된다.`<br>
 ![1](https://cloud.githubusercontent.com/assets/12269563/17545048/be45a4dc-5f15-11e6-8592-102d47a75b26.gif)
 
+[테스트 페이지](http://fiddle.jshell.net/Ehhk5/2/light/)
+
 파일 이름 사이즈 약 32kb 전후로 파일 선택이 동작하거나 무시되고 IE와 Chrome에서 똑같이 발생하는 문제이다.<br>
 이런 경우 아직 해결 방안은 없다. 다만 크롬의 경우 폴더 업로드를 통해 선택하면 폴더 내부의 파일 이름이나 개수와 무관하게 처리할 수 있다.
 
