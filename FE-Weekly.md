@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2016
+* [August 8 - August 12, 2016](https://github.com/nhnent/fe.javascript/wiki/August-8---August-12,-2016) : WebRTC - 실시간 PC 화면 가져오기
 * [August 1 - August 5, 2016](https://github.com/nhnent/fe.javascript/wiki/August-1---August-5) : Generator in Practice - [2부] 실무 예제
 * [July 25 - July 29, 2016](https://github.com/nhnent/fe.javascript/wiki/July-25---July-29) : Generator in Practice - [1부] 기본 속성과 Runner
 * [July 18 - July 22, 2016](https://github.com/nhnent/fe.javascript/wiki/July-18---July-22,-2016) : JavaScript 객체 리터럴은 멋지다
