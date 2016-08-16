@@ -179,7 +179,7 @@ window.addEventListener('message', event => {
 때문에 단순한 테스트를 위해서라면 외부 Extension App과 통신하여 개발할 수도 있다. 가장 쉬운 예제는 아마 [Muaz-khan의 `getScreenId.js`](https://github.com/muaz-khan/WebRTC-Experiment/tree/master/getScreenId.js)일 것이다.
 
 1. 우선 로컬 피씨에 [Muaz-khan의 Extension App](https://chrome.google.com/webstore/detail/screen-capturing/ajhifddimkapgcifgcodmmfdlknahffk)을 설치한다.
-2. 개발 스크립트에 아래 스크립트 중 하나를 로드한다. (둘 다 큰 차이는 없다.)
+2. 개발 페이지에 아래 스크립트 중 하나를 로드한다. (둘 다 큰 차이는 없다.)
   ```html
   <script src="https://cdn.WebRTC-Experiment.com/getScreenId.js"></script>
 
