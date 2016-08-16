@@ -160,7 +160,7 @@ window.addEventListener('message', event => {
               }
             }
         })
-        .then(getStream)
+        .then(gotStream)
         .catch(onFail);
     } else {
       //... stream Id 가져오기 실패
