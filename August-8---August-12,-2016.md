@@ -215,7 +215,7 @@ window.addEventListener('message', event => {
 ![image](https://cloud.githubusercontent.com/assets/12269563/17688763/3aa56426-63bd-11e6-9b3a-ef58781a7afa.png)<br>
 > https://webrtc.org/web-apis/interop/
 
-그래서 이런 차이를 맞춰주는 라이브러리가 있는데, 만약 WebRTC를 개발하고자 한다면 [webrtc-adapter](https://github.com/webrtc/adapter) 라이브러리를 같이 사용하길 추천한다.
+그래서 이런 차이를 맞춰주는 [webrtc-adapter](https://github.com/webrtc/adapter) 라이브러리를 같이 사용하길 추천한다.
 
 WebRTC의 여러 Example은 아래 페이지들에서 확인할 수 있다.
 * https://github.com/webrtc/samples
