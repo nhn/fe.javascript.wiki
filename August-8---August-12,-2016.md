@@ -9,8 +9,8 @@
 
 # WebRTC - 실시간 PC 화면 가져오기
 
-WebRTC는 웹을 통해 유저간의 실시간 통신을 가능케 하는 기술이다. 물론 WebRTC 기술을 사용하지 않고도 이미 많은 서비스들이 실시간 통신을 지원하고 있다. 하지만 비싼 영상/음성 기술을 사용해야 하고, 사용자는 네이티브 앱이나 플러그인을 설치해야 하는 등의 장벽이 존재한다.
-그렇지만 WebRTC는 플러그인이 필요 없는, 실시간의, 영상과 음성, 데이터 통신에 대한 표준과 기술을 제공한다. 영상, 음성, 메시지, 파일까지 중개 서버가 필요없는 피어간 통신(P2P)을 지원한다.
+WebRTC는 웹을 통해 유저 간의 실시간 통신을 가능케 하는 기술이다. 물론 WebRTC 기술을 사용하지 않고도 이미 많은 서비스가 실시간 통신을 지원하고 있다. 하지만 비싼 영상/음성 기술을 사용해야 하고, 사용자는 네이티브 앱이나 플러그인을 설치해야 하는 등의 장벽이 존재한다.
+그렇지만 WebRTC는 플러그인이 필요 없는, 실시간의, 영상과 음성, 데이터 통신에 대한 표준과 기술을 제공한다. 영상, 음성, 메시지, 파일까지 중개 서버가 필요 없는 피어간 통신(P2P)을 지원한다.
 
 #### WebRTC Tutorial
 조금 더 자세한 WebRTC 소개와 튜토리얼은 아래 페이지들을 참고하면 좋다.
@@ -22,7 +22,7 @@ WebRTC는 웹을 통해 유저간의 실시간 통신을 가능케 하는 기술
 WebRTC를 이용하여 기본적인 화상/음성/메시지/데이터 통신을 할 수 있다. 그리고 심지어 자신의 컴퓨터 화면마저도 __브라우저를 통해__ 상대방과 P2P로 공유하고 통신할 수 있다.
 그렇지만 여기에는 한가지 제약조건이 있는데,
 브라우저에서 로컬 피씨의 화면을 가져오기 위해서는 영상이나 음성과는 달리 __브라우저의 [Extension App](https://developer.chrome.com/extensions)__을 이용해야 하는 것이다.
-(현재는 FireFox, Chrome 정도의 브라우저만이 Extension API와 App개발 플랫폼을 제공하고 있다.) 그 이유는 보안과 관련되어 있는데,
+(현재는 Firefox, Chrome 정도의 브라우저만이 Extension API와 App 개발 플랫폼을 제공하고 있다.) 그 이유는 보안과 관련되어 있는데,
 자세한 히스토리는 [WebRTC그룹의 글](https://groups.google.com/forum/#!msg/discuss-webrtc/j6jmyBFt9QI/6cjiksWiYaEJ)을 참고하면 알 수 있다.
 
 WebRTC를 이용한 Screen sharing은 다음과 같은 Flow를 갖는다.<br>
@@ -30,9 +30,9 @@ WebRTC를 이용한 Screen sharing은 다음과 같은 Flow를 갖는다.<br>
 
 ---
 
-__이 글은 WebRTC를 통해 피씨의 Screen Sharing을 하기 위해 먼저 선행되어야 하는 기술들과 API, 구조를 크롬의 `chrome.desktopCapture` Extension API 기준으로 설명한다.__
-사실 Screen Sharing은 PC 화면의 Stream만 얻어 올 수 있다면, 그 다음은 WebRTC의 일반적인 (비디오 캠과 같은)영상을 실시간으로 통신하게 하는 방식과 동일하게 구현할 수 있다.
-유저간 실시간 통신을 위한 Signaling 과정이나 PeerConnection은 위의 [WebRTC Tutorial](#webrtc-tutorial)에 있는 링크를 참고한다.
+__이 글은 WebRTC를 통해 피씨의 Screen Sharing을 하기 위해 선행되어야 하는 기술들과 API, 구조를 크롬의 `chrome.desktopCapture` Extension API 기준으로 설명한다.__
+사실 Screen Sharing은 PC 화면의 Stream만 얻어 올 수 있다면, 그다음은 WebRTC의 일반적인 (비디오 캠과 같은)영상을 실시간으로 통신하게 하는 방식과 동일하게 구현할 수 있다.
+유저 간 실시간 통신을 위한 Signaling 과정이나 PeerConnection은 위의 [WebRTC Tutorial](#webrtc-tutorial)에 있는 링크를 참고한다.
 
 ## Extension App
 앞서 설명한 Screen Sharing에는 Extension App이 필요하였다.
@@ -45,26 +45,26 @@ __이 글은 WebRTC를 통해 피씨의 Screen Sharing을 하기 위해 먼저 �
 >
 > An opaque string that can be passed to getUserMedia() API to generate media stream that corresponds to the source selected by the user. If user didn't select any source (i.e. canceled the prompt) then the callback is called with an empty streamId. The created streamId can be used only once and expires after a few seconds when it is not used.
 
-일단 그럼 로컬 PC의 화면을 얻어오기 위해서는 Extension App을 만들어야한다. 개발 언어 및 구조는 Javascript + JSON + HTML + CSS 조합이므로 만드는데 크게 어렵지 않다.
+일단 그럼 로컬 PC의 화면을 얻어오기 위해서는 Extension App을 만들어야 한다. 개발 언어 및 구조는 Javascript + JSON + HTML + CSS 조합이므로 만드는데 크게 어렵지 않다.
 크롬의 [개발 가이드 문서](https://developer.chrome.com/extensions/devguide)와 [Extension samples](https://developer.chrome.com/extensions/samples)를 참고하도록 하자.
 
 ### Extension API - chrome.desktopCapture
-[`chrome.desktopCapture.chooseDesktopMedia`](https://developer.chrome.com/extensions/desktopCapture#method-chooseDesktopMedia) API는 Chrome 34버전 부터 사용 가능하다.
+[`chrome.desktopCapture.chooseDesktopMedia`](https://developer.chrome.com/extensions/desktopCapture#method-chooseDesktopMedia) API는 Chrome 34버전부터 사용할 수 있다.
 이 Extension API를 통해 로컬 PC의 Screen Stream Id를 얻어올 수 있다.
 이 API는 복잡하거나 어렵지 않고, 사용 예제도 [Extension samples](https://developer.chrome.com/extensions/samples) 페이지에서 `Desktop Capture`로 검색하면 찾을 수 있다.
 
-Screen Sharing을 위한 Extension App을 개발한다면 아마 보통은 다음 4개의 파일들로 구성될 것이다.
+Screen Sharing을 위한 Extension App을 개발한다면 아마 보통은 다음 4개의 파일로 구성될 것이다.
 
  1. __background.js__
    - 실제 Extension API - `chrome.desktopCapture`를 사용하는 파일이다.
  2. __content-script.js__
    - Extension App을 통해 웹 페이지에 [주입(Injection)](https://developer.chrome.com/extensions/content_scripts#pi)하는 파일이다. 이 파일을 통해 Extension App과 웹 페이지 간 통신을 할 수 있다.
  3. manifest.json
-   - Extension App의 환결 설정 파일이다. 이름, 설명, 버전, 권한 등의 내용이 포함되어 있다. 자세한 key-value 포맷은 [여기](https://developer.chrome.com/extensions/manifest)를 참고한다.
+   - Extension App의 환경 설정 파일이다. 이름, 설명, 버전, 권한 등의 내용이 포함되어 있다. 자세한 key-value 포맷은 [여기](https://developer.chrome.com/extensions/manifest)를 참고한다.
    - desktopCapture API를 이용하기 위해서는 `"desktopCapture"` 권한을 필수로 추가해야 한다.<br>
      `"permissions": ["desktopCapture", ...]`
  4. icon.png
-   - 중요한 파일은 아니다. 그냥 Extension Icon 이미지 파일이다. Extension App이 설치되었는지 확인 하기 위해 Image-ping방식으로 쓰이기도 한다.
+   - 중요한 파일은 아니다. 그냥 Extension Icon 이미지 파일이다. Extension App이 설치되었는지 확인하기 위해 Image-ping방식으로 쓰이기도 한다.
 
 ## 웹 페이지와 Extenion App의 통신
 웹 페이지와 Extension App이 통신하는 구조는 다음과 같다.<br>
@@ -131,7 +131,7 @@ Screen Sharing을 위한 Extension App을 개발한다면 아마 보통은 다�
 
 ### 웹 페이지 Script
 웹 페이지는 Content Script에게 Screen Stream Id를 받으면 [`getUserMedia` API](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)를 통해 실제 Stream 객체를 가져오고,
-이 stream객체를 상대 피어에게 전달하거나, 현재 페이지에 그대로 보여줄 수 있다.
+이 stream 객체를 상대 피어에게 전달하거나, 현재 페이지에 그대로 보여줄 수 있다.
 
 ```js
 const gotStream = screenStream => {
@@ -176,7 +176,7 @@ window.addEventListener('message', event => {
 
 ## 외부 Extension App 활용하기
 아무리 Extension App을 간단하게 개발할 수 있을지라도, 실제로 개발하고 [Chrome Extension에서 로드](https://developer.chrome.com/extensions/getstarted#unpacked)하여 테스트하기는 솔직히 많이 귀찮은 작업이다.
-때문에 단순한 테스틀 위해서라면 외부 Extension App과 통신하여 개발할 수도 있다. 가장 쉬운 예제는 아마 [Muaz-khan의 `getScreenId.js`](https://github.com/muaz-khan/WebRTC-Experiment/tree/master/getScreenId.js)일 것이다.
+때문에 단순한 테스트를 위해서라면 외부 Extension App과 통신하여 개발할 수도 있다. 가장 쉬운 예제는 아마 [Muaz-khan의 `getScreenId.js`](https://github.com/muaz-khan/WebRTC-Experiment/tree/master/getScreenId.js)일 것이다.
 
 1. 우선 로컬 피씨에 [Muaz-khan의 Extension App](https://chrome.google.com/webstore/detail/screen-capturing/ajhifddimkapgcifgcodmmfdlknahffk)을 설치한다.
 2. 개발 스크립트에 아래 스크립트 중 하나를 로드한다. (둘 다 큰 차이는 없다.)
@@ -217,6 +217,6 @@ window.addEventListener('message', event => {
 
 그래서 이런 차이를 맞춰주는 라이브러리가 있는데, 만약 WebRTC를 개발하고자 한다면 [webrtc-adapter](https://github.com/webrtc/adapter) 라이브러리를 같이 사용하길 추천한다.
 
-WebRTC의 여러가지 Example은 아래 페이지들에서 확인할 수 있다.
+WebRTC의 여러 Example은 아래 페이지들에서 확인할 수 있다.
 * https://github.com/webrtc/samples
 * https://github.com/muaz-khan/WebRTC-Experiment
