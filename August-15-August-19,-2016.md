@@ -272,7 +272,7 @@ Attaching to dockerchatdemo_chat_1
 chat_1 | listening on *:3000
 ```
 
-그리고 (맥의 경우 boot2docker VM에서 3000포트를 사용할 수 있게 하기 위해 몇가지 작업을 해야한다.) `http://localhost:3000' 에서 앱이 동작하는것을 볼 수 있다.
+그리고 (맥의 경우 boot2docker VM에서 3000포트를 사용할 수 있게 하기 위해 몇가지 작업을 해야한다.) `http://localhost:3000` 에서 앱이 동작하는것을 볼 수 있다.
 
 ![실행화면](http://jdlm.info/assets/docker_chat_demo/chat.png)
 
