@@ -23,7 +23,7 @@ by John Lees-Miller
 * [npm shirinkwrap](https://docs.npmjs.com/cli/shrinkwrap) 를 이용한 반복적인 빌드
 * 개발환경과 프로덕션환경에서의 `Dockerfile` 공유
 
-이 튜토리얼은 도커나 노드제이에스에 약간 익숙한 사람들을 대상으로 작성되었다. 만약 도커에 대한 약간의 사전 지식을 알고 싶다면 [도커에 대한 나의 슬라이드를 참고](http://jdlm.info/ds-docker-demo/) 하거나 아니면 여기 저기 많이 널려있는 도커관련 아티클들을 참고하면 된다.
+이 튜토리얼은 도커나 노드제이에스에 약간 익숙한 사람들을 대상으로 작성되었다. 만약 도커에 대한 약간의 사전 지식을 알고 싶다면 [도커에 대한 슬라이드를 참고](http://jdlm.info/ds-docker-demo/) 하거나 아니면 여기 저기 많이 널려있는 도커관련 아티클들을 참고하면 된다.
 
 ### Getting Started
 
