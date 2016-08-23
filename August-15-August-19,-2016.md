@@ -103,7 +103,7 @@ $ tree
 └── package.json
 ```
 
-[여기](https://github.com/jdleesmiller/docker-chat-demo/tree/02-bootstrapped) 에서 지금까지 만들어진 코드들을 확인 할 수 있다.
+[여기](https://github.com/jdleesmiller/docker-chat-demo/tree/02-bootstrapped) 에서 지금까지 만들어진 코드들을 확인할 수 있다.
 
 ### 디펜던시 설치
 다음에 할일은 앱의 디펜던시들을 설치하는것이다. `docker-compose up`을 처음 실행하면 앱이 실행될 준비를 하기 위해 `Dockerfile`의 내용대로 컨테이너에 디펜던시들이 설치된다.
@@ -129,15 +129,15 @@ index c2afee0..9cfe17c 100644
 
 다시 약간의 변화를 주었지만 몇가지 중요한 포인트가 있다.
 
-1. `COPY` 명령을 통해 어플리케이션 전체를 호스트에서 `$HOME/chat`으로 복사 할수 있지만 우리는 패키징 파일들만 복사하게 된다. 이렇게 우리가 필요로 하는 파일만 복사 하고 `npm install`을 통해서 나머지를 카피하는것이 도커 빌드시 시간적인 장점이 있다는것을 추후 알 수 있게 된다. 이것은 `docker build`의 레이어 캐싱의 장점을 더 잘 활용하는것이다.
-2. `COPY` 명령을 통해 컨테이너로 복사된 파일들은 결과적으로 root가 소유하게 되어 우리의 비특권유저인 `app` 이 읽거나 쓰지 못하게 한다. 그래서 카피한 이후 간단히 `chown` 명령을 이용해 사용을 허가 할 수 있다.(`USER app` 단계 이후에 `COPY`를 수행해서 `app` 유저로 파일 카피를 수행하면 더 좋을것 같지만 [아직은 불가능하다.](https://github.com/docker/docker/issues/6119)
-3. 마지막으로 `npm install`을 끝에 추가한다. 이 이명령은 `app` 유저로 실행되어 `$HOME/chat/node-modules`에 디펜던시들을 컨테이너에 설치하게 된다. (추가적으로 `npm cache clean`을 추가하여 NPM이 인스톨중에 다운로드한 tar파일들을 지우는게 좋다. 이 파일들은 이미지를 다시 빌드할때 아무런 도움이 되지 않으니 공간을 더 확보편이 좋다.)
+1. `COPY` 명령을 통해 어플리케이션 전체를 호스트에서 `$HOME/chat`으로 복사 할수 있지만 우리는 패키징 파일들만 복사하게 된다. 이렇게 우리가 필요로 하는 파일만 복사 하고 `npm install`을 통해서 나머지를 카피하는것이 도커 빌드시 시간적인 장점이 있다는것을 추후 알 수 있게 된다. 이것은 `docker build`의 레이어 캐싱의 장점을 더 잘 활용하는 것이다.
+2. `COPY` 명령을 통해 컨테이너로 복사된 파일들은 결과적으로 root가 소유하게 되어 우리의 비특권유저인 `app` 이 읽거나 쓰지 못하게 한다. 그래서 카피한 이후 간단히 `chown` 명령을 이용해 사용을 허가할 수 있다.(`USER app` 단계 이후에 `COPY`를 수행해서 `app` 유저로 파일 카피를 수행하면 더 좋을 것 같지만 [아직은 불가능하다.](https://github.com/docker/docker/issues/6119)
+3. 마지막으로 `npm install`을 끝에 추가한다. 이 명령은 `app` 유저로 실행되어 `$HOME/chat/node-modules`에 디펜던시들을 컨테이너에 설치하게 된다. (추가적으로 `npm cache clean`을 추가하여 NPM이 인스톨중에 다운로드한 tar파일들을 지우는게 좋다. 이 파일들은 이미지를 다시 빌드할 때 아무런 도움이 되지 않으니 공간을 더 확보편이 좋다.)
 
-마지막 내용은 개발시 이미지를 사용할때 몇몇 문제의 원인이 된다.  왜냐하면 `$HOME/chat`을 컨테이너에서 호스트의 어플리케이션 폴더로 바인드 했기 때문이다. 바인드로 인해 불행히도 우리가 인스톨한 node_modules를 효과 적으로 숨겨주기 때문에 `node_modules` 폴더는 호스트에 존재 하지 않게 된다.
+마지막 내용은 개발시 이미지를 사용할때 몇몇 문제의 원인이 된다. 왜냐하면 `$HOME/chat`을 컨테이너에서 호스트의 어플리케이션 폴더로 바인드 했기 때문이다. 바인드로 인해 불행히도 우리가 인스톨한 `node_modules`를 효과적으로 숨겨주기 때문에 `node_modules` 폴더는 호스트에 존재하지 않게 된다.
 
 ### `node_modules` 불륨 트릭
 
-이 문제를 해결하기위해 [여러가지 방법](http://bitjudo.com/blog/2014/03/13/building-efficient-dockerfiles-node-dot-js/) 이 있지만 내 생각에 가장 우아한 [방법](http://stackoverflow.com/questions/30043872/docker-compose-node-modules-not-present-in-a-volume-after-npm-install-succeeds) 은 불륨을 바인드안에서 `node_modules`를 포함하도록 하는것이다. 이렇게 하기 위해선 도커 컴포즈파일 끝부분에 라인 한줄만 추가하면 된다.
+이 문제를 해결하기 위해 [여러가지 방법](http://bitjudo.com/blog/2014/03/13/building-efficient-dockerfiles-node-dot-js/)이 있지만 내 생각에 가장 우아한 [방법](http://stackoverflow.com/questions/30043872/docker-compose-node-modules-not-present-in-a-volume-after-npm-install-succeeds)은 불륨을 바인드안에서 `node_modules`를 포함하도록 하는 것이다. 이렇게 하기 위해선 도커 컴포즈파일 끝부분에 라인 한줄만 추가하면 된다.
 
 ```
 diff --git a/docker-compose.yml b/docker-compose.yml
