@@ -10,9 +10,9 @@
 http://jdlm.info/articles/2016/03/06/lessons-building-node-app-docker.html  
 by John Lees-Miller
 
-[도커](https://www.docker.com/) 를 이용해 노드제이에스 어플리케이션을 개발 하고 배포 하면서 어렵게 배운 팁과 트릭을 공유하고자 한다.
+[도커](https://www.docker.com/)를 이용해 노드제이에스 어플리케이션을 개발 하고 배포 하면서 어렵게 배운 팁과 트릭을 공유하고자 한다.
 
-이 튜토리얼 아티클에서는 [socket.io chat example](http://socket.io/get-started/chat/) 을 이용해 기초부터 프로덕션에 응용 가능한 상태까지 될 수 있으면 쉽게 이해할 수 있도록 설명하려 한다.
+이 튜토리얼 아티클에서는 [socket.io chat example](http://socket.io/get-started/chat/)을 이용해 기초부터 프로덕션에 응용 가능한 상태까지 될 수 있으면 쉽게 이해할 수 있도록 설명하려 한다.
 
 아래와 같은 내용을 다룬다.
 
@@ -20,7 +20,7 @@ by John Lees-Miller
 *  모든것을 루트로 실행 하지 않기(BAD!)
 *  개발시에 테스트-수정-리로드 사이클을 짧게 유지하기 위해 바인드를 이용하는 방법
 * 컨테이너에서 빠르게 리빌드를 하기위한 `node_modules` 관리(이렇게 할 수 있는 트릭이 있다)
-* [npm shirinkwrap](https://docs.npmjs.com/cli/shrinkwrap) 를 이용한 반복적인 빌드
+* [npm shirinkwrap](https://docs.npmjs.com/cli/shrinkwrap)를 이용한 반복적인 빌드
 * 개발환경과 프로덕션환경에서의 `Dockerfile` 공유
 
 이 튜토리얼은 도커나 노드제이에스에 약간 익숙한 사람들을 대상으로 작성되었다. 만약 도커에 대한 약간의 사전 지식을 알고 싶다면 [도커에 대한 슬라이드를 참고](http://jdlm.info/ds-docker-demo/)하거나 아니면 여기 저기 많이 널려있는 도커관련 아티클들을 참고하면 된다.
@@ -29,7 +29,7 @@ by John Lees-Miller
 
 일단 아무것도 없는 상태에서 시작해보자. 만들고자 하는 최종적인 코드는 [여기](https://github.com/jdleesmiller/docker-chat-demo)에 있다. 그리고 진행될 각 스텝에 해당하는 태그들이 있다.
 
-도커가 없다면 호스트에 노드와 필요한 디펜던시들을 설치 하는것을 시작으로 `npm init` 으로 새로운 패키지를 만들어야 한다. 이런 작업을 피할 수 없지만 시작부터 도커를 이용한다면 이야기는 달라진다. (그리고 어떤것도 호스트에 설치할 필요가 없는것은 도커의 사용이 주는 큰 장점이다.) 그래서 node가 이미 설치되어 있는 “bootstrapping container”를 만드는 것으로 시작을 한다. 그리고 이것으로 어플리케이션을 위한 npm 패키지를 설정한다.
+도커가 없다면 호스트에 노드와 필요한 디펜던시들을 설치 하는것을 시작으로 `npm init` 으로 새로운 패키지를 만들어야 한다. 이런 작업을 피할 수 없지만 시작부터 도커를 이용한다면 이야기는 달라진다. (그리고 어떤것도 호스트에 설치할 필요가 없는것은 도커의 큰 장점이다.) 그래서 node가 이미 설치되어 있는 “bootstrapping container”를 만드는 것으로 시작을 한다. 그리고 이것으로 어플리케이션을 위한 npm 패키지를 설정한다.
 
 두개의 파일을 작성 해야하는데 `Dockerfile`과 `docker-compose.yml`이다. 이 파일들은 나중에 계속 내용을 추가 할 것이다. `Dockerfile`부터 시작하자.
 
