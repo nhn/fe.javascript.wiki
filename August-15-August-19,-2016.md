@@ -7,7 +7,7 @@
 ## 도커로 노드 앱을 구축하며 배운것들
 
 > 원문
-http://jdlm.info/articles/2016/03/06/lessons-building-node-app-docker.html
+http://jdlm.info/articles/2016/03/06/lessons-building-node-app-docker.html  
 by John Lees-Miller
 
 [도커](https://www.docker.com/) 를 이용해 노드제이에스 어플리케이션을 개발 하고 배포 하면서 어렵게 배운 팁과 트릭을 공유하고자 한다.
