@@ -4,7 +4,7 @@
 * [Node Weekly] [Issue 152 — August 25, 2016](http://nodeweekly.com/issues/152)
 
 ## Weekly Pick!
-## 왜 이벤트 위임(delegation)을 해야하는가?
+## 왜 이벤트 위임(delegation)을 해야 하는가?
 
 
 과거 웹오피스의 워드를 개발했던 때에, [각주](https://ko.wikipedia.org/wiki/%EA%B0%81%EC%A3%BC) 기능을 개발했던 적이 있다.
