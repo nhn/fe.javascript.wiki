@@ -84,14 +84,14 @@ attachEvent(newFootnote);
 
 1. 사용자가 각주에 있는 삭제 버튼 클릭하여 각주 엘리먼트를 삭제한다.
     ```javascript
-function deleteFootnote(id) {
+function removeFootnote(id) {
         var footnote = document.getElementById(id);
 
         footnoteArea.removeChild(footnote);
 }
 
 //...
-deleteFootnote('footnote1');
+removeFootnote('footnote1');
 //...
 ```
 
@@ -283,4 +283,3 @@ Angular.js의 경우는 별도의 모듈을 추가해 이벤트 위임을 할 �
  * http://info.meteor.com/blog/browser-events-bubbling-capturing-and-delegation
  * https://davidwalsh.name/event-delegate
  * http://javascript.info/tutorial/event-delegation
-
