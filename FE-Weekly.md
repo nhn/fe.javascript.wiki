@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2016
+* [August 22 - August 26, 2016](https://github.com/nhnent/fe.javascript/wiki/August-22-August-26,-2016) : 왜 이벤트 위임(delegation)을 해야 하는가?
 * [August 15 - August 19, 2016](https://github.com/nhnent/fe.javascript/wiki/August-15-August-19,-2016) : 도커로 노드 앱을 구축하며 배운것들
 * [August 8 - August 12, 2016](https://github.com/nhnent/fe.javascript/wiki/August-8---August-12,-2016) : WebRTC - 실시간 PC 화면 가져오기
 * [August 1 - August 5, 2016](https://github.com/nhnent/fe.javascript/wiki/August-1---August-5) : Generator in Practice - [2부] 실무 예제
