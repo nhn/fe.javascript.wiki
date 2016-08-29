@@ -206,7 +206,7 @@ target(또는 srcElement)은 이벤트가 발생한 엘리먼트를 반환하기
 
 #### jQuery에서의 이벤트 위임
 
-jQuery에서는 `$.on`, `$.delegation`을 통해 이벤트 위임을 지원한다. [Understanding Event Delegation](https://learn.jquery.com/events/event-delegation/)이라는 글은 jQuery에서 이벤트 위임을 사용하는 방법에 대해 자세히 설명하고 있다.
+jQuery에서는 `$.on`, `$.delegate`을 통해 이벤트 위임을 지원한다. [Understanding Event Delegation](https://learn.jquery.com/events/event-delegation/)이라는 글은 jQuery에서 이벤트 위임을 사용하는 방법에 대해 자세히 설명하고 있다.
 위의에서 살펴 본 메뉴 예제와 같은 경우 jQuery에서는 다음과 같이 이벤트 위임을 할 수 있다.
 ```html
 <ul id="menu">
@@ -243,10 +243,10 @@ if (this.id === 'file') {
 $('#menu').delegate('#file', 'click', function() {
     // 파일 메뉴 동작
 });
-$('#edit').delegate('#edit', 'click',function() {
+$('#menu').delegate('#edit', 'click',function() {
     // 편집 메뉴 동작
 });
-$('#view').delegate('#view', 'click',function() {
+$('#menu').delegate('#view', 'click',function() {
     // 보기 메뉴 동작
 });
 ```
