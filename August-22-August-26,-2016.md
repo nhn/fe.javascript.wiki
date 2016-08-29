@@ -29,7 +29,7 @@
 
 var footnoteArea = document.getElementById('footnote-area');
 //...
-addFootnote function(index) {
+function addFootnote(index) {
         var footnote = document.createElement('DIV');
         footnote.id = 'footnote' + index;
         footnote.innerHTML = FOOTNOTE_TEMPLATE;
@@ -43,22 +43,22 @@ var newFootnote = addFootnote(lastIndex + 1);
 2. 생성된 엘리먼트들에 각 기능(등록, 닫기, 삭제) 이벤트 리스너를 하나하나 추가한다.
     ```javascript
 
-onClickRegisterBtn function() {
+function onClickRegisterBtn() {
         // 각주 내용 등록
 }
 
-onClickCloseBtn function() {
+function onClickCloseBtn() {
         // 각주 닫기
 }
 
-onClickRemoveBtn function() {
+function onClickRemoveBtn() {
         // 각주 삭제
 }
 
-attachEvent function(footnote) {
-        var register = footnote.matches('button.register');
-        var close = footnote.matches('button.close');
-        var remove = footnote.matches('button.remove');
+function attachEvent(footnote) {
+        var register = footnote.querySelector('button.register');
+        var close = footnote.querySelector('button.close');
+        var remove = footnote.querySelector('button.remove');
 
         register.addEventListener('click', onClickRegisterBtn);
         close.addEventListener('click', onClickClose);
@@ -84,7 +84,7 @@ attachEvent(newFootnote);
 
 1. 사용자가 각주에 있는 삭제 버튼 클릭하여 각주 엘리먼트를 삭제한다.
     ```javascript
-deleteFootnote function(id) {
+function deleteFootnote(id) {
         var footnote = document.getElementById(id);
 
         footnoteArea.removeChild(footnote);
@@ -110,10 +110,10 @@ deleteFootnote('footnote1');
 그래서 바로 이벤트 리스너 삭제 코드를 추가했다.
 
 ```javascript
-detachEvent function(footnote) {
-    var register = footnote.matches('button.register');
-    var close = footnote.matches('button.close');
-    var delete = footnote.matches('button.delete');
+function detachEvent(footnote) {
+    var register = footnote.querySelector('button.register');
+    var close = footnote.querySelector('button.close');
+    var remove = footnote.querySelector('button.remove');
 
     register.removeEventListener('click', onClickRegisterBtn);
     close.removeEventListener('click', onClickClose);
@@ -202,12 +202,12 @@ target(또는 srcElement)은 이벤트가 발생한 엘리먼트를 반환하기
 
 
 ### 라이브러리와 프레임워크에서의 이벤트 위임
-위의 예제들에서는 네이티브 코드에 대한 예제를 보여드렸다. Jquery같은 라이브러리나 Backbond.js Angular.js와 같은 프레임워크들을 사용하는 경우에는 어떻게 이벤트 위임을 하는지에 대해 간단히 소개하겠다.
+위의 예제들에서는 네이티브 코드에 대한 예제를 보여드렸다. jQuery같은 라이브러리나 Backbond.js Angular.js와 같은 프레임워크들을 사용하는 경우에는 어떻게 이벤트 위임을 하는지에 대해 간단히 소개하겠다.
 
-#### Jquery에서의 이벤트 위임
+#### jQuery에서의 이벤트 위임
 
-Jquery에서는 `$.on`, `$.delegation`을 통해 이벤트 위임을 지원한다. [Understanding Event Delegation](https://learn.jquery.com/events/event-delegation/)이라는 글은 Jquery에서 이벤트 위임을 사용하는 방법에 대해 자세히 설명하고 있다.
-위의에서 살펴 본 메뉴 예제와 같은 경우 Jquery에서는 다음과 같이 이벤트 위임을 할 수 있다.
+jQuery에서는 `$.on`, `$.delegation`을 통해 이벤트 위임을 지원한다. [Understanding Event Delegation](https://learn.jquery.com/events/event-delegation/)이라는 글은 jQuery에서 이벤트 위임을 사용하는 방법에 대해 자세히 설명하고 있다.
+위의에서 살펴 본 메뉴 예제와 같은 경우 jQuery에서는 다음과 같이 이벤트 위임을 할 수 있다.
 ```html
 <ul id="menu">
     <li><button id="file">파일</button></li>
