@@ -73,10 +73,10 @@ attachEvent(newFootnote);
     ```html
 <!-- div로 모든 영역을 커버하던 시절이기에 div로 재현해 보았다. -->
 <div id="footnote-area">
-    <div id="footnote1" class="footnote">
-        <div>각주 내용 입니다.</div>
-        <!-- 각주 기능 버튼들 -->
-    </div>
+        <div id="footnote1" class="footnote">
+            <div>각주 내용 입니다.</div>
+            <!-- 각주 기능 버튼들 -->
+        </div>
 </div>
 ```
 
