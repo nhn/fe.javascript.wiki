@@ -187,7 +187,7 @@ function eatJelly(jelly) {
 }
 ```
 
-변화되는 데이터 없이 프로그래밍 하기를 선호하는 사람들은 [약간의 문법적인 도움](https://babeljs.io/docs/plugins/transform-object-rest-spread/)을 사용해 다음과 같이 사용할 수 있다.
+변화되는 데이터 없이 프로그래밍 하기를 선호하는 사람들은 [약간의 문법적인 도움](https://babeljs.io/docs/plugins/transform-object-rest-spread/)을 사용해 다음 코드처럼 할 수 있다.
 
 ```js
 function eat(jelly) {
