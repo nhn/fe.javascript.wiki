@@ -1,0 +1,269 @@
+## Weekly Magazine
+* [Javascript Weekly] [Issue 299 — September 1, 2016](http://javascriptweekly.com/issues/298)
+* [FrontEnd Focus] [Issue 254 — August 31, 2016](http://html5weekly.com/issues/254)
+* [Node Weekly] [Issue 153 — September 1, 2016](http://nodeweekly.com/issues/153)
+
+## Weekly Pick!
+## 자바스크립트에서 팩토리 함수란 무엇인가?
+
+> https://www.sitepoint.com/factory-functions-javascript/?utm_source=javascriptweekly&utm_medium=email
+
+이 아티클은 [Jeff Mott](https://www.sitepoint.com/author/jmott/)가 검토하였다. _SitePoint_ 컨텐츠를 만들기 위해 최선을 다해준 모든 _SitePoint_ 리뷰어들에게 감사한 마음을 전한다!
+
+함수와 객체에 대해서 배우지 않은 자바스크립트 개발자라면 더 나아갈 수 없을 것이다. 그리고 함수와 객체를 함께 사용할 때 [조합](https://en.wikipedia.org/wiki/Composition_over_inheritance)이라 불리는 강력한 객체 패러다임을 시작하는데 필요한 빌딩 블록이 된다.
+오늘 우리는 함수, 객체와 프라미스들을 조합하기 위해 사용한 팩토리 함수를 사용한 몇 가지 관용적 패턴들을 살펴볼 것이다.
+
+함수가 객체를 반환할 때, 우리는 이것을 _팩토리 함수_라고 부른다.
+
+간단한 예제를 보자.
+
+```js
+function createJelly() {
+  return {
+    type: 'jelly',
+    colour: 'red'
+    scoops: 3
+  };
+}
+```
+
+이 팩토리 함수를 호출하면 매번 jelly 객체의 새로운 인스턴스를 반환할 것이다.
+
+팩토리 함수명으로 `create` 접두사를 꼭 붙일 필요는 없지만, 명확하게 함수 의도를 전달할 수 있다는 점은 참고해두자.
+`type` 프로퍼티도 마찬가지로 우리의 프로그램에서 흘러다니는 객체들을 구별짓는데 자주 도움을 줄 수 있다.
+
+### 파라미터화 된 팩토리 함수
+
+모든 함수들처럼, 우리는 객체의 반환 값을 변경할 수 있는 파라미터와 함께 팩토리 함수를 정의할 수 있다.
+
+```js
+function createIceCream(flavour='Vanilla') {
+  return {
+    type: 'icecream',
+    scoops: 3,
+    flavour
+  }
+}
+```
+
+보다시피 다수의 인자값과 함께 굉장히 특이하고 복잡하게 얽혀있는 객체들을 반환하는 파라미터화 된 팩토리 함수들을 사용할 수 있지만, 이것은 조합의 개념의 전혀 아니다.
+
+### 조합 가능한 팩토리 함수
+
+1개의 팩토리 함수를 정의하는 것은 더 작고 유용한 조각으로 복잡한 팩토리 함수들을 분리할 수 있도록 도와준다.
+
+예를 들어, 이전 코드로부터 jelly와 ice cream으로 정의된 dessert 팩토리를 만들 수 있다.
+
+```js
+function createDessert() {
+  return {
+    type: 'dessert',
+    bowl: [
+      createJelly(),
+      createIceCream()
+    ]
+  };
+}
+```
+
+우리는 `new` 또는 `this`를 필요로 하지 않으면서 독단적으로 복잡한 객체를 생성하는 팩토리 함수를 조합할 수 있다.
+_is-a_ 보다 _has-a_ 관계의 측면으로 표현될 수 있는 객체를 상속 대신에 조합으로 구현할 수 있다.
+
+상속의 예를 살펴 보자.
+
+```js
+// A trifle *is a* dessert
+
+function Trifle() {
+  Dessert.apply(this, arguments);
+}
+
+Trifle.prototype = Dessert.prototype;
+
+// or
+
+class Trifle extends Dessert {
+  constructor() {
+    super();
+  }
+}
+```
+
+우리는 조합을 사용해 같은 코드를 표현할 수 있다.
+
+```js
+// A trifle *has* layers of jelly, custard and cream. It also *has a* topping.
+
+function createTrifle() {
+  return {
+    type: 'trifle',
+    layers: [
+      createJelly(),
+      createCustard(),
+      createCream()
+    ],
+    topping: createAlmonds()
+  };
+}
+```
+
+### 비동기 팩토리 함수
+
+모든 팩토리 함수들은 즉시 데이터를 반환하도록 준비하지는 않을 것이다. 예를 들어 일부 팩토리 함수들은 최초로 데이터를 가지고와야 할 것이다.
+
+이 경우 프라미스를 대신 반환하는 팩토리 함수를 정의할 수 있다.
+
+```js
+function getMeal(menuUrl) {
+  return new Promise((resolve, reject) => {
+    fetch(menuUrl)
+      .then(result => {
+        resolve({
+          type: 'meal',
+          courses: result.json()
+        });
+      })
+      .catch(reject);
+  });
+}
+```
+
+이런 종류의 복잡한 중첩 코드는 읽고 테스트하기 어려운 비동기 팩토리 함수를 만들어낼 수 있다.
+다음 조합은 여러 개의 구분된 팩토리 함수들로 이러한 복잡한 중첩 코드를 깨뜨리기에 유용할 것이다.
+
+```js
+function getMeal(menuUrl) {
+  return fetch(menuUrl)
+    .then(result => result.json())
+    .then(json => createMeal(json));
+}
+
+function createMeal(courses=[]) {
+  return {
+    type: 'meal',
+    courses
+  };
+}
+```
+
+우리는 콜백을 사용할 수도 있지만, 프라미스 객체들을 반환하는 팩토리 함수를 조합하기 위한 `Promise.all`과 같은 도구들을 이미 가지고 있다.
+
+```js
+function getWeeksMeals() {
+  const menuUrl = 'jsfood.com/';
+
+  return Promise.all([
+    getMeal(`${menuUrl}/monday`),
+    getMeal(`${menuUrl}/tuesday`),
+    getMeal(`${menuUrl}/wednesday`),
+    getMeal(`${menuUrl}/thursday`),
+    getMeal(`${menuUrl}/friday`)
+  ]);
+}
+```
+
+우리는 일부 비동기적인 일을 하고 프라미스들을 반환하는 팩토리들을 보여주기 위해 네이밍 컨벤션으로써 `create` 보다 `get`을 사용하고 있다.
+
+
+### 함수와 메서드
+
+지금까지 메서드와 함께 객체를 반환하는 그 어떤 팩토리 함수도 보지 못했고 이것은 의도적이다. 일반적으로 우리는 그럴 필요가 없기 때문이다.
+
+팩토리 함수들은 우리의 계산으로부터 데이터를 분리하는 것을 허용한다.
+
+이것은 우리가 언제든지 세션 사이에서 객체를 유지하면서 HTTP 또는 웹소켓으로 객체를 보내고 객체를 데이터 저장소에 넣기 위해 중요한 JSON으로 객체를 직렬화할 수 있음을 의미한다.
+
+예를 들어, jelly 객체에 `eat` 메서드를 정의하기보다 파라미터로서 객체를 가지고 그 객체를 변경하여 반환하는 새로운 함수를 정의할 수 있다.
+
+```js
+function eatJelly(jelly) {
+  if(jelly.scoops > 0) {
+    jelly.scoops -= 1;
+  }
+  return jelly;
+}
+```
+
+[도움말](https://babeljs.io/docs/plugins/transform-object-rest-spread/)에 의하면, 이것은 변경 가능한 데이터 구조 없이 프로그래밍 하기를 선호하는 사람들을 위해 실행가능한 패턴을 만든다.
+
+```js
+function eat(jelly) {
+  if(jelly.scoops > 0) {
+    return { ...jelly, scoops: jelly.scoops - 1 };
+  } else {
+    return jelly;
+  }
+}
+```
+
+이렇게 쓰는 것 대신
+
+```js
+import { createJelly } from './jelly';
+
+createJelly().eat();
+```
+
+이렇게 쓸 수 있다.
+
+```js
+import { createJelly, eatJelly } from './jelly';
+
+eatJelly(createJelly());
+```
+
+종료 결과 값은 객체를 가져와서 객체로 반환해주는 함수이다.
+
+그래서 우리는 객체를 반환하는 함수로 무엇을 호출하는가? 답은 팩토리!
+
+
+### 고차 팩토리 함수
+
+[고차 팩토리 함수](https://www.sitepoint.com/higher-order-functions-javascript/)에 다른 팩토리 함수를 넘기는 것은 많은 제어가 필요하다. 예를 들어서 _개선제(enhancer)_를 생성하기 위해 다음 개념을 사용할 수 있다.
+
+```js
+function giveTimestamp(factory) {
+  return (...args) => {
+    const instance = factory(...args);
+    const time = Date.now();
+    return { time, instance };
+  };
+}
+
+const createOrder = giveTimestamp(function(ingredients) {
+  return {
+    type: 'order',
+    ingredients
+  };
+});
+```
+
+이 개선제(enhancer)는 존재하는 팩토리 함수를 가져오고, 타임스탬프와 함께 객체를 반환하는 팩토리를 생성하기 위해 이 팩토리 함수를 감싼다.
+만약 불변 객체를 반환하는 팩토리 함수를 보장하길 원한다면 __freezer__와 함께 개선할 수 있다.
+
+```js
+function freezer(factory) {
+  return (...args) => Object.freeze(factory(...args)));
+}
+
+const createImmutableIceCream = freezer(createIceCream);
+
+createImmutableIceCream('strawberry').flavour = 'mint'; // Error!
+```
+
+
+### 결론
+
+현명한 프로그래머가 말하길
+
+> 잘못된 추상화보다 추상화가 없는 것이 복구하기에 훨씬 쉽다.
+
+설계를 위해 자주 권장되는 복잡한 추상화 레이어들 때문에 자바스크립트 프로젝트에서 테스트와 리팩토링을 어렵게 만드는 경향이 있다.
+
+프로토타입과 클래스는 복잡하고 자바스크립트에 추가된 이후로 여전히 혼란의 원인이 되고 있는 `new`와 `this` 처럼 일반적이지 않은 도구를 사용해 단순한 아이디어를 구현한다.
+
+객체와 함수는 대부분의 프로그래머들에게 자바스크립트 기본 형식으로 이해되서, 팩토리 함수는 조금도 추상화된 것이 아니라고 주장될 수 있다.
+
+이러한 단순한 빌딩 블록의 사용은, 우리 코드에 경험이 부족한 프로그래머들에게 신경써야 될 것이 무엇인지 친숙하게 만들어 준다.
+팩토리 함수는 고수준의 추상화에 이르는 것을 강제하는 것 없이, 합성을 위해 자연적인 생산 능력을 가지는 기본 요소들과 함께 복잡하고 비동기적인 데이터를 모델링하기를 권장한다.
+자바스크립트는 단순함에 충실할 때 달콤하다!
