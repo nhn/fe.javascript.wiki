@@ -34,7 +34,7 @@ function createJelly() {
 
 ### 파라미터를 받는 팩토리 함수
 
-모든 함수들처럼, 객체를 변경하여 반환할 수 있는 파라미터를 받아 팩토리를 정의할 수 있다.
+모든 함수들처럼, 파라미터로 객체를 변경하여 반환할 수 있는 팩토리를 정의할 수 있다.
 
 ```js
 function createIceCream(flavour='Vanilla') {
