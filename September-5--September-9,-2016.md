@@ -57,7 +57,7 @@ console.log(fullNames2); // Wes Bos, Kait Bos, Lux Bos
 이 함수는 `function`과 같은 동작을 한다. `console.log`를 통해 차이가 없다는 것을 확인할 수 있다.
 
 ## 인자가 하나일 경우 괄호 지우기
-좀 더 나아가서 한 개의 인자만 함수에 넘겨질 때, 괄호 없이 사용할 수 있다.:
+좀 더 나아가서 한 개의 인자만 함수에 넘겨질 때, 괄호 없이 사용할 수 있다.
 ``` js
 const fullNames3 = names.map(name => {
  return `${name} Bos`;
