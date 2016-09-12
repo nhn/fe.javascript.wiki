@@ -43,7 +43,7 @@ console.log(fullNames); // Wes Bos, Kait Bos, Lux Bos
 
 
 ## 화살표 함수로 변경하기
-맨 처음 화살표 함수로 할 일은 `function`예약어를 지우고 굵은 화살표 즉,  `= >`로 바꾸는 일이다:
+맨 처음 화살표 함수로 할 일은 `function`예약어를 지우고 굵은 화살표 즉,  `=>`로 바꾸는 일이다:
 ```js
 const fullNames2 = names.map((name) => {
  return `${name} Bos`;
