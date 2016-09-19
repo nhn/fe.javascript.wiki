@@ -5,11 +5,12 @@
 
 ## Weekly Pick!
 ## 왜 Flow를 사용하는가?
-#### 자바스크립트에서 정적 타입을 사용할 때의 이점에 대한 소개와 설명 *(By Area Fallah (13.Sep.2016))*
+#### 자바스크립트에서 정적 타입을 사용할 때의 이점에 대한 소개와 설명 
 
 > https://blog.aria.ai/post/why-use-flow/
 
- 
+<br>
+
 [Flow](https://flowtype.org/)는 Facebook이 오픈소스로 만든 자바스크립트를 위한 정적 타입 검사기이다. Flow는 자바스크립트의 많은 약점들을 해결해 주며, 더 낫고 이해하기 쉬운 코드를 작성할 수 있도록 해 준다.
  
 Flow의 홈페이지에 따르면:
