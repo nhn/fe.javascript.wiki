@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2016
+* [September 12 - September 16, 2016](https://github.com/nhnent/fe.javascript/wiki/September-12----September-16,-2016) : 왜 Flow를 사용하는가?
 * [September 5 - September 9, 2016](https://github.com/nhnent/fe.javascript/wiki/September-5--September-9,-2016) : 자바스크립트의 화살표 함수 도입
 * [August 29 - September 2, 2016](https://github.com/nhnent/fe.javascript/wiki/August-29-September-2,-2016) : 자바스크립트에서 팩토리 함수란 무엇인가?
 * [August 22 - August 26, 2016](https://github.com/nhnent/fe.javascript/wiki/August-22-August-26,-2016) : 왜 이벤트 위임(delegation)을 해야 하는가?
