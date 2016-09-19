@@ -177,7 +177,7 @@ def add(a, b):
 
 - [wat](https://www.destroyallsoftware.com/talks/wat)
 
-이런 대부분의 문제들에 대한 해결책은 Flow이다. Flow는 정적 타입, 타입 추론을 통해 위에서 본 것과 같은 자바스크르립트의 많은 문제들을 처리한다.
+이런 대부분의 문제들에 대한 해결책은 Flow이다. Flow는 정적 타입, 타입 추론을 통해 위에서 본 것과 같은 자바스크립트의 많은 문제들을 처리한다.
 
 이 글은 튜토리얼이 아니므로, 만약 더 자세한 내용을 알고 싶다면 [Flow 시작하기 가이드](https://flowtype.org/docs/getting-started.html)를 참고하기 바란다.
 
