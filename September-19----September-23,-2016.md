@@ -4,6 +4,14 @@
 * [Node Weekly] [Issue 156 — September 22, 2016](http://nodeweekly.com/issues/156)
 
 ## Weekly Pick!
+
+FE-Weekly-Pick에서는 최근에 팀내에서 진행했던 스터디 내용을 정리하는 의미에서, 4회에 걸쳐 자바스크립트 (프론트엔드) 프레임워크를 소개하는 시리즈를 연재할 예정입니다. 금주부터 아래와 같은 목차로 진행되니 많은 관심 부탁드립니다.
+
+1. **Cycle.js**
+2. Angular 2
+3. Vue.js
+4. React
+
 ## 자바스크립트 프레임워크 소개 1: Cycle.js 
 
 ## 소개
