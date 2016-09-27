@@ -248,7 +248,7 @@ const ComponentA = isolate(MyComponent, 'comp-a');
 const ComponentB = isolate(MyComponent, 'comp-b');
 ```
  
-`MyComponent`는 `main` 함수와 같이 입력 스트림을 받아서 출력 스트림을 반환하는 순수 함수이다. 위와 같이 `isolate`를 사용하면 `MyComponent`를 각각 `comp-a`, `comp-b` 클래스 내부로 스코프를 한정하는 두 개의 독립된 슬라이더로 만들어서 사용할 수 있다.
+`MyComponent`는 `main` 함수와 같이 입력 스트림을 받아서 출력 스트림을 반환하는 순수 함수이다. 위와 같이 `isolate`를 사용하면 `MyComponent`를 각각 `comp-a`, `comp-b` 클래스 내부로 스코프를 한정하는 두 개의 독립된 슬라이더로 만들어서 사용할 수 있다. 또한 두 번째 인자를 사용하지 않으면 내부적으로 랜덤한 클래스명을 할당해 주기 때문에, CSS에 영향을 받는 경우가 아니라면 굳이 클래스명을 명시적으로 지정할 필요도 없이 사용할 수 있다.
  
 그림으로 보면 개념적으로는 단순하지만, 실제로 스트림을 나누고 합치는 과정은 RxJS 등을 이용한 FRP에 익숙하지 않다면 굉장히 이해하기가 어렵다. 여기서 이러한 내용을 모두 다루기엔 너무 길어질 것 같으니 자세한 내용은 [Cycle의 컴포넌트 설명 문서](http://cycle.js.org/components.html)를 참고하기 바란다. 
  
