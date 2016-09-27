@@ -39,7 +39,9 @@ Cycle.js는 단 하나의 외부 의존성을 가지는데, 위에서 말한 것
  
 사실 Cycle.js의 약점이라고 할 수도 있는 부분인데, 브라우저 지원 범위가 그리 넓지 않다. [Cycle DOM](https://github.com/cyclejs/cyclejs/tree/master/dom) 리파지토리에 명시된 바에 의하면 정식으로 지원하는 IE 버전은 Window7의 IE10과 IE11 뿐이다. 
  
-![브라우저 지원 범위](https://camo.githubusercontent.com/a527749c47028d68bf78d4a609b828987b1abe29/68747470733a2f2f73617563656c6162732e636f6d2f62726f777365722d6d61747269782f6379636c656a732d646f6d2e737667)
+![screen shot 2016-09-27 at 12 34 34 pm](https://cloud.githubusercontent.com/assets/12269489/18859413/c4c7f922-84ae-11e6-8074-538ed831bcf3.png)
+
+(출처: [cycleDOM](https://github.com/cyclejs/cyclejs/tree/master/dom))
  
 물론 위의 표에서 제외된 브라우저에서도 실행가능할 수는 있지만, 공식 지원범위에 포함되지 않기 때문에 100% 정상 동작을 보장할 수는 없을 것이다.
  
@@ -63,6 +65,8 @@ function human(senses) {
 
 ![screen shot 2016-09-27 at 10 19 35 am](https://cloud.githubusercontent.com/assets/12269489/18857102/065e87ba-849c-11e6-8959-7d35e84295f8.png)
 
+(출처: [cycle.js.org](http://cycle.js.org))
+
 즉, 컴퓨터는 마우스나 키보드와 같은 디바이스를 사용해 입력을 받고, 모니터 화면, 스피커 등을 사용해 출력을 내보낸다. 사용자는 눈이나 귀 등의 감각기관으로 컴퓨터의 출력을 입력받은 다음에 특정 행위를 함으로써 출력을 내보낼 것이다. 이 행위들은 위해 컴퓨터의 디바이스들을 사용하기 때문에 이는 다시 컴퓨터의 입력이 된다.
 
 이러한 입력/출력 데이터를 일련의 스트림으로 처리할 수 있도록 도와주는 것이 RxJS와 같은 라이브러리이며, 이렇게 컴퓨터와 사용자의 입력과 출력을 연결하여 일종의 순환 싸이클을 만들어주는 것이 바로 Cycle.js의 역할이다. (이제 왜 이름이 Cycle인지 이해할 수 있을 것이다.)
@@ -76,7 +80,13 @@ function human(senses) {
 이 **드라이버**라는 이름은 실제로 운영체제에서 사용되는 드라이버의 개념과 유사하다. 운영체제에서 특정 하드웨어와의 연결을 위해 중간에서 어댑터의 역할을 하는 것을 드라이버라고 하듯이, Cycle.js의 드라이버는 `main` 함수와 외부 환경 (DOM, Browser API, HTTP통신 등)을 연결해 주는 어댑터의 역할을 한다고 할 수 있을 것이다. 
  
 Cycle.js에서 특별히 유념할 점은 모든 부작용(Side Effect)이 드라이버에서 처리된다는 점이다. 예를 들어 DOM Driver는 DOM 변경과 같은 실제 브라우저에 종속적인 모든 부작용들을 다 내부에서 처리한다. 이로 인해 `main` 함수를 단순히 입력/출력을 스트림으로 받는 순수 함수로 유지할 수 있으며, 단위 테스트나 유지보수에 있어 큰 이점이 될 수 있다.
- 
+
+![screen shot 2016-09-27 at 12 25 56 pm](https://cloud.githubusercontent.com/assets/12269489/18859284/ae455970-84ad-11e6-81be-b16566e87b43.png)
+
+(출처: [cycle.js.org](http://cycle.js.org))
+
+위의 그림에 있는 하단의 박스에서 DOM, HTTP 등의 부작용을 처리하는 것이 드라이버이다. `main` 함수의 출력 스트림을 받아서 부작용을 처리하고 `main` 함수에게 입력 스트림을 제공하는 역할을 하는 것이다. `run` 함수는 여기서 `main` 함수와 드라이버들의 입출력 스트림을 서로 연결해 주는 역할을 한다.
+
 그럼 아주 간단한 예제를 한번 살펴보자. 아래 코드는 체크박스의 상태가 변경될 때마다 `p` 태그 태부의 텍스트를 `ON` 혹은 `off` 로 변경한다.
  
 ```javascript
@@ -113,6 +123,8 @@ Cycle.run(main, {
 하지만 `main` 함수가 너무 복잡해지는 것을 대비해 Cycle.js에서 권장하는 구조가 있는데, 이름하여 MVI 즉, Model-View-Intent 이다.
  
 ![screen shot 2016-09-27 at 10 22 11 am](https://cloud.githubusercontent.com/assets/12269489/18857128/4f2b0658-849c-11e6-972c-3f4f11cf20b7.png)
+
+(출처: [cycle.js.org](http://cycle.js.org))
  
 위와 같이 `main` 함수에서 하는 일을 순서대로 Intent -> View -> Model 의 순서로 나누어 작성할 수 있다. 앞서 보았던 코드를 다시 작성하면 다음과 같이 만들 수 있을 것이다.
  
@@ -211,9 +223,13 @@ Cycle.js는 모든 것을 스트림으로 다루기 때문에, 컴포넌트 단�
  
 ![screen shot 2016-09-27 at 10 23 51 am](https://cloud.githubusercontent.com/assets/12269489/18857150/845fa1d0-849c-11e6-8692-d797faaf5ea4.png)
 
+(출처: [cycle.js.org](http://cycle.js.org))
+
 외부의 큰 박스가 `main` 함수라면 내부에 있는 작은 박스가 컴포넌트라고 할 수 있을 것이다. 혹은 이런 식으로 특정 컴포넌트가 다른 컴포넌트를 포함할 수도 있다. 이렇게 외부 컴포넌트(혹은 `main`)로 들어온 스트림에서 내부 컴포넌트에 필요한 부분만 분리해서 넘겨주고, 내부 컴포넌트의 출력으로 나온 스트림을 외부 컴포넌트의 최종 출력 스트림과 조합해서 반환하면 된다. 이 때 내부 컴포넌트는 이벤트 외에 Model의 데이터도 함께 스트림으로 받아야 할 것이고, 처리된 데이터도 VNode 트리와 함께 스트림으로 반환해야 할 것이다.
 
 ![screen shot 2016-09-27 at 10 27 37 am](https://cloud.githubusercontent.com/assets/12269489/18857213/0d1f2d1a-849d-11e6-9625-11f2597b5be3.png)
+
+(출처: [cycle.js.org](http://cycle.js.org))
 
 위의 그림을 보면 컴포넌트가 유저 이벤트 스트림 외에 필요한 데이터를 `prop$` 스트림으로 입력 받고, 출력 값으로 $vnode 스트림 뿐만 아니라 처리된 값에 대한 $value 스트림을 함께 내보내는 것을 확인할 수 있을 것이다.
 
