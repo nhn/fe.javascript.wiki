@@ -25,7 +25,7 @@ Cycle.js는 함수형, 반응형이라는 두 가지 프로그래밍 방식을 �
  
 ### 의존성
  
-Cycle.js는 단 하나의 외부 의존성을 가지는데, 위에서 말한 것처럼 특정한 이벤트 스트림 라이브러리를 필요로 한다. RxJS를 기반으로 만들어졌기 때문에 기본적으로는 RxJS에 의존성이 있었는데, 최근에 [별도의 스트림 라이브러리가 필요하다는 판단](http://staltz.com/why-we-built-xstream.html)하에 [xstream](https://github.com/staltz/xstream) 이라는 라이브러리를 만들었으며, RxJS 대신 사용하기를 권장하고 있다. xstream은 RxJS 보다 작고, 빠르며 [hot stream](https://medium.com/@benlesh/hot-vs-cold-observables-f8094ed53339#.lfsdm1336)만 지원하는 등 Cycle.JS에 특화되어 있다. 하지만 여전히 [RxJS (v4)](https://github.com/Reactive-Extensions/RxJS)를 사용할 수 있으며, 뿐만 아니라 [RxJS (v5)](http://reactivex.io/rxjs), [most.js](https://github.com/cujojs/most) 등의 라이브러리로 대체할 수도 있다. 
+Cycle.js는 단 하나의 외부 의존성을 가지는데, 위에서 말한 것처럼 특정한 이벤트 스트림 라이브러리를 필요로 한다. RxJS를 기반으로 만들어졌기 때문에 기본적으로는 RxJS에 의존성이 있었는데, 최근에 [별도의 스트림 라이브러리가 필요하다는 판단](http://staltz.com/why-we-built-xstream.html)하에 [xstream](https://github.com/staltz/xstream) 이라는 라이브러리를 만들었으며, RxJS 대신 사용하기를 권장하고 있다. xstream은 RxJS 보다 작고, 빠르며 [hot stream](https://medium.com/@benlesh/hot-vs-cold-observables-f8094ed53339#.lfsdm1336)만 지원하는 등 Cycle.js에 특화되어 있다. 하지만 여전히 [RxJS (v4)](https://github.com/Reactive-Extensions/RxJS)를 사용할 수 있으며, 뿐만 아니라 [RxJS (v5)](http://reactivex.io/rxjs), [most.js](https://github.com/cujojs/most) 등의 라이브러리로 대체할 수도 있다. 
  
 이 외에 Cycle.js는 내부적으로 Virtual-DOM을 위해 [Snabbdom](https://github.com/snabbdom/snabbdom) 이라는 라이브러리를 사용하는데, 외부 의존성으로 분리되어 있지 않기 때문에 별도로 다운로드 받을 필요는 없다. 
  
