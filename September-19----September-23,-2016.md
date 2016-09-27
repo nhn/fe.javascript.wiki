@@ -6,30 +6,28 @@
 ## Weekly Pick!
 ## 자바스크립트 프레임워크 소개 1: Cycle.js 
 
-<br>
-
 ## 소개
  
 [Cycle.js](http://cycle.js.org)는 이벤트 스트림 방식을 기반으로 프론트 엔드 어플리케이션을 만들 수 있도록 해 주는 프레임워크이다. [RxJS](https://github.com/Reactive-Extensions/RxJS)의 컨트리뷰터 중 한명인 [André Staltz](http://staltz.com)가 만들었으며, RxJS를 기반으로 완전한 반응형(Reactive) 프로그래밍을 할 수 있게 해 준다. André Staltz는 Cycle.js를 소개하며 [React가 이름과는 다르게 완전히 Reactive 하지 않다는 비판](https://news.ycombinator.com/item?id=8819115)을 하기도 했는데, 그런 의미에서 Cycle.js는 React가 일부 도입한 반응적, 함수형 특징을 좀더 극단까지 밀어붙인 프레임워크라고도 할 수 있을 것이다. 
  
 Cycle.js는 함수형, 반응형이라는 두 가지 프로그래밍 방식을 강조한다. 함수형 프로그래밍은 이제 자바스크립트에서 익숙한 개념이 되었지만, 반응형 프로그래밍이라는 용어는 생소한 분들도 있을텐데, 그런 분들은 [이 글](https://gist.github.com/staltz/868e7e9bc2a7b8c1f754)을 읽어보시기 바란다. 사실 반응형 프로그래밍의 정의는   경우에 따라 조금씩 다른데, 저자가 말하는 반응형 프로그래밍이란 결국 **비동기 데이터 스트림을 이용해 프로그래밍하는 것** 을 말하며, 이를 위해 RxJS와 같은 이벤트 스트림 라이브러리를 적극 활용한다. 이런 방식의 프로그래밍을 **함수 반응형 프로그래밍 (Functional Reactive Programming)** 이라고 부르기도 하는데, 이런 특징으로 인해 Cycle.js 로 만들어진 코드는 `this` 키워드가 없고, `setState()`, `foo.update()` 와 같은 명령형 호출을 하지 않는다. 
  
-*사실 일명 함수 반응형 프로그래밍(FRP)라는 용어에 대해서도 여러 이견들이 있다. 여기에 대해서도 [André Staltz가 자신의 의견을 정리한 글](https://medium.com/@andrestaltz/why-i-cannot-say-frp-but-i-just-did-d5ffaa23973b#.25kvmu7zb)이 있으니 참고하길 바란다.*
+> 사실 일명 함수 반응형 프로그래밍(FRP)라는 용어에 대해서도 여러 이견들이 있다. 여기에 대해서도 [André Staltz가 자신의 의견을 정리한 글](https://medium.com/@andrestaltz/why-i-cannot-say-frp-but-i-just-did-d5ffaa23973b#.25kvmu7zb)이 있으니 관심있으신 분들은 참고하길 바란다.
  
 ### RxJS
  
 사실 RxJS를 설명하지 않고 Cycle.js를 설명하기는 힘들 것 같다. RxJS는 [ReactiveX](http://reactivex.io/intro.html)의 Javascript 구현 라이브러리이며, `Observable` 이라는 데이터 모델을 사용해 이벤트 기반의 비동기 코드를 쉽게 다룰 수 있게 해 준다. ReactiveX는 MS나 Netflix같은 회사에서 적극 사용해온 것으로 유명하며, 특히 최근에 정식 발표된 Angular2 에서도 RxJS를 도입하는 등 점점 사용층이 두터워지고 있는 추세이다. 
 추가로 ReactiveX에 대해 [한글로 아주 잘 정리된 글](http://huns.me/development/2051)도 있으니 관심있는 분들은 참고하면 좋을 것 같다.
  
-*사실 RxJS와 같은 이벤트 기반의 반응형 프로그래밍에 대한 이해가 없이는 Cycle.js를 제대로 이해하기가 힘들다. 하지만 이 글에서 상세한 내용을 다루기는 힘들기 때문에, 관심있는 분들은 앞에서 언급된 링크들을 꼭 먼저 읽어보길 바란다.*
+사실 RxJS와 같은 이벤트 기반의 반응형 프로그래밍에 대한 이해가 없이는 Cycle.js를 제대로 이해하기가 힘들다. 하지만 이 글에서 상세한 내용을 다루기는 힘들기 때문에, 관심있는 분들은 앞에서 언급된 링크들을 꼭 먼저 읽어보길 바란다.
  
 ## 개발/구동 환경
  
 ### 의존성
  
-Cycle.js는 단 하나의 외부 의존성을 가지는데, 위에서 말한 것처럼 특정한 이벤트 스트림 라이브러리를 필요로 한다. RxJS를 기반으로 만들어졌기 때문에 기본적으로는 RxJS에 의존성이 있었는데, 최근에 [Cycle.js에 좀더 특화된 스트림 라이브러리가 필요하다는 판단](http://staltz.com/why-we-built-xstream.html)하에 [xstream](https://github.com/staltz/xstream) 이라는 별도의 라이브러리를 만들었으며, RxJS 대신 사용하기를 권장하고 있다. 하지만 여전히 [RxJS (v4)](https://github.com/Reactive-Extensions/RxJS)를 사용할 수 있으며, 뿐만 아니라 [RxJS (v5)](http://reactivex.io/rxjs), [most.js](https://github.com/cujojs/most) 등의 라이브러리로 대체할 수도 있다. 
+Cycle.js는 단 하나의 외부 의존성을 가지는데, 위에서 말한 것처럼 특정한 이벤트 스트림 라이브러리를 필요로 한다. RxJS를 기반으로 만들어졌기 때문에 기본적으로는 RxJS에 의존성이 있었는데, 최근에 [별도의 스트림 라이브러리가 필요하다는 판단](http://staltz.com/why-we-built-xstream.html)하에 [xstream](https://github.com/staltz/xstream) 이라는 라이브러리를 만들었으며, RxJS 대신 사용하기를 권장하고 있다. xstream은 RxJS 보다 작고, 빠르며 [hot stream](https://medium.com/@benlesh/hot-vs-cold-observables-f8094ed53339#.lfsdm1336)만 지원하는 등 Cycle.JS에 특화되어 있다. 하지만 여전히 [RxJS (v4)](https://github.com/Reactive-Extensions/RxJS)를 사용할 수 있으며, 뿐만 아니라 [RxJS (v5)](http://reactivex.io/rxjs), [most.js](https://github.com/cujojs/most) 등의 라이브러리로 대체할 수도 있다. 
  
-이 외에 Cycle.js는 내부적으로 Virtual-DOM 을 위해 [SnabbDom](https://github.com/snabbdom/snabbdom) 이라는 라이브러리를 사용하는데, 외부 의존성으로 분리되어 있지 않기 때문에 별도로 다운로드 받을 필요는 없다. 
+이 외에 Cycle.js는 내부적으로 Virtual-DOM을 위해 [Snabbdom](https://github.com/snabbdom/snabbdom) 이라는 라이브러리를 사용하는데, 외부 의존성으로 분리되어 있지 않기 때문에 별도로 다운로드 받을 필요는 없다. 
  
 ### 개발 환경
  
@@ -41,7 +39,7 @@ Cycle.js는 단 하나의 외부 의존성을 가지는데, 위에서 말한 것
  
 사실 Cycle.js의 약점이라고 할 수도 있는 부분인데, 브라우저 지원 범위가 그리 넓지 않다. [Cycle DOM](https://github.com/cyclejs/cyclejs/tree/master/dom) 리파지토리에 명시된 바에 의하면 정식으로 지원하는 IE 버전은 Window7의 IE10과 IE11 뿐이다. 
  
-[!브라우저 지원 범위](https://camo.githubusercontent.com/a527749c47028d68bf78d4a609b828987b1abe29/68747470733a2f2f73617563656c6162732e636f6d2f62726f777365722d6d61747269782f6379636c656a732d646f6d2e737667)
+![브라우저 지원 범위](https://camo.githubusercontent.com/a527749c47028d68bf78d4a609b828987b1abe29/68747470733a2f2f73617563656c6162732e636f6d2f62726f777365722d6d61747269782f6379636c656a732d646f6d2e737667)
  
 물론 위의 표에서 제외된 브라우저에서도 실행가능할 수는 있지만, 공식 지원범위에 포함되지 않기 때문에 100% 정상 동작을 보장할 수는 없을 것이다.
  
@@ -62,11 +60,13 @@ function human(senses) {
 ```
  
 이를 그림으로 표현하면 다음과 같다. 
- 
+
+![screen shot 2016-09-27 at 10 19 35 am](https://cloud.githubusercontent.com/assets/12269489/18857102/065e87ba-849c-11e6-8959-7d35e84295f8.png)
+
 즉, 컴퓨터는 마우스나 키보드와 같은 디바이스를 사용해 입력을 받고, 모니터 화면, 스피커 등을 사용해 출력을 내보낸다. 사용자는 눈이나 귀 등의 감각기관으로 컴퓨터의 출력을 입력받은 다음에 특정 행위를 함으로써 출력을 내보낼 것이다. 이 행위들은 위해 컴퓨터의 디바이스들을 사용하기 때문에 이는 다시 컴퓨터의 입력이 된다. 
 이러한 입력/출력 데이터를 일련의 스트림으로 처리할 수 있도록 도와주는 것이 RxJS와 같은 라이브러리이며, 이렇게 컴퓨터와 사용자의 입력과 출력을 연결하여 일종의 순환 싸이클을 만들어주는 것이 바로 Cycle.js의 역할이다. (이제 왜 이름이 Cycle인지 이해할 수 있을 것이다.)
  
-*André Staltz의 [만약 사용자가 하나의 함수라면?](https://www.youtube.com/watch?v=1zj7M1LnJV4)라는 발표를 보면 이러한 기본 개념을 아주 잘 설명하고 있으니 꼭 확인해 보기 바란다.*
+> André Staltz의 [만약 사용자가 하나의 함수라면?](https://www.youtube.com/watch?v=1zj7M1LnJV4)라는 발표를 보면 이러한 기본 개념을 아주 잘 설명하고 있으니 꼭 확인해 보기 바란다.*
  
 ### `run`, `main`, `DOM Driver`
  
@@ -106,13 +106,12 @@ Cycle.run(main, {
  
 위의 코드의 `run` 함수에서 두번째 파라미터로 넘긴 객체의 `DOM` 프라퍼티가 바로 DOM Driver 이다. `makeDOMDriver` 함수를 이용해 주어진 CSS 선택자로 DOM Driver를 만들 수 있으며, 이렇게 넘겨진 DOM Driver는 출력값으로 `DOMSource` 객체를 만들어 반환한다. 이 `DOMSource` 객체는 `main` 함수의 입력값인 `sources.DOM` 으로 넘겨지며, 이 `DOMSource`에서 제공되는 `select`, `events` API를 사용하면 실제 DOM에서 발생하는 이벤트를 스트림으로 만들어 낼 수 있다. 그리고 이러한 이벤트 스트림을 변환하여 `main` 함수에서 최종적으로 반환되는 Virtual-DOM 스트림은 다시 DOM Driver의 입력값으로 들어가게 되며, 실제 DOM으로 변환되어 화면에 표시된다.
  
- 
 ### Model-View-Intent
  
 위에서 살펴보았듯이 Cycle.js의 API는 사실 `run` 함수가 전부라고 할 수 있고, 이를 위해 구현해야 할 어플리케이션 코드는 사실 `main` 함수가 전부이다. `main` 함수를 어떤 식으로 구현할 지는 코드를 작성하는 사람이 임의대로 결정하면 되며, Angular나 React/Redux 처럼 따라야만 하는 특정한 API가 없다. 
 하지만 `main` 함수가 너무 복잡해지는 것을 대비해 Cycle.js에서 권장하는 구조가 있는데, 이름하여 MVI 즉, Model-View-Intent 이다.
  
- 
+![screen shot 2016-09-27 at 10 22 11 am](https://cloud.githubusercontent.com/assets/12269489/18857128/4f2b0658-849c-11e6-972c-3f4f11cf20b7.png)
  
 위와 같이 `main` 함수에서 하는 일을 순서대로 Intent -> View -> Model 의 순서로 나누어 작성할 수 있다. 앞서 보았던 코드를 다시 작성하면 다음과 같이 만들 수 있을 것이다.
  
@@ -207,10 +206,16 @@ function view(state$) {
  
 Cycle.js는 모든 것을 스트림으로 다루기 때문에, 컴포넌트 단위로 구조화를 할 때도 스트림을 기반으로 작성해야 한다. 단순히 모듈단위로 나누는 작업과는 차이가 있어서 간단히 이해하기가 쉽지 않은데, 일단 아래 그림을 보자.
  
-이처럼 밖의 큰 박스가 `main` 함수라면 내부에 있는 작은 박스가 컴포넌트라고 할 수 있을 것이다. 이처럼 `main` 으로 들어온 스트림에서 컴포넌트에 필요한 부분만 분리해서 컴포넌트로 넘겨주고, 컴포넌트의 출력으로 나온 스트림을 최종 스트림과 조합해서 반환하게 된다. 이 때 컴포넌트는 이벤트 외에 Model의 데이터도 함께 스트림으로 받아야 할 것이고, 처리된 데이터도 VNode 트리와 함께 스트림으로 반환해야 할 것이다.
- 
-이렇게 컴포넌트를 만들 때 컴포넌트에 필요한 DOM 영역만 스코프를 한정해서 넘겨주고, 반환되는 VNode 트리를 원하는 다시 전체 VNode 트리로 합치는 과정은 좀 번거로울 수가 있는데, 이러한 작업을 위해 Cycle.js 에서는 `isolate()` 함수를 제공한다. 
- 
+![screen shot 2016-09-27 at 10 23 51 am](https://cloud.githubusercontent.com/assets/12269489/18857150/845fa1d0-849c-11e6-8692-d797faaf5ea4.png)
+
+외부의 큰 박스가 `main` 함수라면 내부에 있는 작은 박스가 컴포넌트라고 할 수 있을 것이다. 혹은 이런 식으로 특정 컴포넌트가 다른 컴포넌트를 포함할 수도 있다. 이렇게 감싸는 컴포넌트(혹은 `main`) 으로 들어온 스트림에서 내부 컴포넌트에 필요한 부분만 분리해서 넘겨주고, 내부 컴포넌트의 출력으로 나온 스트림을 최종 출력 스트림과 조합해서 반환하면 된다. 이 때 내부 컴포넌트는 이벤트 외에 Model의 데이터도 함께 스트림으로 받아야 할 것이고, 처리된 데이터도 VNode 트리와 함께 스트림으로 반환해야 할 것이다.
+
+![screen shot 2016-09-27 at 10 27 37 am](https://cloud.githubusercontent.com/assets/12269489/18857213/0d1f2d1a-849d-11e6-9625-11f2597b5be3.png)
+
+위의 그림을 보면 컴포넌트가 유저 이벤트 스트림 외에 필요한 데이터를 `prop$` 스트림으로 입력 받고, 출력 값으로 $vnode 스트림 뿐만 처리된 값에 대한  $value 스트림을 함께 내보내는 것을 확인할 수 있을 것이다.
+
+이렇게 컴포넌트를 만들 때 전체 DOM 영역이 아닌 컴포넌트에 필요한 DOM 영역만 스코프를 한정하기 위해서는 일일이 특정한 `className`을 지정하는 등의 처리를 해 주어야 하는데, 이러한 작업을 돕기 위해 Cycle.js 에서는 `isolate()` 함수를 제공한다. 
+
 ```javascript
 const ComponentA = isolate(MyComponent, 'comp-a');
 const ComponentB = isolate(MyComponent, 'comp-b');
