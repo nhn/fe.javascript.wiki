@@ -276,16 +276,16 @@ Angular의 e2e 테스트는 보통 [Protractor](http://www.protractortest.org/)�
 
 [ng-conf 2016의 Keynote](https://www.youtube.com/watch?v=gdlpE9vPQFs&list=PLOETEcp3DkCq788xapkP_OU-78jhTf68j&index=6)에 따르면 Angular2는 전작에 비해 최초 혹은 러닝타임 렌더링 성능이 약 5배 더 빨라졌다고 한다. 컴파일러부터 지연 로딩, 서버사이드 렌더링, 웹 워커, 웹 컴포넌트 등 수 많은 기술의 적극적인 도입과 최적화의 결과라고 볼 수 있다.
 
-그 중에서도 전작의 Dirty checking이 아닌 다른 방식의 Change detection이 성능 향상의 가장 큰 영향을 준게 아닐까 싶다.
+그 중에서도 전작의 Dirty checking이 아닌 다른 방식의 변경 감지가 성능 향상의 가장 큰 영향을 준게 아닐까 싶다.
 
-### Change detection
+### 변경 감지
 
-Change detection은 어플리케이션의 뷰(화면)에 있는 DOM 혹은 내부 데이터 모델의 변화가 생길 때 감지하는 것을 말한다.
+변경 감지는 어플리케이션의 뷰(화면)에 있는 DOM 혹은 내부 데이터 모델의 변화가 생길 때 감지하는 것을 말한다.
 
 ![change-detection](https://cloud.githubusercontent.com/assets/12269563/19260281/7f340b6a-8fc3-11e6-98c6-ae5416c25e29.png)<br>
 (http://blog.thoughtram.io/angular/2016/02/22/angular-2-change-detection-explained.html)
 
-예를들면, 삭제버튼을 눌러서 항목을 삭제하거나, 추가버튼으로 항목을 늘리는 경우 DOM의 변경이 일어나게된다. 반대로 내부 코드에 의해 제한시간이 지나 게시물이 삭제된 경우, 프레임워크의 데이터 모델 변경이 발생한다. 이런 경우는 둘다 뷰의 변경이 발생하며 이를 rerendering 이라고 부른다. 그렇다면 rerendering에서 다시 그려야 할 대상이 무엇인지 어떻게 알 수 있을까? DOM 트리에 접근하는 비용은 항상 크기때문에, 어디가 업데이트 되어야 하는지 알아야 하고, 가능한한 DOM 트리 접근 횟수를 줄여야 한다.
+예를들면, 삭제버튼을 눌러서 항목을 삭제하거나, 추가버튼으로 항목을 늘리는 경우 DOM의 변경이 일어나게된다. 반대로 내부 코드에 의해 제한시간이 지나 게시물이 삭제된 경우, 프레임워크의 데이터 모델 변경이 발생한다. 이런 경우는 둘다 뷰의 변경이 발생하며 이를 Rerendering 이라고 부른다. 그렇다면 렌더링에서 다시 그려야 할 대상이 무엇인지 어떻게 알 수 있을까? DOM 트리에 접근하는 비용은 항상 크기때문에, 어디가 업데이트 되어야 하는지 알아야 하고, 가능한한 DOM 트리 접근 횟수를 줄여야 한다.
 
 여러 프레임워크마다 각각 다른 방법으로 이 문제를 해결했지만 Angular는 몇가지 이벤트에 집중한다.
 
@@ -342,7 +342,7 @@ class ContactsApp implements OnInit{
 
 때문에 역으로 보면 어떤 비동기처리가 수행되었다면, 애플리케이션의 상태는 변경될 가능성이 높다라는 것이다. 이 비동기의 시점이 바로 Angular에게 뷰를 업데이트 해야 한다고 알려야 할 시점이다. 하지만 위의 코드에서 우리는 뷰를 업데이트 시키는 코드를 실행한 적이 없다. 그렇다면 Angular에게 뷰를 업데이트 하라고 알려주는 일은 누가 할까? 정답은 '[Zone](https://github.com/angular/zone.js)이 알려준다' 이다.
 
-Zone은 Angular와 무관하게 JS 자체의 비동기적 API들을 [몽키패치](https://en.wikipedia.org/wiki/Monkey_patch)하여 Hooking하는 라이브러리이며, Angular는 이 Zone을 외부 의존성으로 적극 활용하고있는 형태이다. Angular는 `NgZone`이라고 불리는 고유의 zone을 가지고 있으며, Angular의 코드 어딘가에는 `ApplicationRef`라고 불리는 것이 있는데, 이는 `NgZones`와 `onTurnDone` 이벤트의 변경을 감지하고 있다. 두 이벤트중 하나가 발생되면 `tick()`을 실행하는데 이 함수가 바로 Change detection 에서는 빼놓을 수 없는 요소이다.
+Zone은 Angular와 무관하게 JS 자체의 비동기적 API들을 [몽키패치](https://en.wikipedia.org/wiki/Monkey_patch)하여 Hooking하는 라이브러리이며, Angular는 이 Zone을 외부 의존성으로 적극 활용하고있는 형태이다. Angular는 `NgZone`이라고 불리는 고유의 zone을 가지고 있으며, Angular의 코드 어딘가에는 `ApplicationRef`라고 불리는 것이 있는데, 이는 `NgZones`와 `onTurnDone` 이벤트의 변경을 감지하고 있다. 두 이벤트중 하나가 발생되면 `tick()`을 실행하는데 이 함수가 바로 변경 감지 에서는 빼놓을 수 없는 요소이다.
 
 그럼 실제 모든 Angular 컴포넌트들의 유기적으로 변화를 감지해아 하는데 이것은 어떻게 처리할까? 단순하다. Angular의 각 컴포넌트에는 고유의 Change detector가 있다. 이 부분이 변경 발생시 각 컴포넌트에 독립적으로 변화를 감지할 수 있게 한다. 그리고 컴포넌트 트리 어딘가에서 변화가 발생하면 - 즉 비동기 동작이 수행되면 Zone은 자신에게 주어진 핸들러를 처리하고 Angular에 알리는 것이다. 이게 바로 Angular가 전체 트리에서 각 컴포넌트들의 변화를 유기적으로 감지하는 방식이다. 데이터는 항상 Top-Down 형태로 흐르며, 컴포넌트 사이에서도 컴포넌트에서 최하위 컴포넌트로 전달된다. 이런 단방향 데이터 흐름이 순환 구조보다 더 예측하기 쉽다.
 
@@ -350,35 +350,35 @@ Zone은 Angular와 무관하게 JS 자체의 비동기적 API들을 [몽키패�
 (http://pascalprecht.github.io/slides/angular-2-change-detection-explained/#/59)
 
 ### 최적화?
-Angular의 컴포넌트 트리 자체가 단순한 구조이면서, 코드 자체도 VM 친화적인 코드를 만들어내기 때문에, 모든 컴포넌트의 매 이벤트마다 확인한다 해도 빠르게 처리 할 수 있다. 예를 들면 이벤트가 발생한 경우 몇 ms사이에 수십만개의 컴포넌트를 확인할 수도 있다.
+Angular의 컴포넌트 트리 자체가 단순한 구조이면서, 코드 자체도 VM 친화적인 코드를 만들어내기 때문에, 모든 컴포넌트의 매 이벤트마다 확인한다 해도 빠르게 처리 할 수 있다. 예를 들면 이벤트가 발생한 경우 몇 ms(millisecond)사이에 수십만개의 컴포넌트를 확인할 수도 있다.
 
-위에서 각 컴포넌트마다 Change detector가 있다고 했지만 그렇다고 해서 어떤 정형화된 Change detector를 각 컴포넌트에서 개별적으로 다룬다는 것은 아니다.
-Angular는 각 컴포넌트의 구조에 맞게 런타임에 change detector의 클래스를 정의하고 생성 생성하기 때문에 컴포넌트에 알맞는 detector를 생성하면서도 VM친화적인 최적화된 코드를 생산한다.
+위에서 각 컴포넌트마다 변경 감지기가 있다고 했지만 그렇다고 해서 어떤 정형화된 변경 감지기를 각 컴포넌트에서 개별적으로 다룬다는 것은 아니다.
+Angular는 각 컴포넌트의 구조에 맞게 런타임에 변경 감지기 클래스를 정의하고 생성 생성하기 때문에 컴포넌트에 알맞는 변경 감지기를 생성하면서도 VM친화적인 최적화된 코드를 생산한다.
 
 그래서 우리는 성능에 대해 깊게 생각하지 않아도 된다. Angular가 알아서 해준다.
 
-### Immutable object & Observable
+### Immutable 오브젝트 & Observable 오브젝트
 어떤 비동기 이벤트던 일단 발생한다면 애플리케이션의 상태가 변할수 있다.
 그래서 그때마다 Component의 변경 여부를 전부 다 확인해야 한다는 사실은 우리를 여전히 불편하게 만든다.
 
-만약 상태가 변경된 부분만 Change detection을 수행한다면 어떨까?
+만약 상태가 변경된 부분만 변경 감지를 수행한다면 어떨까?
 결론부터 말하자면 그렇게 할수있고, 이미 그렇게 하고있다.
 Immutable과 Observable을 통해 변경되었는지 아닌지를 알 수 있고, 이런 구조나 타입을 사용해서 Angular를 더 빠르게 만들 수 있다.
 
-#### Immutable object
-Immutable object는 내부 속성값이 변경되는 것이 아닌, 온전히 새로운 객체를 만들어 내용을 다시 채우는 방법으로 값을 변경한다.
-그래서 수정을 가해도 이전의 메모리 주소와는 전혀 다른 주소를 가리키는 object로 변한다.
-이말인 즉, Angular의 상태가 변경되었다는 말은 상태 object가 새로운 메모리 주소를 가리킨다는 것을 뜻한다.
+#### Immutable 오브젝트
+Immutable 오브젝트는 내부 속성값이 변경되는 것이 아닌, 온전히 새로운 객체를 만들어 내용을 다시 채우는 방법으로 값을 변경한다.
+그래서 수정을 가해도 이전의 메모리 주소와는 전혀 다른 주소를 가리키는 오브젝트로 변한다.
+이말인 즉, Angular의 상태가 변경되었다는 말은 상태 오브젝트가 새로운 메모리 주소를 가리킨다는 것을 뜻한다.
 
 Angular는 change detection 과정에서 변경이 되지 않은 하위 tree 전체를 건너뛴다.
 이렇게 수행 횟수를 전체에서 일부로 줄여 성능 향상에 도움이 된다.
 
-#### Observable
+#### Observable 오브젝트
 Observable이란 변경이 일어날 수 있다는 것만을 보장한다.
 하지만 Immutable과는 다르게 변경이 일어났을때 새로운 참조를 가리키진 않는다.
-그대신 이에 반응하기 위해 Observable object를 `구독`하고 있는 이벤트들을 발생시켜 후속 처리가 이루어 질 수 있게 한다.
+그대신 이에 반응하기 위해 Observable 오브젝트를 `구독`하고 있는 이벤트들을 발생시켜 후속 처리가 이루어 질 수 있게 한다.
 
-이런 요소들을 통해 메모리 영역에서 Change detection을 수행 한다.
+이런 요소들을 통해 메모리 영역에서 변경 감지를 수행 한다.
 
 ### Web components
 개발자가 직접 HTML 엘리먼트를 만드는 기술을 말한다. 자세한 내용은 [공식 홈페이지](http://webcomponents.org/)를 통해 확인 할 수 있다.
