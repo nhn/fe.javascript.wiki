@@ -278,7 +278,7 @@ Angular의 e2e 테스트는 보통 [Protractor](http://www.protractortest.org/)�
 
 그 중에서도 전작의 Dirty checking이 아닌 다른 방식의 변경 감지가 성능 향상의 가장 큰 영향을 준게 아닐까 싶다.
 
-### 변경 감지
+### 변경 감지 (Change detection)
 
 변경 감지는 어플리케이션의 뷰(화면)에 있는 DOM 혹은 내부 데이터 모델의 변화가 생길 때 감지하는 것을 말한다.
 
@@ -344,7 +344,7 @@ class ContactsApp implements OnInit{
 
 Zone은 Angular와 무관하게 JS 자체의 비동기적 API들을 [몽키패치](https://en.wikipedia.org/wiki/Monkey_patch)하여 Hooking하는 라이브러리이며, Angular는 이 Zone을 외부 의존성으로 적극 활용하고있는 형태이다. Angular는 `NgZone`이라고 불리는 고유의 zone을 가지고 있으며, Angular의 코드 어딘가에는 `ApplicationRef`라고 불리는 것이 있는데, 이는 `NgZones`와 `onTurnDone` 이벤트의 변경을 감지하고 있다. 두 이벤트중 하나가 발생되면 `tick()`을 실행하는데 이 함수가 바로 변경 감지 에서는 빼놓을 수 없는 요소이다.
 
-그럼 실제 모든 Angular 컴포넌트들의 유기적으로 변화를 감지해아 하는데 이것은 어떻게 처리할까? 단순하다. Angular의 각 컴포넌트에는 고유의 Change detector가 있다. 이 부분이 변경 발생시 각 컴포넌트에 독립적으로 변화를 감지할 수 있게 한다. 그리고 컴포넌트 트리 어딘가에서 변화가 발생하면 - 즉 비동기 동작이 수행되면 Zone은 자신에게 주어진 핸들러를 처리하고 Angular에 알리는 것이다. 이게 바로 Angular가 전체 트리에서 각 컴포넌트들의 변화를 유기적으로 감지하는 방식이다. 데이터는 항상 Top-Down 형태로 흐르며, 컴포넌트 사이에서도 컴포넌트에서 최하위 컴포넌트로 전달된다. 이런 단방향 데이터 흐름이 순환 구조보다 더 예측하기 쉽다.
+그럼 실제 모든 Angular 컴포넌트들의 유기적으로 변화를 감지해아 하는데 이것은 어떻게 처리할까? 단순하다. Angular의 각 컴포넌트에는 고유의 변경 감지기가 있다. 이 부분이 변경 발생시 각 컴포넌트에 독립적으로 변화를 감지할 수 있게 한다. 그리고 컴포넌트 트리 어딘가에서 변화가 발생하면 - 즉 비동기 동작이 수행되면 Zone은 자신에게 주어진 핸들러를 처리하고 Angular에 알리는 것이다. 이게 바로 Angular가 전체 트리에서 각 컴포넌트들의 변화를 유기적으로 감지하는 방식이다. 데이터는 항상 Top-Down 형태로 흐르며, 컴포넌트 사이에서도 컴포넌트에서 최하위 컴포넌트로 전달된다. 이런 단방향 데이터 흐름이 순환 구조보다 더 예측하기 쉽다.
 
 ![change-detection-2](https://cloud.githubusercontent.com/assets/12269563/19260284/7f3a8ca6-8fc3-11e6-937a-958f5d05adab.gif)<br>
 (http://pascalprecht.github.io/slides/angular-2-change-detection-explained/#/59)
@@ -370,7 +370,7 @@ Immutable 오브젝트는 내부 속성값이 변경되는 것이 아닌, 온전
 그래서 수정을 가해도 이전의 메모리 주소와는 전혀 다른 주소를 가리키는 오브젝트로 변한다.
 이말인 즉, Angular의 상태가 변경되었다는 말은 상태 오브젝트가 새로운 메모리 주소를 가리킨다는 것을 뜻한다.
 
-Angular는 change detection 과정에서 변경이 되지 않은 하위 tree 전체를 건너뛴다.
+Angular는 변경 감지 과정에서 변경이 되지 않은 하위 트리 전체를 건너뛴다.
 이렇게 수행 횟수를 전체에서 일부로 줄여 성능 향상에 도움이 된다.
 
 #### Observable 오브젝트
@@ -383,7 +383,7 @@ Observable이란 변경이 일어날 수 있다는 것만을 보장한다.
 ### Web components
 개발자가 직접 HTML 엘리먼트를 만드는 기술을 말한다. 자세한 내용은 [공식 홈페이지](http://webcomponents.org/)를 통해 확인 할 수 있다.
 
-Angular2는 내부적으로 Web components를 차용하여 NativeElement를 이용하기 때문에 기존 JavaScript 컴포넌트 보다 훨씬 빨라졌다.
+Angular2는 내부적으로 Web Components를 차용하여 NativeElement를 이용하기 때문에 기존 JavaScript 컴포넌트 보다 훨씬 빨라졌다.
 
 <br>
 ## 정리
