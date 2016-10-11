@@ -16,7 +16,7 @@ FE-Weekly-Pick에서는 최근에 팀내에서 진행했던 스터디 내용을 
 
 ## 소개
 
-Angular는 확장된 HTML 문법을 기반으로 하는 웹 애플리케이션 프레임워크로 개발되었다. 데이터 바인딩, 템플릿 문법 등과 같은 편리한 기능을 제공하여 웹 애플리케이션의 유지 보수, 개발 속도를 크게 향상했으며, 수많은 개발자에게 큰 인기를 얻고 있다. 또 그들의 커뮤니티 또한 많이 발달 되어있어, 발전이 기대되는 프레임워크(혹은 플랫폼)로 손꼽힌다.
+Angular는 확장된 HTML 문법을 기반으로 하는 웹 애플리케이션 프레임워크로 개발되었다. 데이터 바인딩, 템플릿 문법 등과 같은 편리한 기능을 제공하여 웹 애플리케이션의 유지 보수, 개발 속도를 크게 향상했으며, 수많은 개발자에게 큰 인기를 얻고 있다. 또 그들의 커뮤니티 또한 많이 발달해 있어, 발전이 기대되는 프레임워크(혹은 플랫폼)로 손꼽힌다.
 
 ### Framework to Platform
 이제 더는 "AngularJS"가 아니다. "Angular"다.
@@ -24,11 +24,11 @@ Angular는 확장된 HTML 문법을 기반으로 하는 웹 애플리케이션 �
 ![angular2-is-not-angularjs](https://cloud.githubusercontent.com/assets/12269563/19260279/7f1afc6a-8fc3-11e6-8c41-c33d95f4df0f.png)<br>
 (https://AngularJS.org)
 
-"AngularJS 1"은 프레임워크로써 웹앱 개발 생산성에 중점을 두었지만, "Angular 2"부터는 생산성은 물론, 다양한 언어 지원과 동시에 여러 플랫폼에 개발할 수 있도록 개발의 범위를 확장하는 것에도 중점을 두고 있다.
+"AngularJS 1"은 웹앱 개발 생산성에 중점을 두었지만, "Angular 2"부터는 생산성은 물론, 여러 플랫폼에 맞춤형 개발을 할 수 있도록 개발의 범위를 확장하는 것에도 중점을 두고 있다.
 ![develop-across-all-platforms](https://cloud.githubusercontent.com/assets/12269563/19260285/7f3c6c9c-8fc3-11e6-884e-185c0715234b.png)<br>
 (https://angular.io)
 
-실제로 [ng-conf](https://www.ng-conf.org/)의 비디오 자료들을 통해 Angular2의 웹 개발, 테스트, 모바일-Progressive 웹앱, 서버 렌더링, 네이티브 앱, 머티리얼 디자인, 써드파티 프로그램 등 플랫폼으로써 Angular2를 간접적으로나마 경험해 볼 수 있다.
+실제로 [ng-conf](https://www.ng-conf.org/)의 비디오 자료들을 통해 Angular2의 웹 개발, 테스트, 모바일-프로그레시브 웹 앱, 서버 렌더링, 네이티브 앱, 머티리얼 디자인, 써드파티 프로그램 등 플랫폼으로써 Angular2를 간접적으로나마 경험해 볼 수 있다.
 
 ### TypeScript
 ![javascript-in-typescript](https://cloud.githubusercontent.com/assets/12269563/19260286/7f528cfc-8fc3-11e6-8116-1251a1b1df5e.png)
@@ -37,18 +37,18 @@ Angular는 확장된 HTML 문법을 기반으로 하는 웹 애플리케이션 �
 
 Angular2는 기존의 JavaScript가 아닌 TypeScript를 주 언어로 권장하고 있다. 처음 접해보는 TypeScript에 대해 부담감을 느낄 수 있지만, JavaScript를 잘 이해하고 있다면 TypeScript에 대한 학습은 어렵지 않을 것이다.
 
-TypeScript는 JavaScript의 Superset으로 모든 JavaScript문법을 포용한다. 때문에 `js`에서 `ts`로 확장자만 변경해도 문제없이 동작한다. TypeScript의 확장된 언어적 기능으로 사용자는 편리한 코드 툴링 기능을 사용 할 수 있고, 개발 생산성도 크게 향상될 것이다. TypeScript [공식 홈페이지](https://www.typescriptlang.org/)에서 더 자세한 기능과 설명을 확인할 수 있다.
+TypeScript는 JavaScript의 확장 언어로 모든 JavaScript문법을 포용한다. 때문에 `js`에서 `ts`로 확장자만 변경해도 문제없이 동작한다. TypeScript의 확장된 언어적 기능으로 사용자는 편리한 코드 툴링 기능을 사용 할 수 있고, 개발 생산성도 크게 향상될 것이다. TypeScript [공식 홈페이지](https://www.typescriptlang.org/)에서 더 자세한 기능과 설명을 확인할 수 있다.
 
 <br>
 ## 개발 환경
 
-개발 프레임워크를 도입할 때 개발 환경을 갖추는 것부터 하나의 큰 장벽처럼 느껴진다. 빌드 툴, 빌드 설정, 정적분석기(Linter), Transpiler, Test 환경, 배포, 디버깅 등 갖춰야 할 환경이 너무 많다. 실제로 Angular2(이하 Angular)프로젝트를 시작할 때 가장 큰 허들이 무엇인가에 대한 설문조사에 '개발 환경 세팅'이 26%로 1위를 차지했다.
+개발 프레임워크를 도입할 때 개발 환경을 갖추는 것부터 하나의 큰 장벽처럼 느껴진다. 빌드 툴, 빌드 설정, 정적분석기(Linter), 트랜스파일러(Transpiler), 테스트 환경, 배포, 디버깅 등 갖춰야 할 환경이 너무 많다. 실제로 Angular2(이하 Angular)프로젝트를 시작할 때 가장 큰 허들이 무엇인가에 대한 설문조사에 '개발 환경 세팅'이 26%로 1위를 차지했다.
 
 ![largest-barrier](https://cloud.githubusercontent.com/assets/12269563/19260287/7f56937e-8fc3-11e6-9c8d-cb4279a555d1.png)
 <br>
 (https://twitter.com/Brocco/status/713374344823640064)
 
-손수 개발환경을 준비하고 단순한 "Hello world"문구라도 브라우저에 나타내 보려면 다음과 같은 과정을 진행해야 한다.
+손수 개발환경을 준비하고 단순한 "app works!"문구라도 브라우저에 나타내 보려면 다음과 같은 과정을 진행해야 한다.
 
 1. NPM 패키지 설정과 디펜던시 - package.json 작성
 2. 타입스크립트
@@ -99,7 +99,7 @@ Angular 어플리케이션은 기본적으로 템플릿과 프로퍼티(데이�
 <br>
 (https://angular.io/docs/ts/latest/guide/architecture.html)
 
-Angular에서 가장 중요한 부분이 바로 컴포넌트 이다. 컴포넌트는 화면 구성의 작은 단위이다. 기본적으로 Template + Metadata + (Component)Class 조합으로 구성하고 어플리케이션 로직을 정의한다. Template은 기존에 우리가 알고 있는 HTML이다. 여기에 Angular만의 [Template Syntax](https://angular.io/docs/ts/latest/guide/template-syntax.html)를 추가하여 데이터나 이벤트를 바인딩한다. 그리고 Metadata 통해 단순한 Class를 Template 함께 연결시키며 Angular에게 컴포넌트로 등록한다. Angular는 이 데이터를 가지고 컴파일도 하고 실제 객체도 만들면서 렌더링을 한다. 그리고 이런 컴포넌트들은 각각 자신의 [Lifecycle](https://angular.io/docs/ts/latest/guide/lifecycle-hooks.html)을 가지고 있어서 Hook을 통해 더 정교하고 세밀한 동작을 정의할 수 있다.
+Angular에서 가장 중요한 부분이 바로 컴포넌트 이다. 컴포넌트는 화면을 구성하기 위한 하나의 단위다. 기본적으로 Template + Metadata + (Component)Class 조합으로 구성하고 어플리케이션 로직을 정의한다. Template은 기존에 우리가 알고 있는 HTML이다. 여기에 Angular만의 [Template Syntax](https://angular.io/docs/ts/latest/guide/template-syntax.html)를 추가하여 데이터나 이벤트를 바인딩한다. 그리고 Metadata 통해 단순한 Class를 Template 함께 연결시키며 Angular에게 컴포넌트로 등록한다. Angular는 이 데이터를 가지고 컴파일도 하고 실제 객체도 만들면서 렌더링을 한다. 그리고 이런 컴포넌트들은 각각 자신의 [Lifecycle](https://angular.io/docs/ts/latest/guide/lifecycle-hooks.html)을 가지고 있어서 Hook을 통해 더 정교하고 세밀한 동작을 정의할 수 있다.
 
 ```js
 // app.component.ts
@@ -207,7 +207,7 @@ Angular는 Angular가 DOM을 다루는 모든 방식을 지시자로 표현한�
 <br>
 ## 테스트
 
-Angular의 로직들을 테스트하기 위해서는 여러가지 방식이 있는데, Angular를 기준으로 테스트하는 방식을 따져보면 모듈, 컴포넌트, 서비스, 파이프, 지시자, 비동기, 이벤트, 라우터, end-to-end 테스트 등 각각이 필요로 하는 테스트 방식이 매우 많다. 다행히 각 테스트들의 원리나 기법들을 [Angular의 Testing 페이지](https://angular.io/docs/ts/latest/guide/testing.html)에서 잘 설명하고 있기에, 테스트를 작성할때 꼭 참고하도록 하자.
+Angular의 로직들을 테스트하기 위해서는 여러가지 방식이 있는데, Angular를 기준으로 테스트하는 방식을 따져보면 모듈, 컴포넌트, 서비스, 파이프, 지시자, 비동기, 이벤트, 라우터, end-to-end 테스트 등 각각이 필요로 하는 테스트 방식이 매우 많다. 다행히 각 테스트들의 원리나 기법들을 [Angular의 테스트 가이드](https://angular.io/docs/ts/latest/guide/testing.html)에서 잘 설명하고 있기에, 테스트를 작성할때 꼭 참고하도록 하자.
 
 ### 테스트 환경
 
@@ -223,11 +223,11 @@ Angular에서 굳이 꼭 가장 중요한 테스트를 꼽자면 아마 컴포�
 
 고립 테스트는 복잡한 로직이거나 렌더링과 관계없이 로직을 테스트할 때 수행한다.
 
-Form이 있는 컴포넌트를 테스트하는 경우를 생각해보자. 컴포넌트를 굳이 렌더링 하지 않아도 Form의 `onSubmit`등의 핸들러를 직접 호출하여, 값에 대한 유효성이나, 발행하는 Action을 검증할 수 있다. 즉 '사용자에 의해 입력이 되었고', '어떤 이벤트가 발생하여 상태값이 변경 되었다' 같은 가정 하에 해당 메소드나 동작을 테스트 하는 것에만 집중 하며, 일반적인 함수나 메서드에 대한 Unit Test와 유사하다.
+Form이 있는 컴포넌트를 테스트하는 경우를 생각해보자. 컴포넌트를 굳이 렌더링 하지 않아도 Form의 `onSubmit`등의 핸들러를 직접 호출하여, 값에 대한 유효성이나, 발행하는 Action을 검증할 수 있다. 즉 '사용자에 의해 입력이 되었고', '어떤 이벤트가 발생하여 상태값이 변경 되었다' 같은 가정 하에 해당 메소드나 동작을 테스트 하는 것에만 집중 하며, 일반적인 함수나 메서드에 대한 단위 테스트와 유사하다.
 
 #### Shallow 테스트
 
-때때로 메서드나 함수가 DOM에 의존성이 있어서 실제 렌더링 없이 테스트를 수행하기에 어려운 경우가 있다. 그렇다고해서 전체 어플리케이션을 렌더링 하기에는 테스트에 대한 비용이 너무 커지기 때문에 보통은 해당 컴포넌트만 렌더링하는 Shallow Test를 수행한다. Shallow 테스트는 각 케이스에 해당되는 컴포넌트의 템플릿만을 렌더링하며, 자식 컴포넌트들의 템플릿은 렌더링 하지 않는다. 때문에 여전히 테스트를 하나의 컴포넌트로 고립시킬 수 있다.
+때때로 메서드나 함수가 DOM에 의존성이 있어서 실제 렌더링 없이 테스트를 수행하기에 어려운 경우가 있다. 그렇다고해서 전체 어플리케이션을 렌더링 하기에는 테스트에 대한 비용이 너무 커지기 때문에 보통은 해당 컴포넌트만 렌더링하는 Shallow 테스트를 수행한다. Shallow 테스트는 각 케이스에 해당되는 컴포넌트의 템플릿만을 렌더링하며, 자식 컴포넌트들의 템플릿은 렌더링 하지 않는다. 때문에 여전히 테스트를 하나의 컴포넌트로 고립시킬 수 있다.
 
 `NO_ERRORS_SCHEMA` 라는 스키마를 컴파일러에게 전달하면, 컴파일러는 인식되지 않은 엘리먼트와 속성들을 무시한다. 때문에 더이상 불필요한 컴포넌트나 지시자를 선언할 필요가 없어진다.
 
@@ -397,3 +397,4 @@ AngularJS에서는 할 수 없던 Server side rendering도 가능해지고, 성�
 * 공식 홈페이지 - Angular.io
 * ng-conf 2016 - https://www.youtube.com/playlist?list=PLOETEcp3DkCq788xapkP_OU-78jhTf68j
 * ANGULAR 2 CHANGE DETECTION EXPLAINED - http://blog.thoughtram.io/angular/2016/02/22/angular-2-change-detection-explained.html
+* Three Ways to Test Angular 2 Components - https://vsavkin.com/three-ways-to-test-angular-2-components-dcea8e90bd8d#.h75hdex2u
