@@ -87,7 +87,7 @@ IE9 이상의 넓은 브라우저 지원 범위를 가지고 있다.
 <br>
 ## 아키텍처
 
-Angular 어플리케이션은 기본적으로 템플릿과 프로퍼티(데이터)/이벤트 바인딩으로 동작한다. 이런 템플릿과 바인딩, 어플리케이션 로직을 합쳐 작은 단위의 뷰로써 컴포넌트([Component](https://angular.io/docs/ts/latest/guide/architecture.html#!#components))라 부른다.
+Angular 어플리케이션은 기본적으로 템플릿과 프로퍼티(데이터)/이벤트 바인딩으로 동작한다. 이런 템플릿과 바인딩, 어플리케이션 로직을 합쳐 화면의 부분 부분을 구성하는 컴포넌트([Component](https://angular.io/docs/ts/latest/guide/architecture.html#!#components))라 부른다.
 
 또 Angular는 [NgModules](https://angular.io/docs/ts/latest/guide/architecture.html#!#modules)라 부르는 모듈 시스템을 가지고 있다. 모든 Angular 어플리케이션은 최소 1개 이상의 모듈을 가지고 있으며, 관례상 루트 모듈은 'AppModule'이라 부른며, 이 루트 모듈로 Bootstrapping을 수행하여 어플리케이션을 런칭한다. 이런 모듈 시스템으로 어플리케이션을 기능, 도메인 등에 따라 조직화 하고 각각에 필요한 Angular의 컴포넌트, 서비스, 지시자(Directives) 등을 통합하여 관리한다. 때문에 중복 코드를 피하거나 모듈의 [Lazy loading](https://angular.io/docs/ts/latest/guide/ngmodule.html#!#lazy-load)등의 이점을 살릴 수 있있다.
 
@@ -99,7 +99,7 @@ Angular 어플리케이션은 기본적으로 템플릿과 프로퍼티(데이�
 <br>
 (https://angular.io/docs/ts/latest/guide/architecture.html)
 
-Angular에서 가장 중요한 부분이 바로 컴포넌트 이다. 컴포넌트는 화면을 구성하기 위한 하나의 단위다. 기본적으로 Template + Metadata + (Component)Class 조합으로 구성하고 어플리케이션 로직을 정의한다. Template은 기존에 우리가 알고 있는 HTML이다. 여기에 Angular만의 [Template Syntax](https://angular.io/docs/ts/latest/guide/template-syntax.html)를 추가하여 데이터나 이벤트를 바인딩한다. 그리고 Metadata 통해 단순한 Class를 Template 함께 연결시키며 Angular에게 컴포넌트로 등록한다. Angular는 이 데이터를 가지고 컴파일도 하고 실제 객체도 만들면서 렌더링을 한다. 그리고 이런 컴포넌트들은 각각 자신의 [Lifecycle](https://angular.io/docs/ts/latest/guide/lifecycle-hooks.html)을 가지고 있어서 Hook을 통해 더 정교하고 세밀한 동작을 정의할 수 있다.
+Angular에서 가장 중요한 부분이 바로 컴포넌트 이다. 컴포넌트는 화면을 구성하기 위한 하나의 단위다. 기본적으로 템플릿 + 메타데이터 + (컴포넌트)클래스 조합으로 구성하고 어플리케이션 로직을 정의한다. 템플릿은 기존에 우리가 알고 있는 HTML이다. 여기에 Angular만의 [템플릿 문법(Syntax)](https://angular.io/docs/ts/latest/guide/template-syntax.html)을 추가하여 데이터나 이벤트를 바인딩한다. 그리고 메타데이터를 통해 단순한 클래스를 템플릿과 함께 연결시키며 Angular에게 컴포넌트로 등록한다. Angular는 이 데이터를 가지고 컴파일도 하고 실제 객체도 만들면서 렌더링을 한다. 그리고 이런 컴포넌트들은 각각 자신의 [Lifecycle](https://angular.io/docs/ts/latest/guide/lifecycle-hooks.html)을 가지고 있어서 Hook을 통해 더 정교하고 세밀한 동작을 정의할 수 있다.
 
 ```js
 // app.component.ts
