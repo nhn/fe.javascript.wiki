@@ -89,7 +89,7 @@ IE9 이상의 넓은 브라우저 지원 범위를 가지고 있다.
 
 Angular 어플리케이션은 기본적으로 템플릿과 프로퍼티(데이터)/이벤트 바인딩으로 동작한다. 이런 템플릿과 바인딩, 어플리케이션 로직을 합쳐 화면의 부분 부분을 구성하는 컴포넌트([Component](https://angular.io/docs/ts/latest/guide/architecture.html#!#components))라 부른다.
 
-또 Angular는 [NgModules](https://angular.io/docs/ts/latest/guide/architecture.html#!#modules)라 부르는 모듈 시스템을 가지고 있다. 모든 Angular 어플리케이션은 최소 1개 이상의 모듈을 가지고 있으며, 관례상 루트 모듈은 'AppModule'이라 부른며, 이 루트 모듈로 Bootstrapping을 수행하여 어플리케이션을 런칭한다. 이런 모듈 시스템으로 어플리케이션을 기능, 도메인 등에 따라 조직화 하고 각각에 필요한 Angular의 컴포넌트, 서비스, 지시자(Directives) 등을 통합하여 관리한다. 때문에 중복 코드를 피하거나 모듈의 [Lazy loading](https://angular.io/docs/ts/latest/guide/ngmodule.html#!#lazy-load)등의 이점을 살릴 수 있있다.
+또 Angular는 [NgModules](https://angular.io/docs/ts/latest/guide/architecture.html#!#modules)라 부르는 모듈 시스템을 가지고 있다. 모든 Angular 어플리케이션은 최소 1개 이상의 모듈을 가지고 있으며, 관례상 루트 모듈은 'AppModule'이라 부른며, 이 루트 모듈로 Bootstrapping을 수행하여 어플리케이션을 런칭한다. 이런 모듈 시스템으로 어플리케이션을 기능, 도메인 등에 따라 조직화 하고 각각에 필요한 Angular의 컴포넌트, 서비스, 지시자(Directives) 등을 통합하여 관리한다. 때문에 중복 코드를 피하거나 모듈의 [지연 로딩(Lazy loading)](https://angular.io/docs/ts/latest/guide/ngmodule.html#!#lazy-load)등의 이점을 살릴 수 있있다.
 
 모듈 시스템과 같이 이 글에서 자세히 설명하지 못한 내용들은 [Guide문서](https://angular.io/docs/ts/latest/guide/)를 통해 폭넓게 파악할 수 있으니 Angular 개발을 시작한다면 꼭 읽어보길 추천한다.
 
@@ -99,7 +99,7 @@ Angular 어플리케이션은 기본적으로 템플릿과 프로퍼티(데이�
 <br>
 (https://angular.io/docs/ts/latest/guide/architecture.html)
 
-Angular에서 가장 중요한 부분이 바로 컴포넌트 이다. 컴포넌트는 화면을 구성하기 위한 하나의 단위다. 기본적으로 템플릿 + 메타데이터 + (컴포넌트)클래스 조합으로 구성하고 어플리케이션 로직을 정의한다. 템플릿은 기존에 우리가 알고 있는 HTML이다. 여기에 Angular만의 [템플릿 문법(Syntax)](https://angular.io/docs/ts/latest/guide/template-syntax.html)을 추가하여 데이터나 이벤트를 바인딩한다. 그리고 메타데이터를 통해 단순한 클래스를 템플릿과 함께 연결시키며 Angular에게 컴포넌트로 등록한다. Angular는 이 데이터를 가지고 컴파일도 하고 실제 객체도 만들면서 렌더링을 한다. 그리고 이런 컴포넌트들은 각각 자신의 [Lifecycle](https://angular.io/docs/ts/latest/guide/lifecycle-hooks.html)을 가지고 있어서 Hook을 통해 더 정교하고 세밀한 동작을 정의할 수 있다.
+Angular에서 가장 중요한 부분이 바로 컴포넌트 이다. 컴포넌트는 화면을 구성하기 위한 하나의 단위다. 기본적으로 템플릿 + 메타데이터 + (컴포넌트)클래스 조합으로 구성하고 어플리케이션 로직을 정의한다. 템플릿은 기존에 우리가 알고 있는 HTML이다. 여기에 Angular만의 [템플릿 문법(Syntax)](https://angular.io/docs/ts/latest/guide/template-syntax.html)을 추가하여 데이터나 이벤트를 바인딩한다. 그리고 메타데이터를 통해 단순한 클래스를 템플릿과 함께 연결시키며 Angular에게 컴포넌트로 등록한다. Angular는 이 데이터를 가지고 컴파일도 하고 실제 객체도 만들면서 렌더링을 한다. 그리고 이런 컴포넌트들은 각각 자신의 [생명주기(Lifecycle)](https://angular.io/docs/ts/latest/guide/lifecycle-hooks.html)을 가지고 있어서 Hook을 통해 더 정교하고 세밀한 동작을 정의할 수 있다.
 
 ```js
 // app.component.ts
@@ -139,9 +139,9 @@ Angular의 데이터 바인딩은 컴포넌트와 DOM간의 데이터 통신방�
 <li (click)="selectHero(hero)"></li>
 ```
 
-* `{{}}` 문법은 [Interpolation](https://angular.io/docs/ts/latest/guide/displaying-data.html#interpolation)으로 단순히 Class가 가지고 있는 property를 display하는데 사용한다.
-* `[]`는 [Property Binding](https://angular.io/docs/ts/latest/guide/template-syntax.html#property-binding)으로 해당 컴포넌트나 DOM의 프로퍼티에 값을 지정한다.
-* `()`은 [Event Binding](https://angular.io/docs/ts/latest/guide/user-input.html#click)으로 해당 컴포넌트나 DOM에서 이벤트가 발생했을때 수행되는 핸들러를 지정한다.
+* `{{}}` 문법은 [단순 출력(Interpolation)](https://angular.io/docs/ts/latest/guide/displaying-data.html#interpolation)으로 단순히 클래스가 가지고 있는 프로퍼티를 출력하는데 사용한다.
+* `[]`는 [프로퍼티 바인딩(Property Binding)](https://angular.io/docs/ts/latest/guide/template-syntax.html#property-binding)으로 해당 컴포넌트나 DOM의 프로퍼티에 값을 지정한다.
+* `()`은 [이벤트 바인딩(Event Binding)](https://angular.io/docs/ts/latest/guide/user-input.html#click)으로 해당 컴포넌트나 DOM에서 이벤트가 발생했을때 수행되는 핸들러를 지정한다.
 
 그리고 여기에는 자주 놓치기 쉬운 부분이 있는데, 바로 바인딩 문법이 문자열로 작성되었어도 Angular는 이를 코드로 인식하여 Evaluation 한다는 것이다.
 
@@ -149,24 +149,24 @@ Angular의 데이터 바인딩은 컴포넌트와 DOM간의 데이터 통신방�
 [hero]="selectedhero"
 
 (js) heroDetail.hero = "selectedHero"; (x, 문자열 그대로 동작하지 않는다.)
-(js) heroDetail.hero = this.selectedHero; (o, 문자열을 Evaluation하여 동작한다.)
+(js) heroDetail.hero = this.selectedHero; (o, 문자열을 Evaluation 하여 동작한다.)
 ```
 
-다음은 마지막 [__Two-way data binding__](https://angular.io/docs/ts/latest/guide/template-syntax.html#!#two-way-binding-with-ngmodel)방식 이다.
+다음은 마지막 [__양방향 데이터 바인딩(Two-way data binding)__](https://angular.io/docs/ts/latest/guide/template-syntax.html#!#two-way-binding-with-ngmodel)방식 이다.
 
 ```html
 <input [(ngModel)]="hero.name">
 ```
 
-Two-way data binding은 프로퍼티와 이벤트를 동시에 바인딩 하는 방식으로 `ngModel` directive와 `[()]`문법을 사용한다. 이 경우 `hero.name`이 바뀔때 `input.value`가 바뀌고 `input.value`가 바뀔 때 `hero.name`도 바뀐다. 때문에 각각 따로 이벤트와 프로퍼티를 바인딩할 필요 없이 하나의 Syntax로 간편하게 처리할 수 있다.
+양방향 데이터 바인딩은 프로퍼티와 이벤트를 동시에 바인딩 하는 방식으로 `ngModel` directive와 `[()]`문법을 사용한다. 이 경우 `hero.name`이 바뀔때 `input.value`가 바뀌고 `input.value`가 바뀔 때 `hero.name`도 바뀐다. 때문에 각각 따로 이벤트와 프로퍼티를 바인딩할 필요 없이 간단한 문법으로 처리할 수 있다.
 
-위 4가지 바인딩 방식과 동작은 Angular의 [Tutorial Live (Master/Detail)Example](https://angular.io/resources/live-examples/toh-2/ts/plnkr.html)에서 직접 확인할 수 있다.
+위 4가지 바인딩 방식과 동작은 [Angular의 튜토리얼 예제 코드를 직접 실행하여](https://angular.io/resources/live-examples/toh-2/ts/plnkr.html) 확인할 수 있다.
 
-이 외에도 더욱 자세한 설명이나, 바인딩시 HTML attribute와 DOM Property의 차이, Interpolation과 Property binding의 선택 등과 같은 내용은 Angular의 [Template Binding Syntax 페이지](https://angular.io/docs/ts/latest/guide/template-syntax.html#!#binding-syntax-an-overview)에서 확인할 수 있다.
+이 외에도 더욱 자세한 설명이나, 바인딩시 HTML 속성과 DOM 프로퍼티의 차이, 단순 출력과 프로퍼티 바인딩의 쓰임 등과 같은 내용은 Angular의 [템플릿 바인딩 문법 페이지](https://angular.io/docs/ts/latest/guide/template-syntax.html#!#binding-syntax-an-overview)에서 확인할 수 있다.
 
 ### 지시자(Directives)
 
-Angular는 Angular가 DOM을 다루는 모든 방식을 지시자로 표현한다. 즉 컴포넌트도 지시자의 한 종류 이다. 다만 컴포넌트 자체적으로도 매우 중요한 개념이기에 지시자와 분리하여 생각한다. 넓은 의미의 지시자가 컴포넌트를 포함하며 실질적으로 우리가 말하는 좁은 의미의 지시자는 컴포넌트를 제외한 속성 지시자(Attribute Directives)와 구조적 지시자(Structural Directives)를 의미한다.
+Angular는 Angular가 DOM을 다루는 모든 방식을 지시자로 표현한다. 즉 컴포넌트도 지시자의 한 종류 이다. 다만 컴포넌트 자체적으로도 매우 중요한 개념이기에 지시자와 분리하여 생각한다. 넓은 의미의 지시자가 컴포넌트를 포함하며 실질적으로 우리가 말하는 좁은 의미의 지시자는 컴포넌트를 제외한 속성 지시자와 구조적 지시자를 의미한다.
 
 #### 속성 지시자(Attribute Directives)
 
@@ -200,7 +200,7 @@ Angular는 Angular가 DOM을 다루는 모든 방식을 지시자로 표현한�
 
 서비스는 어떤 값, 함수, 애플리케이션에 필요한 기능 등 넓은 범위에 사용한다. 사실 거의 모든것들이 서비스가 될 수 있다. 로거 클래스라던가, HTTP 모듈을 통해 API를 호출하는 클래스, 어떤 복잡한 계산 로직을 가지고 있는 클래스 등 매우 다양하여 특별히 정의할만한 어떤 특징은 없다.
 
-때문에 서비스는 Angular가 특별하게 정의하고 제공하는 그런 기본 요소가 아니다. 하지만 그렇다고 해서 우리가 Service 없이 Angular가 제공하는 기능만으로 어플리케이션의 모든 로직을 작성하고 구현하기는 어렵다. 서버로부터 데이터를 받아오거나 검증하거나 콘솔에 출력하는 일은 컴포넌트의 책임이 아니기 때문이다. 컴포넌트는 사용자와의 상호작용, View와 어플리케이션 로직의 전달자 역할만 하기에, 좋은 컴포넌트는 데이터 바인딩을 위한 속성/메서드로만 표현한다. 그래서 컴포넌트와 관련 없는 작업들을 Service라는 이름으로 처리하며, Service 없이는 좋은 컴포넌트를 구현할 수 없는 것이다.
+때문에 서비스는 Angular가 특별하게 정의하고 제공하는 그런 기본 요소가 아니다. 하지만 그렇다고 해서 우리가 서비스 없이 Angular가 제공하는 기능만으로 어플리케이션의 모든 로직을 작성하고 구현하기는 어렵다. 서버로부터 데이터를 받아오거나 검증하거나 콘솔에 출력하는 일은 컴포넌트의 책임이 아니기 때문이다. 컴포넌트는 사용자와의 상호작용, 뷰와 어플리케이션 로직의 전달자 역할만 하기에, 좋은 컴포넌트는 데이터 바인딩을 위한 속성/메서드로만 표현한다. 그래서 컴포넌트와 관련 없는 작업들을 '서비스'라는 이름으로 처리하며, 서비스 없이는 좋은 컴포넌트를 구현할 수 없는 것이다.
 
 그리고 이런 서비스는 Angular의 [DI(Dependency Injection)](https://angular.io/docs/ts/latest/guide/dependency-injection.html)을 통해 컴포넌트와 상호작용 한다.
 
@@ -213,7 +213,7 @@ Angular의 로직들을 테스트하기 위해서는 여러가지 방식이 있�
 
 JS의 테스트는 여러 프레임워크와 라이브러리의 조합으로 수행할 수 있지만, Angular는 보통 [Karma](https://karma-runner.github.io/1.0/index.html)-[Jasmine](http://jasmine.github.io/) 조합으로 테스트를 수행한다. 본래 Karma는 Angular테스트를 쉽게하기 위해 만들어졌으며, 확장성과 사용성이 좋아 대부분의 다른 JS 테스트에도 널리 쓰인다.
 
-그런데 아무리 테스트 도구들을 사용하기 쉽게 만들었어도 실제로 그 환경을 맞추기 위해서는 많은 노력과 노하우가 필요하다. 다행히 [Angular 문서](https://angular.io/docs/ts/latest/guide/testing.html)에 테스트 환경을 구축하는 방법부터 잘 설명이 되어있지만 여전히 복잡하고 많다. 그래서 이런 테스트 환경을 직접 구성하면서 쩔쩔매기보단 Angular-CLI를 통해 테스트 환경을 구축하길 추천한다.
+그런데 아무리 테스트 도구들을 사용하기 쉽게 만들었어도 실제로 그 환경을 맞추기 위해서는 많은 노력과 노하우가 필요하다. 그래서 이런 테스트 환경을 직접 구성하면서 쩔쩔매기보단 Angular-CLI를 통해 테스트 환경을 구축하길 추천한다.
 
 ### 컴포넌트 테스트
 
@@ -274,7 +274,7 @@ Angular의 e2e 테스트는 보통 [Protractor](http://www.protractortest.org/)�
 <br>
 ## 성능
 
-[ng-conf 2016의 Keynote](https://www.youtube.com/watch?v=gdlpE9vPQFs&list=PLOETEcp3DkCq788xapkP_OU-78jhTf68j&index=6)에 따르면 Angular2는 전작에 비해 최초 혹은 러닝타임 렌더링 성능이 약 5배 더 빨라졌다고 한다. 컴파일러부터 LazyLoading, 서버사이드 렌더링, 웹 워커, 웹 컴포넌트 등 수 많은 기술의 적극적인 도입과 최적화의 결과라고 볼 수 있다.
+[ng-conf 2016의 Keynote](https://www.youtube.com/watch?v=gdlpE9vPQFs&list=PLOETEcp3DkCq788xapkP_OU-78jhTf68j&index=6)에 따르면 Angular2는 전작에 비해 최초 혹은 러닝타임 렌더링 성능이 약 5배 더 빨라졌다고 한다. 컴파일러부터 지연 로딩, 서버사이드 렌더링, 웹 워커, 웹 컴포넌트 등 수 많은 기술의 적극적인 도입과 최적화의 결과라고 볼 수 있다.
 
 그 중에서도 전작의 Dirty checking이 아닌 다른 방식의 Change detection이 성능 향상의 가장 큰 영향을 준게 아닐까 싶다.
 
@@ -381,17 +381,17 @@ Observable이란 변경이 일어날 수 있다는 것만을 보장한다.
 이런 요소들을 통해 메모리 영역에서 Change detection을 수행 한다.
 
 ### Web components
-개발자가 직접 HTML Element를 만드는 기술을 말한다. 자세한 내용은 [공식 홈페이지](http://webcomponents.org/)를 통해 확인 할 수 있다.
+개발자가 직접 HTML 엘리먼트를 만드는 기술을 말한다. 자세한 내용은 [공식 홈페이지](http://webcomponents.org/)를 통해 확인 할 수 있다.
 
-Angular2는 내부적으로 Web components를 차용하여 native Element를 이용하기 때문에 기존 JavaScript 컴포넌트 보다 훨씬 빨라졌다.
+Angular2는 내부적으로 Web components를 차용하여 NativeElement를 이용하기 때문에 기존 JavaScript 컴포넌트 보다 훨씬 빨라졌다.
 
 <br>
 ## 정리
 Angular는 많은 부분이 바뀌었다.
 
-AngularJS에서는 할 수 없던 Server side rendering도 가능해지고, 성능향상, 주요 언어 교체 등 단점이라고 여겨지던 모습들이 많이 사라진 모습으로 새로 돌아왔다. 오히려 비교 대상으로 여겨지는 React와는 다르게 Template 코드를 별도 파일로 분리해서 관리 할 수 있어 비 개발자와의 협업에서 장점이 된다.<br>
-또한, Angular2는 front-end 프레임워크이기 때문에 React보다 비교적 자유도가 낮지만 숙련되지 않은 개발자들에게 전체적인 설계 부담을 줄여준다.
-하지만 단점으로 여겨지는 Angular2 자체 코드의 크기가 크다는 문제가 남았는데, [실제 사용하는 코드만 뽑아서 bundleing](https://angular.io/docs/ts/latest/cookbook/aot-compiler.html#!#compile) 하면 해소할 수 있다.
+AngularJS에서는 할 수 없던 서버-렌더링도 가능해지고, 성능향상, 주요 언어 교체 등 단점이라고 여겨지던 모습들이 많이 사라진 모습으로 새로 돌아왔다. 오히려 비교 대상으로 여겨지는 React와는 다르게 템플릿 코드를 별도 파일로 분리해서 관리 할 수 있어 비 개발자와의 협업에서 장점이 된다.<br>
+또한, Angular2는 프론트엔드 프레임워크이기 때문에 React보다 비교적 자유도가 낮지만 숙련되지 않은 개발자들에게 전체적인 설계 부담을 줄여준다.
+하지만 단점으로 여겨지는 Angular2 자체 코드의 크기가 크다는 문제가 남았는데, [실제 사용하는 코드만 뽑아서 번들링](https://angular.io/docs/ts/latest/cookbook/aot-compiler.html#!#compile)하면 해소할 수 있다.
 
 ### Reference
 * 공식 홈페이지 - Angular.io
