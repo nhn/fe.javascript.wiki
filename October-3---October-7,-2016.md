@@ -404,8 +404,10 @@ Angular는 많은 부분이 바뀌었다.
 AngularJS에서는 할 수 없던 서버-렌더링도 가능해지고, 성능향상, 주요 언어 교체 등 단점이라고 여겨지던 모습들이 많이 사라진 모습으로 새로 돌아왔다. 오히려 비교 대상으로 여겨지는 React와는 다르게 템플릿 코드를 별도 파일로 분리해서 관리 할 수 있어 비 개발자와의 협업에서 장점이 된다.<br>
 또한, Angular2는 프론트엔드 프레임워크이기 때문에 React보다 비교적 자유도가 낮지만 숙련되지 않은 개발자들에게 전체적인 설계 부담을 줄여준다. 더불어 사용자에게 기본적인 성능 최적화를 보장하기 때문에 성능에 깊게 고민할 필요가 없다는 점도 장점이다. 하지만 단점으로 여겨지는 Angular2 자체 코드의 크기가 크다는 문제가 남았는데, [실제 사용하는 코드만 뽑아서 번들링](https://angular.io/docs/ts/latest/cookbook/aot-compiler.html#!#compile)하면 해소할 수 있다.
 
-### Reference
+## Reference
 * 공식 홈페이지 - Angular.io
 * ng-conf 2016 - https://www.youtube.com/playlist?list=PLOETEcp3DkCq788xapkP_OU-78jhTf68j
 * ANGULAR 2 CHANGE DETECTION EXPLAINED - http://blog.thoughtram.io/angular/2016/02/22/angular-2-change-detection-explained.html
 * Three Ways to Test Angular 2 Components - https://vsavkin.com/three-ways-to-test-angular-2-components-dcea8e90bd8d#.h75hdex2u
+
+
