@@ -369,23 +369,30 @@ Angular는 각 컴포넌트의 구조에 맞게 런타임에 디텍터의 클래
 어떤 비동기 이벤트던 일단 발생한다면 애플리케이션의 상태가 변할 수 있다.
 그래서 그때마다 컴포넌트의 변경 여부를 전부 다 확인해야 한다는 사실은 우리를 여전히 불편하게 만든다.
 
-만약 상태가 변경된 부분만 변경 감지를 수행한다면 어떨까?
-결론부터 말하자면 그렇게 할 수 있고, 이미 그렇게 하고 있다.
-Immutable과 Observable을 통해 변경되었는지 아닌지를 알 수 있고, 이런 구조나 타입을 사용해서 Angular를 더 빠르게 만들 수 있다.
+변경을 감지하는 시간을 간단하게 표현해보면 다음과 같다.
+> `전체 변경 감지 시간 = 하나의 바인딩을 확인하는 시간 * 전체 바인딩 개수`
+
+하나의 바인딩을 확인하는 시간은 앞서 설명했던것 처럼 동적인 디텍터의 생성으로 최적화를 하였다. 그렇다면 이제 남은 것은 전체 바인딩 개수를 조절해야 한다는 것인데, 사실 애플리케이션의 절대적인 전체 바인딩 수를 줄이기는 어렵다. 대신 변경을 감지할 때, 전체 바인딩을 전부 확인하는 것이 아니라, 변경된 바인딩만 확인할 수 있도록 만들 수는 있다. [Immutable](https://en.wikipedia.org/wiki/Immutable_object)과 [Observable](http://reactivex.io/documentation/observable.html)을 통해 변경되었는지 아닌지를 알 수 있기에 Angular를 더 빠르게 만들 수 있다.
+
+보통 이런 최적화는 Angular의 [변경 감지 전략(Change Detection Strategy)](https://angular.io/docs/ts/latest/api/core/index/ChangeDetectionStrategy-enum.html)을 `OnPush`로 설정하여 처리한다.
 
 #### Immutable
 Immutable 객체는 내부 속성값이 변경되는 것이 아닌, 온전히 새로운 객체를 만들어 내용을 다시 채우는 방법으로 값을 변경한다.
 그래서 수정을 가해도 이전의 객체와는 다른 별개의 객체를 가리키게 된다.
 이 말인 즉, Angular의 상태가 변경되면 상태를 관리하는 객체 자체가 별개의 객체로 생성되어 깊은 비교 없이 레퍼런스 비교만으로 상태 변화를 감지할 수 있다는 것이다.
 
+![change-detection-immutable](https://cloud.githubusercontent.com/assets/12269563/19294771/9d85e758-906a-11e6-9139-ef40ffc4cc25.png)<br>
+(http://blog.thoughtram.io/angular/2016/02/22/angular-2-change-detection-explained.html)
+
 Angular는 변경 감지 과정에서 변경이 되지 않은 하위 트리 전체를 건너뛴다. 이렇게 수행 횟수를 전체에서 일부로 줄여 성능 향상에 도움을 줄 수 있다.
 
 #### Observable
-Observable이란 변경이 일어날 수 있다는 것만을 보장한다.
-하지만 Immutable과는 다르게 변경이 일어났을 때 새로운 참조를 가리키진 않는다.
-그대신 이에 반응하기 위해 Observable 객체를 `구독`하고 있는 객체들에게 이벤트들을 발생시켜 후속 처리가 이루어질 수 있게 한다.
+Observable은 Immutable과는 다른 방식으로 변경이 발생했다는 것을 보장한다. Immutable이 객체의 레퍼런스를 가지고 보장했다면 Observable은 변경점에서 이벤트를 발생시켜 반응하게 한다. 그런데 Observable과 `OnPush`전략을 함께 사용하면, Observable 객체의 레퍼런스가 변경되지 않기 때문에, 하위 트리들의 업데이트가 발생하지 않는다. 만약 변경이 발생한 컴포넌트만 업데이트가 필요하다면 문제 없지만, 하위 컴포넌트들의 변경도 함께 업데이트가 필요하다면 문제가 될 수 있다. 그래서 이런 경우는 디텍터의 `markForCheck()`라는 API를 통해 변경이 발생한 컴포넌트의 서브 트리까지 업데이트를 시켜줄 방법이 있다.
 
-이런 요소들을 통해 메모리 영역에서 변경 감지를 수행한다.
+![change-detection-observable](https://cloud.githubusercontent.com/assets/12269563/19294770/9d7fac44-906a-11e6-9d9d-022dd04e3d5e.gif)<br>
+(http://blog.thoughtram.io/angular/2016/02/22/angular-2-change-detection-explained.html)
+
+이렇게 변경 감지의 범위를 조절하여 성능 향상에 도움을 줄 수 있다.
 
 ### Web components		
 개발자가 직접 HTML 엘리먼트를 만드는 기술을 말한다. 자세한 내용은 [공식 홈페이지](http://webcomponents.org/)를 통해 확인할 수 있다. Angular2는 내부적으로 Web Components를 차용하여 Native Element를 이용하기 때문에 기존 JavaScript 컴포넌트를 이용할 때 보다 훨씬 빨라졌다.
