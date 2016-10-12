@@ -352,7 +352,7 @@ class ContactsApp implements OnInit{
 
 Zone은 Angular와 무관하게 JS 자체의 비동기적 API들을 [몽키패치](https://en.wikipedia.org/wiki/Monkey_patch)하여 Hooking하는 라이브러리이며, Angular는 이 Zone을 외부 의존성으로 적극 활용하고 있는 형태이다. Angular는 `NgZone`이라고 불리는 고유의 zone을 가지고 있으며, Angular의 코드 어딘가에는 `ApplicationRef`라고 불리는 것이 있는데, 이는 `NgZones`와 `onTurnDone` 이벤트의 변경을 감지하고 있다. 두 이벤트 중 하나가 발생하면 `tick()`을 실행하는데 이 함수가 바로 변경 감지에서는 빼놓을 수 없는 요소이다.
 
-그럼 실제 모든 Angular 컴포넌트의 유기적으로 변화를 감지해야 하는데 이것은 어떻게 처리할까? 단순하다. Angular의 각 컴포넌트에는 변화를 감지하는 고유의 디텍터(Change Detector)가 있다. 이 부분이 변경 발생 시 각 컴포넌트에 독립적으로 변화를 감지할 수 있게 한다. 그리고 컴포넌트 트리 어딘가에서 변화가 발생하면 - 즉 비동기 동작이 수행되면 Zone은 자신에게 주어진 핸들러를 처리하고 Angular에 알리는 것이다. 이게 바로 Angular가 전체 트리에서 각 컴포넌트들의 변화를 유기적으로 감지하는 방식이다. 데이터는 항상 Top-Down 형태로 흐르며, 컴포넌트 사이에서도 컴포넌트에서 최하위 컴포넌트로 전달된다. 이런 단방향 데이터 흐름이 순환 구조보다 더 예측하기 쉽다.
+그럼 Angular는 전체 컴포넌트들의 유기적인 변화는 어떻게 처리할까? 단순하다. Angular의 각 컴포넌트에는 변화를 감지하는 고유의 디텍터(Change Detector)가 있다. 이 부분이 변경 발생 시 각 컴포넌트에 독립적으로 변경을 감지할 수 있게 한다. 컴포넌트 트리 어딘가에서 비동기 동작이 수행되면 Zone은 자신에게 주어진 핸들러를 처리하고 Angular에게 변경을 알린다. Angular는 각 고유의 디텍터들을 통해 실제 바인딩을 확인하고 업데이트 한다. 트리에서 데이터는 항상 Top-Down 형태로 흐른다. 이런 단방향 데이터 흐름이 순환 구조보다 더 예측하기 쉽다.
 
 ![change-detection-2](https://cloud.githubusercontent.com/assets/12269563/19260284/7f3a8ca6-8fc3-11e6-937a-958f5d05adab.gif)<br>
 (http://pascalprecht.github.io/slides/angular-2-change-detection-explained/#/59)
