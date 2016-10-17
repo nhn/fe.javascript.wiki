@@ -1,7 +1,7 @@
 ## Weekly Magazine
 * [Javascript Weekly] [Issue 305 — October 14, 2016](http://javascriptweekly.com/issues/305)
 * [FrontEnd Focus] [Issue 261 — October 14, 2016](http://html5weekly.com/issues/261)
-* [Node Weekly] [Issue 159 — October 14, 2016](http://nodeweekly.com/issues/159)
+* [Node Weekly] [Issue 159 — October 13, 2016](http://nodeweekly.com/issues/159)
 
 ## Weekly Pick!
 
