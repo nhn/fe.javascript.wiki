@@ -387,10 +387,3 @@ Vue.js를 만드는 사람들은 계속해서 그들의 프레임워크를 좀 �
 Vue.js는 다른 프레임워크들에 비해서 덜 복잡하고 덜 꾸며져 있다. Vue.js를 사용하기 위해 처음부터 어려운 개념들을 익힐 필요가 없으며, 필요에 따라 [플러그인](http://v1.vuejs.org/guide/plugins.html#Existing-Plugins-amp-Tools)과 [라이브러리](http://vuejs.org/guide/state-management.html)를 제공하기 때문에 유연하다. 또한 사용자 중심의 프레임워크가 분명하다. 2.0 버전 업데이트 내역을 살펴보면, Virtual DOM을 도입하는 등 내부적으로 큰 변화가 있었지만 API를 포함한 캡슐화 영역에서는 변동 사항이 거의 없었다. 사용자들을 당황스럽게 만들지 않기 위한 나름의 배려로 보인다. (심지어 [마이그레이션 방법](http://vuejs.org/guide/migration.html)도 제공한다!)
 
 Vue.js는 친절하다. 그리고 쉽다. 새로운 애플리케이션을 원한다면 지금 바로 Vue.js를 설치해보라!
-
-```
-FE Weekly Pick는 FE개발랩의 기술 활동으로,
-매주 발간되는 Front-End Weekly에서 관심 있는 한 가지 주제를 선정하여 정리하고 공유합니다.
-
-FE Weekly : https://github.com/nhnent/fe.javascript/wiki/FE-Weekly
-```
