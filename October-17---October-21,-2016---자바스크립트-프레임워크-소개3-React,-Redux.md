@@ -1,4 +1,4 @@
-> 작성중입니다
+> 작성중입니다.
 
 
 
@@ -39,10 +39,10 @@ function shouldRenderListProperly() {
 
   // 5. 컴포넌트 렌더링
   ReactDOM.render(<MyComponent list={mockList} />,
-    document.querySelector('#root'));
+    document.query`Selector`('#root'));
   
   // 6. 결과 확인
-  console.assert(document.querySelector('ul li').length === 2);
+  console.assert(document.query`Selector`('ul li').length === 2);
 }
 ```
 
@@ -136,23 +136,21 @@ React는 기본적으로 실제로 변경된 부분만을 가려내어 DOM 을 �
 
 ## 성능 - Selector
 
-Redux의 API 명세 중 사용자가 직접 구현하는 `mapStateToProps`함수는 Store에서 컴포넌트에 필요한 특정 값을 선택하는 데 사용한다. 역할 때문에 Selector라고 부르기도 하는데 이 Selector는 Store가 변경될때마다 계속 실행되어 컴포넌트에게 새 상태를 알려준다. 하지만 파라미터가 같을 때에도 값을 계산하는 오버헤드가 있다.
+Redux의 API 명세 중 사용자가 직접 구현하는 `mapStateToProps`함수는 `Store`에서 컴포넌트에 필요한 특정 값을 선택하는 데 사용한다. 역할 때문에 `Selector`라고 부르기도 하는데 이 `Selector`는 `Store`가 변경될때마다 계속 실행되어 컴포넌트에게 새 상태를 알려준다. 하지만 파라미터가 같을 때에도 값을 계산하는 오버헤드가 있다.
 
-Selector는 보통 파라미터가 같으면 반환되는 값도 같은 순수함수의 특성이 있다. 따라서 앞서 언급한 오버헤드를 줄이기 위한 방법으로 [메모이제이션 패턴]을 적용할 수 있는데 Reselect는 간단하게 이 기능을 구현할 수 있는 API를 제공한다. 또 만들어진 Selector끼리 조합할 수 있는 기능도 제공해 훨씬 유연한 설계를 할 수 있다.
+`Selector`는 보통 파라미터가 같으면 반환되는 값도 같은 순수함수의 특성이 있다. 따라서 앞서 언급한 오버헤드를 줄이기 위한 방법으로 [메모이제이션 패턴]을 적용할 수 있는데 Reselect는 간단하게 이 기능을 구현할 수 있는 API를 제공한다. 또 만들어진 `Selector`끼리 조합할 수 있는 기능도 제공해 훨씬 유연한 설계를 할 수 있다.
 
-Store가 다음의 코드와 같은 React 애플리케이션이 있다고 가정한다.
+`Store`가 다음의 코드와 같은 React 애플리케이션이 있다고 가정한다.
 
 ```js
+/* STORE */
 {
   name: 'john',
   age: 29,
   friends: ['albert', 'kim']
 }
-```
 
-그리고 다음의 Presentatinoal 컴포넌트가 있다.
-
-```js
+/* COMPONENT */
 class HelloWorld extends Component {
   render() {
     return <h1>{this.props.greetings}</h1>;
@@ -169,16 +167,17 @@ const mapStateToProps = state => {
 };
 ```
 
-getGreetings의 템플릿 연산은 name, age가 변경되었을때만 수행되면 된다. 하지만 지금 상태에서는 friends만 변경되어도 실행된다. Reselect를 통해 리펙토링해 보자.
+`getGreetings`의 템플릿 연산은 `name`, `age`가 변경되었을때만 수행되면 된다. 하지만 지금 상태에서는 `friends`만 변경되어도 실행된다. Reselect를 통해 리펙토링해 보자.
 
 ```js
 const getName = state => state.name;
 const getAge = state => state.age;
 
-const getGreetings = createSelector(
-  // Reselect 에서 아래 함수들을 Input Selector라 부른다
+const getGreetings = create`Selector`(
+  // Reselect 에서 아래 함수들을 Input `Selector`라 부른다
   [getName, getAge],
-  // Reselect 에서 아래 함수는 Result Selector라 부른다
+
+  // Reselect 에서 아래 함수는 Result `Selector`라 부른다
   (name, age) => {
     return `Hello i'm ${state.name} and ${state.age}`;
   }
@@ -189,16 +188,16 @@ const mapStateToProps = state => ({
 });
 ```
 
-이제 getGreetings는 Reselect라이브러리의 API createSelector를 통해 최적화되었다. 파라미터가 같으면 템플릿 연산을 하지 않고 캐시된 이전 실행의 결과를 반환한다. friends만 변경된 경우 getGreetings의 템플릿 연산은 하지 않는다.
+이제 `getGreetings`는 Reselect라이브러리의 API `createSelector()`를 통해 최적화되었다. 파라미터가 같으면 템플릿 연산을 하지 않고 캐시된 이전 실행의 결과를 반환한다. `friends`만 변경된 경우 `getGreetings`의 템플릿 연산은 하지 않는다.
 
-documentation 에 따르면 파라미터 비교는 === 연산자로 수행하며 API를 통해 얼마든지 변경이 가능하다. 만약 getGreetings 가 프로젝트 전체에서 유틸적인 성격으로 쓰이는 경우 별도의 모듈로 만들면 프로젝트 전체에서 성능 향상 효과를 얻을 수 있다.
+가이드 문서에 따르면 파라미터 비교는 `===` 연산자로 수행하며 API를 통해 얼마든지 변경이 가능하다. 만약 `getGreetings`가 프로젝트 전체에서 유틸적인 성격으로 쓰이는 경우 별도의 모듈로 만들면 프로젝트 전체에서 성능 향상 효과를 얻을 수 있다.
 
 ## 기타 - redux-saga
 
 > '기타' 섹션에서는 필수는 아니지만 상황에 따라 유용하게 사용할 수 있는 도구를 소개한다.
 > 넘어가도 무방하지만 경우에 따라 골치아픈 문제를 해결해 줄 수 있으니 한번 쯤 읽어보기를 권한다.
 
-React로 게시판 애플리케이션을 만든다고 할 때 Store의 구조를 다음과 같은 두 가지로 설계한다.
+React로 게시판 애플리케이션을 만든다고 할 때 `Store`의 구조를 다음과 같은 두 가지로 설계한다.
 
 ### 데이터를 쌓고 뷰에 노출되는 게시물은 id로 참조
 
@@ -230,7 +229,7 @@ React로 게시판 애플리케이션을 만든다고 할 때 Store의 구조를
 
 이를 해결하기 위해서는 일부 action의 dispatch 순서에 동시성 제어가 필요하다. 이 때 redux-saga 라이브러리가 큰 도움이 된다. 사실 saga는 트랜잭션 처리에서 원자성과 가용성을 트레이드오프로 일련의 서브 트랜젝션을 완전 성공하거나 또는 중도 실패시 완전 복구를 보장하기 위한 패턴이다. (자세한 소개는 [Saga background](http://yelouafi.github.io/redux-saga/docs/introduction/SagaBackground.html)을 참고 바란다)
 
-redux-saga는 이 패턴에서 아이디어를 채용해 일련의 action dispatching이 완전히 끝나거나 중도 실패시 하나도 dispatching 되지 않음 (Store가 변하지 않았음)을 보장하는 기능을 제공한다. 이 기능을 이용하면 앞서 언급했던 요청과 응답의 순서에 따른 문제를 해결할 수 있다.
+redux-saga는 이 패턴에서 아이디어를 채용해 일련의 action dispatching이 완전히 끝나거나 중도 실패시 하나도 dispatching 되지 않음 (`Store`가 변하지 않았음)을 보장하는 기능을 제공한다. 이 기능을 이용하면 앞서 언급했던 요청과 응답의 순서에 따른 문제를 해결할 수 있다.
 
 아래는 TOASTDrive 프로젝트에 사용된 소스를 알기쉽게 수정한 예제다.
 
@@ -272,11 +271,11 @@ function* main() {
 }
 ```
 
-takeLatest 뿐만 아니라, takeEvery, throttle 과 같은 고급 동시성 제어 기능과 프로세스 블록 없이 saga를 수행하는 fork, 각 saga간 데이터 통신을 위한 channel 등의 API를 제공한다. 전부가 아니더라도 동시성 제어용 high level 함수만으로도 충분히 가치있는 라이브러리이다.
+`takeLatest()` 뿐만 아니라, `takeEvery()`, `throttle()` 과 같은 고급 동시성 제어 기능과 프로세스 블록 없이 saga를 수행하는 fork, 각 saga간 데이터 통신을 위한 channel 등의 API를 제공한다. 전부가 아니더라도 동시성 제어용 high level 함수만으로도 충분히 가치있는 라이브러리이다.
 
 ## 기타 - normalizr
 
-Store는 가능한 얇게 설계하는 것이 좋다. 만약 아래와 같이 author 라는 모델이 depth가 이는 경우 articles Reducer는 author 수정을 위해 3-depth 이상의 값을 수정하기 위한 복잡한 구현을 할 수 밖에 없다.
+`Store`는 가능한 얇게 설계하는 것이 좋다. 만약 아래와 같이 author 라는 모델이 depth가 이는 경우 articles Reducer는 author 수정을 위해 3-depth 이상의 값을 수정하기 위한 복잡한 구현을 할 수 밖에 없다.
 
 ```js
 {
@@ -310,7 +309,7 @@ const articles = (state, action) {
 }
 ```
 
-하지만 아래와 같이 Store를 최적화 할 경우 Reducer를 정말 간편하게 구현할 수 있다.
+하지만 아래와 같이 `Store`를 최적화 할 경우 Reducer를 정말 간편하게 구현할 수 있다.
 
 ```js
 {
@@ -348,7 +347,7 @@ const author = (state, action) => {
 };
 ```
 
-따라서 가능하면 도메인 모델을 정의해 Store 가 깊어지지 않도록 관리하는 것이 중요하다. 그런데 간혹 외부 API를 연동하는 경우 그 사이트의 정책에 따라 데이터의 형태가 복잡한 경우가 있다.
+따라서 가능하면 도메인 모델을 정의해 `Store` 가 깊어지지 않도록 관리하는 것이 중요하다. 그런데 간혹 외부 API를 연동하는 경우 그 사이트의 정책에 따라 데이터의 형태가 복잡한 경우가 있다.
 
 ```js
 // API 응답 결과
@@ -369,7 +368,7 @@ const author = (state, action) => {
 }
 ```
 
-이 경우 앞서 언급했던 이상적인 Store설계에 데이터를 반영하기 위해서는 선처리를 따로 해 주어야 하는데, normalizr는 스키마 정의를 통해 이를 쉽게 정규화할 수 있는 기능을 제공한다. 예제 코드를 실행하면 함수가 만들어지는데, 이 함수에 JSON응답 데이터를 파라미터로 실행하면 바로 정규화 된 데이터를 받을 수 있다.
+이 경우 앞서 언급했던 이상적인 `Store`설계에 데이터를 반영하기 위해서는 선처리를 따로 해 주어야 하는데, normalizr는 스키마 정의를 통해 이를 쉽게 정규화할 수 있는 기능을 제공한다. 예제 코드를 실행하면 함수가 만들어지는데, 이 함수에 JSON응답 데이터를 파라미터로 실행하면 바로 정규화 된 데이터를 받을 수 있다.
 
 ```js
 const article = new Schema('articles');
