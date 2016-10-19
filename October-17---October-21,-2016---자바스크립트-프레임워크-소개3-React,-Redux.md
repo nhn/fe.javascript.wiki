@@ -14,11 +14,11 @@
 
 ### 테스트 도구
 
-일반적으로 웹 애플리케이션의 테스트는 렌더링 이후의 마크업을 검사하는 형태로 수행한다. 이 개념만 알고 있다면 별도의 도구 없이도 테스트할 수 있다. 먼저 HTML페이지와 테스트 코드를 준비한다.
+일반적으로 웹 애플리케이션의 테스트는 렌더링 이후의 마크업을 검사하는 형태로 수행한다. 이 개념만 알고 있다면 별도의 도구 없이도 테스트할 수 있다. 먼저 HTML 페이지와 테스트 코드를 준비한다.
 
 ```html
 /* test.html */
-// 1. HTML문서 준비
+// 1. HTML 문서 준비
 <script src="service.js"></script>
 <script src="test.js"></script>
 ```
@@ -29,28 +29,28 @@
 shouldRenderListProperly();
 
 function shouldRenderListProperly() {
-  // 3. root 엘리먼트 준비
-  var root = document.createElement('div');
-  root.setAttribute('id', 'root');
-  document.body.appendChild(root);
+ // 3. root 엘리먼트 준비
+ var root = document.createElement('div');
+ root.setAttribute('id', 'root');
+ document.body.appendChild(root);
 
-  // 4. mock 데이터 준비
-  var mockList = ['hello', 'world'];
+ // 4. mock 데이터 준비
+ var mockList = ['hello', 'world'];
 
-  // 5. 컴포넌트 렌더링
-  ReactDOM.render(<MyComponent list={mockList} />,
-    document.query`Selector`('#root'));
-  
-  // 6. 결과 확인
-  console.assert(document.query`Selector`('ul li').length === 2);
+ // 5. 컴포넌트 렌더링
+ ReactDOM.render(<MyComponent list={mockList} />,
+ document.query`Selector`('#root'));
+
+ // 6. 결과 확인
+ console.assert(document.query`Selector`('ul li').length === 2);
 }
 ```
 
-컴포넌트가 렌더링 될 컨테이너 엘리먼트를 만들고 렌더링 후 마크업을 조사하는 2 ~ 6의 과정을 반복해 테스트 커버리지를 올릴 수 있다. 이렇게 간단하게도 테스트를 할 수 있지만 사실 생산성은 매우 떨어진다. 이 때 사용하는 도구가 [karma](http://karma-runner.github.io), [jasmine](http://jasmine.github.io/) [enzyme](http://airbnb.io/enzyme/) 이다.
+컴포넌트가 렌더링 될 컨테이너 엘리먼트를 만들고 렌더링 후 마크업을 조사하는 2 ~ 6의 과정을 반복해 테스트 커버리지를 올릴 수 있다. 이렇게 간단하게도 테스트를 할 수 있지만 사실 생산성은 매우 떨어진다. 이때 사용하는 도구가 [karma](http://karma-runner.github.io), [jasmine](http://jasmine.github.io/) [enzyme](http://airbnb.io/enzyme/) 이다.
 
-[karma](http://karma-runner.github.io)는 웹서버를 내장하고 있는 실행 프로그램이다. [설정 파일]을 읽어 필요한 소스가 포함된 HTML파일을 만들거나 브라우저로 열어 특정 JS함수를 자동으로 실행해주는 기능을 가지고 있다. 또 6번 결과 항목을 원하는 형태 (console, junit, teamcity)의 포멧으로도 출력하는 것도 가능하다. (CI에 응용할 수 있다)
+[karma](http://karma-runner.github.io)는 웹서버를 내장하고 있는 실행 프로그램이다. [설정 파일]을 읽어 필요한 소스가 포함된 HTML 파일을 만들거나 브라우저로 열어 특정 JS 함수를 자동으로 실행해주는 기능을 가지고 있다. 또 6번 결과 항목을 원하는 형태 (console, junit, teamcity)의 포멧으로도 출력하는 것도 가능하다. (CI에 응용할 수 있다)
 
-[jasmine](http://jasmine.github.io/) 은 `describe()`, `it()` 메서드를 제공하는 테스트 라이브러리이다. 3 ~ 5번 코드가 각 테스트마다 포함되어 있을 경우 테스트의 의도가 희석되고 불필요한 코드량 증가를 야기하는데 `beforeEach()`, `beforeAll()` 과 같은 API를 사용하면 중복을 제거하고 깔끔한 테스트를 작성할 수 있다.
+[jasmine](http://jasmine.github.io/) 은 `describe()`, `it()` 메서드를 제공하는 테스트 라이브러리이다. 3 ~ 5번 코드가 테스트마다 포함되어 있으면 테스트의 의도가 희석되고 불필요한 코드량 증가를 일으키는데 `beforeEach()`, `beforeAll()` 과 같은 API를 사용하면 중복을 제거하고 깔끔한 테스트를 작성할 수 있다.
 
 [enzyme](http://airbnb.io/enzyme/)은 React 컴포넌트 테스팅 라이브러리로 컴포넌트의 마크업이 복잡할수록 테스트 코드도 복잡해지기 마련인데 추상화 API를 통해 깔끔하게 마크업을 확인할 수 있는 API를 제공한다.
 
@@ -83,7 +83,7 @@ describe('component', () => {
 
 ### Shallow Rendering
 
-위의 예제에서 리스트의 항목 하나하나가 특정한 `props`를 요구하는 React 컴포넌트일때를 생각해 보자(가칭 `ListItem` 컴포넌트). 오류 없이 렌더링을 하기 위해서는 `MyComponent`를 렌더링할 때 `ListItem`에 필요한 값까지 mocking해야 하는 번거로움이 있다.
+위의 예제에서 리스트의 항목 하나하나가 특정한 `props`를 요구하는 React 컴포넌트일 때를 생각해 보자(가칭 `ListItem` 컴포넌트). 오류 없이 렌더링하기 위해서는 `MyComponent`를 렌더링할 때 `ListItem`에 필요한 값까지 mocking 해야 하는 번거로움이 있다.
 
 ```js
 it('...', () => {
@@ -96,7 +96,7 @@ it('...', () => {
 });
 ```
 
-개발자는 `MyComponent`의 기능만을 테스트하고 싶은데, `ListItem`까지 테스트를 하게 되는 상황이다. 이 때 유용한 기능이 바로 `Shallow Rendering` 이다.
+개발자는 `MyComponent`의 기능만을 테스트하고 싶은데, `ListItem`까지 테스트를 하게 되는 상황이다. 이때 유용한 기능이 바로 `Shallow Rendering`이다.
 
 `Shallow Rendering` 된 컴포넌트는 자식 컴포넌트를 가지고는 있지만 실제로 렌더링을 하지 않는다. 따라서 자식 컴포넌트의 props를 mocking 할 필요가 없게 된다. `MyComponent`를 shallow rendering 한 결과를 보면 다음과 같이 출력된다.
 
@@ -114,31 +114,31 @@ console.log(component.debug());
 //</ul>
 ```
 
-따라서 `component.find('ListItem').length` 를 세는 것만으로도 목록 개수를 맞게 렌더링하는지 테스트할 수 있다. v15.0.0 기준으로 일반 React 컴포넌트에 대해서는 별다른 설정 없이 shallow rendering 을 할 수 있고, SFC(Stateless Functional Component) 의 경우 `displayName` 값을 적어주어야 컴포넌트 이름으로 탐색할 수 있게 된다.
+따라서 `component.find('ListItem').length` 를 세는 것만으로도 목록 개수를 맞게 렌더링하는지 테스트할 수 있다. v15.0.0 기준으로 일반 React 컴포넌트에 대해서는 별다른 설정 없이 shallow rendering 할 수 있고, SFC(Stateless Functional Component)의 경우 `displayName` 값을 적어주어야 컴포넌트 이름으로 탐색할 수 있게 된다.
 
 ## 성능 - 렌더링
 
-애플리케이션은 여러 React 컴포넌트들을 컴포짓 패턴으로 조합해 사용한다. 큰 그림에서 컴포넌트들이 마치 트리 형태로 구성되어 있는 것을 알 수 있다. 특정 컴포넌트의 상태가 변경될 때 하위 컴포넌트들이 연쇄적으로 렌더링 되며 운영되는 구조다.
+애플리케이션은 여러 React 컴포넌트들을 컴포짓 패턴으로 조합해 사용한다. 큰 그림에서 컴포넌트들이 마치 트리 형태로 구성된 것을 알 수 있다. 특정 컴포넌트의 상태가 변경될 때 하위 컴포넌트들이 연쇄적으로 렌더링 되며 운영되는 구조다.
 
-React는 기본적으로 실제로 변경된 부분만을 가려내어 DOM 을 조작하도록 하는 최적화된 렌더링 엔진을 가지고 있다. 공식 사이트에 있는 [O(n3)의 복잡도를 O(n)으로 줄이기 위한 방법](https://facebook.github.io/react/docs/reconciliation.html)문서는 상당히 흥미진진한데 기본적인 가이드 문서만 잘 따르면 자연스럽게 이 알고리즘이 적용되 서비스에 문제가 없는 성능을 보장한다.
+React는 기본적으로 실제로 변경된 부분만을 가려내어 DOM을 조작하도록 하는 최적화된 렌더링 엔진을 가지고 있다. 공식 사이트에 있는 [O(n3)의 복잡도를 O(n)으로 줄이려는 방법](https://facebook.github.io/react/docs/reconciliation.html)문서는 상당히 흥미진진한데 기본적인 가이드 문서만 잘 따르면 자연스럽게 이 알고리즘이 적용돼 서비스에 문제가 없는 성능을 보장한다.
 
 오히려 React 공식 문서에는 어설픈 최적화는 디버깅을 어렵게 할 수 있으니 꼭 필요한 곳에서만 최적화를 적용하라고 가이드하고 있다.
 
-그럼 정말 필요한 경우가 어디에 있을까? 사실 어떠한 상황이 그러하다 라고 딱 집어 말하기는 어렵다. 다만 이 글에서 제시하는 상황을 생각해 보면 어느정도 판단이 설 것이다.
+그럼 정말 필요한 경우가 어디에 있을까? 사실 어떠한 상황이 그러하다고 딱 집어 말하기는 어렵다. 다만 이 글에서 제시하는 상황을 생각해 보면 어느 정도 판단이 설 것이다.
 
-앞서 React 애플리케이션의 전체 구조는 컴포넌트의 트리라고 이야기했다. 특정 부모 컴포넌트의 상태가 변경될 때 모든 하위 컴포넌트가 렌더링되는데 이 때 몇몇 컴포넌트는 렌더링되지 않아도 되거나`(A)`, 어떤 조건에서만 렌더링되면 되는 경우`(B)`가 있다. 이 부분이 바로 최적화 포인트이다.
+앞서 React 애플리케이션의 전체 구조는 컴포넌트의 트리라고 이야기했다. 특정 부모 컴포넌트의 상태가 변경될 때 모든 하위 컴포넌트가 렌더링 되는데 이때 몇몇 컴포넌트는 렌더링 되지 않아도 되거나 `(A)`, 어떤 조건에서만 렌더링 되면 되는 경우`(B)`가 있다. 이 부분이 바로 최적화 포인트이다.
 
-가장 간단한 예를 들어보면 `(A)`의 경우 마크업만 포함하는 컴포넌트를 들 수 있다. 물론 오버헤드가 크지 않겠지만 앱의 성능에 문제가 있는 경우 비슷한 컴포넌트 여럿에 적용해서 도움이 될 수도 있다.
+가장 간단한 예를 들어보면 `(A)`는 마크업만 포함하는 컴포넌트를 들 수 있다. 물론 오버헤드가 크지 않겠지만 앱의 성능에 문제가 있는 경우 비슷한 컴포넌트 여럿에 적용해서 도움이 될 수도 있다.
 
-반복적인 목록을 렌더링하는 경우 `(B)` 최적화는 큰 도움이 될 수 있다. 예를 들어 할 일 내용, 마감시간, 선택여부를 관리할 수 있는 TODO 목록이 있다고 하자. 3 가지 상태 중 뷰에 나타나는 것은 오직 할 일의 내용과 선택 여부 뿐이다. 마감시간의 변경은 웹 페이지에 나타나지 않아도 된다. 그렇다면 할 일 내용, 선택여부 두 가지 상태의 변경만 DOM조작으로 이어지면 된다. 그 조건을 [shouldComponentUpdate](https://facebook.github.io/react/docs/advanced-performance.html#shouldcomponentupdate-in-action) 에 구현하면 목록의 양에 비례한 엄청난 성능 향상을 이룰 수 있다.
+반복적인 목록을 렌더링하는 경우 `(B)` 최적화는 큰 도움이 될 수 있다. 예를 들어 할 일 내용, 마감 시간, 선택 여부를 관리할 수 있는 TODO 목록이 있다고 하자. 3 가지 상태 중 뷰에 나타나는 것은 오직 할 일의 내용과 선택 여부뿐이다. 마감 시간의 변경은 웹 페이지에 나타나지 않아도 된다. 그렇다면 할 일 내용, 선택 여부 두 가지 상태의 변경만 DOM 조작으로 이어지면 된다. 그 조건을 [shouldComponentUpdate](https://facebook.github.io/react/docs/advanced-performance.html#shouldcomponentupdate-in-action) 에 구현하면 목록의 양에 비례한 엄청난 성능 향상을 이룰 수 있다.
 
 훌륭한 설계자는 조급하게 코드 최적화를 하지 않는다. React의 트리 렌더링 성능 최적화 방식은 이 말에 충실한 계획적 최적화를 가능하게 한다. 개인적으로 React를 선호하는 이유이기도 하다.
 
 ## 성능 - Selector
 
-Redux의 API 명세 중 사용자가 직접 구현하는 `mapStateToProps`함수는 `Store`에서 컴포넌트에 필요한 특정 값을 선택하는 데 사용한다. 역할 때문에 `Selector`라고 부르기도 하는데 이 `Selector`는 `Store`가 변경될때마다 계속 실행되어 컴포넌트에게 새 상태를 알려준다. 하지만 파라미터가 같을 때에도 값을 계산하는 오버헤드가 있다.
+Redux의 API 명세 중 사용자가 직접 구현하는 `mapStateToProps`함수는 `Store`에서 컴포넌트에 필요한 특정 값을 선택하는 데 사용한다. 역할 때문에 `Selector`라고 부르기도 하는데 이 `Selector`는 `Store`가 변경될때마다 계속 실행되어 컴포넌트에게 새 상태를 알려준다. 하지만 파라미터가 같을 때도 값을 계산하는 오버헤드가 있다.
 
-`Selector`는 보통 파라미터가 같으면 반환되는 값도 같은 순수함수의 특성이 있다. 따라서 앞서 언급한 오버헤드를 줄이기 위한 방법으로 [메모이제이션 패턴](https://en.wikipedia.org/wiki/Memoization)을 적용할 수 있는데 [Reselect](https://github.com/reactjs/reselect)는 간단하게 이 기능을 구현할 수 있는 API를 제공한다. 또 만들어진 `Selector`끼리 조합할 수 있는 기능도 제공해 훨씬 유연한 설계를 할 수 있다.
+`Selector`는 보통 파라미터가 같으면 반환되는 값도 같은 순수함수의 특성이 있다. 따라서 앞서 언급한 오버헤드를 줄이려는 방법으로 [메모이제이션 패턴](https://en.wikipedia.org/wiki/Memoization)을 적용할 수 있는데 [Reselect](https://github.com/reactjs/reselect)는 간단하게 이 기능을 구현할 수 있는 API를 제공한다. 또 만들어진 `Selector`끼리 조합할 수 있는 기능도 제공해 훨씬 유연한 설계를 할 수 있다.
 
 `Store`가 다음의 코드와 같은 React 애플리케이션이 있다고 가정한다.
 
@@ -167,7 +167,7 @@ const mapStateToProps = state => {
 };
 ```
 
-`getGreetings`의 템플릿 연산은 `name`, `age`가 변경되었을때만 수행되면 된다. 하지만 지금 상태에서는 `friends`만 변경되어도 실행된다. [Reselect](https://github.com/reactjs/reselect)를 통해 리펙토링해 보자.
+`getGreetings`의 템플릿 연산은 `name`, `age`가 변경되었을 때만 수행되면 된다. 하지만 지금 상태에서는 `friends`만 변경되어도 실행된다. [Reselect](https://github.com/reactjs/reselect)를 통해 리팩토링해 보자.
 
 ```js
 const getName = state => state.name;
@@ -190,12 +190,12 @@ const mapStateToProps = state => ({
 
 이제 `getGreetings`는 [Reselect](https://github.com/reactjs/reselect)라이브러리의 API `createSelector()`를 통해 최적화되었다. 파라미터가 같으면 템플릿 연산을 하지 않고 캐시된 이전 실행의 결과를 반환한다. `friends`만 변경된 경우 `getGreetings`의 템플릿 연산은 하지 않는다.
 
-가이드 문서에 따르면 파라미터 비교는 `===` 연산자로 수행하며 API를 통해 얼마든지 변경이 가능하다. 만약 `getGreetings`가 프로젝트 전체에서 유틸적인 성격으로 쓰이는 경우 별도의 모듈로 만들면 프로젝트 전체에서 성능 향상 효과를 얻을 수 있다.
+가이드 문서에 따르면 파라미터 비교는 `===` 연산자로 수행하며 API를 통해 얼마든지 변경할 수 있다. 만약 `getGreetings`가 프로젝트 전체에서 유틸적인 성격으로 쓰이는 경우 별도의 모듈로 만들면 프로젝트 전체에서 성능 향상 효과를 얻을 수 있다.
 
 ## 기타 - redux-saga
 
-> '기타' 섹션에서는 필수는 아니지만 상황에 따라 유용하게 사용할 수 있는 도구를 소개한다.
-> 넘어가도 무방하지만 경우에 따라 골치아픈 문제를 해결해 줄 수 있으니 한번 쯤 읽어보기를 권한다.
+> '기타' 섹션에서는 필수는 아니지만, 상황에 따라 유용하게 사용할 수 있는 도구를 소개한다.
+> 넘어가도 무방하지만 때에 따라 골치 아픈 문제를 해결해 줄 수 있으니 한 번쯤 읽어보기를 권한다.
 
 React로 게시판 애플리케이션을 만든다고 할 때 `Store`의 구조를 다음과 같은 두 가지로 설계한다.
 
@@ -211,7 +211,7 @@ React로 게시판 애플리케이션을 만든다고 할 때 `Store`의 구조�
 }
 ```
 
-본문을 클라이언트에 쌓고 뷰에 노출되는 본문은 id를 사용하는 방법이다. 예전보다 컴퓨팅 파워가 좋아지고 있는 추세에 따른 설계다. 게시글을 보면 볼 수록 데이터가 쌓이는 단점이 있어 잘 사용하지는 않지만 이후에 언급할 문제에 대해서는 자유롭다.
+본문을 클라이언트에 쌓고 뷰에 노출되는 본문은 id를 사용하는 방법이다. 예전보다 컴퓨팅 파워가 좋아지는 추세에 따른 설계다. 게시글을 보면 볼수록 데이터가 쌓이는 단점이 있어 잘 사용하지는 않지만, 이후에 언급할 문제에 대해서는 자유롭다.
 
 ### 프로퍼티를 직접 사용
 
@@ -221,17 +221,17 @@ React로 게시판 애플리케이션을 만든다고 할 때 `Store`의 구조�
 }
 ```
 
-간단하게 내용을 곧바로 뷰에 노출하는 형태이다. 일반적으로 최소한을 사용하는 편을 선호하기 때문에 이 방식으로 구현한다. 하지만 content를 변경시키는 action이 비동기로 dispatch될 경우 문제가 발생한다.
+간단하게 내용을 곧바로 뷰에 노출하는 형태이다. 일반적으로 최소한을 사용하는 편을 선호하기 때문에 이 방식으로 구현한다. 하지만 content를 변경시키는 action이 비동기로 dispatch 될 경우 문제가 발생한다.
 
-사용자가 빠르게 발생시킬 수 있는 동작에 API호출을 구현할 경우 응답 순서에 따라 원하지 않는 결과가 발생할 수 있다. 예를 들어 페이지 새로고침이 없는 SPA형태의 애플리케이션에서 일관된 사용자 경험을 위해 브라우저의 앞, 뒤 기능을 구현하는 경우가 있다.
+사용자가 빠르게 발생시킬 수 있는 동작에 API 호출을 구현할 경우 응답 순서에 따라 원하지 않는 결과가 발생할 수 있다. 예를 들어 페이지 새로고침이 없는 SPA 형태의 애플리케이션에서 일관된 사용자 경험을 위해 브라우저의 앞, 뒤 기능을 구현하는 경우가 있다.
 
-이 때 빠르게 앞, 뒤, 앞 단축키를 눌러 원래 페이지로 돌아올 경우 content가 변경되기 위한 조건은 API응답이 도착했을 때인데 이 응답(앞(1), 뒤(2), 앞(3)) 의 순서는 보장되지 않는다. 사용자는 3번째 요청의 본문이 보일것이라 예상하지만 네트워크 환경에 따라 1, 3, 2의 순서로 응답할 수도 있는데 이 경우 브라우저의 url과 전혀 관련없는 페이지가 보일 수 있다.
+이때 빠르게 앞, 뒤, 앞 단축키를 눌러 원래 페이지로 돌아올 경우 content가 변경되기 위한 조건은 API 응답이 도착했을 때인데 이 응답(앞(1), 뒤(2), 앞(3))의 순서는 보장되지 않는다. 사용자는 3번째 요청의 본문이 보일 것이라 예상하지만 네트워크 환경에 따라 1, 3, 2의 순서로 응답할 수도 있는데 이 경우 브라우저의 URL과 전혀 관련없는 페이지가 보일 수 있다.
 
-이를 해결하기 위해서는 일부 action의 dispatch 순서에 동시성 제어가 필요하다. 이 때 redux-saga 라이브러리가 큰 도움이 된다. 사실 saga는 트랜잭션 처리에서 원자성과 가용성을 트레이드오프로 일련의 서브 트랜젝션을 완전 성공하거나 또는 중도 실패시 완전 복구를 보장하기 위한 패턴이다. (자세한 소개는 [Saga background](http://yelouafi.github.io/redux-saga/docs/introduction/SagaBackground.html)을 참고 바란다)
+이를 해결하기 위해서는 일부 action의 dispatch 순서에 동시성 제어가 필요하다. 이때 redux-saga 라이브러리가 큰 도움이 된다. 사실 saga는 트랜잭션 처리에서 원자성과 가용성을 트레이드오프로 일련의 서브 트랜젝션을 완전히 성공하거나 또는 중도 실패 시 완전 복구를 보장하기 위한 패턴이다. (자세한 소개는 [Saga background](http://yelouafi.github.io/redux-saga/docs/introduction/SagaBackground.html)을 참고 바란다)
 
-redux-saga는 이 패턴에서 아이디어를 채용해 일련의 action dispatching이 완전히 끝나거나 중도 실패시 하나도 dispatching 되지 않음 (`Store`가 변하지 않았음)을 보장하는 기능을 제공한다. 이 기능을 이용하면 앞서 언급했던 요청과 응답의 순서에 따른 문제를 해결할 수 있다.
+redux-saga는 이 패턴에서 아이디어를 채용해 일련의 action dispatching이 완전히 끝나거나 중도 실패 시 하나도 dispatching 되지 않음 (`Store`가 변하지 않았음)을 보장하는 기능을 제공한다. 이 기능을 이용하면 앞서 언급했던 요청과 응답의 순서에 따른 문제를 해결할 수 있다.
 
-아래는 TOASTDrive 프로젝트에 사용된 소스를 알기쉽게 수정한 예제다.
+아래는 TOASTDrive 프로젝트에 사용된 소스를 알기 쉽게 수정한 예제다.
 
 ```js
 import {takeLatest} from 'redux-saga';
@@ -271,13 +271,13 @@ function* main() {
 }
 ```
 
-이 라이브러리는 현재도 정말 활발하게 유지보수되고 있다. 그리고 '아직' [질문성 이슈](https://github.com/yelouafi/redux-saga/issues/367)에도 정말 친절하게 답변을 해 주고 있다. 그래서 애착이 가는 라이브러리이다.
+이 라이브러리는 현재도 정말 활발하게 유지 보수되고 있다. 그리고 '아직' [질문성 이슈](https://github.com/yelouafi/redux-saga/issues/367)에도 정말 친절하게 답변을 해 주고 있다. 그래서 애착이 가는 라이브러리이다.
 
 ![그림설명](https://cloud.githubusercontent.com/assets/151614/15804101/3b94db22-2b38-11e6-8f99-84bf68772055.jpg)
 > `takeLatest()` 에 대해 질문한 이슈에 그림으로 설명해주었다.
 
 
-`takeLatest()` 뿐만 아니라, `takeEvery()`, `throttle()` 과 같은 고급 동시성 제어 기능과 프로세스 블록 없이 saga를 수행하는 fork, 각 saga간 데이터 통신을 위한 channel 등의 API를 제공한다. 전부가 아니더라도 동시성 제어용 high level 함수만으로도 충분히 가치있는 라이브러리이다.
+`takeLatest()` 뿐만 아니라, `takeEvery()`, `throttle()`과 같은 고급 동시성 제어 기능과 프로세스 블록 없이 saga를 수행하는 fork, 각 saga 간 데이터 통신을 위한 channel 등의 API를 제공한다. 전부가 아니더라도 동시성 제어용 high level 함수만으로도 충분히 가치 있는 라이브러리이다.
 
 ## 기타 - normalizr
 
