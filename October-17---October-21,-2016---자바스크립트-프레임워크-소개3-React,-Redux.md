@@ -46,13 +46,13 @@ function shouldRenderListProperly() {
 }
 ```
 
-컴포넌트가 렌더링 될 컨테이너 엘리먼트를 만들고 렌더링 후 마크업을 조사하는 2 ~ 6의 과정을 반복해 테스트 커버리지를 올릴 수 있다. 이렇게 간단하게도 테스트를 할 수 있지만 사실 생산성은 매우 떨어진다. 이 때 사용하는 도구가 karma, jasmine enzyme 이다.
+컴포넌트가 렌더링 될 컨테이너 엘리먼트를 만들고 렌더링 후 마크업을 조사하는 2 ~ 6의 과정을 반복해 테스트 커버리지를 올릴 수 있다. 이렇게 간단하게도 테스트를 할 수 있지만 사실 생산성은 매우 떨어진다. 이 때 사용하는 도구가 [karma](http://karma-runner.github.io), [jasmine](http://jasmine.github.io/) [enzyme](http://airbnb.io/enzyme/) 이다.
 
-karma는 웹서버를 내장하고 있는 실행 프로그램이다. [설정 파일]을 읽어 필요한 소스가 포함된 HTML파일을 만들거나 브라우저로 열어 특정 JS함수를 자동으로 실행해주는 기능을 가지고 있다. 또 6번 결과 항목을 원하는 형태 (console, junit, teamcity)의 포멧으로도 출력하는 것도 가능하다. (CI에 응용할 수 있다)
+[karma](http://karma-runner.github.io)는 웹서버를 내장하고 있는 실행 프로그램이다. [설정 파일]을 읽어 필요한 소스가 포함된 HTML파일을 만들거나 브라우저로 열어 특정 JS함수를 자동으로 실행해주는 기능을 가지고 있다. 또 6번 결과 항목을 원하는 형태 (console, junit, teamcity)의 포멧으로도 출력하는 것도 가능하다. (CI에 응용할 수 있다)
 
-jasmine 은 describe(), it() 메서드를 제공하는 테스트 라이브러리이다. 3 ~ 5번 코드가 각 테스트마다 포함되어 있을 경우 테스트의 의도가 희석되고 불필요한 코드량 증가를 야기하는데 beforeEach(), beforeAll() 과 같은 API를 사용하면 중복을 제거하고 깔끔한 테스트를 작성할 수 있다.
+[jasmine](http://jasmine.github.io/) 은 `describe()`, `it()` 메서드를 제공하는 테스트 라이브러리이다. 3 ~ 5번 코드가 각 테스트마다 포함되어 있을 경우 테스트의 의도가 희석되고 불필요한 코드량 증가를 야기하는데 `beforeEach()`, `beforeAll()` 과 같은 API를 사용하면 중복을 제거하고 깔끔한 테스트를 작성할 수 있다.
 
-enzyme은 React 컴포넌트 테스팅 라이브러리로 컴포넌트의 마크업이 복잡할수록 테스트 코드도 복잡해지기 마련인데 추상화 API를 통해 깔끔하게 마크업을 확인할 수 있는 API를 제공한다.
+[enzyme](http://airbnb.io/enzyme/)은 React 컴포넌트 테스팅 라이브러리로 컴포넌트의 마크업이 복잡할수록 테스트 코드도 복잡해지기 마련인데 추상화 API를 통해 깔끔하게 마크업을 확인할 수 있는 API를 제공한다.
 
 다음은 앞서 설명한 라이브러리를 이용해 작성한 테스트 코드이다.
 
@@ -83,7 +83,7 @@ describe('component', () => {
 
 ### Shallow Rendering
 
-위의 예제에서 리스트의 항목 하나하나가 특정한 props를 요구하는 React 컴포넌트일때를 생각해 보자(가칭 ListItem 컴포넌트). 오류 없이 렌더링을 하기 위해서는 MyComponent를 렌더링할 때 ListItem에 필요한 값까지 mocking해야 하는 번거로움이 있다.
+위의 예제에서 리스트의 항목 하나하나가 특정한 `props`를 요구하는 React 컴포넌트일때를 생각해 보자(가칭 `ListItem` 컴포넌트). 오류 없이 렌더링을 하기 위해서는 `MyComponent`를 렌더링할 때 `ListItem`에 필요한 값까지 mocking해야 하는 번거로움이 있다.
 
 ```js
 it('...', () => {
@@ -96,9 +96,9 @@ it('...', () => {
 });
 ```
 
-개발자는 MyComponent의 기능만을 테스트하고 싶은데, ListItem까지 테스트를 하게 되는 상황이다. 이 때 유용한 기능이 바로 Shallow Rendering 이다.
+개발자는 `MyComponent`의 기능만을 테스트하고 싶은데, `ListItem`까지 테스트를 하게 되는 상황이다. 이 때 유용한 기능이 바로 `Shallow Rendering` 이다.
 
-Shallow Rendering 된 컴포넌트는 자식 컴포넌트를 가지고는 있지만 실제로 렌더링을 하지 않는다. 따라서 자식 컴포넌트의 props를 mocking 할 필요가 없게 된다. MyComponent를 shallow rendering 한 결과를 보면 다음과 같이 출력된다.
+`Shallow Rendering` 된 컴포넌트는 자식 컴포넌트를 가지고는 있지만 실제로 렌더링을 하지 않는다. 따라서 자식 컴포넌트의 props를 mocking 할 필요가 없게 된다. `MyComponent`를 shallow rendering 한 결과를 보면 다음과 같이 출력된다.
 
 ```js
 const mockList = ['a', 'b'];
@@ -114,7 +114,7 @@ console.log(component.debug());
 //</ul>
 ```
 
-따라서 component.find('ListItem').length 를 세는 것만으로도 목록 개수를 맞게 렌더링하는지 테스트할 수 있다. v15.0.0 기준으로 일반 React 컴포넌트에 대해서는 별다른 설정 없이 shallow rendering 을 할 수 있고, SFC(Stateless Functional Component) 의 경우 displayName 값을 적어주어야 컴포넌트 이름으로 탐색할 수 있게 된다.
+따라서 `component.find('ListItem').length` 를 세는 것만으로도 목록 개수를 맞게 렌더링하는지 테스트할 수 있다. v15.0.0 기준으로 일반 React 컴포넌트에 대해서는 별다른 설정 없이 shallow rendering 을 할 수 있고, SFC(Stateless Functional Component) 의 경우 `displayName` 값을 적어주어야 컴포넌트 이름으로 탐색할 수 있게 된다.
 
 ## 성능 - 렌더링
 
