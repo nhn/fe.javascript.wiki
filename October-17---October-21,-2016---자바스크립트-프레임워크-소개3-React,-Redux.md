@@ -271,6 +271,12 @@ function* main() {
 }
 ```
 
+이 라이브러리는 현재도 정말 활발하게 유지보수되고 있다. 그리고 '아직' [질문성 이슈](https://github.com/yelouafi/redux-saga/issues/367)에도 정말 친절하게 답변을 해 주고 있다. 그래서 애착이 가는 라이브러리이다.
+
+![그림설명](https://cloud.githubusercontent.com/assets/151614/15804101/3b94db22-2b38-11e6-8f99-84bf68772055.jpg)
+> `takeLatest()` 에 대해 질문한 이슈에 그림으로 설명해주었다.
+
+
 `takeLatest()` 뿐만 아니라, `takeEvery()`, `throttle()` 과 같은 고급 동시성 제어 기능과 프로세스 블록 없이 saga를 수행하는 fork, 각 saga간 데이터 통신을 위한 channel 등의 API를 제공한다. 전부가 아니더라도 동시성 제어용 high level 함수만으로도 충분히 가치있는 라이브러리이다.
 
 ## 기타 - normalizr
