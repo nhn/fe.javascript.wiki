@@ -138,7 +138,7 @@ React는 기본적으로 실제로 변경된 부분만을 가려내어 DOM 을 �
 
 Redux의 API 명세 중 사용자가 직접 구현하는 `mapStateToProps`함수는 `Store`에서 컴포넌트에 필요한 특정 값을 선택하는 데 사용한다. 역할 때문에 `Selector`라고 부르기도 하는데 이 `Selector`는 `Store`가 변경될때마다 계속 실행되어 컴포넌트에게 새 상태를 알려준다. 하지만 파라미터가 같을 때에도 값을 계산하는 오버헤드가 있다.
 
-`Selector`는 보통 파라미터가 같으면 반환되는 값도 같은 순수함수의 특성이 있다. 따라서 앞서 언급한 오버헤드를 줄이기 위한 방법으로 [메모이제이션 패턴]을 적용할 수 있는데 Reselect는 간단하게 이 기능을 구현할 수 있는 API를 제공한다. 또 만들어진 `Selector`끼리 조합할 수 있는 기능도 제공해 훨씬 유연한 설계를 할 수 있다.
+`Selector`는 보통 파라미터가 같으면 반환되는 값도 같은 순수함수의 특성이 있다. 따라서 앞서 언급한 오버헤드를 줄이기 위한 방법으로 [메모이제이션 패턴](https://en.wikipedia.org/wiki/Memoization)을 적용할 수 있는데 [Reselect](https://github.com/reactjs/reselect)는 간단하게 이 기능을 구현할 수 있는 API를 제공한다. 또 만들어진 `Selector`끼리 조합할 수 있는 기능도 제공해 훨씬 유연한 설계를 할 수 있다.
 
 `Store`가 다음의 코드와 같은 React 애플리케이션이 있다고 가정한다.
 
@@ -167,7 +167,7 @@ const mapStateToProps = state => {
 };
 ```
 
-`getGreetings`의 템플릿 연산은 `name`, `age`가 변경되었을때만 수행되면 된다. 하지만 지금 상태에서는 `friends`만 변경되어도 실행된다. Reselect를 통해 리펙토링해 보자.
+`getGreetings`의 템플릿 연산은 `name`, `age`가 변경되었을때만 수행되면 된다. 하지만 지금 상태에서는 `friends`만 변경되어도 실행된다. [Reselect](https://github.com/reactjs/reselect)를 통해 리펙토링해 보자.
 
 ```js
 const getName = state => state.name;
@@ -188,7 +188,7 @@ const mapStateToProps = state => ({
 });
 ```
 
-이제 `getGreetings`는 Reselect라이브러리의 API `createSelector()`를 통해 최적화되었다. 파라미터가 같으면 템플릿 연산을 하지 않고 캐시된 이전 실행의 결과를 반환한다. `friends`만 변경된 경우 `getGreetings`의 템플릿 연산은 하지 않는다.
+이제 `getGreetings`는 [Reselect](https://github.com/reactjs/reselect)라이브러리의 API `createSelector()`를 통해 최적화되었다. 파라미터가 같으면 템플릿 연산을 하지 않고 캐시된 이전 실행의 결과를 반환한다. `friends`만 변경된 경우 `getGreetings`의 템플릿 연산은 하지 않는다.
 
 가이드 문서에 따르면 파라미터 비교는 `===` 연산자로 수행하며 API를 통해 얼마든지 변경이 가능하다. 만약 `getGreetings`가 프로젝트 전체에서 유틸적인 성격으로 쓰이는 경우 별도의 모듈로 만들면 프로젝트 전체에서 성능 향상 효과를 얻을 수 있다.
 
