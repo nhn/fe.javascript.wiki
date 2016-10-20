@@ -20,33 +20,30 @@
 /* test.html */
 // 1. HTML 문서 준비
 <script src="service.js"></script>
-<script src="test.js"></script>
+<script>
+  // 2. 테스트 실행
+  shouldRenderListProperly();
+
+  function shouldRenderListProperly() {
+    // 3. root 엘리먼트 준비
+    var root = document.createElement('div');
+    root.setAttribute('id', 'root');
+    document.body.appendChild(root);
+
+    // 4. mock 데이터 준비
+    var mockList = ['hello', 'world'];
+
+    // 5. 컴포넌트 렌더링
+    ReactDOM.render(<MyComponent list={mockList} />,
+    document.query`Selector`('#root'));
+
+    // 6. 결과 확인
+    console.assert(document.query`Selector`('ul li').length === 2);
+  }
+</script>
 ```
 
-```js
-/* test.js */
-// 2. 테스트 실행
-shouldRenderListProperly();
-
-function shouldRenderListProperly() {
- // 3. root 엘리먼트 준비
- var root = document.createElement('div');
- root.setAttribute('id', 'root');
- document.body.appendChild(root);
-
- // 4. mock 데이터 준비
- var mockList = ['hello', 'world'];
-
- // 5. 컴포넌트 렌더링
- ReactDOM.render(<MyComponent list={mockList} />,
- document.query`Selector`('#root'));
-
- // 6. 결과 확인
- console.assert(document.query`Selector`('ul li').length === 2);
-}
-```
-
-컴포넌트가 렌더링 될 컨테이너 엘리먼트를 만들고 렌더링 후 마크업을 조사하는 2 ~ 6의 과정을 반복해 테스트 커버리지를 올릴 수 있다. 이렇게 간단하게도 테스트를 할 수 있지만 사실 생산성은 매우 떨어진다. 이때 사용하는 도구가 [karma](http://karma-runner.github.io), [jasmine](http://jasmine.github.io/) [enzyme](http://airbnb.io/enzyme/) 이다.
+컴포넌트가 렌더링 될 컨테이너 엘리먼트를 만들고 렌더링 후 마크업을 조사하는 2 ~ 6의 과정을 반복해 테스트 커버리지를 올릴 수 있다. 하지만 이 방법은 생산성은 매우 떨어진다. 이때 사용하는 도구가 [karma](http://karma-runner.github.io), [jasmine](http://jasmine.github.io/) [enzyme](http://airbnb.io/enzyme/) 이다.
 
 [karma](http://karma-runner.github.io)는 웹서버를 내장하고 있는 실행 프로그램이다. [설정 파일]을 읽어 필요한 소스가 포함된 HTML 파일을 만들거나 브라우저로 열어 특정 JS 함수를 자동으로 실행해주는 기능을 가지고 있다. 또 6번 결과 항목을 원하는 형태 (console, junit, teamcity)의 포멧으로도 출력하는 것도 가능하다. (CI에 응용할 수 있다)
 
@@ -54,7 +51,7 @@ function shouldRenderListProperly() {
 
 [enzyme](http://airbnb.io/enzyme/)은 React 컴포넌트 테스팅 라이브러리로 컴포넌트의 마크업이 복잡할수록 테스트 코드도 복잡해지기 마련인데 추상화 API를 통해 깔끔하게 마크업을 확인할 수 있는 API를 제공한다.
 
-다음은 앞서 설명한 라이브러리를 이용해 작성한 테스트 코드이다.
+설명했던 라이브러리를 사용한 테스트 코드이다.
 
 ```js
 import {mount} from 'enzyme'
@@ -96,13 +93,14 @@ it('...', () => {
 });
 ```
 
-개발자는 `MyComponent`의 기능만을 테스트하고 싶은데, `ListItem`까지 테스트를 하게 되는 상황이다. 이때 유용한 기능이 바로 `Shallow Rendering`이다.
+`MyComponent`의 기능만을 테스트하고 싶은데, `ListItem`까지 테스트를 하게 되는 상황이다. 이때 유용한 기능이 바로 `Shallow Rendering`이다.
 
 `Shallow Rendering` 된 컴포넌트는 자식 컴포넌트를 가지고는 있지만 실제로 렌더링을 하지 않는다. 따라서 자식 컴포넌트의 props를 mocking 할 필요가 없게 된다. `MyComponent`를 shallow rendering 한 결과를 보면 다음과 같이 출력된다.
 
 ```js
 const mockList = ['a', 'b'];
 
+// shallow rendering
 const component = shallow(<Component mockList={mockList} />);
 
 console.log(component.debug());
@@ -114,11 +112,11 @@ console.log(component.debug());
 //</ul>
 ```
 
-따라서 `component.find('ListItem').length` 를 세는 것만으로도 목록 개수를 맞게 렌더링하는지 테스트할 수 있다. v15.0.0 기준으로 일반 React 컴포넌트에 대해서는 별다른 설정 없이 shallow rendering 할 수 있고, [SFC(Stateless Functional Component)](https://facebook.github.io/react/docs/reusable-components.html#stateless-functions)의 경우 `displayName` 값을 적어주어야 컴포넌트 이름으로 탐색할 수 있게 된다.
+`component.find('ListItem').length` 를 검사하는 것으로 목록 개수를 맞게 렌더링하는지 테스트할 수 있다. v15.0.0 기준으로 일반 React 컴포넌트에 대해서는 별다른 설정 없이 shallow rendering 할 수 있고, [SFC(Stateless Functional Component)](https://facebook.github.io/react/docs/reusable-components.html#stateless-functions)의 경우 `displayName` 값을 적어주어야 컴포넌트 이름으로 탐색할 수 있게 된다.
 
 ## 성능 - 렌더링
 
-애플리케이션은 여러 React 컴포넌트들을 컴포짓 패턴으로 조합해 사용한다. 큰 그림에서 컴포넌트들이 마치 트리 형태로 구성된 것을 알 수 있다. 특정 컴포넌트의 상태가 변경될 때 하위 컴포넌트들이 연쇄적으로 렌더링 되며 운영되는 구조다.
+애플리케이션은 여러 React 컴포넌트들을 컴포짓 패턴으로 조합해 사용한다. 큰 그림에서 컴포넌트들이 마치 트리 형태로 구성된다. 특정 컴포넌트의 상태가 변경될 때 하위 컴포넌트들이 연쇄적으로 렌더링 되며 운영되는 구조다.
 
 React는 기본적으로 실제로 변경된 부분만을 가려내어 DOM을 조작하도록 하는 최적화된 렌더링 엔진을 가지고 있다. 공식 사이트에 있는 [O(n3)의 복잡도를 O(n)으로 줄이려는 방법](https://facebook.github.io/react/docs/reconciliation.html)문서는 상당히 흥미진진한데 기본적인 가이드 문서만 잘 따르면 자연스럽게 이 알고리즘이 적용돼 서비스에 문제가 없는 성능을 보장한다.
 
@@ -195,7 +193,7 @@ const mapStateToProps = state => ({
 ## 기타 - redux-saga
 
 > '기타' 섹션에서는 필수는 아니지만, 상황에 따라 유용하게 사용할 수 있는 도구를 소개한다.
-> 넘어가도 무방하지만 때에 따라 골치 아픈 문제를 해결할 수 있으니 한 번쯤 읽어보기를 권한다.
+> 간혹 가이드에서 권장하는 방향보다 더 효율적이라 생각하는 방법으로 구현하는 경우가 있는데 이때 해결하기 어려운 문제가 생길 수 있다. 실제 필자가 겪었던 어려움을 해결했던 도구들이라 도움이 될 것이라 믿는다.
 
 React로 게시판 애플리케이션을 만든다고 할 때 `Store`의 구조를 다음과 같은 두 가지로 설계한다.
 
@@ -221,13 +219,13 @@ React로 게시판 애플리케이션을 만든다고 할 때 `Store`의 구조�
 }
 ```
 
-간단하게 내용을 곧바로 뷰에 노출하는 형태이다. 일반적으로 최소한을 사용하는 편을 선호하기 때문에 이 방식으로 구현한다. 하지만 content를 변경시키는 action이 비동기로 dispatch 될 경우 문제가 발생한다.
+간단하게 내용을 곧바로 뷰에 노출하는 형태이다. 일반적으로 최소한의 정보를 유지하는 설계를 선호하기 때문에 이 방식으로 구현한다. 하지만 content를 변경시키는 action이 비동기로 dispatch 될 경우 문제가 발생한다.
 
-사용자가 빠르게 발생시킬 수 있는 동작에 API 호출을 구현할 경우 응답 순서에 따라 원하지 않는 결과가 발생할 수 있다. 예를 들어 페이지 새로고침이 없는 SPA 형태의 애플리케이션에서 일관된 사용자 경험을 위해 브라우저의 앞, 뒤 기능을 구현하는 경우가 있다.
+사용자가 빠르게 수행할 수 있는 동작에 API 호출을 구현할 경우 응답 순서에 따라 원하지 않는 결과가 발생할 수 있다. 예를 들어 SPA(Single Page Application) 형태의 애플리케이션에서 일관된 사용자 경험을 위해 브라우저의 앞, 뒤 기능을 구현하는 경우가 있다.
 
-이때 빠르게 앞, 뒤, 앞 단축키를 눌러 원래 페이지로 돌아올 경우 content가 변경되기 위한 조건은 API 응답이 도착했을 때인데 이 응답(앞(1), 뒤(2), 앞(3))의 순서는 보장되지 않는다. 사용자는 3번째 요청의 본문이 보일 것이라 예상하지만 네트워크 환경에 따라 1, 3, 2의 순서로 응답할 수도 있는데 이 경우 브라우저의 URL과 전혀 관련없는 페이지가 보일 수 있다.
+content가 실제 변경되는 시점은 API응답이 도착하는 시점 즉 비동기 시점이다. 브라우저의 앞, 뒤, 앞 단축키를 빠르게 이동한 경우 순서대로 API요청을 할 진 몰라도  응답(앞(1), 뒤(2), 앞(3))의 순서는 네트워크 환경과 같은 여러 요인에 따라 보장되지 않는다. 결국 사용자는 브라우저의 URL과 전혀 관련없는 페이지를 보게 될 수 있다.
 
-이를 해결하기 위해서는 일부 action의 dispatch 순서에 동시성 제어가 필요하다. 이때 redux-saga 라이브러리가 큰 도움이 된다. 사실 saga는 트랜잭션 처리에서 원자성과 가용성을 트레이드오프로 일련의 서브 트랜젝션을 완전히 성공하거나 또는 중도 실패 시 완전 복구를 보장하기 위한 패턴이다. (자세한 소개는 [Saga background](http://yelouafi.github.io/redux-saga/docs/introduction/SagaBackground.html)을 참고 바란다)
+이를 해결하기 위해서는 일부 action의 dispatch 순서에 동시성 제어가 필요하다. 이때 redux-saga 라이브러리가 큰 도움이 된다. 사실 saga 패턴은 트랜잭션 처리에서 원자성과 가용성을 트레이드오프로 일련의 서브 트랜젝션을 완전히 성공하거나 또는 중도 실패 시 완전 복구를 보장하기 위한 패턴이다. (자세한 소개는 [Saga background](http://yelouafi.github.io/redux-saga/docs/introduction/SagaBackground.html)을 참고 바란다)
 
 redux-saga는 이 패턴에서 아이디어를 채용해 일련의 action dispatching이 완전히 끝나거나 중도 실패 시 하나도 dispatching 되지 않음 (`Store`가 변하지 않았음)을 보장하는 기능을 제공한다. 이 기능을 이용하면 앞서 언급했던 요청과 응답의 순서에 따른 문제를 해결할 수 있다.
 
@@ -260,7 +258,7 @@ function* routeToFileList() {
 /**
  * redux-saga는 한 애플리케이션에 main saga 하나를 지원한다
  * Generator의 특성에 따라 이 main은 임베디드 프로그래밍의
- * main처럼 끝나지 않고 계속 실행된다.
+ * void main() 처럼 끝나지 않고 계속 실행된다.
  */
 function* main() {
   /**
@@ -271,7 +269,7 @@ function* main() {
 }
 ```
 
-이 라이브러리는 현재도 정말 활발하게 유지 보수되고 있다. 그리고 '아직' [질문성 이슈](https://github.com/yelouafi/redux-saga/issues/367)에도 정말 친절하게 답변을 해 주고 있다. 그래서 애착이 가는 라이브러리이다.
+이 라이브러리는 현재도 정말 활발하게 유지 보수되고 있다. 그리고 '아직' [질문성 이슈](https://github.com/yelouafi/redux-saga/issues/367)에도 정말 친절하게 답변을 해 주고 있다. 그래서 더욱 더 애착이 가는 라이브러리이다.
 
 ![그림설명](https://cloud.githubusercontent.com/assets/151614/15804101/3b94db22-2b38-11e6-8f99-84bf68772055.jpg)
 > `takeLatest()` 에 대해 질문한 이슈에 그림으로 설명해주었다.
