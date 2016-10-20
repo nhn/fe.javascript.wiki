@@ -46,11 +46,11 @@
 
 [karma](http://karma-runner.github.io)는 웹서버를 내장하고 있는 실행 프로그램이다. [설정 파일]을 읽어 필요한 소스가 포함된 HTML 파일을 만들거나 브라우저로 열어 특정 JS 함수를 자동으로 실행해주는 기능을 가지고 있다. 또 6번 결과 항목을 원하는 형태 (console, junit, teamcity)의 포멧으로도 출력하는 것도 가능하다. (CI에 응용할 수 있다)
 
-[jasmine](http://jasmine.github.io/) 은 `describe()`, `it()` 메서드를 제공하는 테스트 라이브러리이다. 3 ~ 5번 코드가 테스트마다 포함되어 있으면 테스트의 의도가 희석되고 불필요한 코드량 증가를 일으키는데 `beforeEach()`, `beforeAll()` 과 같은 API를 사용하면 중복을 제거하고 깔끔한 테스트를 작성할 수 있다.
+[jasmine](http://jasmine.github.io/) 은 `describe()`, `it()` 메서드를 제공하는 테스트 도구이다. 3 ~ 5번 코드가 테스트마다 포함되어 있으면 테스트의 의도가 희석되고 불필요한 코드량 증가를 일으키는데 `beforeEach()`, `beforeAll()` 과 같은 API를 사용하면 중복을 제거하고 깔끔한 테스트를 작성할 수 있다.
 
-[enzyme](http://airbnb.io/enzyme/)은 React 컴포넌트 테스팅 라이브러리로 컴포넌트의 마크업이 복잡할수록 테스트 코드도 복잡해지기 마련인데 추상화 API를 통해 깔끔하게 마크업을 확인할 수 있는 API를 제공한다.
+[enzyme](http://airbnb.io/enzyme/)은 React 컴포넌트 테스팅 도구로 컴포넌트의 마크업이 복잡할수록 테스트 코드도 복잡해지기 마련인데 추상화 API를 통해 깔끔하게 마크업을 확인할 수 있는 API를 제공한다.
 
-설명했던 라이브러리를 사용한 테스트 코드이다.
+설명했던 도구를 사용한 테스트 코드이다.
 
 ```js
 import {mount} from 'enzyme'
@@ -185,7 +185,7 @@ const mapStateToProps = state => ({
 });
 ```
 
-이제 `getGreetings`는 [Reselect](https://github.com/reactjs/reselect)라이브러리의 API `createSelector()`를 통해 최적화되었다. 파라미터가 같으면 템플릿 연산을 하지 않고 캐시된 이전 실행의 결과를 반환한다. `friends`만 변경된 경우 `getGreetings`의 템플릿 연산은 하지 않는다.
+이제 `getGreetings`는 [Reselect](https://github.com/reactjs/reselect)의 API `createSelector()`를 통해 최적화되었다. 파라미터가 같으면 템플릿 연산을 하지 않고 캐시된 이전 실행의 결과를 반환한다. `friends`만 변경된 경우 `getGreetings`의 템플릿 연산은 하지 않는다.
 
 가이드 문서에 따르면 파라미터 비교는 `===` 연산자로 수행하며 API를 통해 얼마든지 변경할 수 있다. 만약 `getGreetings`가 프로젝트 전체에서 유틸적인 성격으로 쓰이는 경우 별도의 모듈로 만들면 프로젝트 전체에서 성능 향상 효과를 얻을 수 있다.
 
@@ -224,7 +224,7 @@ React로 게시판 애플리케이션을 만든다고 할 때 `Store`의 구조�
 
 content가 실제 변경되는 시점은 API응답이 도착하는 시점 즉 비동기 시점이다. 브라우저의 앞, 뒤, 앞 단축키를 이용해 빠르게 이동한 경우 순서대로 API요청을 할 진 몰라도  응답(앞(1), 뒤(2), 앞(3))의 순서는 네트워크 환경과 같은 여러 요인에 따라 보장되지 않는다. 결국 사용자는 브라우저의 URL과 전혀 관련없는 페이지를 보게 될 수 있다.
 
-이를 해결하기 위해서는 일부 action의 dispatch 순서에 동시성 제어가 필요하다. 이때 redux-saga 라이브러리가 큰 도움이 된다. 사실 saga 패턴은 트랜잭션 처리에서 원자성과 가용성을 트레이드오프로 일련의 서브 트랜젝션을 완전히 성공하거나 또는 중도 실패 시 완전 복구를 보장하기 위한 패턴이다. (자세한 소개는 [Saga background](http://yelouafi.github.io/redux-saga/docs/introduction/SagaBackground.html)을 참고 바란다)
+이를 해결하기 위해서는 일부 action의 dispatch 순서에 동시성 제어가 필요하다. 이때 redux-saga 도구가 큰 도움이 된다. 사실 saga 패턴은 트랜잭션 처리에서 원자성과 가용성을 트레이드오프로 일련의 서브 트랜젝션을 완전히 성공하거나 또는 중도 실패 시 완전 복구를 보장하기 위한 패턴이다. (자세한 소개는 [Saga background](http://yelouafi.github.io/redux-saga/docs/introduction/SagaBackground.html)을 참고 바란다)
 
 redux-saga는 이 패턴에서 아이디어를 채용해 일련의 action dispatching이 완전히 끝나거나 중도 실패 시 하나도 dispatching 되지 않음 (`Store`가 변하지 않았음)을 보장하는 기능을 제공한다. 이 기능을 이용하면 앞서 언급했던 요청과 응답의 순서에 따른 문제를 해결할 수 있다.
 
@@ -268,13 +268,13 @@ function* main() {
 }
 ```
 
-이 라이브러리는 현재도 정말 활발하게 유지 보수되고 있다. 그리고 '아직' [질문성 이슈](https://github.com/yelouafi/redux-saga/issues/367)에도 정말 친절하게 답변을 해 주고 있다. 그래서 더욱 더 애착이 가는 라이브러리이다.
+이 도구는 현재도 정말 활발하게 유지 보수되고 있다. 그리고 '아직' [질문성 이슈](https://github.com/yelouafi/redux-saga/issues/367)에도 정말 친절하게 답변을 해 주고 있다. 그래서 더욱 더 애착이 가는 도구이다.
 
 ![그림설명](https://cloud.githubusercontent.com/assets/151614/15804101/3b94db22-2b38-11e6-8f99-84bf68772055.jpg)
 > `takeLatest()` 에 대해 질문한 이슈에 그림으로 설명해주었다.
 
 
-`takeLatest()` 뿐만 아니라, `takeEvery()`, `throttle()`과 같은 고급 동시성 제어 기능과 프로세스 블록 없이 saga를 수행하는 fork, 각 saga 간 데이터 통신을 위한 channel 등의 API를 제공한다. 전부가 아니더라도 동시성 제어용 high level 함수만으로도 충분히 가치 있는 라이브러리이다.
+`takeLatest()` 뿐만 아니라, `takeEvery()`, `throttle()`과 같은 고급 동시성 제어 기능과 프로세스 블록 없이 saga를 수행하는 fork, 각 saga 간 데이터 통신을 위한 channel 등의 API를 제공한다. 전부가 아니더라도 동시성 제어용 high level 함수만으로도 충분히 가치 있는 도구이다.
 
 ## 기타 - normalizr
 
@@ -410,6 +410,6 @@ console.log(result);
 
 지금까지 React의 기본 내용부터 성능 최적화까지 다뤘다. React는 웹 애플리케이션 개발의 가장 큰 걸림돌인 성능 문제를 Virtual DOM을 통해 쉽게 해결할 수 있는 설루션을 제공한다. 특히 JSX 문법을 이용하면 기존 HTML 마크업을 작성하듯 컴포넌트를 만들 수 있다는 점은 좋은 장점이다.
 
-특히 비슷한 웹 애플리케이션 라이브러리 중 사용자층이 가장 두텁고 오래되었다. 복잡하고 어려운 일을 간단하게 풀어낼 수 있는 수 많은 라이브러리가 있다. 잘 선택해 사용한다면 전문 지식이 없어도 고 품질의 애플리케이션을 개발할 수 있다. 그리고 '기타' 항목에서 소개한 라이브러리 모두 React의 개발자 [Dan Abramov](https://github.com/gaearon)가 기여하고 또 권장하고 있다.
+특히 비슷한 웹 애플리케이션 프레임웍 중 사용자층이 가장 두텁고 오래되었다. 복잡하고 어려운 일을 간단하게 풀어낼 수 있는 수 많은 도구가 있다. 잘 선택해 사용한다면 전문 지식이 없어도 고 품질의 애플리케이션을 개발할 수 있다. 그리고 '기타' 항목에서 소개한 도구들 모두 React의 개발자 [Dan Abramov](https://github.com/gaearon)가 기여하고 또 권장하고 있다.
 
 현재 TOASTDrive 웹 사이트는 React로 개발되고 있다. 프로젝트에 도입을 고려하고 있거나 궁금한 사항이 있다면 언제든지 dl_javascript@nhnent.com 으로 문의 바란다.
