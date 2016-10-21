@@ -28,7 +28,7 @@ ReactDOM.render(
 위 코드는 "Hello React"라는 문구를 보여주는 간단한 React 예제다.
 
 `React.createClass()`로 `<p>Hello React</p>` 형태의 엘리먼트를 반환하는 `HelloReact` 컴포넌트를 생성하고,
-`ReactDOM.render()`는 `HelloReact` 컴포넌트를 DOM에 렌더링 하여 "Hello React"라는 문구를 브라우저에 표시한다.
+`ReactDOM.render()`로 `HelloReact` 컴포넌트를 DOM에 렌더링한다.
 
 여기서 `ReactDOM`은 DOM과 React를 연결시켜주는 역할을 하는 객체로, 컴포넌트를 렌더링하거나 DOM을 직접 탐색 하는데 사용한다.
 > `ReactDOM`은 브라우저에서만 유효한 객체로 0.14버전 까지는 `React`에 포함되어 있었지만 0.15 버전 부터는 `React`객체를 브라우저 이외의 환경에서도 사용할 수 있게 하기 위해 별도로 분리했다.
