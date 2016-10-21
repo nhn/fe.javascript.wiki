@@ -11,7 +11,7 @@ React는 다음의 세가지 특징을 갖고 있다.
 * React는 부모 컴포넌트에서 하위 컴포넌트로 전달하는 단방향의 단순한 데이터 흐름을 갖고있어 데이터 추적과 디버깅을 쉽게 해준다.
 
 
-### 개발 환경
+## 개발 환경
 
 ```javascript
 var HelloReact = React.createClass({
@@ -83,12 +83,12 @@ babel, webpack을 사용하기 위해선 관련된 npm 모듈들을 모두 설�
 > React는 npm에 익숙하지 않은 사용자를 위해 [초심자용 키트](https://facebook.github.io/react/downloads/react-15.3.2.zip)도 제공하고 있다.
 
 
-### React의 구조
+## React의 구조
 
 React 애플리케이션의 전체 구조는 컴포짓 패턴으로 구성된 컴포넌트의 트리다.
 [컴포넌트 트리 그림]
 
-##### props
+### props
 부모 컴포넌트는 하위 컴포넌트로 데이터를 전달하기 위해 `props`를 사용하고있는데,
 데이터를 전달받은 하위 컴포넌트에서 `this.props`라는 구문으로 `render` 메서드에서 사용할 수 있다.
 
@@ -108,7 +108,7 @@ ReactDOM.render(
 
 부모로 부터 변경된 props를 전달받게 되면 해당 컴포넌트와 모든 자식 컴포넌트들을 다시 렌더링한다.
 
-##### states
+### states
 
 컴포넌트 자체의 상태를 관리하기 위해 `state`를 사용한다. 부모 컴포넌트의 경우 `state`의 데이터를 이용해 하위 컴포넌트에 `props`로 전달하기도 한다.
 state를 변경하려면 `setState()`를 사용해야 한다.
@@ -132,7 +132,7 @@ class LikeButton extends React.Component {
 `setState()` 메서드가 호출 될 때에도 해당 컴포넌트와 모든 자식 컴포넌트들을 다시 렌더링한다.
 
 
-##### 컴포넌트 생명주기(lifecycle)
+### 컴포넌트 생명주기(lifecycle)
 
 컴포넌트가 페이지에 보여질 때를 마운트(mount)된다고 하고 페이지에서 없어질 때를 언마운트(unmount)된다고 정의할때,
 컴포넌트의 마운트와 언마운트사이에는 다음과 같은 생명주기(lifecycle) 함수들이 동작한다.
@@ -147,7 +147,7 @@ class LikeButton extends React.Component {
 생명주기 함수가 동작할 때 각 주기에 해당하는 props와 state 정보를 제공하고 있어, 이를 바탕으로 원하는 작업을 진행할 수 있다
 
 
-##### 컴포넌트간 데이터 전달
+### 컴포넌트간 데이터 전달
 
 React는 단방향 데이터 흐름을 갖고 있기 때문에 부모 컴포넌트에서 하위 컴포넌트로 데이터(props)를 전달할 수 있다.
 
@@ -164,7 +164,7 @@ React와 같이 단방향 데이터 흐름을 갖고 있으면 더욱 좋을 것
 
 이런 고민을 해결할 수 있는 것이 바로 Redux다.
 
-### Redux와 React
+## Redux와 React
 
 Redux는 Facebook에서 개발한 단방향 흐름 아케텍처인 [Flux](https://facebook.github.io/flux/)의 구현체로,
 자바스크립트 애플리케이션을 위한 예측 가능한 상태 컨테이너다.
@@ -194,21 +194,20 @@ Redux는 'react-redux'라는 npm 모듈을 이용해 React에서 사용할 수 �
 ReactRedux모듈의 connect라는 메서드를 이용하면 React 컴포넌트에서 Redux store에 접근할 수 있는 스마트(smart) 컴포넌트를 만들 수 있다.
 > Redux 없이 부모 컴포넌트로부터 props만 전달 받는 컴포넌트를 덤(dumb) 컴포넌트라고 부른다.
 
-컴포넌트간에 데이터 전달이 필요한 경우 해당 컴포넌트를 모두 스마트 컴포넌트로 만들면 된다.
-두 컴포넌트간에 공유할 데이터를 Redux store에 관리하면 서로 필요한 데이터를 공유할 수 있게 된다.
-(스마트 컴포넌트를 만들어주는 connect 함수는 내부적으로 React 컴포넌트의 setState를 호출하여 컴포넌트가 필요한 값을 설정하고 컴포넌트를 갱신하게 해주는 동작을 하고 있어서
-store가 갱신되면 갱신된 값을 사용하는 컴포넌트는 자동으로 다시 렌더링을 하게 된다.)
+바로 이 스마트 컴포넌트를 이용하면 컴포넌트간의 데이터 전달 문제를 해결할 수 있다.
+데이터 전달을 해야하는 컴포넌트 모두를 스마트 컴포넌트로 만들면 컴포넌트 간에 Redux store를 통해 데이터를 공유하기 때문에 문제가 해결된다.
 
 ![with redux](https://cloud.githubusercontent.com/assets/2888775/19589525/8e8f54e8-97a7-11e6-9d4e-129be73fb95d.png)
 
 _출처: https://css-tricks.com/learning-react-redux/_
 
 Redux의 단일 스토어는 서버 렌더링을 위한 준비가 될 수 도 있다.
-(작성 예정)
 
-### 이벤트 핸들링
+작성중 ...
 
-#### ReactDOM에서 이벤트 바인딩
+## 이벤트 핸들링
+
+### ReactDOM에서 이벤트 바인딩
 
 ReactDOM에서 DOM 엘리먼트에 할당할 수 있는 속성을 정의할때에는 JSX 엘리먼트에 `<button class="btn" />`와 같이 속성으로 정의하는데,
 이벤트 핸들러도 마찬가지로 JSX 엘리먼트에 카멜케이스(camelCase)로(`<button onClick='...' />`) 할당한다.
@@ -227,13 +226,14 @@ class Btn extends Component {
 }
 ```
 
-#### 이벤트 위임(delegation)
+### 이벤트 위임(delegation)
 
 JSX 엘리먼트에 이벤트를 할당 하면 React는 이벤트를 해당 엘리먼트에 바인딩하지 않고 document.body에 위임된 형태로 동작하게 한다.
 이벤트 위임의 이점은 [왜 이벤트 위임을 해야하는가?](https://github.com/nhnent/fe.javascript/wiki/August-22-August-26,-2016#%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%9C%84%EC%9E%84%EC%9D%98-%EC%9D%B4%EC%A0%90)
 문서를 참고하기 바란다.
 
-#### 통합적인(Synthetic) 이벤트
+
+### 통합적인(Synthetic) 이벤트
 
 React의 할당된 이벤트 핸들러는 브라우저 네이티브 이벤트의 크로스 브라우저 래퍼(wrapper)인 `SyntheticEvent`의 인스턴스에 전달된다.
 SyntheticEvent는 네이티브 이벤트와 같은 인터페이스를 갔고 있다. 네이티브 이벤트가 필요하다면 `.nativeEvent`를 사용할 수 도 있다.
