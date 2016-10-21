@@ -204,16 +204,63 @@ store가 갱신되면 갱신된 값을 사용하는 컴포넌트는 자동으로
 _출처: https://css-tricks.com/learning-react-redux/_
 
 Redux의 단일 스토어는 서버 렌더링을 위한 준비가 될 수 도 있다.
+(작성 예정)
 
-작성중
+### 이벤트 핸들링
+
+#### ReactDOM에서 이벤트 바인딩
+
+ReactDOM에서 DOM 엘리먼트에 할당할 수 있는 속성을 정의할때에는 JSX 엘리먼트에 `<button class="btn" />`와 같이 속성으로 정의하는데,
+이벤트 핸들러도 마찬가지로 JSX 엘리먼트에 카멜케이스(camelCase)로(`<button onClick='...' />`) 할당한다.
+
+```javascript
+function onClick(e) {
+  //...
+}
+
+class Btn extends Component {
+
+    render() {
+        return (
+            <button onClick='{e => onClick(e)}' />
+        );
+    }
 
 
+}
+```
 
+#### 이벤트 위임(delegation)
 
+JSX 엘리먼트에 이벤트를 할당 하면 React는 이벤트를 해당 엘리먼트에 바인딩하지 않고 document.body에 위임된 형태로 동작하게 한다.
+이벤트 위임의 이점은 [왜 이벤트 위임을 해야하는가?](https://github.com/nhnent/fe.javascript/wiki/August-22-August-26,-2016#%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%9C%84%EC%9E%84%EC%9D%98-%EC%9D%B4%EC%A0%90)
+문서를 참고하기 바란다.
 
+#### 통합적인(Synthetic) 이벤트
 
+React의 할당된 이벤트 핸들러는 브라우저 네이티브 이벤트의 크로스 브라우저 래퍼(wrapper)인 `SyntheticEvent`의 인스턴스에 전달된다.
+SyntheticEvent는 네이티브 이벤트와 같은 인터페이스를 갔고 있다. 네이티브 이벤트가 필요하다면 `.nativeEvent`를 사용할 수 도 있다.
 
+SyntheticEvent는 풀링(이벤트 객체를 재사용하기 위해 이벤트 객체 pool을 관리)되기 때문에 이벤트 핸들러 내부에서 비동기로 이벤트 객체에 접근하면 null을 반환하게 된다.
+```
+function onClick(event) {
+  console.log(event); // => nullified object.
+  console.log(event.type); // => "click"
+  var eventType = event.type; // => "click"
 
+  setTimeout(function() {
+    console.log(event.type); // => null
+    console.log(eventType); // => "click"
+  }, 0);
+
+  // Won't work. this.state.clickEvent will only contain null values.
+  this.setState({clickEvent: event});
+
+  // You can still export event properties.
+  this.setState({eventType: event.type});
+}
+```
+비동기로 이벤트 객체에 접근하려면 예제와 같이 변수에 캐싱(`var eventType = event.type`)한 후 사용해야 한다.
 
 ## 테스트
 
