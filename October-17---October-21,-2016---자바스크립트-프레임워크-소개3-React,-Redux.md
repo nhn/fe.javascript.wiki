@@ -2,15 +2,20 @@
 
 페이스북에서 개발한 React는 재사용 가능한 UI를 생성할 수 있게 도와주는 오픈소스 라이브러리다.
 
+> `React는 Facebook에서 개발한 오픈소스 UI 프레임웍이다.` (브랜드명 표기, 중복)
+
 React는 사용자 액션에 따라 DOM을 일일이 다루었던 과거 개발방식(jQuery와 같은 라이브러리만을 사용하는)과는 달리
 개발자가 DOM을 직접 다루지 않고 데이터 상태에 따라 자동으로 UI를 관리해 주기 때문에, 개발자는 단순히 특정 시점에 대한 표현만 해주면 된다.
 
+> `개발자는 단순히 특정 상태에 대한 뷰의 변화만 구현하면 된다.`
+
 React는 다음의 세가지 특징을 갖고 있다.
+
 * React는 UI 컴포넌트를 만들기 위한 라이브러리이며 React의 컴포넌트는 [컴포짓 패턴](https://ko.wikipedia.org/wiki/컴포지트_패턴)으로 조합해 사용한다.
 * React는 Virtual DOM을 사용하여 변경된 부분에 대한 최소한의 DOM 처리로 UI를 업데이트 하여 애플리케이션의 성능을 향상 시킨다.
 * React는 부모 컴포넌트에서 하위 컴포넌트로 전달하는 단방향의 단순한 데이터 흐름을 갖고있어 데이터 추적과 디버깅을 쉽게 해준다.
 
-React에 대해 자세히 알아보자.
+~~React에 대해 자세히 알아보자.~~
 
 ## 개발 환경
 
@@ -31,18 +36,25 @@ ReactDOM.render(
 예제에서는 `React.createClass()` 메서드로 생성된 `HelloReact` 컴포넌트가 `<p>Hello React</p>` 형태의 엘리먼트를 반환하고 있으며,
 `ReactDOM.render()`라는 메서드에 `HelloReact` 컴포넌트를 전달 하여 ID가 'container'인 DOM 엘리먼트에 렌더링 하여 브라우저에 "Hello React"라는 문구를 표시한다.
 
+> 윗글 좀 복잡한데요?
+
 여기서 `ReactDOM`은 DOM과 React를 연결시켜주는 역할을 하는 객체로, 컴포넌트를 렌더링하거나 DOM을 직접 탐색 하는데 사용한다.
+
 > `ReactDOM`은 브라우저에서만 유효한 객체로 0.14버전 까지는 `React`에 포함되어 있었지만 0.15 버전 부터는 `React`객체를 브라우저 이외의 환경에서도 사용할 수 있게 하기 위해 별도로 분리했다.
 
 그러면 `HelloReact` 컴포넌트의 반환 엘리먼트의 형태를 약간 바꿔보자.
 `<p><span>Hello</span> <span>React</span></p>`와 같이 Hello와 React를 두개의 span 엘리먼트로 구분하여 표시하고 싶다.
-```
+
+```js
 var HelloReact = React.createClass({
   render: function() {
     return React.DOM.p(null, React.DOM.span('Hello') + React.DOM.span(this.props.message));
   }
 });
 ```
+
+> 위에 + 연산인데 맞는 건가요?
+
 HelloReact 컴포넌트가 어떤 형태의 엘리먼트를 반환하는지 알아보기 힘들다. 이런 방식으로는 UI 표현이 너무 어렵다.
 React에서는 UI 표현의 편의를 위해 XML 형태의 구문을 자바스크립트 구문 사이에 사용할 수 있는 JSX 문법을 제공한다.
 JSX를 사용하면 어려웠던 중첩 엘리먼트 표현을 결과 엘리먼트와 유사한 XML 형태로 쉽게 할 수 있다.
@@ -62,6 +74,7 @@ ReactDOM.render(
 
 만일 React개발시에 es6문법을 사용할 수 있다면 컴포넌트를 생성할때 React.createClass가 아닌 es6의 class extends 문법 사용을 추천한다.
  React 자체가 클래스 라이브러리가 아닌 UI 라이브러리인 만큼 React.createClass 보다는 원래 기능을 잘 하는 class extends 문법을 사용하는 것이 더 적합하기 때문이다.
+
 ```javascript
 class HelloReact extends React.Component {
   render () {
@@ -94,6 +107,7 @@ React 애플리케이션의 전체 구조는 컴포짓 패턴으로 구성된 �
 데이터를 전달받은 하위 컴포넌트에서 `this.props`라는 구문으로 `render` 메서드에서 사용할 수 있다.
 
 'props'는 'Hello React' 예제에서도 사용했다.
+
 ```javascript
 var HelloReact = React.createClass({
   render: function() {
