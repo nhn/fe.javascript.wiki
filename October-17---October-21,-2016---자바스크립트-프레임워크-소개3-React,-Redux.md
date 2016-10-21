@@ -144,8 +144,7 @@ class LikeButton extends React.Component {
 * componentWillUpdate() - 업데이트 직후에 발생
 * componentWillUnmount() - 언마운트 직전에 발생
 
-생명주기 함수가 동작할 때 각 주이게 해당하는 props와 state 정보를 제공하고 있어,
-해당 props와 state 를 이용해 원하는 작업을 처리할 수 있다.
+생명주기 함수가 동작할 때 각 주기에 해당하는 props와 state 정보를 제공하고 있어, 이를 바탕으로 원하는 작업을 진행할 수 있다
 
 
 ##### 컴포넌트간 데이터 전달
