@@ -200,7 +200,7 @@ ReactRedux모듈의 connect라는 메서드를 이용하면 React 컴포넌트�
 (스마트 컴포넌트를 만들어주는 connect 함수는 내부적으로 React 컴포넌트의 setState를 호출하여 컴포넌트가 필요한 값을 설정하고 컴포넌트를 갱신하게 해주는 동작을 하고 있어서
 store가 갱신되면 갱신된 값을 사용하는 컴포넌트는 자동으로 다시 렌더링을 하게 된다.)
 
-![image](https://github.nhnent.com/storage/user/429/files/298d383a-97a7-11e6-8400-a372f071e822)
+![with redux](https://cloud.githubusercontent.com/assets/2888775/19589525/8e8f54e8-97a7-11e6-9d4e-129be73fb95d.png)
 
 _출처: https://css-tricks.com/learning-react-redux/_
 
