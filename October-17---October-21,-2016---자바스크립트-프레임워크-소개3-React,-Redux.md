@@ -1,6 +1,6 @@
 > 작성중입니다.
 
-Facebook과 Instagram, Airbnb등에서 사용하고 있는 React는 Facebook에서 개발한 오픈소스 UI 프레임웍이다. 
+Facebook과 Instagram, Airbnb등에서 사용하고 있는 React는 Facebook에서 개발한 오픈소스 UI 프레임웍이다.
 
 React는 사용자 액션에 따라 DOM을 일일이 다루었던 과거 개발방식(jQuery와 같은 라이브러리만을 사용하는)과는 달리
 개발자가 DOM을 직접 다루지 않고 데이터 상태에 따라 자동으로 UI를 관리해 주기 때문에, 개발자는 단순히 특정 상태에 대한 뷰의 변화만 구현하면 된다.
@@ -149,17 +149,61 @@ class LikeButton extends React.Component {
 
 ##### 컴포넌트간 데이터 전달
 
-React는 단방향 데이터 흐름을 갖고 있기 때문에 부모 컴포넌트에서 하위 컴포넌트로 데이터를 전달할 수 있다.
+React는 단방향 데이터 흐름을 갖고 있기 때문에 부모 컴포넌트에서 하위 컴포넌트로 데이터(props)를 전달할 수 있다.
 
-만약 상하 관계가 아닌 컴포넌트간에 공유하거나 전달해야 하는 데이터가 있다면 어떻게 처리해야 할까?
+만약 상하 관계가 아닌 컴포넌트간에 전달해야 한다면 어떻게 처리해야 할까?
 부모가 같은 컴포넌트 사이라면 부모의 state를 이용할 수 있다.
-부모 컴포넌트가 자신의 state를 변경할 수 있는 함수를 props를 통해 하위 컴포넌트에 내려주기만 하면 되는 것이다.
+부모 컴포넌트가 자신의 state를 변경할 수 있는 함수를 props를 통해 하위 컴포넌트에 내려주고 하위 컴포넌트는 해당 함수를 통해 상태를 공유할 수 있다.
 
-그렇다면 거리가 먼 경우는 어떻게 처리해야 할까?
-props를 재귀적으로 넘겨주면서 처리하면 어찌어찌 가능할 것 같은데 별로 좋은 방법 같지는 않다.
+그렇다면 컴포넌트간의 거리가 먼 경우는 어떻게 처리해야 할까?
+props를 재귀적으로 넘겨주면서 처리하면 어찌어찌 가능할 것 같은데... 별로 좋은 방법은 아닌 것 같다.
+
+어떻게 하면 이 문제를 해결할 수 있을까?
+데이터 공유가 필요한 컴포넌트가 공통된 모델을 바라볼 수 있다면 이런 문제를 해결할 수 있지 않을까?
+React와 같이 단방향 데이터 흐름을 갖고 있으면 더욱 좋을 것 같은데...
+
+이런 고민을 해결할 수 있는 것이 바로 Redux다.
+
+### Redux와 React
+
+Redux는 Facebook에서 개발한 단방향 흐름 아케텍처인 [Flux](https://facebook.github.io/flux/)의 구현체로,
+자바스크립트 애플리케이션을 위한 예측 가능한 상태 컨테이너다.
+
+Redux는 Store, Action creator, Reducer로 구성되어있고,
+
+1. 데이터를 보관하는 Store는 dispatch를 통해 데이터를 뷰로 전달
+1. 뷰는 받은 데이터로 UI 갱신
+1. UI로 부터 발생한 이벤트로 Action(Action creator로 생성)을 생성
+1. Reducer는 생성된 Action으로 Store를 갱신
+1. 갱신된 Store는 dispatch를 통해 다시 뷰에 데이터 전달
+
+과 같은 단방향 흐름을 갖는다.
+
+단방향 흐름하면 React 아닌가, 둘을 같이 사용해보자.
+React를 Redux와 같이 사용한다면 다음 그림과 같은 흐름을 보일 것이다.
+
+![redux and react data flow](http://www.theodo.fr/uploads/blog//2016/03/ui_workflow.png)
+
+_출처 : [Getting Started with React, Redux and Immutable: a Test-Driven Tutorial (Part 2)](https://www.theodo.fr/blog/2016/03/getting-started-with-react-redux-and-immutable-a-test-driven-tutorial-part-2/)_
+
+그림 상으로는 완벽하다.
+그런데 Redux를 사용하더라도 최상단 컴포넌트에만 Redux store가 연결되면, 이전과 차이가 없지 않은가?
+이전 챕터에서 질문했던 거리가 먼 컴포넌트 간의 데이터 전달 문제는 해결이 안될 것 같다.
+
+다행스럽게도 컴포넌트의 깊이와 관계없이 Redux store에 접근할 수 있는 방법을 제공하고 있다.
+Redux는 'react-redux'라는 npm 모듈을 이용해 React에서 사용할 수 있는데,
+ReactRedux모듈의 connect라는 메서드를 이용하면 React 컴포넌트에서 Redux store에 접근할 수 있는 스마트(smart) 컴포넌트를 만들 수 있다.
+> Redux 없이 부모 컴포넌트로부터 props만 전달 받는 컴포넌트를 덤(dumb) 컴포넌트라고 부른다.
+
+컴포넌트간에 데이터 전달이 필요한 경우 해당 컴포넌트를 모두 스마트 컴포넌트로 만들면 된다.
+두 컴포넌트간에 공유할 데이터를 Redux store에 관리하면 서로 필요한 데이터를 공유할 수 있게 된다.
+(스마트 컴포넌트를 만들어주는 connect 함수는 내부적으로 React 컴포넌트의 setState를 호출하여 컴포넌트가 필요한 값을 설정하고 컴포넌트를 갱신하게 해주는 동작을 하고 있어서
+store가 갱신되면 갱신된 값을 사용하는 컴포넌트는 자동으로 다시 렌더링을 하게 된다.)
+
+
+Redux의 단일 스토어는 서버 렌더링을 위한 준비가 될 수 도 있다.
 
 작성중
-
 
 
 
