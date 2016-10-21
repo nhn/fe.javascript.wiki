@@ -171,11 +171,10 @@ Redux는 Facebook에서 개발한 단방향 흐름 아케텍처인 [Flux](https:
 
 Redux는 Store, Action creator, Reducer로 구성되어있고,
 
-1. 데이터를 보관하는 Store는 dispatch를 통해 데이터를 뷰로 전달
-1. 뷰는 받은 데이터로 UI 갱신
-1. UI로 부터 발생한 이벤트로 Action(Action creator로 생성)을 생성
+1. Store의 데이터로 뷰 렌더링
+1. 뷰로 부터 발생한 이벤트로 Action(Action creator로 생성)을 생성
 1. Reducer는 생성된 Action으로 Store를 갱신
-1. 갱신된 Store는 dispatch를 통해 다시 뷰에 데이터 전달
+1. 갱신된 Store로 뷰 렌더링
 
 과 같은 단방향 흐름을 갖는다.
 
