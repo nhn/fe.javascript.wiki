@@ -219,14 +219,11 @@ function onClick(e) {
 }
 
 class Btn extends Component {
-
     render() {
         return (
             <button onClick='{e => onClick(e)}' />
         );
     }
-
-
 }
 ```
 
