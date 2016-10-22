@@ -37,7 +37,7 @@ ReactDOM.render(
 그러면 `HelloReact` 컴포넌트의 반환 엘리먼트의 형태를 약간 바꿔보자.
 `<p><span>Hello</span><span>React</span></p>`와 같이 Hello와 React를 두개의 span 엘리먼트로 구분하여 표시하고 싶다면
 아래와 같이 코드를 수정해야 한다.
-```
+```javascript
 var HelloReact = React.createClass({
   render: function() {
     return React.DOM.p(null, React.DOM.span(null, 'Hello'), React.DOM.span(nul, this.props.message));
@@ -123,7 +123,7 @@ ReactDOM.render(
 컴포넌트 자체의 상태를 관리하기 위해 `state`를 사용한다. `state`의 데이터를 이용해 하위 컴포넌트에 `props`로 전달하기도 한다.
 state를 변경하려면 `setState()`를 사용해야 한다.
 
-```
+```javascript
 class LikeButton extends React.Component {
   constructor() {
     super();
@@ -252,7 +252,7 @@ React의 할당된 이벤트 핸들러는 브라우저 네이티브 이벤트의
 SyntheticEvent는 네이티브 이벤트와 같은 인터페이스를 갔고 있다. 네이티브 이벤트가 필요하다면 `.nativeEvent`를 사용할 수 도 있다.
 
 SyntheticEvent는 풀링(pooling, 이벤트 객체를 재사용하기 위해 이벤트 객체 pool을 관리)되기 때문에 이벤트 핸들러 내부에서 비동기로 이벤트 객체에 접근하면 null을 반환하게 된다.
-```
+```javascript
 function onClick(event) {
   console.log(event); // => nullified object.
   console.log(event.type); // => "click"
