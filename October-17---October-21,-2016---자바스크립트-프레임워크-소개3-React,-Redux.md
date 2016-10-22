@@ -1,14 +1,14 @@
 > 작성중입니다.
 
-Facebook과 Instagram, Airbnb등에서 사용하고 있는 React는 Facebook에서 개발한 오픈소스 UI 프레임웍이다.
+Facebook과 Instagram, Airbnb 등에서 사용하고 있는 React는 Facebook에서 개발한 오픈소스 UI 프레임웍이다.
 
-React는 사용자 액션에 따라 DOM을 일일이 다루었던 과거 개발방식(jQuery와 같은 라이브러리만을 사용하는)과는 달리
+React는 사용자 액션에 따라 DOM을 일일이 다루었던 과거 개발 방식(jQuery와 같은 라이브러리만을 사용하는)과는 달리
 개발자가 DOM을 직접 다루지 않고 데이터 상태에 따라 자동으로 UI를 관리해 주기 때문에, 개발자는 단순히 특정 상태에 대한 뷰의 변화만 구현하면 된다.
 
-React는 다음의 세가지 특징을 갖고 있다.
+React는 다음의 세 가지 특징을 갖고 있다.
 * React는 UI 컴포넌트를 만들기 위한 라이브러리이며 React의 컴포넌트는 [컴포짓 패턴](https://ko.wikipedia.org/wiki/컴포지트_패턴)으로 조합해 사용한다.
-* React는 Virtual DOM을 사용하여 변경된 부분에 대한 최소한의 DOM 처리로 UI를 업데이트 하여 애플리케이션의 성능을 향상 시킨다.
-* React는 부모 컴포넌트에서 하위 컴포넌트로 전달하는 단방향의 단순한 데이터 흐름을 갖고있어 데이터 추적과 디버깅을 쉽게 해준다.
+* React는 Virtual DOM을 사용하여 변경된 부분에 대한 최소한의 DOM 처리로 UI를 업데이트하여 애플리케이션의 성능을 향상 시킨다.
+* React는 부모 컴포넌트에서 하위 컴포넌트로 전달하는 단방향의 단순한 데이터 흐름을 갖고 있어 데이터 추적과 디버깅을 쉽게 해준다.
 
 ## 개발 환경
 
@@ -29,13 +29,13 @@ ReactDOM.render(
 위 코드는 "Hello React"라는 문구를 보여주는 간단한 React 예제다.
 
 `React.createClass()`로 `<p>Hello React</p>` 형태의 엘리먼트를 반환하는 `HelloReact` 컴포넌트를 생성하고,
-`ReactDOM.render()`로 `HelloReact` 컴포넌트를 DOM에 렌더링한다.
+`ReactDOM.render()`로 `HelloReact` 컴포넌트를 DOM에 렌더링 한다.
 
-여기서 `ReactDOM`은 DOM과 React를 연결시켜주는 역할을 하는 객체로, 컴포넌트를 렌더링하거나 DOM을 직접 탐색 하는데 사용한다.
-> `ReactDOM`은 브라우저에서만 유효한 객체로 0.14버전 까지는 `React`에 포함되어 있었지만 0.15 버전 부터는 `React`객체를 브라우저 이외의 환경에서도 사용할 수 있게 하기 위해 별도로 분리했다.
+여기서 `ReactDOM`은 DOM과 React를 연결해주는 역할을 하는 객체로, 컴포넌트를 렌더링 하거나 DOM을 직접 탐색하는데 사용한다.
+> `ReactDOM`은 브라우저에서만 유효한 객체로 0.14버전까지는 `React`에 포함되어 있었지만 0.15 버전부터는 `React`객체를 브라우저 이외의 환경에서도 사용할 수 있게 하기 위해 별도로 분리했다.
 
 그러면 `HelloReact` 컴포넌트의 반환 엘리먼트의 형태를 약간 바꿔보자.
-`<p><span>Hello</span><span>React</span></p>`와 같이 Hello와 React를 두개의 span 엘리먼트로 구분하여 표시하고 싶다면
+`<p><span>Hello</span><span>React</span></p>`와 같이 Hello와 React를 두 개의 span 엘리먼트로 구분하여 표시하고 싶다면
 아래와 같이 코드를 수정해야 한다.
 ```javascript
 var HelloReact = React.createClass({
@@ -44,7 +44,7 @@ var HelloReact = React.createClass({
   }
 });
 ```
-HelloReact 컴포넌트가 어떤 형태의 엘리먼트를 반환하는지 코드만으로 알아보기 힘들다. 이런 방식으로는 UI 표현이 너무 붎편하다.
+HelloReact 컴포넌트가 어떤 형태의 엘리먼트를 반환하는지 코드만으로 알아보기 힘들다. 이런 방식으로는 UI 표현이 너무 불편하다.
 
 ### JSX
 
@@ -66,8 +66,8 @@ ReactDOM.render(
 
 ### React에서의 es6
 
-만일 React개발시에 es6문법을 사용할 수 있다면 컴포넌트를 생성할때 React.createClass가 아닌 es6의 class extends 문법 사용을 추천한다.
- React 자체가 클래스 라이브러리가 아닌 UI 라이브러리인 만큼 React.createClass 보다는 원래 기능을 잘 하는 class extends 문법을 사용하는 것이 더 적합하기 때문이다.
+만일 React 개발 시에 es6 문법을 사용할 수 있다면 컴포넌트를 생성할 때 `React.createClass`가 아닌 es6의 `class extends` 문법 사용을 추천한다.
+React 자체가 클래스 라이브러리가 아닌 UI 라이브러리인 만큼 `React.createClass`보다는 원래 기능을 잘 하는 `class extends` 문법을 사용하는 것이 더 적합하기 때문이다.
 ```javascript
 class HelloReact extends React.Component {
   render () {
@@ -77,13 +77,13 @@ class HelloReact extends React.Component {
 ```
 es6를 사용하면 스프레드 연산자(...)와 같은 보다 편리한 기능도 같이 사용할 수 있는 장점이 있다.
 
-### 개발환경 구성
+### 개발 환경 구성
 
 JSX와 es6 문법을 사용하려면 별도의 변환 과정이 필요하다. 이를 위해선 babel 인터프리터가 필요하며, 이를 사용하려면 webpack과 같은 번들링 도구가 필요하다.
 
 babel, webpack을 사용하기 위해선 관련된 npm 모듈들을 모두 설치해야 하고 몇몇 설정 파일들을 하나하나 작성해야 한다.
-어찌보면 매우 귀찮은 일인데 다행히도 React에서는 이와 같은 과정을 한번에 처리해주는 [Create React APP](https://github.com/facebookincubator/create-react-app)이라는 npm 모듈을 제공하고 있다.
-모듈 설치 후 `create-react-app` 명령어 하나로 로컬서버 실행 부터 자동 번들링 까지 지원하는 개발 환경을 정말 쉽게 구성할 수 있다.
+어찌 보면 매우 귀찮은 일인데 다행히도 React에서는 이와 같은 과정을 한 번에 처리해주는 [Create React APP](https://github.com/facebookincubator/create-react-app)이라는 npm 모듈을 제공하고 있다.
+모듈 설치 후 `create-react-app` 명령어 하나로 로컬 서버 실행부터 자동 번들링까지 지원하는 개발 환경을 정말 쉽게 구성할 수 있다.
 ```
 > npm install -g create-react-app
 > create-react-app my-app
@@ -99,7 +99,7 @@ React 애플리케이션의 전체 구조는 컴포짓 패턴으로 구성된 �
 ![image](https://cloud.githubusercontent.com/assets/2888775/19619602/5d883f86-98a6-11e6-9444-4a15d340d46c.png)
 
 ### props
-부모 컴포넌트는 하위 컴포넌트로 데이터를 전달하기 위해 `props`를 사용하고있는데,
+부모 컴포넌트는 하위 컴포넌트로 데이터를 전달하기 위해 `props`를 사용하고 있는데,
 데이터를 전달받은 하위 컴포넌트에서 `this.props`라는 구문으로 `render` 메서드에서 사용할 수 있다.
 
 'props'는 'Hello React' 예제에서 사용했다.
@@ -116,7 +116,7 @@ ReactDOM.render(
 );
 ```
 
-부모로 부터 변경된 props를 전달받게 되면 해당 컴포넌트와 모든 자식 컴포넌트들을 다시 렌더링한다.
+부모로부터 변경된 props를 전달받게 되면 해당 컴포넌트와 모든 자식 컴포넌트들을 다시 렌더링 한다.
 
 ### state
 
@@ -139,35 +139,34 @@ class LikeButton extends React.Component {
 }
 ```
 
-`setState()` 메서드가 호출 될 때에도 해당 컴포넌트와 모든 자식 컴포넌트들을 다시 렌더링한다.
+`setState()` 메서드가 호출될 때에도 해당 컴포넌트와 모든 자식 컴포넌트들을 다시 렌더링 한다.
 
 
 ### 컴포넌트 생명주기(lifecycle)
 
-컴포넌트가 페이지에 보여질 때를 마운트(mount)된다고 하고 페이지에서 없어질 때를 언마운트(unmount)된다고 정의할때,
-컴포넌트의 마운트와 언마운트사이에는 다음과 같은 생명주기(lifecycle) 함수들이 동작한다.
+컴포넌트가 페이지에 보일 때를 마운트(mount) 된다고 하고 페이지에서 없어질 때를 언마운트(unmount) 된다고 정의할때,
+컴포넌트의 마운트와 언마운트 사이에는 다음과 같은 생명주기(lifecycle) 함수들이 동작한다.
 
 * componentWillMount() - 마운트 직전에 한번 발생
 * componentDidMount() - 마운트 직후 한번 발생
-* componentWillReceiveProps() - 새로운 props를 전달 받기 전에 발생
+* componentWillReceiveProps() - 새로운 props를 전달받기 전에 발생
 * componentWillUpdate() - props, state 업데이트 직전에 발생
 * componentDidUpdate() - props, state 업데이트 직후에 발생
 * componentWillUnmount() - 언마운트 직전에 발생
 
-생명주기 함수가 동작할 때 각 주기에 해당하는 props와 state 정보를 제공하고 있어, 이를 바탕으로 원하는 작업을 진행할 수 있다
+생명주기 함수가 동작할 때 각 주기에 해당하는 props와 state 정보를 제공하고 있어 이를 바탕으로 원하는 작업을 진행할 수 있다.
 
-
-### 컴포넌트간 데이터 전달
+### 컴포넌트 간 데이터 전달
 
 React는 단방향 데이터 흐름을 갖고 있기 때문에 부모 컴포넌트에서 하위 컴포넌트로 데이터(props)를 전달할 수 있다.
 
-만약 상하 관계가 아닌 컴포넌트간에 전달해야 한다면 어떻게 처리해야 할까?
+만약 상하 관계가 아닌 컴포넌트 간에 전달해야 한다면 어떻게 처리해야 할까?
 부모가 같은 컴포넌트 사이라면 부모의 state를 이용할 수 있다.
 부모 컴포넌트가 자신의 state를 변경할 수 있는 함수를 props를 통해 하위 컴포넌트에 내려주고 하위 컴포넌트는 해당 함수를 통해 상태를 공유할 수 있다.
 
 ![image](https://cloud.githubusercontent.com/assets/2888775/19619680/0c7d0386-98a8-11e6-9523-30a32bc309cf.png)
 
-그렇다면 컴포넌트간의 거리가 먼 경우는 어떻게 처리해야 할까?
+그렇다면 컴포넌트 간의 거리가 먼 경우는 어떻게 처리해야 할까?
 props를 재귀적으로 넘겨주면서 처리하면 어찌어찌 가능할 것 같은데...
 
 ![image](https://cloud.githubusercontent.com/assets/2888775/19619676/fc451634-98a7-11e6-9b62-942d22ec079f.png)
@@ -176,7 +175,7 @@ props를 재귀적으로 넘겨주면서 처리하면 어찌어찌 가능할 것
 
 어떻게 하면 이 문제를 해결할 수 있을까?
 데이터 공유가 필요한 컴포넌트가 공통된 모델을 바라볼 수 있다면 이런 문제를 해결할 수 있지 않을까?
-React와 같이 단방향 데이터 흐름을 갖고 있으면 더욱 좋을 것 같은데...
+React와 같이 단방향 데이터 흐름을 갖고 있으면 더욱 좋을 것 같다.
 
 이런 고민을 해결할 수 있는 것이 바로 Redux다.
 
@@ -188,13 +187,13 @@ Redux는 Facebook에서 개발한 단방향 흐름 아케텍처인 [Flux](https:
 Redux는 Store, Action creator, Reducer로 구성되어있고,
 
 1. Store의 데이터로 뷰 렌더링
-1. 뷰로 부터 발생한 이벤트로 Action(Action creator로 생성)을 생성
+1. 뷰로부터 발생한 이벤트로 Action(Action creator로 생성)을 생성
 1. Reducer는 생성된 Action으로 Store를 갱신
 1. 갱신된 Store로 뷰 렌더링
 
 과 같은 단방향 흐름을 갖는다.
 
-단방향 흐름하면 React 아닌가, 둘을 같이 사용해보자.
+단방향 흐름 하면 React 아닌가, 둘을 같이 사용해보자.
 React를 Redux와 같이 사용한다면 다음 그림과 같은 흐름을 보일 것이다.
 
 ![redux and react data flow](http://www.theodo.fr/uploads/blog//2016/03/ui_workflow.png)
@@ -203,15 +202,15 @@ _출처 : [Getting Started with React, Redux and Immutable: a Test-Driven Tutori
 
 그림 상으로는 완벽하다.
 그런데 Redux를 사용하더라도 최상단 컴포넌트에만 Redux store가 연결되면, 이전과 차이가 없지 않은가?
-이전 챕터에서 질문했던 거리가 먼 컴포넌트 간의 데이터 전달 문제는 해결이 안될 것 같다.
+이전 챕터에서 질문했던 거리가 먼 컴포넌트 간의 데이터 전달 문제는 해결이 안 될 것 같다.
 
 다행스럽게도 컴포넌트의 깊이와 관계없이 Redux store에 접근할 수 있는 방법을 제공하고 있다.
 Redux는 'react-redux'라는 npm 모듈을 이용해 React에서 사용할 수 있는데,
-ReactRedux모듈의 connect라는 메서드를 이용하면 React 컴포넌트에서 Redux store에 접근할 수 있는 스마트(smart) 컴포넌트를 만들 수 있다.
-> Redux 없이 부모 컴포넌트로부터 props만 전달 받는 컴포넌트를 덤(dumb) 컴포넌트라고 부른다.
+'react-redux' 모듈의 connect라는 메서드를 이용하면 React 컴포넌트에서 Redux store에 접근할 수 있는 스마트(smart) 컴포넌트를 만들 수 있다.
+> Redux 없이 부모 컴포넌트로부터 props만 전달받는 컴포넌트를 덤(dumb) 컴포넌트라고 부른다.
 
-바로 이 스마트 컴포넌트를 이용하면 컴포넌트간의 데이터 전달 문제를 해결할 수 있다.
-데이터 전달을 해야하는 컴포넌트 모두를 스마트 컴포넌트로 만들면 컴포넌트 간에 Redux store를 통해 데이터를 공유하기 때문에 문제가 해결된다.
+바로 이 스마트 컴포넌트를 이용하면 컴포넌트 간의 데이터 전달 문제를 해결할 수 있다.
+데이터 전달을 해야 하는 컴포넌트 모두를 스마트 컴포넌트로 만들면 컴포넌트 간에 Redux store를 통해 데이터를 공유하기 때문에 문제가 해결된다.
 
 ![with redux](https://cloud.githubusercontent.com/assets/2888775/19589525/8e8f54e8-97a7-11e6-9d4e-129be73fb95d.png)
 
@@ -222,8 +221,8 @@ _출처: https://css-tricks.com/learning-react-redux/_
 
 ### ReactDOM에서 이벤트 바인딩
 
-ReactDOM에서 DOM 엘리먼트에 할당할 수 있는 속성을 정의할때에는 JSX 엘리먼트에 `<button class="btn" />`와 같이 속성으로 정의하는데,
-이벤트 핸들러도 마찬가지로 JSX 엘리먼트에 카멜케이스(camelCase)로(`<button onClick='...' />`) 할당한다.
+ReactDOM에서 DOM 엘리먼트에 할당할 수 있는 속성을 정의할 때에는 JSX 엘리먼트에 `<button class="btn" />`와 같이 속성으로 정의하는데,
+이벤트 핸들러도 마찬가지로 JSX 엘리먼트에 카멜 케이스(camel case)로(`<button onClick='...' />`) 할당한다.
 
 ```javascript
 function onClick(e) {
@@ -241,17 +240,16 @@ class Btn extends Component {
 
 ### 이벤트 위임(delegation)
 
-JSX 엘리먼트에 이벤트를 할당 하면 React는 이벤트를 해당 엘리먼트에 바인딩하지 않고 document.body에 위임된 형태로 동작하게 한다.
-이벤트 위임의 이점은 [왜 이벤트 위임을 해야하는가?](https://github.com/nhnent/fe.javascript/wiki/August-22-August-26,-2016#%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%9C%84%EC%9E%84%EC%9D%98-%EC%9D%B4%EC%A0%90)
+JSX 엘리먼트에 이벤트를 할당하면 React는 이벤트를 해당 엘리먼트에 바인딩 하지 않고 document.body에 위임된 형태로 동작하게 한다.
+이벤트 위임의 이점은 [왜 이벤트 위임을 해야 하는가?](https://github.com/nhnent/fe.javascript/wiki/August-22-August-26,-2016#%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%9C%84%EC%9E%84%EC%9D%98-%EC%9D%B4%EC%A0%90)
 문서를 참고하기 바란다.
-
 
 ### 통합적인(Synthetic) 이벤트
 
 React의 할당된 이벤트 핸들러는 브라우저 네이티브 이벤트의 크로스 브라우저 래퍼(wrapper)인 `SyntheticEvent`의 인스턴스에 전달된다.
-SyntheticEvent는 네이티브 이벤트와 같은 인터페이스를 갔고 있다. 네이티브 이벤트가 필요하다면 `.nativeEvent`를 사용할 수 도 있다.
+`SyntheticEvent`는 네이티브 이벤트와 같은 인터페이스를 갖고 있다. 네이티브 이벤트가 필요하다면 `.nativeEvent`를 사용할 수도 있다.
 
-SyntheticEvent는 풀링(pooling, 이벤트 객체를 재사용하기 위해 이벤트 객체 pool을 관리)되기 때문에 이벤트 핸들러 내부에서 비동기로 이벤트 객체에 접근하면 null을 반환하게 된다.
+`SyntheticEvent`는 풀링(pooling, 이벤트 객체를 재사용하기 위해 이벤트 객체 pool을 관리) 되기 때문에 이벤트 핸들러 내부에서 비동기로 이벤트 객체에 접근하면 `null`을 반환하게 된다.
 ```javascript
 function onClick(event) {
   console.log(event); // => nullified object.
@@ -270,7 +268,7 @@ function onClick(event) {
   this.setState({eventType: event.type});
 }
 ```
-비동기로 이벤트 객체에 접근하려면 예제와 같이 변수에 캐싱(`var eventType = event.type`)한 후 사용해야 한다.
+비동기로 이벤트 객체에 접근하려면 예제와 같이 변수에 캐싱(`var eventType = event.type`) 한 후 사용해야 한다.
 
 ## 테스트
 
@@ -342,6 +340,8 @@ describe('component', () => {
 ### Shallow Rendering
 
 위의 예제에서 리스트의 항목 하나하나가 특정한 `props`를 요구하는 React 컴포넌트일 때를 생각해 보자(가칭 `ListItem` 컴포넌트). 오류 없이 렌더링하기 위해서는 `MyComponent`를 렌더링할 때 `ListItem`에 필요한 값까지 mocking 해야 하는 번거로움이 있다.
+
+> 'Shallow Rendering'은 영문으로 표기하고 '렌더링'은 한글로 표기하는데 'Shallow Rendering'을 '얕은 렌더링'이나 '쉘로우 렌더링' 정도의 한글로 표기하는건 어떨까요?
 
 ```js
 it('...', () => {
