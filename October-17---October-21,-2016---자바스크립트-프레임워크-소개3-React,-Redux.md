@@ -10,8 +10,9 @@ React는 다음의 세가지 특징을 갖고 있다.
 * React는 Virtual DOM을 사용하여 변경된 부분에 대한 최소한의 DOM 처리로 UI를 업데이트 하여 애플리케이션의 성능을 향상 시킨다.
 * React는 부모 컴포넌트에서 하위 컴포넌트로 전달하는 단방향의 단순한 데이터 흐름을 갖고있어 데이터 추적과 디버깅을 쉽게 해준다.
 
-
 ## 개발 환경
+
+### 기본 구현
 
 ```javascript
 var HelloReact = React.createClass({
@@ -34,7 +35,8 @@ ReactDOM.render(
 > `ReactDOM`은 브라우저에서만 유효한 객체로 0.14버전 까지는 `React`에 포함되어 있었지만 0.15 버전 부터는 `React`객체를 브라우저 이외의 환경에서도 사용할 수 있게 하기 위해 별도로 분리했다.
 
 그러면 `HelloReact` 컴포넌트의 반환 엘리먼트의 형태를 약간 바꿔보자.
-`<p><span>Hello</span> <span>React</span></p>`와 같이 Hello와 React를 두개의 span 엘리먼트로 구분하여 표시하고 싶다.
+`<p><span>Hello</span><span>React</span></p>`와 같이 Hello와 React를 두개의 span 엘리먼트로 구분하여 표시하고 싶다면
+아래와 같이 코드를 수정해야 한다.
 ```
 var HelloReact = React.createClass({
   render: function() {
@@ -42,14 +44,17 @@ var HelloReact = React.createClass({
   }
 });
 ```
-HelloReact 컴포넌트가 어떤 형태의 엘리먼트를 반환하는지 알아보기 힘들다. 이런 방식으로는 UI 표현이 너무 어렵다.
+HelloReact 컴포넌트가 어떤 형태의 엘리먼트를 반환하는지 코드만으로 알아보기 힘들다. 이런 방식으로는 UI 표현이 너무 붎편하다.
+
+### JSX
+
 React에서는 UI 표현의 편의를 위해 XML 형태의 구문을 자바스크립트 구문 사이에 사용할 수 있는 JSX 문법을 제공한다.
-JSX를 사용하면 어려웠던 중첩 엘리먼트 표현을 결과 엘리먼트와 유사한 XML 형태로 쉽게 할 수 있다.
+JSX를 사용하면 기존의 어려웠던 중첩 엘리먼트 표현도 보다 쉽게 할 수 있다.
 
 ```javascript
 var HelloReact = React.createClass({
   render: function() {
-    return <p><span>Hello</span> <span>{this.props.message}</span></p>;
+    return <p><span>Hello</span><span>{this.props.message}</span></p>;
   }
 });
 
@@ -58,6 +63,8 @@ ReactDOM.render(
   document.getElementById('container')
 );
 ```
+
+### React에서의 es6
 
 만일 React개발시에 es6문법을 사용할 수 있다면 컴포넌트를 생성할때 React.createClass가 아닌 es6의 class extends 문법 사용을 추천한다.
  React 자체가 클래스 라이브러리가 아닌 UI 라이브러리인 만큼 React.createClass 보다는 원래 기능을 잘 하는 class extends 문법을 사용하는 것이 더 적합하기 때문이다.
@@ -69,6 +76,8 @@ class HelloReact extends React.Component {
 };
 ```
 es6를 사용하면 스프레드 연산자(...)와 같은 보다 편리한 기능도 같이 사용할 수 있는 장점이 있다.
+
+### 개발환경 구성
 
 JSX와 es6 문법을 사용하려면 별도의 변환 과정이 필요하다. 이를 위해선 babel 인터프리터가 필요하며, 이를 사용하려면 webpack과 같은 번들링 도구가 필요하다.
 
@@ -86,13 +95,14 @@ babel, webpack을 사용하기 위해선 관련된 npm 모듈들을 모두 설�
 ## React의 구조
 
 React 애플리케이션의 전체 구조는 컴포짓 패턴으로 구성된 컴포넌트의 트리다.
-[컴포넌트 트리 그림]
+
+![image](https://cloud.githubusercontent.com/assets/2888775/19619602/5d883f86-98a6-11e6-9444-4a15d340d46c.png)
 
 ### props
 부모 컴포넌트는 하위 컴포넌트로 데이터를 전달하기 위해 `props`를 사용하고있는데,
 데이터를 전달받은 하위 컴포넌트에서 `this.props`라는 구문으로 `render` 메서드에서 사용할 수 있다.
 
-'props'는 'Hello React' 예제에서도 사용했다.
+'props'는 'Hello React' 예제에서 사용했다.
 ```javascript
 var HelloReact = React.createClass({
   render: function() {
@@ -110,7 +120,7 @@ ReactDOM.render(
 
 ### states
 
-컴포넌트 자체의 상태를 관리하기 위해 `state`를 사용한다. 부모 컴포넌트의 경우 `state`의 데이터를 이용해 하위 컴포넌트에 `props`로 전달하기도 한다.
+컴포넌트 자체의 상태를 관리하기 위해 `state`를 사용한다. `state`의 데이터를 이용해 하위 컴포넌트에 `props`로 전달하기도 한다.
 state를 변경하려면 `setState()`를 사용해야 한다.
 
 ```
@@ -139,9 +149,9 @@ class LikeButton extends React.Component {
 
 * componentWillMount() - 마운트 직전에 한번 발생
 * componentDidMount() - 마운트 직후 한번 발생
-* componentWillReceiveProps() -
-* componentWillUpdate() - 업데이트 직전에 발생
-* componentDidUpdate() - 업데이트 직후에 발생
+* componentWillReceiveProps() - 새로운 props를 전달 받기 전에 발생
+* componentWillUpdate() - props, state 업데이트 직전에 발생
+* componentDidUpdate() - props, state 업데이트 직후에 발생
 * componentWillUnmount() - 언마운트 직전에 발생
 
 생명주기 함수가 동작할 때 각 주기에 해당하는 props와 state 정보를 제공하고 있어, 이를 바탕으로 원하는 작업을 진행할 수 있다
@@ -155,8 +165,14 @@ React는 단방향 데이터 흐름을 갖고 있기 때문에 부모 컴포넌�
 부모가 같은 컴포넌트 사이라면 부모의 state를 이용할 수 있다.
 부모 컴포넌트가 자신의 state를 변경할 수 있는 함수를 props를 통해 하위 컴포넌트에 내려주고 하위 컴포넌트는 해당 함수를 통해 상태를 공유할 수 있다.
 
+![image](https://cloud.githubusercontent.com/assets/2888775/19619680/0c7d0386-98a8-11e6-9523-30a32bc309cf.png)
+
 그렇다면 컴포넌트간의 거리가 먼 경우는 어떻게 처리해야 할까?
-props를 재귀적으로 넘겨주면서 처리하면 어찌어찌 가능할 것 같은데... 별로 좋은 방법은 아닌 것 같다.
+props를 재귀적으로 넘겨주면서 처리하면 어찌어찌 가능할 것 같은데...
+
+![image](https://cloud.githubusercontent.com/assets/2888775/19619676/fc451634-98a7-11e6-9b62-942d22ec079f.png)
+
+별로 좋은 방법은 아닌 것 같다.
 
 어떻게 하면 이 문제를 해결할 수 있을까?
 데이터 공유가 필요한 컴포넌트가 공통된 모델을 바라볼 수 있다면 이런 문제를 해결할 수 있지 않을까?
@@ -201,9 +217,6 @@ ReactRedux모듈의 connect라는 메서드를 이용하면 React 컴포넌트�
 
 _출처: https://css-tricks.com/learning-react-redux/_
 
-Redux의 단일 스토어는 서버 렌더링을 위한 준비가 될 수 도 있다.
-
-작성중 ...
 
 ## 이벤트 핸들링
 
@@ -238,7 +251,7 @@ JSX 엘리먼트에 이벤트를 할당 하면 React는 이벤트를 해당 엘�
 React의 할당된 이벤트 핸들러는 브라우저 네이티브 이벤트의 크로스 브라우저 래퍼(wrapper)인 `SyntheticEvent`의 인스턴스에 전달된다.
 SyntheticEvent는 네이티브 이벤트와 같은 인터페이스를 갔고 있다. 네이티브 이벤트가 필요하다면 `.nativeEvent`를 사용할 수 도 있다.
 
-SyntheticEvent는 풀링(이벤트 객체를 재사용하기 위해 이벤트 객체 pool을 관리)되기 때문에 이벤트 핸들러 내부에서 비동기로 이벤트 객체에 접근하면 null을 반환하게 된다.
+SyntheticEvent는 풀링(pooling, 이벤트 객체를 재사용하기 위해 이벤트 객체 pool을 관리)되기 때문에 이벤트 핸들러 내부에서 비동기로 이벤트 객체에 접근하면 null을 반환하게 된다.
 ```
 function onClick(event) {
   console.log(event); // => nullified object.
