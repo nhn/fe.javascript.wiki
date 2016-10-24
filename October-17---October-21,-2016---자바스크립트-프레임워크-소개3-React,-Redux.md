@@ -466,7 +466,7 @@ const mapStateToProps = state => {
 const getName = state => state.name;
 const getAge = state => state.age;
 
-const getGreetings = create`Selector`(
+const getGreetings = createSelector(
   // Reselect 에서 아래 함수들을 Input `Selector`라 부른다
   [getName, getAge],
 
