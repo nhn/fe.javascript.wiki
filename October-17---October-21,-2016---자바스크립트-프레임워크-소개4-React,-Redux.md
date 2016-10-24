@@ -47,7 +47,7 @@ React는 다음의 세 가지 특징을 갖고 있다.
 
 ### 기본 구현
 
-```javascript
+```jsx
 var HelloReact = React.createClass({
   render: function() {
     return React.DOM.p(null, 'Hello' + this.props.message);
@@ -70,7 +70,7 @@ ReactDOM.render(
 
 HelloReact 컴포넌트의 반환 엘리먼트의 형태를 약간 바꿔보자. `<p><span>Hello</span><span>React</span></p>`와 같이 Hello와 React를 두 개의 span 엘리먼트로 구분하여 표시하고 싶다면 아래와 같이 코드를 수정해야 한다.
 
-```javascript
+```jsx
 var HelloReact = React.createClass({
   render: function() {
     return React.DOM.p(
@@ -88,7 +88,7 @@ var HelloReact = React.createClass({
 
 React에서는 UI 표현의 편의를 위해 XML 형태의 구문을 자바스크립트 구문 사이에 사용할 수 있는 JSX 문법을 제공한다. JSX를 사용하면 기존의 어려웠던 중첩 엘리먼트 표현도 보다 쉽게 할 수 있다.
 
-```javascript
+```jsx
 var HelloReact = React.createClass({
   render: function() {
     return <p><span>Hello</span><span>{this.props.message}</span></p>;
@@ -107,7 +107,7 @@ ReactDOM.render(
 
 플랫폼이나 개발환경이 이미 구축된 경우 `React.createClass()`의 사용보다 es6의 `class` 키워드를 사용하는 것을 권장한다. 이 `class`키워드는 0.13 버전부터 지원하기 시작했는데 es7의 property initializer 와 함께 사용하면 편리하게 이용할 수 있다.
 
-```javascript
+```jsx
 // es6의 class
 class HelloReact extends React.Component {
   constructor() {
@@ -162,7 +162,7 @@ React 애플리케이션의 전체 구조는 컴포짓 패턴으로 구성된 �
 
 'props'는 'Hello React' 예제에서 사용했다.
 
-```javascript
+```jsx
 var HelloReact = React.createClass({
   render: function() {
     return <p>Hello {this.props.message}</p>;
@@ -181,7 +181,7 @@ ReactDOM.render(
 
 컴포넌트 자체의 상태를 관리하기 위해 `state`를 사용한다. `state`의 데이터를 이용해 하위 컴포넌트에 `props`로 전달하기도 한다. state를 변경하려면 `setState()`를 사용해야 한다.
 
-```javascript
+```jsx
 class LikeButton extends React.Component {
   constructor() {
     super();
@@ -307,7 +307,7 @@ const Container = connect(mapStateToProps, mapDispatchToProps)(HelloWorld);
 ReactDOM에서 DOM에 할당할 수 있는 속성을 정의할 때에는 JSX 엘리먼트에 `<button class="btn" />`와 같이 속성으로 정의하는데
 이벤트 핸들러도 마찬가지로 JSX 엘리먼트에 카멜 케이스(camel case)로(`<button onClick='...' />`) 할당한다.
 
-```javascript
+```jsx
 function onClick(e) {
   //...
 }
@@ -331,7 +331,7 @@ React의 할당된 이벤트 핸들러는 브라우저 네이티브 이벤트의
 
 `SyntheticEvent`는 풀링(pooling, 이벤트 객체를 재사용하기 위해 이벤트 객체 pool을 관리) 되기 때문에 이벤트 핸들러 내부에서 비동기로 이벤트 객체에 접근하면 `null`을 반환하게 된다.
 
-```javascript
+```jsx
 function onClick(event) {
   console.log(event); // => nullified object.
   console.log(event.type); // => "click"
