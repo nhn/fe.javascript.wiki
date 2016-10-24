@@ -403,7 +403,7 @@ console.log(component.debug());
 //</ul>
 ```
 
-`component.find('ListItem').length` 를 검사하는 것으로 목록 개수를 맞게 렌더링하는지 테스트할 수 있다. v15.0.0 기준으로 일반 React 컴포넌트에 대해서는 별다른 설정 없이 렌더링할 수 있고, [SFC(Stateless Functional Component)](https://facebook.github.io/react/docs/reusable-components.html#stateless-functions)의 경우 `displayName` 값을 적어주어야 컴포넌트 이름으로 탐색할 수 있게 된다.
+`component.find('ListItem').length` 를 검사하는 것으로 목록 개수를 맞게 렌더링하는지 테스트할 수 있다. v15.0.0 기준으로 일반 React 컴포넌트에 대해서는 별다른 설정 없이 렌더링할 수 있고, [SFC(Stateless Functional Component)](https://facebook.github.io/react/docs/components-and-props.html#functional-and-class-components)의 경우 `displayName` 값을 적어주어야 컴포넌트 이름으로 탐색할 수 있게 된다.
 
 <br />
 
