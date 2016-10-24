@@ -103,20 +103,26 @@ ReactDOM.render(
 
 > 이 JSX 문법을 사용한 파일은 일반적으로 *.jsx 라는 확장자로 저장하고 배포 전 트랜스파일을 통해 js로 변환하는 과정을 거친다. 개발 환경 구성은 뒤에서 다룬다.
 
-### React에서의 es6
+### es6 문법
 
-만일 React 개발 시에 es6 문법을 사용할 수 있다면 컴포넌트를 생성할 때 `React.createClass()`가 아닌 `class`문법 사용을 추천한다.
-React 자체가 클래스 라이브러리가 아닌 UI 라이브러리인 만큼 `React.createClass`보다는 원래 기능을 잘하는 `class`문법을 사용하는 것이 더 적합하기 때문이다.
+플랫폼이나 개발환경이 이미 구축된 경우 `React.createClass()`의 사용보다 es6의 `class` 키워드를 사용하는 것을 권장한다. 이 `class`키워드는 0.13 버전부터 지원하기 시작했는데 es7의 property initializer 와 함께 사용하면 편리하게 이용할 수 있다.
 
 ```javascript
+// es6의 class
 class HelloReact extends React.Component {
+  // es7의 property initializer
+  state = {message: 'hello world'};
+
   render () {
-    return <p>Hello {this.props.message}</p>;
+    return <p>Hello {this.state.message}</p>;
   }
 };
 ```
 
-es6를 사용하면 스프레드 연산자(...)와 같은 보다 편리한 기능도 같이 사용할 수 있는 장점이 있다.
+사실 당장은 `class` 키워드 사용에 큰 장점은 없지만 추후 `class` 키워드가 native로 지원될 경우 조금 더 빠른 성능을 지원하게 될 것이고 (`React.createClass()` 는 클래스 시뮬레이션이므로 오버헤드가 있다.) 추가로 es6의 여러 편리한 문법(spread)을 이용하면 코드량을 상당히 줄일 수 있다.
+
+`class` 키워드는 지금 필요의 경우 this 바인딩을 직접 해야 한다는 것과 mixin을 사용할 수 없다는 이슈가 있지만, this바인딩은 앞으로 추가될 [decorator](http://technologyadvice.github.io/es7-decorators-babel6/) 로 간단하게 해결할 수 있고 mixin은 포럼에서 코드의 복잡도를 증가시킨다는 의견이 많아 [HOC(High Order Component)](https://www.sitepoint.com/react-higher-order-components/) 로 대체될 가능성이 높다. 조심스럽게 예측해보건대 `React.createClass()`는 추후 사라질 가능성이 있다.
+
 
 ### 개발 환경 구성
 
