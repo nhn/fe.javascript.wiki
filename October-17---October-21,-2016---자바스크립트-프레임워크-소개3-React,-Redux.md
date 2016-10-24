@@ -1,3 +1,32 @@
+## Weekly Magazine
+* [Javascript Weekly] [Issue 306 — October 20, 2016](http://javascriptweekly.com/issues/306)
+* [FrontEnd Focus] [Issue 262 — October 20, 2016](http://frontendfocus.co/issues/262)
+* [Node Weekly] [Issue 160 — October 20, 2016](http://nodeweekly.com/issues/160)
+
+## Weekly Pick!
+
+FE-Weekly-Pick에서는 최근에 팀 내에서 진행했던 스터디 내용을 정리하는 의미에서, 4회에 걸쳐 자바스크립트 (프론트엔드) 프레임워크를 소개하는 시리즈를 연재할 예정입니다. 금주부터 아래와 같은 목차로 진행되니 많은 관심 부탁드립니다.
+
+1. Cycle.js
+2. Angular 2
+3. Vue.js
+4. **React**
+
+# React
+
+## 목차
+
+1. 소개
+2. 개발/구동 환경
+3. 아키텍쳐 
+4. 컴포넌트
+5. 테스트
+6. 성능
+7. 기타
+8. 결론
+
+## 소개
+
 React는 Facebook과 Instagram, Airbnb 등에서 사용하고 있는 React는 Facebook에서 개발한 오픈소스 UI 프레임웍이다.
 
 사용자 액션에 따라 DOM을 일일이 다루었던 과거 개발 방식(jQuery와 같은 라이브러리만을 사용하는)과는 달리 개발자가 DOM을 직접 다루지 않고 React가 데이터 상태에 따라 자동으로 UI를 관리하기 때문에, 개발자는 단순히 특정 상태에 대한 뷰의 변화만 구현하면 된다.
