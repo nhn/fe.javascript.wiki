@@ -64,7 +64,7 @@ ReactDOM.render(
 
 `React.createClass()`는 뷰의 최소 단위인 컴포넌트를 만드는 API이다. 예제 컴포넌트는 `DOM.p()` API로 `<p>Hello React</p>` 를 렌더링하도록 구현했으며, `ReactDOM.render()` 로 컴포넌트를 DOM에 직접 렌더링 한다.
 
-여기서 ReactDOM은 DOM과 React를 연결해주는 역할을 하는 객체로, 컴포넌트를 렌더링 하거나 DOM을 직접 탐색하는 데 사용한다.
+여기서 ReactDOM은 DOM과 React를 연결해주는 역할을 하는 객체로 컴포넌트를 렌더링 하거나 DOM을 직접 탐색하는 데 사용한다.
 
 > ReactDOM은 원래 React에 포함되어 있었지만 react-native, react-canvas와 같은 다른 플랫폼의 뷰 모듈과 같은 관계에 위치하도록 0.14버전부터 별도의 모듈로 분리했다. [관련 문서](https://facebook.github.io/react/blog/2015/10/07/react-v0.14.html#two-packages-react-and-react-dom)
 
