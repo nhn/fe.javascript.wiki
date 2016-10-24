@@ -253,15 +253,19 @@ _출처 : [Getting Started with React, Redux and Immutable: a Test-Driven Tutori
 
 그림 상으로는 완벽하다. 그런데 Redux를 사용하더라도 최상단 컴포넌트에만 Redux store가 연결되면, 이전과 차이가 없지 않은가? 이전 챕터에서 질문했던 거리가 먼 컴포넌트 간의 데이터 전달 문제는 해결되지 않는다.
 
-다행스럽게도 컴포넌트의 깊이와 관계없이 Redux store에 접근할 수 있는 방법을 제공하고 있다. Redux는 react-redux라는 npm 모듈을 이용해 React에서 사용할 수 있는데, react-redux 모듈의 connect라는 메서드를 이용하면 React 컴포넌트에서 Redux store에 접근할 수 있는 스마트(smart) 컴포넌트를 만들 수 있다.
+![with redux](https://cloud.githubusercontent.com/assets/2888775/19589525/8e8f54e8-97a7-11e6-9d4e-129be73fb95d.png)
+
+_출처: [https://css-tricks.com/learning-react-redux/](https://css-tricks.com/learning-react-redux/)_
+
+다행스럽게도 컴포넌트의 깊이와 관계없이 Redux store에 접근할 수 있는 방법을 제공하고 있다. Redux는 react-redux라는 npm 모듈을 이용해 React에서 사용할 수 있는데, react-redux 모듈의 connect라는 메서드를 이용하면 React 컴포넌트에서 Redux store에 접근할 수 있는 스마트(smart) 컴포넌트를 만들 수 있다. 이 때 connect 메서드의 인자로 `mapStateToProps` `mapDispatchToProps` 개념의 두 가지 인자를 전달하는데 각각의 역할은 다음과 같다.
+
+
+- **mapStateToProps**: 그림에서 파란색 화살표의 역할을 하는 함수로 컴포넌트에 필요한 값을 state로부터 직접 조회하는 역할을 한다.
+- **mapDispatchToProps**: 그림에서 녹색 화살표의 역할을 하는 함수로 사용자의 액션에서 발생하는 state의 변화를 구현한다.
 
 > Redux 없이 부모 컴포넌트로부터 props만 전달받는 컴포넌트를 덤(dumb) 컴포넌트라고 부른다.
 
 바로 이 스마트 컴포넌트를 이용하면 컴포넌트 간의 데이터 전달 문제를 해결할 수 있다. 데이터 전달을 해야 하는 컴포넌트 모두를 스마트 컴포넌트로 만들면 컴포넌트 간에 Redux store를 통해 데이터를 공유하기 때문에 문제가 해결된다.
-
-![with redux](https://cloud.githubusercontent.com/assets/2888775/19589525/8e8f54e8-97a7-11e6-9d4e-129be73fb95d.png)
-
-_출처: [https://css-tricks.com/learning-react-redux/](https://css-tricks.com/learning-react-redux/)_
 
 <br />
 
