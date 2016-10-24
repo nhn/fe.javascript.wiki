@@ -25,15 +25,15 @@ ReactDOM.render(
 );
 ```
 
-위 코드는 "Hello React"라는 문구를 보여주는 간단한 예제다.
+위 코드는 "Hello React" 라는 문구를 보여주는 간단한 예제다.
 
 `React.createClass()`는 뷰의 최소 단위인 컴포넌트를 만드는 API이다. 예제 컴포넌트는 `DOM.p()` API로 `<p>Hello React</p>` 를 렌더링하도록 구현했으며, `ReactDOM.render()` 로 컴포넌트를 DOM에 직접 렌더링 한다.
 
-여기서 `ReactDOM`은 DOM과 React를 연결해주는 역할을 하는 객체로, 컴포넌트를 렌더링 하거나 DOM을 직접 탐색하는데 사용한다.
+여기서 ReactDOM은 DOM과 React를 연결해주는 역할을 하는 객체로, 컴포넌트를 렌더링 하거나 DOM을 직접 탐색하는데 사용한다.
 
-> `ReactDOM`은 원래 `React` 에 포함되어 있었지만 `react-native`, `react-canvas` 와 같은 다른 플랫폼의 뷰 모듈과 동등한 관계에 위치하도록 0.14버전부터 별도의 모듈로 분리했다. [관련 문서](https://facebook.github.io/react/blog/2015/10/07/react-v0.14.html#two-packages-react-and-react-dom)
+> ReactDOM은 원래 React에 포함되어 있었지만 react-native, react-canvas와 같은 다른 플랫폼의 뷰 모듈과 동등한 관계에 위치하도록 0.14버전부터 별도의 모듈로 분리했다. [관련 문서](https://facebook.github.io/react/blog/2015/10/07/react-v0.14.html#two-packages-react-and-react-dom)
 
-그러면 `HelloReact` 컴포넌트의 반환 엘리먼트의 형태를 약간 바꿔보자. `<p><span>Hello</span><span>React</span></p>`와 같이 Hello와 React를 두 개의 span 엘리먼트로 구분하여 표시하고 싶다면 아래와 같이 코드를 수정해야 한다.
+그러면 HelloReact 컴포넌트의 반환 엘리먼트의 형태를 약간 바꿔보자. `<p><span>Hello</span><span>React</span></p>`와 같이 Hello와 React를 두 개의 span 엘리먼트로 구분하여 표시하고 싶다면 아래와 같이 코드를 수정해야 한다.
 
 ```javascript
 var HelloReact = React.createClass({
@@ -83,16 +83,15 @@ es6를 사용하면 스프레드 연산자(...)와 같은 보다 편리한 기�
 
 JSX와 es6 문법을 사용하려면 별도의 변환 과정이 필요하다. 이를 위해선 babel 인터프리터가 필요하며, 이를 사용하려면 webpack과 같은 번들링 도구가 필요하다.
 
-babel, webpack을 사용하기 위해선 관련된 npm 모듈들을 모두 설치해야 하고 몇몇 설정 파일들을 하나하나 작성해야 한다.
-어찌 보면 매우 귀찮은 일인데 다행히도 React에서는 이와 같은 과정을 한 번에 처리해주는 [Create React APP](https://github.com/facebookincubator/create-react-app)이라는 npm 모듈을 제공하고 있다.
-모듈 설치 후 `create-react-app` 명령어 하나로 로컬 서버 실행부터 자동 번들링까지 지원하는 개발 환경을 정말 쉽게 구성할 수 있다.
+babel, webpack을 사용하기 위해선 관련된 npm 모듈들을 모두 설치해야 하고 몇몇 설정 파일들을 하나하나 작성해야 한다. 어찌 보면 매우 귀찮은 일인데 다행히도 React에서는 이와 같은 과정을 한 번에 처리해주는 [Create React APP](https://github.com/facebookincubator/create-react-app)이라는 npm 모듈을 제공하고 있다. 모듈 설치 후 `create-react-app` 명령어 하나로 로컬 서버 실행부터 자동 번들링까지 지원하는 개발 환경을 정말 쉽게 구성할 수 있다.
+
 ```
-> npm install -g create-react-app
-> create-react-app my-app
+$ npm install -g create-react-app
+$ create-react-app my-app
 ```
+
 > npm 패키지를 이용해 직접 개발 환경을 만들고 싶다면 [패키지 관리](https://facebook.github.io/react/docs/package-management.html) 페이지를 참고하길 바란다.
 > React는 npm에 익숙하지 않은 사용자를 위해 [초심자용 키트](https://facebook.github.io/react/downloads/react-15.3.2.zip)도 제공하고 있다.
-
 
 ## React의 구조
 
@@ -162,29 +161,23 @@ class LikeButton extends React.Component {
 
 React는 단방향 데이터 흐름을 갖고 있기 때문에 부모 컴포넌트에서 하위 컴포넌트로 데이터(props)를 전달할 수 있다.
 
-만약 상하 관계가 아닌 컴포넌트 간에 전달해야 한다면 어떻게 처리해야 할까?
-부모가 같은 컴포넌트 사이라면 부모의 state를 이용할 수 있다.
-부모 컴포넌트가 자신의 state를 변경할 수 있는 함수를 props를 통해 하위 컴포넌트에 내려주고 하위 컴포넌트는 해당 함수를 통해 상태를 공유할 수 있다.
+만약 상하 관계가 아닌 컴포넌트 간에 전달해야 한다면 어떻게 처리해야 할까? 부모가 같은 컴포넌트 사이라면 부모의 state를 이용할 수 있다. 부모 컴포넌트가 자신의 state를 변경할 수 있는 함수를 props를 통해 하위 컴포넌트에 내려주고 하위 컴포넌트는 해당 함수를 통해 상태를 공유할 수 있다.
 
 ![image](https://cloud.githubusercontent.com/assets/2888775/19619680/0c7d0386-98a8-11e6-9523-30a32bc309cf.png)
 
-그렇다면 컴포넌트 간의 거리가 먼 경우는 어떻게 처리해야 할까?
-props를 재귀적으로 넘겨주면서 처리하면 어찌어찌 가능할 것 같은데...
+그렇다면 컴포넌트 간의 거리가 먼 경우는 어떻게 처리해야 할까? props를 재귀적으로 넘겨주면서 처리하면 어찌어찌 가능할 것 같은데...
 
 ![image](https://cloud.githubusercontent.com/assets/2888775/19619676/fc451634-98a7-11e6-9b62-942d22ec079f.png)
 
 별로 좋은 방법은 아닌 것 같다.
 
-어떻게 하면 이 문제를 해결할 수 있을까?
-데이터 공유가 필요한 컴포넌트가 공통된 모델을 바라볼 수 있다면 이런 문제를 해결할 수 있지 않을까?
-React와 같이 단방향 데이터 흐름을 갖고 있으면 더욱 좋을 것 같다.
+어떻게 하면 이 문제를 해결할 수 있을까? 데이터 공유가 필요한 컴포넌트가 공통된 모델을 바라볼 수 있다면 이런 문제를 해결할 수 있지 않을까? React와 같이 단방향 데이터 흐름을 갖고 있으면 더욱 좋을 것 같다.
 
 이런 고민을 해결할 수 있는 것이 바로 Redux다.
 
 ## Redux와 React
 
-Redux는 Facebook에서 개발한 단방향 흐름 아케텍처인 [Flux](https://facebook.github.io/flux/)의 구현체로,
-자바스크립트 애플리케이션을 위한 예측 가능한 상태 컨테이너다.
+Redux는 Facebook에서 개발한 단방향 흐름 아케텍처인 [Flux](https://facebook.github.io/flux/)의 구현체로, 자바스크립트 애플리케이션을 위한 예측 가능한 상태 컨테이너다.
 
 Redux는 Store, Action creator, Reducer로 구성되어있고,
 
@@ -195,24 +188,19 @@ Redux는 Store, Action creator, Reducer로 구성되어있고,
 
 과 같은 단방향 흐름을 갖는다.
 
-단방향 흐름 하면 React 아닌가, 둘을 같이 사용해보자.
-React를 Redux와 같이 사용한다면 다음 그림과 같은 흐름을 보일 것이다.
+단방향 흐름 하면 React 아닌가, 둘을 같이 사용해보자. React를 Redux와 같이 사용한다면 다음 그림과 같은 흐름을 보일 것이다.
 
 ![redux and react data flow](http://www.theodo.fr/uploads/blog//2016/03/ui_workflow.png)
 
 _출처 : [Getting Started with React, Redux and Immutable: a Test-Driven Tutorial (Part 2)](https://www.theodo.fr/blog/2016/03/getting-started-with-react-redux-and-immutable-a-test-driven-tutorial-part-2/)_
 
-그림 상으로는 완벽하다.
-그런데 Redux를 사용하더라도 최상단 컴포넌트에만 Redux store가 연결되면, 이전과 차이가 없지 않은가?
-이전 챕터에서 질문했던 거리가 먼 컴포넌트 간의 데이터 전달 문제는 해결이 안 될 것 같다.
+그림 상으로는 완벽하다. 그런데 Redux를 사용하더라도 최상단 컴포넌트에만 Redux store가 연결되면, 이전과 차이가 없지 않은가? 이전 챕터에서 질문했던 거리가 먼 컴포넌트 간의 데이터 전달 문제는 해결이 안 될 것 같다.
 
-다행스럽게도 컴포넌트의 깊이와 관계없이 Redux store에 접근할 수 있는 방법을 제공하고 있다.
-Redux는 'react-redux'라는 npm 모듈을 이용해 React에서 사용할 수 있는데,
-'react-redux' 모듈의 connect라는 메서드를 이용하면 React 컴포넌트에서 Redux store에 접근할 수 있는 스마트(smart) 컴포넌트를 만들 수 있다.
+다행스럽게도 컴포넌트의 깊이와 관계없이 Redux store에 접근할 수 있는 방법을 제공하고 있다. Redux는 react-redux라는 npm 모듈을 이용해 React에서 사용할 수 있는데, react-redux 모듈의 connect라는 메서드를 이용하면 React 컴포넌트에서 Redux store에 접근할 수 있는 스마트(smart) 컴포넌트를 만들 수 있다.
+
 > Redux 없이 부모 컴포넌트로부터 props만 전달받는 컴포넌트를 덤(dumb) 컴포넌트라고 부른다.
 
-바로 이 스마트 컴포넌트를 이용하면 컴포넌트 간의 데이터 전달 문제를 해결할 수 있다.
-데이터 전달을 해야 하는 컴포넌트 모두를 스마트 컴포넌트로 만들면 컴포넌트 간에 Redux store를 통해 데이터를 공유하기 때문에 문제가 해결된다.
+바로 이 스마트 컴포넌트를 이용하면 컴포넌트 간의 데이터 전달 문제를 해결할 수 있다. 데이터 전달을 해야 하는 컴포넌트 모두를 스마트 컴포넌트로 만들면 컴포넌트 간에 Redux store를 통해 데이터를 공유하기 때문에 문제가 해결된다.
 
 ![with redux](https://cloud.githubusercontent.com/assets/2888775/19589525/8e8f54e8-97a7-11e6-9d4e-129be73fb95d.png)
 
@@ -223,7 +211,7 @@ _출처: https://css-tricks.com/learning-react-redux/_
 
 ### ReactDOM에서 이벤트 바인딩
 
-ReactDOM에서 DOM 엘리먼트에 할당할 수 있는 속성을 정의할 때에는 JSX 엘리먼트에 `<button class="btn" />`와 같이 속성으로 정의하는데,
+ReactDOM에서 DOM 엘리먼트에 할당할 수 있는 속성을 정의할 때에는 JSX 엘리먼트에 `<button class="btn" />`와 같이 속성으로 정의하는데
 이벤트 핸들러도 마찬가지로 JSX 엘리먼트에 카멜 케이스(camel case)로(`<button onClick='...' />`) 할당한다.
 
 ```javascript
@@ -242,16 +230,14 @@ class Btn extends Component {
 
 ### 이벤트 위임(delegation)
 
-JSX 엘리먼트에 이벤트를 할당하면 React는 이벤트를 해당 엘리먼트에 바인딩 하지 않고 document.body에 위임된 형태로 동작하게 한다.
-이벤트 위임의 이점은 [왜 이벤트 위임을 해야 하는가?](https://github.com/nhnent/fe.javascript/wiki/August-22-August-26,-2016#%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%9C%84%EC%9E%84%EC%9D%98-%EC%9D%B4%EC%A0%90)
-문서를 참고하기 바란다.
+JSX 엘리먼트에 이벤트를 할당하면 React는 이벤트를 해당 엘리먼트에 바인딩 하지 않고 document.body에 위임된 형태로 동작하게 한다. 이벤트 위임의 이점은 [왜 이벤트 위임을 해야 하는가?](https://github.com/nhnent/fe.javascript/wiki/August-22-August-26,-2016#%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%9C%84%EC%9E%84%EC%9D%98-%EC%9D%B4%EC%A0%90) 문서를 참고하기 바란다.
 
 ### 통합적인(Synthetic) 이벤트
 
-React의 할당된 이벤트 핸들러는 브라우저 네이티브 이벤트의 크로스 브라우저 래퍼(wrapper)인 `SyntheticEvent`의 인스턴스에 전달된다.
-`SyntheticEvent`는 네이티브 이벤트와 같은 인터페이스를 갖고 있다. 네이티브 이벤트가 필요하다면 `.nativeEvent`를 사용할 수도 있다.
+React의 할당된 이벤트 핸들러는 브라우저 네이티브 이벤트의 크로스 브라우저 래퍼(wrapper)인 `SyntheticEvent`의 인스턴스에 전달된다. `SyntheticEvent`는 네이티브 이벤트와 같은 인터페이스를 갖고 있다. 네이티브 이벤트가 필요하다면 `.nativeEvent`를 사용할 수도 있다.
 
 `SyntheticEvent`는 풀링(pooling, 이벤트 객체를 재사용하기 위해 이벤트 객체 pool을 관리) 되기 때문에 이벤트 핸들러 내부에서 비동기로 이벤트 객체에 접근하면 `null`을 반환하게 된다.
+
 ```javascript
 function onClick(event) {
   console.log(event); // => nullified object.
