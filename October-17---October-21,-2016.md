@@ -96,7 +96,7 @@ var HelloReact = React.createClass({
 });
 
 ReactDOM.render(
-  <HelloReact message='React' />,
+  <HelloReact message="React" />,
   document.getElementById('container')
 );
 ```
@@ -171,7 +171,7 @@ var HelloReact = React.createClass({
 });
 
 ReactDOM.render(
-  <HelloReact message='React' />,
+  <HelloReact message="React" />,
   document.getElementById('container')
 );
 ```
@@ -261,8 +261,8 @@ _출처: [https://css-tricks.com/learning-react-redux/](https://css-tricks.com/l
 다행스럽게도 컴포넌트의 깊이와 관계없이 Redux store에 접근할 수 있는 방법을 제공하고 있다. Redux는 react-redux라는 npm 모듈을 이용해 React에서 사용할 수 있는데, react-redux 모듈의 connect라는 메서드를 이용하면 React 컴포넌트에서 Redux store에 접근할 수 있는 스마트(smart) 컴포넌트를 만들 수 있다. 이 때 connect 메서드의 인자로 `mapStateToProps` `mapDispatchToProps` 개념의 두 가지 인자를 전달하는데 각각의 역할은 다음과 같다.
 
 
-- **mapStateToProps**: 그림에서 파란색 화살표의 역할을 하는 함수로 컴포넌트에 필요한 값을 state로부터 직접 조회하는 역할을 한다.
-- **mapDispatchToProps**: 그림에서 녹색 화살표의 역할을 하는 함수로 사용자의 액션에서 발생하는 state의 변화를 구현한다.
+- **mapStateToProps**: 그림에서 파란색 화살표의 역할을 하는 함수로 컴포넌트에 필요한 값을 store로부터 직접 조회하는 역할을 한다.
+- **mapDispatchToProps**: 그림에서 녹색 화살표의 역할을 하는 함수로 사용자의 액션에서 발생하는 store의 변화를 구현한다.
 
 > Redux 없이 부모 컴포넌트로부터 props만 전달받는 컴포넌트를 덤(dumb) 컴포넌트라고 부른다.
 
@@ -316,7 +316,7 @@ function onClick(e) {
 class Btn extends Component {
   render() {
     return (
-      <button onClick='{e => onClick(e)}' />
+      <button onClick={e => onClick(e)} />
     );
   }
 }
