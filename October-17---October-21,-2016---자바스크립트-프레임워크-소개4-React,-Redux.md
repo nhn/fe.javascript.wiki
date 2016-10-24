@@ -267,6 +267,37 @@ _출처: [https://css-tricks.com/learning-react-redux/](https://css-tricks.com/l
 
 바로 이 스마트 컴포넌트를 이용하면 컴포넌트 간의 데이터 전달 문제를 해결할 수 있다. 데이터 전달을 해야 하는 컴포넌트 모두를 스마트 컴포넌트로 만들면 컴포넌트 간에 Redux store를 통해 데이터를 공유하기 때문에 문제가 해결된다.
 
+```jsx
+import {connect} from 'react-redux';
+
+// DUMB COMPONENT
+class HelloWorld extends React.Component {
+/* ... */  
+}
+
+// Store 에서 컴포넌트에 필요한 값을 props으로 조회한다.
+const mapStateToProps = state => ({
+  name: state.name
+});
+
+// `bindActionCreators()`로 단순한 action creator함수를 store 와 직접 연결한다.
+const mapDispatchToProps = dispatch => bindActionCreators({
+  name: function(state, action) {
+    const {type, newName} = action;
+
+    switch (type) {
+      case 'CHANGE_NAME':
+        return newName;
+      default:
+        return state;
+    }
+  }
+}, dispatch);
+
+// SMART COMPONENT
+const Container = connect(mapStateToProps, mapDispatchToProps)(HelloWorld);
+```
+
 <br />
 
 ## 이벤트 핸들링
