@@ -129,7 +129,7 @@ class HelloReact extends React.Component {
 };
 ```
 
-사실 당장은 `class` 키워드 사용에 큰 장점은 없지만 추후 `class` 키워드가 native로 지원될 경우 조금 더 빠른 성능을 지원하게 될 것이고 (`React.createClass()` 는 클래스 시뮬레이션이므로 오버헤드가 있다.) 추가로 es6의 여러 편리한 문법(spread)을 이용하면 코드량을 상당히 줄일 수 있다.
+당장 `class` 키워드 사용에 큰 장점은 없지만 추후 `class` 키워드가 native로 지원될 경우 조금 더 빠른 성능을 지원하게 될 것이고 (`React.createClass()` 는 클래스 시뮬레이션이므로 오버헤드가 있다.) 추가로 es6의 여러 편리한 문법(spread)을 이용하면 코드량을 상당히 줄일 수 있다.
 
 `class` 키워드는 지금 필요의 경우 this 바인딩을 직접 해야 한다는 것과 mixin을 사용할 수 없다는 이슈가 있지만, this바인딩은 앞으로 추가될 [decorator](http://technologyadvice.github.io/es7-decorators-babel6/) 로 간단하게 해결할 수 있고 mixin은 포럼에서 코드의 복잡도를 증가시킨다는 의견이 많아 [HOC(High Order Component)](https://www.sitepoint.com/react-higher-order-components/) 로 대체될 가능성이 높다. 조심스럽게 예측해보건대 `React.createClass()`는 추후 사라질 가능성이 있다.
 
