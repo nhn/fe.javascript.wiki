@@ -37,6 +37,8 @@ React는 다음의 세 가지 특징을 갖고 있다.
 * Virtual DOM을 사용하여 변경된 부분에 대한 최소한의 DOM 처리로 UI를 업데이트하여 애플리케이션의 성능을 향상 시킨다.
 * 부모 컴포넌트에서 하위 컴포넌트로 전달하는 단방향의 단순한 데이터 흐름을 갖고 있어 데이터 추적과 디버깅을 쉽게 해준다.
 
+<br />
+
 ## 개발 환경
 
 ### 기본 구현
@@ -126,6 +128,8 @@ $ create-react-app my-app
 > npm 패키지를 이용해 직접 개발 환경을 만들고 싶다면 [패키지 관리](https://facebook.github.io/react/docs/package-management.html) 페이지를 참고하길 바란다.
 > React는 npm에 익숙하지 않은 사용자를 위해 [초심자용 키트](https://facebook.github.io/react/downloads/react-15.3.2.zip)도 제공하고 있다.
 
+<br />
+
 ## React의 구조
 
 React 애플리케이션의 전체 구조는 컴포짓 패턴으로 구성된 컴포넌트의 트리다.
@@ -208,6 +212,8 @@ React는 단방향 데이터 흐름을 갖고 있기 때문에 부모 컴포넌�
 
 이런 고민을 해결할 수 있는 것이 바로 Redux다.
 
+<br />
+
 ## Redux와 React
 
 Redux는 Facebook에서 개발한 단방향 흐름 아케텍처인 [Flux](https://facebook.github.io/flux/)의 구현체로, 자바스크립트 애플리케이션을 위한 예측 가능한 상태 컨테이너다.
@@ -239,6 +245,7 @@ _출처 : [Getting Started with React, Redux and Immutable: a Test-Driven Tutori
 
 _출처: https://css-tricks.com/learning-react-redux/_
 
+<br />
 
 ## 이벤트 핸들링
 
@@ -290,6 +297,8 @@ function onClick(event) {
 }
 ```
 비동기로 이벤트 객체에 접근하려면 예제와 같이 변수에 캐싱(`var eventType = event.type`) 한 후 사용해야 한다.
+
+<br />
 
 ## 테스트
 
@@ -396,6 +405,8 @@ console.log(component.debug());
 
 `component.find('ListItem').length` 를 검사하는 것으로 목록 개수를 맞게 렌더링하는지 테스트할 수 있다. v15.0.0 기준으로 일반 React 컴포넌트에 대해서는 별다른 설정 없이 shallow rendering 할 수 있고, [SFC(Stateless Functional Component)](https://facebook.github.io/react/docs/reusable-components.html#stateless-functions)의 경우 `displayName` 값을 적어주어야 컴포넌트 이름으로 탐색할 수 있게 된다.
 
+<br />
+
 ## 성능 - 렌더링
 
 애플리케이션은 여러 React 컴포넌트들을 컴포짓 패턴으로 조합해 사용한다. 큰 그림에서 컴포넌트들이 마치 트리 형태로 구성된다. 특정 컴포넌트의 상태가 변경될 때 하위 컴포넌트들이 연쇄적으로 렌더링 되며 운영되는 구조다.
@@ -413,6 +424,8 @@ React는 기본적으로 실제로 변경된 부분만을 가려내어 DOM을 �
 반복적인 목록을 렌더링하는 경우 `(B)` 최적화는 큰 도움이 될 수 있다. 예를 들어 할 일 내용, 마감 시간, 선택 여부를 관리할 수 있는 TODO 목록이 있다고 하자. 3 가지 상태 중 뷰에 나타나는 것은 오직 할 일의 내용과 선택 여부뿐이다. 마감 시간의 변경은 웹 페이지에 나타나지 않아도 된다. 그렇다면 할 일 내용, 선택 여부 두 가지 상태의 변경만 DOM 조작으로 이어지면 된다. 그 조건을 [shouldComponentUpdate](https://facebook.github.io/react/docs/advanced-performance.html#shouldcomponentupdate-in-action) 에 구현하면 목록의 양에 비례한 엄청난 성능 향상을 이룰 수 있다.
 
 훌륭한 설계자는 조급하게 코드 최적화를 하지 않는다. React의 트리 렌더링 성능 최적화 방식은 이 말에 충실한 계획적 최적화를 가능하게 한다. 개인적으로 React를 선호하는 이유이기도 하다.
+
+<br />
 
 ## 성능 - Selector
 
@@ -471,6 +484,8 @@ const mapStateToProps = state => ({
 이제 `getGreetings`는 [Reselect](https://github.com/reactjs/reselect)의 API `createSelector()`를 통해 최적화되었다. 파라미터가 같으면 템플릿 연산을 하지 않고 캐시된 이전 실행의 결과를 반환한다. `friends`만 변경된 경우 `getGreetings`의 템플릿 연산은 하지 않는다.
 
 가이드 문서에 따르면 파라미터 비교는 `===` 연산자로 수행하며 API를 통해 얼마든지 변경할 수 있다. 만약 `getGreetings`가 프로젝트 전체에서 유틸적인 성격으로 쓰이는 경우 별도의 모듈로 만들면 프로젝트 전체에서 성능 향상 효과를 얻을 수 있다.
+
+<br />
 
 ## 기타 - redux-saga
 
@@ -558,6 +573,8 @@ function* main() {
 
 
 `takeLatest()` 뿐만 아니라, `takeEvery()`, `throttle()`과 같은 고급 동시성 제어 기능과 프로세스 블록 없이 saga를 수행하는 fork, 각 saga 간 데이터 통신을 위한 channel 등의 API를 제공한다. 전부가 아니더라도 동시성 제어용 high level 함수만으로도 충분히 가치 있는 도구이다.
+
+<br />
 
 ## 기타 - normalizr
 
@@ -688,6 +705,8 @@ console.log(result);
 ```
 
 정규화 연산에 대한 오버헤드를 트레이드오프로 Reducer에서 다루기 쉽게 데이터를 만들 수 있다.
+
+<br />
 
 ## 결론
 
