@@ -2,7 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2016
-* [October 17 - October 21, 2016](https://github.com/nhnent/fe.javascript/wiki/October-17---October-21,-2016---%EC%9E%90%EB%B0%94%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8-%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC-%EC%86%8C%EA%B0%9C4-React,-Redux) : 자바스크립트 프레임워크 소개4 - React, Redux
+* [October 17 - October 21, 2016](https://github.com/nhnent/fe.javascript/wiki/October-17---October-21,-2016) : 자바스크립트 프레임워크 소개4 - React, Redux
 * [October 10 - October 14, 2016](https://github.com/nhnent/fe.javascript/wiki/October-10---October-14,-2016) : 자바스크립트 프레임워크 소개3 - Vue.js
 * [October 3 - October 7, 2016](https://github.com/nhnent/fe.javascript/wiki/October-3---October-7,-2016) : 자바스크립트 프레임워크 소개2 - Angular2
 * [September 19 - September 23, 2016](https://github.com/nhnent/fe.javascript/wiki/September-19----September-23,-2016) : 자바스크립트 프레임워크 소개1 - Cycle.js
