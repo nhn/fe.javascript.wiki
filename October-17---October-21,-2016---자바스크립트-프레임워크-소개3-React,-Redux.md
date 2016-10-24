@@ -581,6 +581,7 @@ function* main() {
 `Store`는 가능한 얇게 설계하는 것이 좋다. 만약 아래와 같이 author 라는 모델이 depth가 이는 경우 articles Reducer는 author 수정을 위해 3-depth 이상의 값을 수정하기 위한 복잡한 구현을 할 수 밖에 없다.
 
 ```js
+/* STORE */
 {
   articles: [{
     id: 1,
@@ -592,6 +593,7 @@ function* main() {
   }]
 }
 
+/* COMPONENT */
 const articles = (state, action) {
   const {type} = action;
 
@@ -615,6 +617,7 @@ const articles = (state, action) {
 하지만 아래와 같이 `Store`를 최적화 할 경우 Reducer를 정말 간편하게 구현할 수 있다.
 
 ```js
+/* STORE */
 {
   articles: {
     '1': {
@@ -631,6 +634,7 @@ const articles = (state, action) {
   }
 }
 
+/* COMPONENT */
 const articles = (state, action) => {
   /* articles 값만 신경쓰면 된다. */
 };
