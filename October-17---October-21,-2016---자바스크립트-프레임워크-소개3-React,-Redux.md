@@ -1,14 +1,12 @@
-> 작성중입니다.
+React는 Facebook과 Instagram, Airbnb 등에서 사용하고 있는 React는 Facebook에서 개발한 오픈소스 UI 프레임웍이다.
 
-Facebook과 Instagram, Airbnb 등에서 사용하고 있는 React는 Facebook에서 개발한 오픈소스 UI 프레임웍이다.
-
-React는 사용자 액션에 따라 DOM을 일일이 다루었던 과거 개발 방식(jQuery와 같은 라이브러리만을 사용하는)과는 달리
-개발자가 DOM을 직접 다루지 않고 데이터 상태에 따라 자동으로 UI를 관리해 주기 때문에, 개발자는 단순히 특정 상태에 대한 뷰의 변화만 구현하면 된다.
+사용자 액션에 따라 DOM을 일일이 다루었던 과거 개발 방식(jQuery와 같은 라이브러리만을 사용하는)과는 달리 개발자가 DOM을 직접 다루지 않고 React가 데이터 상태에 따라 자동으로 UI를 관리하기 때문에, 개발자는 단순히 특정 상태에 대한 뷰의 변화만 구현하면 된다.
 
 React는 다음의 세 가지 특징을 갖고 있다.
-* React는 UI 컴포넌트를 만들기 위한 라이브러리이며 React의 컴포넌트는 [컴포짓 패턴](https://ko.wikipedia.org/wiki/컴포지트_패턴)으로 조합해 사용한다.
-* React는 Virtual DOM을 사용하여 변경된 부분에 대한 최소한의 DOM 처리로 UI를 업데이트하여 애플리케이션의 성능을 향상 시킨다.
-* React는 부모 컴포넌트에서 하위 컴포넌트로 전달하는 단방향의 단순한 데이터 흐름을 갖고 있어 데이터 추적과 디버깅을 쉽게 해준다.
+
+* UI 컴포넌트를 만들기 위한 라이브러리이며 React의 컴포넌트는 [컴포짓 패턴](https://ko.wikipedia.org/wiki/컴포지트_패턴)으로 조합해 사용한다.
+* Virtual DOM을 사용하여 변경된 부분에 대한 최소한의 DOM 처리로 UI를 업데이트하여 애플리케이션의 성능을 향상 시킨다.
+* 부모 컴포넌트에서 하위 컴포넌트로 전달하는 단방향의 단순한 데이터 흐름을 갖고 있어 데이터 추적과 디버깅을 쉽게 해준다.
 
 ## 개발 환경
 
@@ -26,30 +24,34 @@ ReactDOM.render(
   document.getElementById('container')
 );
 ```
-위 코드는 "Hello React"라는 문구를 보여주는 간단한 React 예제다.
 
-`React.createClass()`로 `<p>Hello React</p>` 형태의 엘리먼트를 반환하는 `HelloReact` 컴포넌트를 생성하고,
-`ReactDOM.render()`로 `HelloReact` 컴포넌트를 DOM에 렌더링 한다.
+위 코드는 "Hello React"라는 문구를 보여주는 간단한 예제다.
+
+`React.createClass()`는 뷰의 최소 단위인 컴포넌트를 만드는 API이다. 예제 컴포넌트는 `DOM.p()` API로 `<p>Hello React</p>` 를 렌더링하도록 구현했으며, `ReactDOM.render()` 로 컴포넌트를 DOM에 직접 렌더링 한다.
 
 여기서 `ReactDOM`은 DOM과 React를 연결해주는 역할을 하는 객체로, 컴포넌트를 렌더링 하거나 DOM을 직접 탐색하는데 사용한다.
-> `ReactDOM`은 브라우저에서만 유효한 객체로 0.14버전까지는 `React`에 포함되어 있었지만 0.15 버전부터는 `React`객체를 브라우저 이외의 환경에서도 사용할 수 있게 하기 위해 별도로 분리했다.
 
-그러면 `HelloReact` 컴포넌트의 반환 엘리먼트의 형태를 약간 바꿔보자.
-`<p><span>Hello</span><span>React</span></p>`와 같이 Hello와 React를 두 개의 span 엘리먼트로 구분하여 표시하고 싶다면
-아래와 같이 코드를 수정해야 한다.
+> `ReactDOM`은 원래 `React` 에 포함되어 있었지만 `react-native`, `react-canvas` 와 같은 다른 플랫폼의 뷰 모듈과 동등한 관계에 위치하도록 0.14버전부터 별도의 모듈로 분리했다. [관련 문서](https://facebook.github.io/react/blog/2015/10/07/react-v0.14.html#two-packages-react-and-react-dom)
+
+그러면 `HelloReact` 컴포넌트의 반환 엘리먼트의 형태를 약간 바꿔보자. `<p><span>Hello</span><span>React</span></p>`와 같이 Hello와 React를 두 개의 span 엘리먼트로 구분하여 표시하고 싶다면 아래와 같이 코드를 수정해야 한다.
+
 ```javascript
 var HelloReact = React.createClass({
   render: function() {
-    return React.DOM.p(null, React.DOM.span(null, 'Hello'), React.DOM.span(nul, this.props.message));
+    return React.DOM.p(
+      null,
+      React.DOM.span(null, 'Hello'),
+      React.DOM.span(nul, this.props.message)
+    );
   }
 });
 ```
-HelloReact 컴포넌트가 어떤 형태의 엘리먼트를 반환하는지 코드만으로 알아보기 힘들다. 이런 방식으로는 UI 표현이 너무 불편하다.
+
+위의 코드는 사실 HelloReact 컴포넌트가 어떤 형태의 엘리먼트를 반환하는지 알아보기 힘들다.
 
 ### JSX
 
-React에서는 UI 표현의 편의를 위해 XML 형태의 구문을 자바스크립트 구문 사이에 사용할 수 있는 JSX 문법을 제공한다.
-JSX를 사용하면 기존의 어려웠던 중첩 엘리먼트 표현도 보다 쉽게 할 수 있다.
+React에서는 UI 표현의 편의를 위해 XML 형태의 구문을 자바스크립트 구문 사이에 사용할 수 있는 JSX 문법을 제공한다. JSX를 사용하면 기존의 어려웠던 중첩 엘리먼트 표현도 보다 쉽게 할 수 있다.
 
 ```javascript
 var HelloReact = React.createClass({
