@@ -336,7 +336,7 @@ function onClick(event) {
 
 컴포넌트가 렌더링 될 컨테이너 엘리먼트를 만들고 렌더링 후 마크업을 조사하는 2 ~ 6의 과정을 반복해 테스트 커버리지를 올릴 수 있다. 하지만 이 방법은 생산성은 매우 떨어진다. 이때 사용하는 도구가 [karma](http://karma-runner.github.io), [jasmine](http://jasmine.github.io/) [enzyme](http://airbnb.io/enzyme/) 이다.
 
-[karma](http://karma-runner.github.io)는 웹서버를 내장하고 있는 실행 프로그램이다. [설정 파일]을 읽어 필요한 소스가 포함된 HTML 파일을 만들거나 브라우저로 열어 특정 JS 함수를 자동으로 실행해주는 기능을 가지고 있다. 또 6번 결과 항목을 원하는 형태 (console, junit, teamcity)의 포멧으로도 출력하는 것도 가능하다. (CI에 응용할 수 있다)
+[karma](http://karma-runner.github.io)는 웹서버를 내장하고 있는 실행 프로그램이다. [설정 파일]을 읽어 필요한 소스가 포함된 HTML 파일을 만들거나 브라우저로 열어 특정 JS 함수를 자동으로 실행해주는 기능을 가지고 있다. 또 6번 결과 항목을 원하는 형태 (console, junit, teamcity)의 포맷으로도 출력하는 것도 가능하다. (CI에 응용할 수 있다)
 
 [jasmine](http://jasmine.github.io/) 은 `describe()`, `it()` 메서드를 제공하는 테스트 도구이다. 3 ~ 5번 코드가 테스트마다 포함되어 있으면 테스트의 의도가 희석되고 불필요한 코드량 증가를 일으키는데 `beforeEach()`, `beforeAll()` 과 같은 API를 사용하면 중복을 제거하고 깔끔한 테스트를 작성할 수 있다.
 
