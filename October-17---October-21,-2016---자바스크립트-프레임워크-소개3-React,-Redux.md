@@ -22,11 +22,11 @@ FE-Weekly-Pick에서는 최근에 팀 내에서 진행했던 스터디 내용을
 4. 컴포넌트
 5. 테스트
 6. 성능
- 6-1. 렌더링
- 6-2. Selector
+    a. 렌더링
+    b. Selector
 7. 기타
- 7-1. redux-saga
- 7-2. normalizr
+    a. redux-saga
+    b. normalizr
 8. 결론
 
 ## 소개
