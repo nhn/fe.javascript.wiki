@@ -38,7 +38,7 @@ React는 Facebook과 Instagram, Airbnb 등에서 사용하고 있는 React는 Fa
 React는 다음의 세 가지 특징을 갖고 있다.
 
 * UI 컴포넌트를 만들기 위한 라이브러리이며 React의 컴포넌트는 [컴포짓 패턴](https://ko.wikipedia.org/wiki/컴포지트_패턴)으로 조합해 사용한다.
-* Virtual DOM을 사용하여 변경된 부분에 대한 최소한의 DOM 처리로 UI를 업데이트하여 애플리케이션의 성능을 향상 시킨다.
+* Virtual DOM을 사용하여 변경된 부분에 대한 최소한의 DOM 처리로 UI를 업데이트하여 애플리케이션의 성능을 향상한다.
 * 부모 컴포넌트에서 하위 컴포넌트로 전달하는 단방향의 단순한 데이터 흐름을 갖고 있어 데이터 추적과 디버깅을 쉽게 해준다.
 
 <br />
@@ -64,11 +64,11 @@ ReactDOM.render(
 
 `React.createClass()`는 뷰의 최소 단위인 컴포넌트를 만드는 API이다. 예제 컴포넌트는 `DOM.p()` API로 `<p>Hello React</p>` 를 렌더링하도록 구현했으며, `ReactDOM.render()` 로 컴포넌트를 DOM에 직접 렌더링 한다.
 
-여기서 ReactDOM은 DOM과 React를 연결해주는 역할을 하는 객체로, 컴포넌트를 렌더링 하거나 DOM을 직접 탐색하는데 사용한다.
+여기서 ReactDOM은 DOM과 React를 연결해주는 역할을 하는 객체로, 컴포넌트를 렌더링 하거나 DOM을 직접 탐색하는 데 사용한다.
 
-> ReactDOM은 원래 React에 포함되어 있었지만 react-native, react-canvas와 같은 다른 플랫폼의 뷰 모듈과 동등한 관계에 위치하도록 0.14버전부터 별도의 모듈로 분리했다. [관련 문서](https://facebook.github.io/react/blog/2015/10/07/react-v0.14.html#two-packages-react-and-react-dom)
+> ReactDOM은 원래 React에 포함되어 있었지만 react-native, react-canvas와 같은 다른 플랫폼의 뷰 모듈과 같은 관계에 위치하도록 0.14버전부터 별도의 모듈로 분리했다. [관련 문서](https://facebook.github.io/react/blog/2015/10/07/react-v0.14.html#two-packages-react-and-react-dom)
 
-그러면 HelloReact 컴포넌트의 반환 엘리먼트의 형태를 약간 바꿔보자. `<p><span>Hello</span><span>React</span></p>`와 같이 Hello와 React를 두 개의 span 엘리먼트로 구분하여 표시하고 싶다면 아래와 같이 코드를 수정해야 한다.
+HelloReact 컴포넌트의 반환 엘리먼트의 형태를 약간 바꿔보자. `<p><span>Hello</span><span>React</span></p>`와 같이 Hello와 React를 두 개의 span 엘리먼트로 구분하여 표시하고 싶다면 아래와 같이 코드를 수정해야 한다.
 
 ```javascript
 var HelloReact = React.createClass({
@@ -106,7 +106,7 @@ ReactDOM.render(
 ### React에서의 es6
 
 만일 React 개발 시에 es6 문법을 사용할 수 있다면 컴포넌트를 생성할 때 `React.createClass()`가 아닌 `class`문법 사용을 추천한다.
-React 자체가 클래스 라이브러리가 아닌 UI 라이브러리인 만큼 `React.createClass`보다는 원래 기능을 잘 하는 `class`문법을 사용하는 것이 더 적합하기 때문이다.
+React 자체가 클래스 라이브러리가 아닌 UI 라이브러리인 만큼 `React.createClass`보다는 원래 기능을 잘하는 `class`문법을 사용하는 것이 더 적합하기 때문이다.
 
 ```javascript
 class HelloReact extends React.Component {
@@ -163,8 +163,7 @@ ReactDOM.render(
 
 ### state
 
-컴포넌트 자체의 상태를 관리하기 위해 `state`를 사용한다. `state`의 데이터를 이용해 하위 컴포넌트에 `props`로 전달하기도 한다.
-state를 변경하려면 `setState()`를 사용해야 한다.
+컴포넌트 자체의 상태를 관리하기 위해 `state`를 사용한다. `state`의 데이터를 이용해 하위 컴포넌트에 `props`로 전달하기도 한다. state를 변경하려면 `setState()`를 사용해야 한다.
 
 ```javascript
 class LikeButton extends React.Component {
@@ -186,8 +185,7 @@ class LikeButton extends React.Component {
 
 ### 컴포넌트 생명주기(lifecycle)
 
-컴포넌트가 페이지에 보일 때를 마운트(mount) 된다고 하고 페이지에서 없어질 때를 언마운트(unmount) 된다고 정의할때,
-컴포넌트의 마운트와 언마운트 사이에는 다음과 같은 생명주기(lifecycle) 함수들이 동작한다.
+컴포넌트가 페이지에 보일 때를 마운트(mount) 된다고 하고 페이지에서 없어질 때를 언마운트(unmount) 된다고 정의할때 컴포넌트의 마운트와 언마운트 사이에는 다음과 같은 생명주기(lifecycle) 함수들이 동작한다.
 
 * componentWillMount() - 마운트 직전에 한번 발생
 * componentDidMount() - 마운트 직후 한번 발생
@@ -202,7 +200,7 @@ class LikeButton extends React.Component {
 
 React는 단방향 데이터 흐름을 갖고 있기 때문에 부모 컴포넌트에서 하위 컴포넌트로 데이터(props)를 전달할 수 있다.
 
-만약 상하 관계가 아닌 컴포넌트 간에 전달해야 한다면 어떻게 처리해야 할까? 부모가 같은 컴포넌트 사이라면 부모의 state를 이용할 수 있다. 부모 컴포넌트가 자신의 state를 변경할 수 있는 함수를 props를 통해 하위 컴포넌트에 내려주고 하위 컴포넌트는 해당 함수를 통해 상태를 공유할 수 있다.
+만약 상하 관계가 아닌 컴포넌트 간에 데이터를 전달해야 한다면 어떻게 처리해야 할까? 부모가 같은 컴포넌트 사이라면 부모의 state를 이용할 수 있다. 부모 컴포넌트가 자신의 state를 변경할 수 있는 함수를 props를 통해 하위 컴포넌트에 내려주고 하위 컴포넌트는 해당 함수를 통해 상태를 변경하거나 공유할 수 있다.
 
 ![image](https://cloud.githubusercontent.com/assets/2888775/19619680/0c7d0386-98a8-11e6-9523-30a32bc309cf.png)
 
@@ -225,7 +223,7 @@ Redux는 Facebook에서 개발한 단방향 흐름 아케텍처인 [Flux](https:
 Redux는 Store, Action creator, Reducer로 구성되어있고,
 
 1. Store의 데이터로 뷰 렌더링
-1. 뷰로부터 발생한 이벤트로 Action(Action creator로 생성)을 생성
+1. 뷰에서 발생한 이벤트로 Action(Action creator로 생성)을 생성
 1. Reducer는 생성된 Action으로 Store를 갱신
 1. 갱신된 Store로 뷰 렌더링
 
@@ -237,7 +235,7 @@ Redux는 Store, Action creator, Reducer로 구성되어있고,
 
 _출처 : [Getting Started with React, Redux and Immutable: a Test-Driven Tutorial (Part 2)](https://www.theodo.fr/blog/2016/03/getting-started-with-react-redux-and-immutable-a-test-driven-tutorial-part-2/)_
 
-그림 상으로는 완벽하다. 그런데 Redux를 사용하더라도 최상단 컴포넌트에만 Redux store가 연결되면, 이전과 차이가 없지 않은가? 이전 챕터에서 질문했던 거리가 먼 컴포넌트 간의 데이터 전달 문제는 해결이 안 될 것 같다.
+그림 상으로는 완벽하다. 그런데 Redux를 사용하더라도 최상단 컴포넌트에만 Redux store가 연결되면, 이전과 차이가 없지 않은가? 이전 챕터에서 질문했던 거리가 먼 컴포넌트 간의 데이터 전달 문제는 해결되지 않는다.
 
 다행스럽게도 컴포넌트의 깊이와 관계없이 Redux store에 접근할 수 있는 방법을 제공하고 있다. Redux는 react-redux라는 npm 모듈을 이용해 React에서 사용할 수 있는데, react-redux 모듈의 connect라는 메서드를 이용하면 React 컴포넌트에서 Redux store에 접근할 수 있는 스마트(smart) 컴포넌트를 만들 수 있다.
 
@@ -255,7 +253,7 @@ _출처: https://css-tricks.com/learning-react-redux/_
 
 ### ReactDOM에서 이벤트 바인딩
 
-ReactDOM에서 DOM 엘리먼트에 할당할 수 있는 속성을 정의할 때에는 JSX 엘리먼트에 `<button class="btn" />`와 같이 속성으로 정의하는데
+ReactDOM에서 DOM에 할당할 수 있는 속성을 정의할 때에는 JSX 엘리먼트에 `<button class="btn" />`와 같이 속성으로 정의하는데
 이벤트 핸들러도 마찬가지로 JSX 엘리먼트에 카멜 케이스(camel case)로(`<button onClick='...' />`) 할당한다.
 
 ```javascript
