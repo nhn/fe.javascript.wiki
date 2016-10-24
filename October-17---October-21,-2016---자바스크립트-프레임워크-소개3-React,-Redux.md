@@ -373,8 +373,6 @@ describe('component', () => {
 
 위의 예제에서 리스트의 항목 하나하나가 특정한 `props`를 요구하는 React 컴포넌트일 때를 생각해 보자(가칭 `ListItem` 컴포넌트). 오류 없이 렌더링하기 위해서는 `MyComponent`를 렌더링할 때 `ListItem`에 필요한 값까지 mocking 해야 하는 번거로움이 있다.
 
-> 'Shallow Rendering'은 영문으로 표기하고 '렌더링'은 한글로 표기하는데 'Shallow Rendering'을 '얕은 렌더링'이나 '쉘로우 렌더링' 정도의 한글로 표기하는건 어떨까요?
-
 ```js
 it('...', () => {
   // 이 mockList를 매 it 구문에서 준비하는 것은 번거롭고 테스트의 의도를 희석시킨다.
@@ -388,7 +386,7 @@ it('...', () => {
 
 `MyComponent`의 기능만을 테스트하고 싶은데, `ListItem`까지 테스트를 하게 되는 상황이다. 이때 유용한 기능이 바로 `Shallow Rendering`이다.
 
-`Shallow Rendering` 된 컴포넌트는 자식 컴포넌트를 가지고는 있지만 실제로 렌더링을 하지 않는다. 따라서 자식 컴포넌트의 props를 mocking 할 필요가 없게 된다. `MyComponent`를 shallow rendering 한 결과를 보면 다음과 같이 출력된다.
+`Shallow Rendering` 된 컴포넌트는 자식 컴포넌트를 가지고는 있지만 실제로 렌더링을 하지 않는다. 따라서 자식 컴포넌트의 props를 mocking 할 필요가 없게 된다. `MyComponent`를 렌더링한 결과를 보면 다음과 같이 출력된다.
 
 ```js
 const mockList = ['a', 'b'];
@@ -405,7 +403,7 @@ console.log(component.debug());
 //</ul>
 ```
 
-`component.find('ListItem').length` 를 검사하는 것으로 목록 개수를 맞게 렌더링하는지 테스트할 수 있다. v15.0.0 기준으로 일반 React 컴포넌트에 대해서는 별다른 설정 없이 shallow rendering 할 수 있고, [SFC(Stateless Functional Component)](https://facebook.github.io/react/docs/reusable-components.html#stateless-functions)의 경우 `displayName` 값을 적어주어야 컴포넌트 이름으로 탐색할 수 있게 된다.
+`component.find('ListItem').length` 를 검사하는 것으로 목록 개수를 맞게 렌더링하는지 테스트할 수 있다. v15.0.0 기준으로 일반 React 컴포넌트에 대해서는 별다른 설정 없이 렌더링할 수 있고, [SFC(Stateless Functional Component)](https://facebook.github.io/react/docs/reusable-components.html#stateless-functions)의 경우 `displayName` 값을 적어주어야 컴포넌트 이름으로 탐색할 수 있게 된다.
 
 <br />
 
