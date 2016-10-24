@@ -31,7 +31,7 @@ FE-Weekly-Pick에서는 최근에 팀 내에서 진행했던 스터디 내용을
 
 ## 소개
 
-React는 Facebook과 Instagram, Airbnb 등에서 사용하고 있는 React는 Facebook에서 개발한 오픈소스 UI 프레임웍이다.
+React는 Facebook에서 개발해 Facebook과 Instagram, Airbnb 등에서 사용하고 있는 오픈소스 UI 프레임웍이다.
 
 사용자 액션에 따라 DOM을 일일이 다루었던 과거 개발 방식(jQuery와 같은 라이브러리만을 사용하는)과는 달리 개발자가 DOM을 직접 다루지 않고 React가 데이터 상태에 따라 자동으로 UI를 관리하기 때문에, 개발자는 단순히 특정 상태에 대한 뷰의 변화만 구현하면 된다.
 
