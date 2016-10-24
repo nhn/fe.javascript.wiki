@@ -47,7 +47,7 @@ var HelloReact = React.createClass({
 });
 ```
 
-위의 코드는 사실 HelloReact 컴포넌트가 어떤 형태의 엘리먼트를 반환하는지 알아보기 힘들다.
+그런데, 코드만 보고 어떤 컴포넌트가 어떤 엘리먼트를 반환하는지 파악이 되는가?
 
 ### JSX
 
@@ -66,10 +66,13 @@ ReactDOM.render(
 );
 ```
 
+> 이 JSX 문법을 사용한 파일은 일반적으로 *.jsx 라는 확장자로 저장하고 배포 전 트랜스파일을 통해 js로 변환하는 과정을 거친다. 개발 환경 구성은 뒤에서 다룬다.
+
 ### React에서의 es6
 
-만일 React 개발 시에 es6 문법을 사용할 수 있다면 컴포넌트를 생성할 때 `React.createClass`가 아닌 es6의 `class extends` 문법 사용을 추천한다.
-React 자체가 클래스 라이브러리가 아닌 UI 라이브러리인 만큼 `React.createClass`보다는 원래 기능을 잘 하는 `class extends` 문법을 사용하는 것이 더 적합하기 때문이다.
+만일 React 개발 시에 es6 문법을 사용할 수 있다면 컴포넌트를 생성할 때 `React.createClass()`가 아닌 `class`문법 사용을 추천한다.
+React 자체가 클래스 라이브러리가 아닌 UI 라이브러리인 만큼 `React.createClass`보다는 원래 기능을 잘 하는 `class`문법을 사용하는 것이 더 적합하기 때문이다.
+
 ```javascript
 class HelloReact extends React.Component {
   render () {
@@ -77,13 +80,14 @@ class HelloReact extends React.Component {
   }
 };
 ```
+
 es6를 사용하면 스프레드 연산자(...)와 같은 보다 편리한 기능도 같이 사용할 수 있는 장점이 있다.
 
 ### 개발 환경 구성
 
-JSX와 es6 문법을 사용하려면 별도의 변환 과정이 필요하다. 이를 위해선 babel 인터프리터가 필요하며, 이를 사용하려면 webpack과 같은 번들링 도구가 필요하다.
+JSX와 es6 문법을 사용하려면 별도의 변환 과정이 필요하다. 이를 위해선 [Babel](https://babeljs.io/) 인터프리터가 필요하며, 이를 사용하려면 [webpack](http://webpack.github.io/)과 같은 번들링 도구가 필요하다.
 
-babel, webpack을 사용하기 위해선 관련된 npm 모듈들을 모두 설치해야 하고 몇몇 설정 파일들을 하나하나 작성해야 한다. 어찌 보면 매우 귀찮은 일인데 다행히도 React에서는 이와 같은 과정을 한 번에 처리해주는 [Create React APP](https://github.com/facebookincubator/create-react-app)이라는 npm 모듈을 제공하고 있다. 모듈 설치 후 `create-react-app` 명령어 하나로 로컬 서버 실행부터 자동 번들링까지 지원하는 개발 환경을 정말 쉽게 구성할 수 있다.
+Babel, webpack을 사용하기 위해선 관련된 npm 모듈들을 모두 설치해야 하고 몇몇 설정 파일들을 하나하나 작성해야 한다. 어찌 보면 매우 귀찮은 일인데 다행히도 React에서는 이와 같은 과정을 한 번에 처리해주는 [Create React APP](https://github.com/facebookincubator/create-react-app)이라는 npm 모듈을 제공하고 있다. 모듈 설치 후 `create-react-app` 명령어 하나로 로컬 서버 실행부터 자동 번들링까지 지원하는 개발 환경을 정말 쉽게 구성할 수 있다.
 
 ```
 $ npm install -g create-react-app
@@ -104,6 +108,7 @@ React 애플리케이션의 전체 구조는 컴포짓 패턴으로 구성된 �
 데이터를 전달받은 하위 컴포넌트에서 `this.props`라는 구문으로 `render` 메서드에서 사용할 수 있다.
 
 'props'는 'Hello React' 예제에서 사용했다.
+
 ```javascript
 var HelloReact = React.createClass({
   render: function() {
@@ -141,7 +146,6 @@ class LikeButton extends React.Component {
 ```
 
 `setState()` 메서드가 호출될 때에도 해당 컴포넌트와 모든 자식 컴포넌트들을 다시 렌더링 한다.
-
 
 ### 컴포넌트 생명주기(lifecycle)
 
