@@ -110,11 +110,21 @@ ReactDOM.render(
 ```javascript
 // es6의 class
 class HelloReact extends React.Component {
+  constructor() {
+    super();
+    this.name = 'john';
+  }
   // es7의 property initializer
   state = {message: 'hello world'};
 
+  // es7의 decorator
+  @autobind
+  greeting() {
+    return this.name;
+  }
+
   render () {
-    return <p>Hello {this.state.message}</p>;
+    return <p>Hello {this.state.message} {this.greeting()}</p>;
   }
 };
 ```
