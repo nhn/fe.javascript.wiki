@@ -245,7 +245,7 @@ _출처 : [Getting Started with React, Redux and Immutable: a Test-Driven Tutori
 
 ![with redux](https://cloud.githubusercontent.com/assets/2888775/19589525/8e8f54e8-97a7-11e6-9d4e-129be73fb95d.png)
 
-_출처: https://css-tricks.com/learning-react-redux/_
+_출처: [https://css-tricks.com/learning-react-redux/](https://css-tricks.com/learning-react-redux/)_
 
 <br />
 
