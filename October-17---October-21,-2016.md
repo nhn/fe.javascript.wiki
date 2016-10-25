@@ -328,7 +328,7 @@ JSX 엘리먼트에 이벤트를 할당하면 React는 이벤트를 해당 엘�
 
 ### 통합적인(Synthetic) 이벤트
 
-React의 할당된 이벤트 핸들러는 브라우저 네이티브 이벤트의 크로스 브라우저 래퍼(wrapper)인 `SyntheticEvent`의 인스턴스에 전달된다. `SyntheticEvent`는 네이티브 이벤트와 같은 인터페이스를 갖고 있다. 네이티브 이벤트가 필요하다면 `.nativeEvent`를 사용할 수도 있다.
+React의 할당된 이벤트 핸들러에는 브라우저 네이티브 이벤트의 크로스 브라우저 래퍼(wrapper)인 `SyntheticEvent`의 인스턴스가 전달된다. `SyntheticEvent`는 네이티브 이벤트와 같은 인터페이스를 갖고 있다. 네이티브 이벤트가 필요하다면 `.nativeEvent`를 사용할 수도 있다.
 
 `SyntheticEvent`는 풀링(pooling, 이벤트 객체를 재사용하기 위해 이벤트 객체 pool을 관리) 되기 때문에 이벤트 핸들러 내부에서 비동기로 이벤트 객체에 접근하면 `null`을 반환하게 된다.
 
