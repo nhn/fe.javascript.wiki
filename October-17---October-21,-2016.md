@@ -159,7 +159,7 @@ React 애플리케이션의 전체 구조는 컴포넌트의 트리 형태이다
 
 ### props
 부모 컴포넌트는 하위 컴포넌트로 데이터를 전달하기 위해 `props`를 사용하고 있는데,
-데이터를 전달받은 하위 컴포넌트에서 `this.props`라는 구문으로 `render` 메서드에서 사용할 수 있다.
+데이터를 전달받은 하위 컴포넌트에서 `this.props`라는 구문으로 사용할 수 있다.
 
 'props'는 'Hello React' 예제에서 사용했다.
 
@@ -202,7 +202,7 @@ class LikeButton extends React.Component {
 
 ### 컴포넌트 생명주기(lifecycle)
 
-컴포넌트가 페이지에 보일 때를 마운트(mount) 된다고 하고 페이지에서 없어질 때를 언마운트(unmount) 된다고 정의할때 컴포넌트의 마운트와 언마운트 사이에는 다음과 같은 생명주기(lifecycle) 함수들이 동작한다.
+컴포넌트가 페이지의 DOM 트리에 실제로 추가될 때 마운트(mount) 된다고 하고 DOM 트리에서 삭제될 때를 언마운트(unmount) 된다고 정의할때 컴포넌트의 마운트와 언마운트 사이에는 다음과 같은 생명주기(lifecycle) 함수들이 동작한다.
 
 * componentWillMount() - 마운트 직전에 한번 발생
 * componentDidMount() - 마운트 직후 한번 발생
