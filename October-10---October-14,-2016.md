@@ -25,7 +25,7 @@ FE-Weekly-Pick에서는 최근에 팀 내에서 진행했던 스터디 내용을
 
 ## 소개
 
-![logo](https://cloud.githubusercontent.com/assets/4476469/19299572/1026922e-9090-11e6-8ca4-9413371f346b.png)
+![vue js](https://cloud.githubusercontent.com/assets/11814588/19755323/edb00678-9c4f-11e6-8976-6b2511215e81.png)
 
 [Vue.js](http://vuejs.org/)는 [Evan You](http://evanyou.me/)가 만들었으며, 2014년 릴리즈를 시작으로 꾸준히 발전하고 있는 자바스크립트 프레임워크이다. 앞서 소개된 Angular나 React보다 덜 알려져 있으나, 최근 [Vue.js 포럼](http://archive.forum.vuejs.org/category/18/kor)에 한국어 카테고리가 추가될 정도로 인지도에 상승 곡선을 그리는 추세이다. Vue.js를 접하는 사람들의 반응은 두 가지이다. 낯설거나 혹은 친절하거나. 전자는 (현재 이 글을 읽고 있는 당신을 포함하여) Vue.js를 처음 접하는 사람일 것이고, 후자는 단 한 번이라도 Vue.js의 가이드를 읽어보거나 사용해보고 싶다는 생각을 한 사람일 것이다.
 
