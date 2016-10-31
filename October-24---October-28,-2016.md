@@ -312,7 +312,7 @@ async function logContent(urls) {
 
 이제 `for-of` 루프가 끝나면 모든 것이 완료된다. 하지만 처리 단계가 순차적으로 발생하게 된다(첫번째 호출이 완료된 후에야 두번째 호출이 시작된다). 만약 처리 단계를 병행적으로 진행하고 싶다면, `Promise.all()`을 사용해야만 한다.
 
-```javacript
+```javascript
 async function logContent(urls) {
     await Promise.all(urls.map(
         async url => {
