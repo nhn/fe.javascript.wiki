@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2016
+* [October 24 - October 28, 2016](https://github.com/nhnent/fe.javascript/wiki/October-24---October-28,-2016) : Async 함수 사용을 위한 팁(ES2017)
 * [October 17 - October 21, 2016](https://github.com/nhnent/fe.javascript/wiki/October-17---October-21,-2016) : 자바스크립트 프레임워크 소개4 - React, Redux
 * [October 10 - October 14, 2016](https://github.com/nhnent/fe.javascript/wiki/October-10---October-14,-2016) : 자바스크립트 프레임워크 소개3 - Vue.js
 * [October 3 - October 7, 2016](https://github.com/nhnent/fe.javascript/wiki/October-3---October-7,-2016) : 자바스크립트 프레임워크 소개2 - Angular2
