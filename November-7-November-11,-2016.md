@@ -16,8 +16,7 @@
 innerHTML은 웹개발자라면 자주 접했을 DOM 엘리먼트 속성이다. 이 속성을 통해 특정 엘리먼트의 하위 엘리먼트들을 HTML 텍스트로 생성하거나 변경할 수 있는데 사용하기에 따라 최악의 성능을 보여준다. innerHTML속성에 대한 브라우저의 동작방식 때문인데 innerHTML의 값이 어떤 방식으로든 직접 변경되면 기존 하위 엘리먼트를 모두 삭제하고 다시 innerHTML의 내용을 기준으로 HTML을 파싱하고 엘리먼트들을 생성한다. 이런 동작 방식은 아래와 같은 코드에서 심각한 퍼포먼스를 보여준다.
 
 ```js
-for(var i=0;i<1000;) {
-    i+=1;
+for(var i=0;i<1000;i+=1) {
     document.body.innerHTML += '<div>~Pen Pineapple Apple Pen~</div>'
 }
 ```
