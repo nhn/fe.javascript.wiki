@@ -4,6 +4,7 @@
 * [Node Weekly] [Issue 162 — November 10, 2016](http://nodeweekly.com/issues/163)
 
 ## Weekly Pick!
+크롬 개발자 도구를 이용한 프론트엔드 성능 측정
 원글: 김성호
 
 ### 타임라인
