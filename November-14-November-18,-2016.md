@@ -52,7 +52,7 @@ var uiLogger = new Logdown({prefix: 'MyApp:UI'});
 var networkServiceLogger = new Logdown({prefix: 'MyApp:Network'});
 ```
 
-그런 다음 접두사로 로거를 활성화 또흔 비활성화 할 수 있다.
+그런 다음 접두사로 로거를 활성화 또는 비활성화 할 수 있다.
 
 ```javascript
 Logdown.disable('MyApp:UI');
