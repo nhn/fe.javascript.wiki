@@ -108,12 +108,12 @@ window.onerror = function(message, file, line) {
 };
 ```
 
-#### 스택 트래이스(Stack traces)
-[스택 트래이스](https://en.wikipedia.org/wiki/Stack_trace)는 에러 발생시 추가적인 레벨의 세부 정보를 제공하므로 개발시 사용할 수 있다.
-스택 트래이스를 만드는데 도움이 되는 몇가지 라이브러리가 있다.
+#### 스택 트레이스(Stack traces)
+[스택 트레이스](https://en.wikipedia.org/wiki/Stack_trace)는 에러 발생시 추가적인 레벨의 세부 정보를 제공하므로 개발시 사용할 수 있다.
+스택 트레이스를 만드는데 도움이 되는 몇가지 라이브러리가 있다.
 
 ##### Tracekit
-[Tracekit](https://github.com/csnover/TraceKit)을 사용하면 예외에 스택 트래이스를 포함 시킬 수 있으며 구독(`subscribe`)을 통해 무언가 수행할 수 있다.
+[Tracekit](https://github.com/csnover/TraceKit)을 사용하면 예외에 스택 트레이스를 포함 시킬 수 있으며 구독(`subscribe`)을 통해 무언가 수행할 수 있다.
 
 코드는 다음과 같다.
 
@@ -140,9 +140,9 @@ try {
 
 ##### stacktrace.js
 
-[stacktrace.js](https://www.stacktracejs.com/)는 제공하는 문서에 따르면 "모든 웹 브라우저에서 스택 트래이스를 얻기 위한 프레임워크에 독립적이고 최소화된 라이브러리"라고 소개하고 있다.
+[stacktrace.js](https://www.stacktracejs.com/)는 제공하는 문서에 따르면 "모든 웹 브라우저에서 스택 트레이스를 얻기 위한 프레임워크에 독립적이고 최소화된 라이브러리"라고 소개하고 있다.
 
-stacktrace.js는 에러 핸들러에서 로깅 기능에 스택 트래이스를 추가하는데 사용할 수 있는 `printStackTrace()`라는 메서드를 제공한다. 예를 들면 다음과 같이 서버측 로거를 개선할 수 있다.
+stacktrace.js는 에러 핸들러에서 로깅 기능에 스택 트레이스를 추가하는데 사용할 수 있는 `printStackTrace()`라는 메서드를 제공한다. 예를 들면 다음과 같이 서버측 로거를 개선할 수 있다.
 
 ```javascript
 function log(data, level) {
