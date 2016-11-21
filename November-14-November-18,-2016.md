@@ -6,7 +6,7 @@
 ## Weekly Pick!
 > 원글: https://www.sitepoint.com/logging-errors-client-side-apps/?utm_source=javascriptweekly&utm_medium=email
 
-## 클라이언트측 애플리케이션의 로깅 에러
+## 클라이언트측 애플리케이션의 에러 로깅
 
 ![](https://dab1nmslvvntp.cloudfront.net/wp-content/uploads/2016/11/1478355018LOGB-01.png)
 
