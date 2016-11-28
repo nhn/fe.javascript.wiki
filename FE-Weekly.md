@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2016
+* [November 21 - November 25, 2016](https://github.com/nhnent/fe.javascript/wiki/November-21-November-25,-2016) : 웹 오디오 API로 당신의 웹 페이지에 친숙한 사운드 추가하기
 * [November 14 - November 18, 2016](https://github.com/nhnent/fe.javascript/wiki/November-14-November-18,-2016) : 클라이언트측 애플리케이션의 에러 로깅
 * [November 7 - November 11, 2016](https://github.com/nhnent/fe.javascript/wiki/November-7-November-11,-2016) : 크롬 개발자 도구를 이용한 프론트엔드 성능 측정
 * [October 31 - November 4, 2016](https://github.com/nhnent/fe.javascript/wiki/October-31---November-4,-2016) : 자바스크립트로 컴파일러 만들기
