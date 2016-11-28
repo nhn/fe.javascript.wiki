@@ -131,7 +131,7 @@ MP3 파일이 [AudioBufferSourceNode](https://developer.mozilla.org/en-US/docs/W
 
 에릭슨, [변화하는 모바일 광역대의 풍경](https://www.ericsson.com/res/docs/2015/consumerlab/ericsson-consumerlab-changing-mobile-broadband-landscape-india-infographic-1.pdf) 중.
 
-이것을 증명하기 위해, `OscillatorNode` 예제로 녹음하고 동일한 음질을 허용하는 비트 전송률을 사용하여 MP3 파일로 인코딩하였다. 결과 파일은 10KB이며, 크롬 개발자 도구의 네트워크 쓰로틀링 기능을 사용했을 때 일반 2G 연결 환경에서 2.15초가 걸린다. 이러한 경우에서 프로그래밍적 접근 방법(코드로 합성)이 우세하다.
+이것을 증명하기 위해, `OscillatorNode` 예제로 녹음하고 동일한 음질을 허용하는 비트 전송률을 사용하여 MP3 파일로 인코딩하였다. 결과 파일은 10KB이며, 크롬 개발자 도구의 네트워크 쓰로틀링 기능을 사용했을 때 일반 2G 연결 환경에서 2.15초가 걸린다. 이러한 경우에서 프로그래밍적 접근 방법(코드로 합성)이 파일을 사용하는 것보다 우세하다.
 
 ### 알림 소리를 위한 OscillatorNode 사용
 
