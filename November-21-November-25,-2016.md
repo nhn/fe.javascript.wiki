@@ -38,7 +38,7 @@ API에 대한 사용 사례는 다양하지만 일반적으로 다음과 같은 
 
 이 노드들은 `connect` 메서드를 사용하여 다양한 조합으로 변경될 수 있다.
 
-다음은 웹 오디오 API를 사용한 오디오 그래프 빌드의 일반적인 개념이다.
+다음은 웹 오디오 API를 사용한 [오디오 그래프](https://msdn.microsoft.com/ko-kr/windows/uwp/audio-video-camera/audio-graphs) 빌드의 일반적인 개념이다.
 
 ![](https://dab1nmslvvntp.cloudfront.net/wp-content/uploads/2016/09/1474054295audio-graph.svg)  
 출처: [MDN](https://mdn.mozillademos.org/files/12241/webaudioAPI_en.svg)
@@ -82,7 +82,7 @@ MP3 파일이 [AudioBufferSourceNode](https://developer.mozilla.org/en-US/docs/W
 
 ### 오디오 생성
 
-웹 오디오 API는 `AudioBufferSourceNode`를 통해 녹음된 오디오를 지원하며, [OscillatorNode](https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode)라는 다른 소스 노드를 제공한다. 특정 파형에 반대되는 주파수를 생성할 수 있다. 그러나 이것이 실제로 의미하는 것은 무엇인가?
+웹 오디오 API는 `AudioBufferSourceNode`를 통해 녹음된 오디오를 지원하며, [OscillatorNode](https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode)라는 다른 소스 노드를 제공한다. `OscillatorNode`는 지정된 파형에 대해 주파수를 생성할 수 있다. 실제로 어떤 것을 할 수 있을까?
 
 높은 레벨에서 주파수는 헤르츠(Hz) 단위로 측정된 소리의 피치(pitch)를 측정한다. 주파수가 높을수록 피치도 높을 것이다. 커스텀 웨이브뿐만 아니라,  `OscillatorNode`는 인스턴스의 `type` 속성을 통해 지정될 수 있는 몇 가지 미리 정의된 파형을 제공한다.
 
@@ -173,7 +173,7 @@ function playSound() {
 
 ### GainNode 소개
 
-왜 이펙트 노드를 사용해 사운드를 재미있게 만들려고 하지 않는가? [GainNode](https://developer.mozilla.org/en-US/docs/Web/API/GainNode)는 이펙트 노드의 한 예이다. `gain`은 입력 신호의 진폭을 변경하며, 우리 예제에서는 오디오 소스의 볼륨을 제어할 수 있다.
+이펙트 노드를 사용해 사운드를 재미있게 만들어보는 것은 어떤가? [GainNode](https://developer.mozilla.org/en-US/docs/Web/API/GainNode)는 이펙트 노드의 한 예이다. `gain`은 입력 신호의 진폭을 변경하며, 우리 예제에서는 오디오 소스의 볼륨을 제어할 수 있다.
 
 아래 `oscillatorNode` 선언에서, `gainNode` 변수를 선언하고 `context.createGain()` 반환 값을 할당한다.
 
