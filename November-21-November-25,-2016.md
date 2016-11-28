@@ -84,7 +84,7 @@ MP3 파일이 [AudioBufferSourceNode](https://developer.mozilla.org/en-US/docs/W
 
 웹 오디오 API는 `AudioBufferSourceNode`를 통해 녹음된 오디오를 지원하며, [OscillatorNode](https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode)라는 다른 소스 노드를 제공한다. 특정 파형에 반대되는 주파수를 생성할 수 있다. 그러나 이것이 실제로 의미하는 것은 무엇인가?
 
-높은 레벨에서 주파수는 헤르쯔(Hz) 단위로 측정된 소리의 피치(pitch)를 측정한다. 주파수가 높을수록 피치도 높을 것이다. 커스텀 웨이브뿐만 아니라,  `OscillatorNode`는 인스턴스의 `type` 속성을 통해 지정될 수 있는 몇 가지 미리 정의된 파형을 제공한다.
+높은 레벨에서 주파수는 헤르츠(Hz) 단위로 측정된 소리의 피치(pitch)를 측정한다. 주파수가 높을수록 피치도 높을 것이다. 커스텀 웨이브뿐만 아니라,  `OscillatorNode`는 인스턴스의 `type` 속성을 통해 지정될 수 있는 몇 가지 미리 정의된 파형을 제공한다.
 
 ![](https://dab1nmslvvntp.cloudfront.net/wp-content/uploads/2016/09/1474054296waveforms.svg)  
 출처: [Omegatron/Wikipedia](https://en.wikipedia.org/wiki/Waveform#/media/File:Waveforms.svg)
