@@ -1,5 +1,5 @@
 ## Weekly Magazine
-* [Javascript Weekly] [Issue 311 — November 24, 2016](http://javascriptweekly.com/issues/310)
+* [Javascript Weekly] [Issue 311 — November 24, 2016](http://javascriptweekly.com/issues/311)
 
 ## Weekly Pick!
 > 원글: https://www.sitepoint.com/web-audio-api-add-sound-to-web-page
