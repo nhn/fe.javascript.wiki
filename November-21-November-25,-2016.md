@@ -133,6 +133,8 @@ MP3 파일이 [AudioBufferSourceNode](https://developer.mozilla.org/en-US/docs/W
 
 이것을 증명하기 위해, `OscillatorNode` 예제로 녹음하고 동일한 음질을 허용하는 비트 전송률을 사용하여 MP3 파일로 인코딩하였다. 결과 파일은 10KB이며, 크롬 개발자 도구의 네트워크 쓰로틀링 기능을 사용했을 때 일반 2G 연결 환경에서 2.15초가 걸린다. 이러한 경우에서 프로그래밍적 접근 방법(코드로 합성)이 파일을 사용하는 것보다 우세하다.
 
+(역자주: 이 목차는 일반 녹음 파일과 OscillatorNode로 합성한 파일을 네트워크 상태에서 비교했을 때 OscillatorNode를 사용한 경우가 더 좋다는 것을 강조하기 위해 추가된 것으로 보인다.)
+
 ### 알림 소리를 위한 OscillatorNode 사용
 
 실제 예제에서 `OscillatorNode`를 사용해보자. 이 아티클의 도입부에서 유저 인터페이스에 알림 소리를 추가할 것이라고 언급했었다. 다음 [CodePen](https://codepen.io/SitePoint/pen/GjXGYo?editors=0010)을 열면, 메세징 앱 UI를 볼 수 있다. `Send` 버튼을 클릭하면 '메세지가 전송되었다'라고 알림이 보여질 것이다. 이 보일러플레이트에는 흥미로운 두 가지를 포함하고 있다. `Context`에 해당하는 `AudioContext` 인스턴스와 `playSound` 함수이다.
