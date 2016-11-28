@@ -1,3 +1,3 @@
-# setTImeout과 setInterval
+# setTimeout과 setInterval
 
 (작성중)
