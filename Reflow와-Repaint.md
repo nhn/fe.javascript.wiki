@@ -30,7 +30,7 @@ Step3에서 배치된 노드들을 가로지르며 그리는 과정으로 visibi
 단, TABLE의 경우는 기본적으로 점진적 렌더링이 적용되지 않는다. (table-layout:fixed일 경우에만 점진적 렌더링이 적용)
 
 아래 그림은 렌더링 엔진 별 렌더링이 진행되는 과정이다.<br><br>
-**[Webkt 엔진]**<br>
+**[Webkit 엔진]**<br>
 ![webkitflow](https://cloud.githubusercontent.com/assets/12269489/16250793/4b560696-385b-11e6-8706-e30da99f8195.png)<br><br>
 
 **[Gecko 엔진]**<br>
@@ -124,7 +124,7 @@ RenderObject* RenderObject::createObject(Node* node, RenderStyle* style)
 <br><br>
 ## DOM트리와 렌더트리
 렌더러는 DOM 요소에 부합하지만, 1:1로 대응하는 것은 아니다.<br>
-예를 들어, \<head\>와 같은 비시각적인 요소나 "disply:none;"과 같은 요소는 렌더트리에 표현되지 않는다.<br>
+예를 들어, \<head\>와 같은 비시각적인 요소나 "display:none;"과 같은 요소는 렌더트리에 표현되지 않는다.<br>
 반대로 하나의 DOM 요소가 여러 개의 렌더러로 구성될 수도 있는데 \<select\>가 한 예이다.<br><br>
 
 ![rendertree](https://cloud.githubusercontent.com/assets/12269489/16250862/e454f21c-385b-11e6-8d36-5be4d7574ca9.png)
@@ -164,7 +164,7 @@ RenderObject* RenderObject::createObject(Node* node, RenderStyle* style)
 * 화면 사이즈 변경
 
 ##### 점증 배치(Incremental reflows)
-작은 변경이 있을 때 전체를 다시 배치하지 않기 위한 최적하 기법이다.<br>
+작은 변경이 있을 때 전체를 다시 배치하지 않기 위한 최적화 기법이다.<br>
 점증 배치가 수행될 때 성능 향상을 위해 Queue를 사용하여 비동기적으로 수행된다.<br>
 추가 혹은 변경 요소가 있는 렌더러와 그 자식을 "더티"라는 플래그를 사용하여 구분한다. 이를 "더티 비트 체제" 라고 한다.<br>
 
@@ -213,7 +213,7 @@ sample.style.width = '400px';
 ```
 ![reflow](https://cloud.githubusercontent.com/assets/12269489/16250894/33d2862e-385c-11e6-8e44-1a676a9643b7.png)
 * Recalculate : 변경된 스타일 수치 계산 수행
-* Layout : Refolw 수행
+* Layout : Reflow 수행
 * Paint : Repaint 수행
 
 
