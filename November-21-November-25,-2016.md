@@ -2,9 +2,9 @@
 * [Javascript Weekly] [Issue 311 — November 24, 2016](http://javascriptweekly.com/issues/310)
 
 ## Weekly Pick!
-> 원글: https://www.sitepoint.com/web-audio-api-add-sound-to-web-page/#demo
+> 원글: https://www.sitepoint.com/web-audio-api-add-sound-to-web-page
 
-## 웹 오디오 API: 당신의 웹 페이지에 친숙한 사운드 추가하기
+## 웹 오디오 API로 당신의 웹 페이지에 친숙한 사운드 추가하기
 
 ![](https://dab1nmslvvntp.cloudfront.net/wp-content/uploads/2016/10/1477474388webaudio_B-01.png)
 
