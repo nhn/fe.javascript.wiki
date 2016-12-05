@@ -4,7 +4,7 @@
 ## Weekly Pick!
 > 원글: https://bocoup.com/weblog/javascript-developers-watch-your-language
 
-## 당신의 언어를 지켜보라
+## JavaScript 개발자 : 당신의 언어를 조심하세요!
 
 ![Illustration courtesy Matt McLaughlin.](https://static2.bocoup.com/assets/2016/11/30194526/watch-your-language-700x405.png)
 _Illustration by Matt McLaughlin._
