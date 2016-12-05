@@ -253,7 +253,7 @@ $("#parent-container").on("click", "a", delegatedClickHandler);
 ```javascript
 // Good
 function myLinkClickHandler(){...}
-$('#myLink').on("'click', myLinkClickHandler);
+$('#myLink').on('click', myLinkClickHandler);
 
 // Bad
 $('#myLink').on('click', function(){...}); 
