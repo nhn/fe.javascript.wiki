@@ -1,5 +1,7 @@
 ## Weekly Magazine
 * [Javascript Weekly] [Issue 312 — December 2, 2016](http://javascriptweekly.com/issues/312)
+* [FrontEnd Focus] [Issue 267 — November 30, 2016](http://frontendfocus.co/issues/267)
+* [Node Weekly] [Issue 165 — December 1, 2016](http://nodeweekly.com/issues/165)
 
 ## Weekly Pick!
 > 원글: https://bocoup.com/weblog/javascript-developers-watch-your-language
