@@ -37,7 +37,7 @@ document.querytSelector('.content').innerHTML = html;
 
 페이지의 컨텐츠를 바꾸는 것은 여러 장점이 있다. 특히 무거운 스크립트나 JavaScript를 재 실행하지 않고 컨텐츠를 변경할때는 말이다. 하지만 스트리밍 기능을 무시할 정도의 장점이라고 생각하지 않는다. JavaScript가 앞서 언급한 스트림 파서에 직접적으로 접근할 방법은 없지만 간접적으로는 방법이 있다.
 
-## iframe과 document.write를 이용한 성능 향상법
+### iframe과 document.write를 이용한 성능 향상법
 
 `iframe` 과 `document.write()`를 사용하기 때문에 JavaScript로 스트림 파서에 간접적으로 접근하는 방법 중 가장 별로인 방법이다. 아래 예제를 보자.
 
@@ -89,7 +89,7 @@ iframe을 이용한 컨텐츠 스트리밍을 수행한 쪽에서 컨텐츠가 1
 
 위에서 언급한 내용들은 GitHub서버가 주는 HTML에 대해 동작한다. 하지만 프레임웍을 사용한 고유의 DOM 조작을 관리해야 하는 경우 이런 방법으로는 부족할 것이다. 그 경우를 위해 조금 더 좋은 대안을 소개한다.
 
-## Newline-delimited JSON
+### Newline-delimited JSON
 
 많은 사이트들이 동적 업데이트를 위해 JSON을 사용한다. 하지만 JSON은 스트리밍에 친화적인 포멧이 아니다. [스트리밍 JSON파서](https://github.com/creationix/jsonparse)가 따로 있긴 하지만 사용하기 까다롭다.
 
