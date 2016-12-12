@@ -2,7 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2016
-* [December 5 - December 9, 2016](https://github.com/nhnent/fe.javascript/wiki/December-5-December-9,-2016-:-웹-페이지에서-컨텐츠를-빠르게-보여주기-위한-트릭)
+* [December 5 - December 9, 2016](https://github.com/nhnent/fe.javascript/wiki/December-5-December-9,-2016-:-웹-페이지에서-컨텐츠를-빠르게-보여주기-위한-트릭) : 웹 페이지에서 컨텐츠를 빠르게 보여주기 위한 트릭
 * [November 28 - December 2, 2016](https://github.com/nhnent/fe.javascript/wiki/November-28-December-2,-2016) : JavaScript 개발자 : 당신의 언어를 조심하세요!
 * [November 21 - November 25, 2016](https://github.com/nhnent/fe.javascript/wiki/November-21-November-25,-2016) : 웹 오디오 API로 웹 페이지에 친숙한 사운드 추가하기
 * [November 14 - November 18, 2016](https://github.com/nhnent/fe.javascript/wiki/November-14-November-18,-2016) : 클라이언트측 애플리케이션의 에러 로깅
