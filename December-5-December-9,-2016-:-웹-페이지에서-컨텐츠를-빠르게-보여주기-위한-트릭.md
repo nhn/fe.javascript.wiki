@@ -135,7 +135,7 @@ for await (const comment of comments) {
 
 [Raw test data](https://www.webpagetest.org/video/compare.php?tests=161206_X9_FNG-r,161206_V7_FPJ-r:1-c:0)
 
-일반적인 JSON에 비해 ND-JSONdl 1.5 초 빨리 보였다. iframe을 활용한 방법보다 많이 빠르진 않더라도 이런 스트리밍을 사용하지 않으면 거대한 JSON객체가 모두 받아질때까지 엘리먼트를 그릴 수 없다.
+일반적인 JSON에 비해 ND-JSON이 1.5 초 빨리 보였다. iframe을 활용한 방법보다 많이 빠르진 않더라도 이런 스트리밍을 사용하지 않으면 거대한 JSON객체가 모두 받아질때까지 엘리먼트를 그릴 수 없다.
 
 ### 너무 서둘러 단일 페이지 앱으로 개발하지 마세요
 
