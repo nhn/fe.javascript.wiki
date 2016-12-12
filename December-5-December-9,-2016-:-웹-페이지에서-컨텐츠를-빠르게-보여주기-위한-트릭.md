@@ -77,7 +77,7 @@ iframe.src = '';
 
 `<p>Hello</p>` 엘리먼트가 iframe에 쓰이면 (추가되면) 곧바로 부모 문서에 나타난다! 파서가 새로 만들어져 추가된 엘리먼트들의 스택을 관리하고 있기 때문이다. `<streaming-element>`를 다른 곳으로 옮겨도 문제가 되지 않는다.
 
-또 이 기술은 `innerHTML`을 사용하는 것 보다 조금 더 표준 페이지 로딩에 가깝게 동작한다. 특히 파이어폭스를 제외한 나머지 브라우저에서는 스크립트도 다운로드되어 실행된다 ~~(파이어폭스에 버그가 있다)~~ 실은 실행이 안되어야 한다. (Simon Pieters의 지적에 고마움을 표한다) 하지만 Edge, Safari, Chrome은 실행되고 있다.
+또 이 기술은 `innerHTML`을 사용하는 것 보다 조금 더 표준 페이지 로딩에 가깝게 동작한다. 특히 파이어폭스를 제외한 나머지 브라우저에서는 스크립트도 다운로드되어 실행된다 ~~(파이어폭스에 버그가 있다)~~ [실은 실행이 안되어야 한다](https://html.spec.whatwg.org/multipage/syntax.html#scripts-that-modify-the-page-as-it-is-being-parsed). ([Simon Pieters의 지적](https://twitter.com/zcorpan/status/806150847184928768)에 고마움을 표한다) 하지만 Edge, Safari, Chrome은 실행되고 있다.
 
 이 예제에 대한 데모를 만들어 GitHub과 비교했다. 그리고 3g네트웍에서의 성능을 비교했다.
 
