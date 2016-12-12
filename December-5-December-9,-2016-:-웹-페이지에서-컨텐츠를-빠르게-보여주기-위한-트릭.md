@@ -141,3 +141,12 @@ for await (const comment of comments) {
 
 위에 언급했듯이 GitHub은 웹 페이지 성능을 하락시키는 많은 코드들을 만들었다. 클라이언트에서 브라우저 네비게이팅을 재 구현하는 것은 어렵다. 많은 부분을 잘 바꾸지 않는 이상 그 의미가 없을수도 있다.
 
+만약 우리의 노력을 단순한 브라우저 네비게이션으로 처리한다면
+
+![2016-12-12 1 09 47](https://cloud.githubusercontent.com/assets/12269564/21087781/49b854b2-c06c-11e6-8b57-ca0268b62044.png)
+
+[Raw test data](https://www.webpagetest.org/video/compare.php?tests=161206_JP_FPV-r,161206_V7_FPJ-r,161206_8Y_FN3-r:8-c:0)
+
+그냥 자바스크립트를 쓰지 않고 서버 렌더링을 쓰는 편이 훨씬 빠르다. 테스트 페이지는 간단한 댓글만 있는 정도로 간단하다. 페이지가 반복되는 복잡한 컨텐츠가 있을 경우 (예를 들면 끔찍한 광고 스크립트?) 차이가 날 순 있다. 주의를 기울이지 않으면 가성비가 너무 떨어지는 코드를 작성하거나 오히려 더 느리게 만들 수 있다.
+
+HTML파서가 이렇게 동작한다는 것을 알려준 [Elliott Sprehn](https://twitter.com/ElliottZ?s=09)에게 고마움을 표한다.
