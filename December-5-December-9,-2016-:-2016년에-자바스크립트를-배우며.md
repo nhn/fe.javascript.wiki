@@ -1,7 +1,7 @@
 ## Weekly Magazine
-* [Javascript Weekly] [Issue 312 — December 1, 2016](http://javascriptweekly.com/issues/312)
-* [FrontEnd Focus] [Issue 267 — November 30, 2016](http://frontendfocus.co/issues/267)
-* [Node Weekly] [Issue 165 — December 1, 2016](http://nodeweekly.com/issues/165)
+* [Javascript Weekly] [Issue 313 — December 8, 2016](http://javascriptweekly.com/issues/313)
+* [FrontEnd Focus] [Issue 268 — December 7, 2016](http://frontendfocus.co/issues/268)
+* [Node Weekly] [Issue 165 — December 8, 2016](http://nodeweekly.com/issues/165)
 
 ## Weekly Pick!
 > 원글: https://hackernoon.com/how-it-feels-to-learn-javascript-in-2016-d3a717dd577f#.wjl2fmfri
