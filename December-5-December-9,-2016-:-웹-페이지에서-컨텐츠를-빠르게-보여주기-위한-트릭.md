@@ -111,7 +111,7 @@ iframe을 이용한 컨텐츠 스트리밍을 수행한 쪽에서 컨텐츠가 1
 {"author":"Jake","body":"..."}
 ```
 
-이를 newline-delimited JSON 이라 하고 [명백히 표준의 한 종류](http://specs.okfnlabs.org/ndjson/)이다. 파서를 작성하는 것 또한 더 간단하다. 2017년에 우린 조합 가능한 변화되는 여러 스트림을 아래처럼 다룰 수 있다.
+이를 newline-delimited JSON 이라 하고 [명백히 표준의 한 종류](http://specs.okfnlabs.org/ndjson/)이다. 파서를 작성하는 것 또한 더 간단하다. 2017년에 우린 조합 가능한 변화되는 여러 스트림을 아래처럼 다룰 수 있다. (`fetch` API의 파이프라인 지원은 현재 아직 실험적인 기능이긴 하지만 언제 사용가능해질 지 모른다 더 빠를 수도, 더 느릴 수도 있다.)
 
 ```js
 // Sometime in 2017
