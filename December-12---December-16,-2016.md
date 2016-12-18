@@ -94,6 +94,9 @@ localStorage.removeItem('user');
 
 #### 지원
 
+![Web Storage API Browser Support](https://cloud.githubusercontent.com/assets/12269489/21293609/8a979636-c56d-11e6-91f4-9a8f18922d04.png)
+
+> 출처 : http://caniuse.com
 
 ### 세션 저장소
 
@@ -218,6 +221,10 @@ OpenIDB().then((db) => {
 * 웹 저장소 API보다 사용법이 더 복잡하다
 
 #### 지원
+
+![IndexedDB Browser Support](https://cloud.githubusercontent.com/assets/12269489/21293611/8e05c478-c56d-11e6-9b15-4638dddaf949.png)
+
+> 출처 : http://caniuse.com
 
 ### WebSQL
 WebSQL은 클라이언트 측의 관계형 데이터베이스를 위한 API로,  SQLite와 유사하다. 2010년 이후로 W3C 웹 어플리케이션 워킹 그룹은 이 스펙에 대한 작업을 중단했다. **WebSQL은 이제 더이상 HTML 스펙이 아니므로, 사용하지 말아야 한다.**
