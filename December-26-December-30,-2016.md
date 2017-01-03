@@ -133,7 +133,7 @@ RxJS는 비동기 다중(반환) 값을 지원하는 데이터 유형을 제공�
 
 ![img](http://dab1nmslvvntp.cloudfront.net/wp-content/uploads/2016/02/1455228358pillars.png)
 
-이터레이터의에서는 값을 당겨(pull)오는 반면 observables의 값들은 밀어(push) 넣어 진다. 예제로 대뤄질 내용은 이벤트 스트림인데 다음 이벤트를 강제로 발생시킬 수 없고 그저 이벤트 루프에서의 통보(notify)를 기다릴 수 밖에 없다.
+이터레이터에서는 값을 당겨(pull)오는 반면 observables의 값들은 밀어(push) 넣어 진다. 예제로 다뤄질 내용은 이벤트 스트림인데 다음 이벤트를 강제로 발생시킬 수 없고 그저 이벤트 루프에서의 통보(notify)를 기다릴 수 밖에 없다.
 
 ```js
 var array = [1,2,3,4,5];
