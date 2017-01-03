@@ -30,7 +30,7 @@ RxJS를 사용해보기 전에 나중에 작업하게 될 몇 가지 예들을 �
 
 아래의 이미지는 외부 스트림들의 예를 보여준다. HTTP 요청들과 일반적으로 설정된 웹 훅들이 있고 마찬가지로 마우스나 키보드에 의한 UI 이벤트들도 보인다. 그리고 장치에서 GPS 센서나 가속도 센서 등 여러 센서들에서 데이터를 받을 수도 있다.
 
-![img](//dab1nmslvvntp.cloudfront.net/wp-content/uploads/2016/02/1455228348streams.png)
+![img](http://dab1nmslvvntp.cloudfront.net/wp-content/uploads/2016/02/1455228348streams.png)
 
 이미지에는 메시지라는 스트림도 포함하고 있는데 메시지는 여러 가지 형태로 나타날 수 있다. 가장 간단한 형태는 우리의 웹사이트와 다른 웹사이트와의 커뮤니케이션이다. 다른 경우는 웹 소켓과 웹 워커와의 통신이 포함된다. 후자의 경우의 코드를 잠깐 살펴보자.
 
@@ -69,7 +69,7 @@ worker.addEventListener('message', function (ev) {
 
 위의 예제를 잘 살펴보면 보면, 소수는 양의 정수 사이에서 점근 적 분포를 따른다는 것을 알 수 있다. x에서 무한대까지 x / log(x)의 분포를 구하게 된다. 이 말은 시작할 때 더 많은 숫자가 나타난다는 것을 뜻한다. 아래의 이미지를 보면 조금 더 이해가 수월할 수 있다.(i.e. 단위시간당 소수를 찾아내는 양이 후반보다 초반이 많다)
 
-![img](//dab1nmslvvntp.cloudfront.net/wp-content/uploads/2016/02/1455228353primedist.png)
+![img](http://dab1nmslvvntp.cloudfront.net/wp-content/uploads/2016/02/1455228353primedist.png)
 
 관련은 없지만 사용자가 검색 창에 입력한 사용자의 입력을 봐도 유사점을 찾을 수 있다. 사용자는 검색을 위해 무언인가를 입력할 때 초반에는 빠른 속도로 입력하다가 점점 구체적인 내용이 될수록 각 키 입력 간의 시간차가 벌어지게 된다. 이때 입력에 따라 실시간으로 결과를 제공해 검색의 범위를 좁혀준다면 분명히 좋을 것 같다. 하지만 하나하나의 모든 키 입력(특히 초반에 무의식적으로 빠르게 입력되는 내용이나 충분히 상세화되지 않은 내용)에 반응을 하는 것은 원치 않는다.
 
@@ -124,7 +124,7 @@ RxJS에 포함된 일부 헬퍼들은 단지 기존 데이터 구조의 변환�
 
 RxJS는 비동기 다중(반환) 값을 지원하는 데이터 유형을 제공한다. 그래서, 4개의 사분면이 이제 채워진다.
 
-![img](//dab1nmslvvntp.cloudfront.net/wp-content/uploads/2016/02/1455228358pillars.png)
+![img](http://dab1nmslvvntp.cloudfront.net/wp-content/uploads/2016/02/1455228358pillars.png)
 
 이터레이터의에서는 값을 당겨(pull)오는 반면 observables의 값들은 밀어(push) 넣어 진다. 예제로 대뤄질 내용은 이벤트 스트림인데 다음 이벤트를 강제로 발생시킬 수 없고 그저 이벤트 루프에서의 통보(notify)를 기다릴 수 밖에 없다.
 
@@ -145,7 +145,7 @@ RxJS의 많은 오퍼레이터들은 스로틀이나 인터벌 혹은 딜레이 
 
 결과는 아래의 이미지의 다이어그램이 보여주고 있다. 녹색원은 일정한 간격(소요시간) 후에 발생하고 버퍼는 그 간격 동안 발생한 파란색의 원만큼 수집한다.(역. 파란색원 = 소수 발생)
 
-![img](//dab1nmslvvntp.cloudfront.net/wp-content/uploads/2016/02/1455228367buffer.png)
+![img](http://dab1nmslvvntp.cloudfront.net/wp-content/uploads/2016/02/1455228367buffer.png)
 
 또한 맵을 이용해 데이터를 변환할 수 있다. 예를 들어, 수신된 이벤트 인수를 변형해 수신된 데이터를 숫자로 변환 할 수 있다.
 
@@ -164,7 +164,7 @@ fromEvent 함수는 표준 이벤트 이미터 패턴을 이용해 모든 오브
 
 여기서는 아래의 다이어그램이 보여주는 동작이 필요하다 그래서 여기서는 디바운스 매커니즘을 사용할 것이다.
 
-![img](//dab1nmslvvntp.cloudfront.net/wp-content/uploads/2016/02/1455228362debounce.png)
+![img](http://dab1nmslvvntp.cloudfront.net/wp-content/uploads/2016/02/1455228362debounce.png)
 
 이전의 결과들은 모두 버리고 마지막 타임 윈도우가 끝나기 직전 마지막 것만 취하게 된다. 입력 필드에 id 쿼리가 있다고 한다면 아래의 코드를 사용할 수 있다.
 
