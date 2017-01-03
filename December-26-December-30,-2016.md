@@ -86,6 +86,13 @@ RxJS의 기본 구성 요소는 생산자인 observables와 소비자인 observe
 
 Cold observables는 일반적으로 RxJS 안에서 사용되도록 변환된 배열이나 단일 값들을 나타낸다. 예를 들어 다음의 코드는 완료하기 전에 하나의 값만 생성하는 Cold observable 객체를 만든다.
 
+```js
+  var observable = Rx.Observable.create(function (observer) {
+      observer.onNext(42);
+      observer.onCompleted();
+  });
+```
+
 또한 observable 생성 함수에서 로직이 포함된 함수를 리턴할 수도 있다.
 
 observable을 구독(subscribe) 하는 것은 observable의 종류(Cold, Hot)와 상관없이 동일하다. 구독할 때는 두가지 타입 모두 알림을 위한 문법인 onNext, onError 그리고 onComplete 이렇게 세 가지의 함수를 기본적으로 제공할 수 있는데 이중 onNext 콜백은 필수 요소다.
