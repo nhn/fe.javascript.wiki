@@ -65,7 +65,7 @@ worker.addEventListener('message', function (ev) {
 }, false);
 ```
 
-웹 워커에 대한 더 자세한 내용과 자바스크립트 멀티 스레딩에 관한 내용은 [Parallel.js와 함께하는 자바스크립트 병렬처리](http://www.sitepoint.com/parallel-javascript-with-paralleljs/) 에서 찾아볼 수 있다.
+웹 워커에 대한 더 자세한 내용과 자바스크립트 멀티 스레딩에 관한 내용은 [Parallel.js와 함께하는 자바스크립트 병렬처리(번역)](https://github.com/nhnent/fe.javascript/wiki/January-18,-2016---January-8,-2016) 에서 찾아볼 수 있다.
 
 위의 예제를 잘 살펴보면 보면, 소수는 양의 정수 사이에서 점근 적 분포를 따른다는 것을 알 수 있다. x에서 무한대까지 x / log(x)의 분포를 구하게 된다. 이 말은 시작할 때 더 많은 숫자가 나타난다는 것을 뜻한다. 아래의 이미지를 보면 조금 더 이해가 수월할 수 있다.(i.e. 단위시간당 소수를 찾아내는 양이 후반보다 초반이 많다)
 
