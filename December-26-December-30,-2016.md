@@ -8,7 +8,7 @@
 > 원글: <https://www.sitepoint.com/functional-reactive-programming-rxjs/>
 
 
-# RxJS와 함께하는 함수형 반응형 프로그래밍
+# RxJS와 함께하는 함수형 리액티브(반응형) 프로그래밍
 
 이 글은 Moritz Kröger, Bruno Mota와 Vildan Softic의 검수를 받았다. SitePoint의 컨텐트들이 최고가 될 수 있게 도와주는 SitePont의 모든 동료 리뷰어들에게 감사를 표한다.
 
