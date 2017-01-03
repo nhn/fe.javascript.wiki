@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2016
+* [December 26 - December 30, 2016](https://github.com/nhnent/fe.javascript/wiki/December-26-December-30,-2016) : RxJS와 함께하는 함수형 리액티브(반응형) 프로그래밍
 * [December 19 - December 23, 2016](https://github.com/nhnent/fe.javascript/wiki/December-19-December-23,-2016) : async 함수 사용하기
 * [December 12 - December 16, 2016](https://github.com/nhnent/fe.javascript/wiki/December-12---December-16,-2016) : 클라이언트 측의 저장소 살펴보기
 * [December 5 - December 9, 2016](https://github.com/nhnent/fe.javascript/wiki/December-5-December-9,-2016-:-웹-페이지에서-컨텐츠를-빠르게-보여주기-위한-트릭) : 웹 페이지에서 컨텐츠를 빠르게 보여주기 위한 트릭
