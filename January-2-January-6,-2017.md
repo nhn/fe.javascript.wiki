@@ -76,9 +76,9 @@ customCheckbox.checked = item.inShoppingCart;
 
 ![](https://cdn-images-1.medium.com/max/800/0*1vlrGvNh2RwhgRlh.png)
 
-우리는 이미 엘리먼트로 데이터를 가져오는 방법을 다뤘다. 이제 바깥세상에 우리 상태가 바뀌었다고 말하는 방법에 대해 이야기하겠다.
+우리는 이미 엘리먼트로 데이터를 가져오는 방법을 다뤘다. 이제 뉴스레터에 우리 상태가 바뀌었다고 말하는 방법에 대해 이야기하겠다.
 
-DOM은 [CustomEvent 생성자](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/CustomEvent) 형태로 이벤트를 전달하기 위한 쉬운 메커니즘을 제공한다. 사용자 정의 체크박스를 작성하고 사용자가 이를 클릭하는 경우, 체크된 상태가 변경되었음을 바깥세상에 알리는 것이 적절하다.
+DOM은 [CustomEvent 생성자](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/CustomEvent) 형태로 이벤트를 전달하기 위한 쉬운 메커니즘을 제공한다. 사용자 정의 체크박스를 작성하고 사용자가 이를 클릭하는 경우, 체크된 상태가 변경되었음을 뉴스레터에 알리는 것이 적절하다.
 
 ```javascript
 class CustomCheckbox extends HTMLElement {  
@@ -224,7 +224,7 @@ class XFoo extends HTMLElement {
 window.customElements.define('x-foo', XFoo);
 ```
 
-그림자 DOM을 사용하면 엘리먼트가 페이지를 관리하는 모든 프레임워크와 잠재적인 충돌을 피할 수 있으며 추가 보너스로 스타일 스코핑을 무료로 얻을 수 있다!
+쉐도우 DOM을 사용하면 엘리먼트가 페이지를 관리하는 모든 프레임워크와 잠재적인 충돌을 피할 수 있으며 추가 보너스로 스타일 스코핑을 무료로 얻을 수 있다!
 
 ### 마무리
 
