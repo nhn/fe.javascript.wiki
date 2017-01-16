@@ -2,6 +2,8 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2016
+* [January 9 - January 13, 2017](https://github.com/nhnent/fe.javascript/wiki/January-9-January-13,-2017) : Emoji.prototype.length - 유니코드 문자의 이야기
+* [January 2 - January 6, 2017](https://github.com/nhnent/fe.javascript/wiki/January-2-January-6,-2017) : 어디에서나 동작하는 커스텀 엘리먼트(Custom Elements)
 * [December 26 - December 30, 2016](https://github.com/nhnent/fe.javascript/wiki/December-26-December-30,-2016) : RxJS와 함께하는 함수형 리액티브(반응형) 프로그래밍
 * [December 19 - December 23, 2016](https://github.com/nhnent/fe.javascript/wiki/December-19-December-23,-2016) : async 함수 사용하기
 * [December 12 - December 16, 2016](https://github.com/nhnent/fe.javascript/wiki/December-12---December-16,-2016) : 클라이언트 측의 저장소 살펴보기
