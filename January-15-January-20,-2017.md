@@ -151,11 +151,12 @@ rootEl.style.setProperty('--theme-colour', 'plum');
 [css-variables](http://caniuse.com/#feat=css-variables)
 
 
-## 지원은 되고있는지?
+## 지원은 되고있는가?
 
-여러분도 보시다시피 위의 기능들은 모든 브라우저에서 지원되지 않는데 제품을 개발하면서 어떻게 맘 편히 사용할 수 있을까? 점진적 향상(원문: Progressive Enhancement)이 있지 않은가! 필자는 작년 Fronteers Conference에서 CSS에 점진적 향상을 적용하는 방법에 대해 이야기했다. 아래의 주소에서 내용을 확인 할 수 있다.
+여러분도 보시다시피 위의 기능들은 모든 브라우저에서 지원되지 않는데 제품을 개발하면서 어떻게 맘 편히 사용할 수 있을까?
+점진적 향상(원문: Progressive Enhancement)이 있지 않은가! 필자는 작년 Fronteers Conference에서 CSS에 점진적 향상을 적용하는 방법에 대해 이야기했다. 아래의 주소에서 내용을 확인 할 수 있다.
 
-[Ire Aderinokun — Progressive Enhancement and CSS](https://player.vimeo.com/video/194815985)
+[[영상] Ire Aderinokun — Progressive Enhancement and CSS](https://player.vimeo.com/video/194815985)
 
 
 올해 여러분이 가장 배우고싶은 CSS 기능은 무엇인가?
