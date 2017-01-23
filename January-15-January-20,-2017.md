@@ -46,7 +46,7 @@
 
 그리드는 그리드 컨테이너(`display: grid`로 생성된 요소)와 그리드 아이템(그 자식 요소들)으로 구성된다. 다음 CSS를 통해 마크업 배치와 독립적으로 그리드 항목의 배치와 순서를 쉽고 명확하게 결정할 수 있다.
 
-한가지 예로, 필자의 글 [CSS Grid를 사용한 성배 레이아웃](https://bitsofco.de/holy-grail-layout-css-grid/)에서 이 모듈을 사용하여 악명 높은 "성배 레이아웃"을 만드는 방법을 보여주었다.
+한가지 예로, 필자의 글 [CSS Grid를 사용한 성배 레이아웃](https://bitsofco.de/holy-grail-layout-css-grid/)에서 이 모듈을 사용하여 악명 높은 "[성배 레이아웃](https://en.wikipedia.org/wiki/Holy_Grail_(web_design))"을 만드는 방법을 보여주었다.
 
 ![Holy_Grail_CSS_Grid](https://bitsofco.de/content/images/2016/03/Holy_Grail_CSS_Grid.gif)
 
