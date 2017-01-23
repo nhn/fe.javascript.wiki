@@ -15,7 +15,7 @@
 
 얼마 전, 필자는 [실제로 필자가 원했던 CSS 기능 중 하나인](https://bitsofco.de/the-one-css-feature/) 기능 질의에 대해 썼다. 하지만 지금은 기본적으로 지원된다! 이제는 Internet Explorer 이외의 모든 주요 브라우저(Opera Mini 포함)에서 지원된다.
 
-기능 쿼리는 `@supports`조건부 블록으로 CSS를 감싸는데, 이 내부 코드는 현재 사용자 에이전트가 특정 CSS 속성-값 쌍을 지원하는 경우에만 적용된다. 아래의 예제는 `display: flex`을 지원하는 브라우저에만 Flexbox 스타일을 적용한다.
+기능 질의는 `@supports`조건부 블록으로 CSS를 감싸는데, 이 내부 코드는 현재 사용자 에이전트가 특정 CSS 속성-값 쌍을 지원하는 경우에만 적용된다. 아래의 예제는 `display: flex`을 지원하는 브라우저에만 Flexbox 스타일을 적용한다.
 
 ```css
 @supports ( display: flex ) {
@@ -23,7 +23,7 @@
 }
 ```
 
-또한 `and`와 `not` 같은 연산자를 사용하면 보다 복잡한 기능 쿼리를 작성할 수 있다. 아래의 예제는 브라우저가 이전의 Flexbox 구문만 지원하는지 탐지한다.
+또한 `and`와 `not` 같은 연산자를 사용하면 보다 복잡한 기능 질의 작성할 수 있다. 아래의 예제는 브라우저가 이전의 Flexbox 구문만 지원하는지 탐지한다.
 
 ```css
 @supports ( display: flexbox ) 
@@ -101,11 +101,11 @@ CSS 그리드 모듈은 새로운 길이 단위로 `fr`을 도입했는데, 이 
 }
 ```
 
-## 홈
+## 거터
 
-이제 `grid-row-gap`, `grid-column-gap`, `grid-gap` 속성들을 사용하여 그리드 레이아웃에 대한 홈을 구체적으로 정의할 수 있다. 이 속성들은 값으로 [<length-percentage>](https://bitsofco.de/generic-css-data-types/#percentages) 데이터 유형을 받고 콘텐츠 영역의 너비에 해당 비율을 사용한다.
+이제 `grid-row-gap`, `grid-column-gap`, `grid-gap` 속성들을 사용하여 그리드 레이아웃에 대한 거터를 구체적으로 정의할 수 있다. 이 속성들은 값으로 [<length-percentage>](https://bitsofco.de/generic-css-data-types/#percentages) 데이터 유형을 받고 콘텐츠 영역의 너비에 해당 비율을 사용한다.
 
-예를 들어 5%의 홈을 가지려면 다음과 같이 작성하면 된다.
+예를 들어 5%의 거터를 가지려면 다음과 같이 작성하면 된다.
 
 ```css
 .hg {
@@ -122,7 +122,7 @@ CSS 그리드 모듈은 이르면 올해 3월에 사용할 수 있을 것이다.
 
 ## 3. 네이티브 변수들
 
-마지막으로 소개할 기능은 내장 CSS 변수들이다([계단식 변수 모듈의 사용자 정의 속성](https://drafts.csswg.org/css-variables/)). 이 모듈은 CSS 속성에 값으로 할당할 수 있는 작성자 정의 변수를 만드는 방법을 도입했다.
+마지막으로 소개할 기능은 내장 CSS 변수들이다([캐스케이딩 변수 모듈의 사용자 정의 속성](https://drafts.csswg.org/css-variables/)). 이 모듈은 CSS 속성에 값으로 할당할 수 있는 작성자 정의 변수를 만드는 방법을 도입했다.
 
 예를 들어, 우리가 스타일 시트의 곳곳에서 동일한 테마 색상을 사용한다면 실제 변수의 값을 여러 번 적기보다는 한 개의 변수를 참조하도록 추상화할 수 있다.
 
