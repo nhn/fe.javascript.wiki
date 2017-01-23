@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2016
+* [January 15 - January 19, 2017](https://github.com/nhnent/fe.javascript/wiki/January-15-January-19,-2017) : 2017년에 배울 새로운 CSS기능 3가지
 * [January 9 - January 13, 2017](https://github.com/nhnent/fe.javascript/wiki/January-9-January-13,-2017) : Emoji.prototype.length - 유니코드 문자의 이야기
 * [January 2 - January 6, 2017](https://github.com/nhnent/fe.javascript/wiki/January-2-January-6,-2017) : 어디에서나 동작하는 커스텀 엘리먼트(Custom Elements)
 * [December 26 - December 30, 2016](https://github.com/nhnent/fe.javascript/wiki/December-26-December-30,-2016) : RxJS와 함께하는 함수형 리액티브(반응형) 프로그래밍
