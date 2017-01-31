@@ -72,7 +72,7 @@ Shared Array Buffers 는 살짝 고 수준의 동시성 추상화를 위한 저 
 const worker = new Worker('worker.js');
 
 // 공유될 객체
-const sharedBuffer = new SharedArrayBuffer(. // (A)
+const sharedBuffer = new SharedArrayBuffer( // (A)
   10 * Int32Array.BYTES_PER_ELEMENT);  // 10 elements
 
 // 워커와 sharedBuffer를 공유함
@@ -84,7 +84,7 @@ const sharedArray = new Int32Array(sharedBuffer);  // (B)
 
 Shared Array Buffer는 일반적인 ArrayBuffer를 만들듯이 만들 수 있다. (A)에서 생성자 호출과 함께 버퍼의 크기를 바이트로 지정해 주었다. 워커와 어떤 것을 공유하던간에 로컬에서 사용하려면 TypedArray로 감싸주면 된다 (B)
 
-경고: 웹 워커에 Shared Array Buffer를 공유하려면 복제해야 한다. 하지만 특정 JavaScript엔진에서는 아직 예전 버전의 API를 사용하고 있어 아래처럼 별도로 전송해주어야 한다.
+> 경고: 웹 워커에 Shared Array Buffer를 공유하려면 복제해야 한다. 하지만 특정 JavaScript엔진에서는 아직 예전 버전의 API를 사용하고 있어 아래처럼 별도로 전송해주어야 한다.
 
 ```javascript
 worker.postMessage({sharedBuffer}, [sharedBuffer]);  // transfer it
@@ -193,7 +193,7 @@ Shared Array Buffers 는 emscripten에서 pthreads를 asm.js 로 컴파일하는
 
 지금 당장은 숫자 배열 (32bit long)만 공유할 수 있다. 따라서 그 외의 값을 공유하려면 변환해야 한다. 아래 도구들이 유용할 것이다.
 
-- [`TextEncoder`와 `TextDecoder`](https://encoding.spec.whatwg.org/#api): 문자열을 Uint8Array 인스턴스로 변경할 수 있는 오래된 방법이다.
+- [`TextEncoder`와 `TextDecoder`](https://encoding.spec.whatwg.org/#api): 문자열을 `Uint8Array` 인스턴스로 변경할 수 있는 오래된 방법이다.
 
 - [stringview.js](https://github.com/madmurphy/stringview.js): 문자열을 문자 배열로 다루기 위한 라이브러리이다. Array Buffer를 사용한다.
 
