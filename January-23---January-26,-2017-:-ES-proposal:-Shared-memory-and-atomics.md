@@ -61,7 +61,7 @@ JavaScript에 가장 적합한 high-level 병렬 기능을 추가하기 위해 �
 Shared Array Buffers 는 살짝 고 수준의 동시성 추상화를 위한 저 수준의 도구 모음이다. 이를 통해 메인 스레드와 여러 웹 워커간에 `SharedArrayBuffer`객체 바이트들을 공유할 수 있다. 이는 두 가지 장점이 있다.
 
 - 웹 워커 간 데이터를 빠르게 공유할 수 있다.
-- 웹 워커 간 데이터 처리를 간단하고 빠르게 처리할 수 있다 (`postMessage()`와 대조된다)
+- 웹 워커 간 상호작용을 간단하고 빠르게 할 수 있다 (`postMessage()`와 대조된다)
 
 ## Shared Array Buffer 생성과 전송
 
