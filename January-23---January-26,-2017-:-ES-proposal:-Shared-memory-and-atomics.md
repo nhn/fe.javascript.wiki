@@ -14,7 +14,7 @@ ECMAScript의 proposal 상태였던 Lars T. Hansen의 "Shared memory and atomics
 시작하기 전에 "병렬성" 과 "동시성"에 대해 명확히 구분해 보자. 각 용어에 대한 정의는 많지만; 나는 주로 아래의 내용을 사용한다.
 
 - 병렬성 (parallel vs. serial): 여러 작업을 동시에 실행한다
-- 동시성 (concurrent vs. sequential): 여러 작업들을 일정 시간 내에 쪼개서 실행한다 (한번에 하나씩)
+- 동시성 (concurrent vs. sequential): 여러 작업들을 일정 시간 내에 쪼개서 실행한다 (작업간의 순서는 없다)
 
 두 용어는 밀접한 관계를 가지고 있지만, 다르다.
 
@@ -29,7 +29,6 @@ ECMAScript의 proposal 상태였던 Lars T. Hansen의 "Shared memory and atomics
 
 - 데이터 병렬처리: 같은 코드가 여러 시간에 걸쳐 병렬 실행됨. 인스턴스들이 같은 데이터셋의 다른 위치에서 동작함. 예를 들어: MapReduce는 데이터 병렬 처리 프로그래밍 모델임.
 - 작업 병렬처리: 다른 코드 조각들이 병렬로 실행됨. 예를 들어: 웹 워커 와 프로세스 생성을 위한 유닉스 모델.
-
 
 ## 이전 JS병렬 처리
 
