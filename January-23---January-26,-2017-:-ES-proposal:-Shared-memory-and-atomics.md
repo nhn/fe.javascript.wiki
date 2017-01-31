@@ -201,7 +201,7 @@ Shared Array Buffers 는 emscripten에서 pthreads를 asm.js 로 컴파일하는
 
 - [TurboScript](https://dump.01alchemist.com/2016/12/31/future-webhpc-parallel-programming-with-javascript-the-new-era-about-to-begin/) 는 빠른 병렬 프로그래밍을 위한 자바스크립트 변종이다. asm.js와 WebAssembly로 컴파일된다.
 
-결국, 위의 라이브러리들은 데이터 공유를 위한 추가적인 '조금 더 고수준'의 메커니즘을제공한다.
+결국, 위의 라이브러리들은 데이터 공유를 위한 추가적인 '조금 더 고수준'의 메커니즘을 제공한다.
 
 ## Shared Array Buffers를 사용한 코드는 얼마나 빠를까?
 
@@ -211,7 +211,9 @@ Hansen은 성능의 증가는 인상적이지만 병렬로 갈 수록 코드가 
 
 ## 예제
 
-> 역자 주: 예제에서는 SharedArrayBuffer를 담당한 Lars T. Hansen이 만든 유틸성 코드 (공유 잠금)를 설명합니다. API 자체가 후위증감연산을 하기 때문에 전체적으로 코드가 복잡합니다. 하여 사용예제만 보시고 '자바스크립트에서도 SharedArrayBuffer를 응용해 코드가 일시 정지하는 형태로 공유 잠금을 흉내낼 수 있다' 정도로 이해하시고 코드 상세설명은 넘어가셔도 무방합니다.
+> 역자 주: 예제에서는 SharedArrayBuffer를 담당한 Lars T. Hansen이 만든 유틸성 코드 (공유 잠금)를 설명합니다. API 자체가 후위증감연산을 하기 때문에 전체적으로 코드가 복잡합니다.
+>
+>하여 사용예제만 보시고 '자바스크립트에서도 SharedArrayBuffer를 응용해 코드가 일시 정지하는 형태로 공유 잠금을 흉내낼 수 있다' 정도로 이해하시고 코드 상세설명은 넘어가셔도 무방합니다.
 
 조금 더 포괄적인 내용을 담은 예제는 Github의 [shared-array-buffer-demo](https://github.com/rauschma/shared-array-buffer-demo)에서 볼 수 있고. [데모를 직접 실행](https://rauschma.github.io/shared-array-buffer-demo/)해 볼 수도 있다.
 
@@ -360,18 +362,22 @@ Shared Array Buffers에 대해 조금 더 깊게 알아보고 싶으면 [syncron
 
 ### `SharedArrayBuffer`
 
-Constructor:
-  - new SharedArrayBuffer(length)
+#### Constructor:
+
+  - `new SharedArrayBuffer(length)`<br />
     `length`바이트의 버퍼를 생성한다.
 
-Static property:
-  - get SharedArrayBuffer[Symbol.species]
+#### Static property:
+
+  - `get SharedArrayBuffer[Symbol.species]`<br />
     기본적으로 `this`를 반환한다. slice()의 반환을 제어하기 위해 사용한다.
 
-Instance properties:
-  - get SharedArrayBuffer.prototype.byteLength()
+#### Instance properties:
+
+  - `get SharedArrayBuffer.prototype.byteLength()`<br />
     버퍼의 길이를 바이트로 반환한다.
-  - SharedArrayBuffer.prototype.slice(start, end)
+
+  - `SharedArrayBuffer.prototype.slice(start, end)`<br />
     `start` 부터 `end`까지의 값이 채워진 `this.constructor[Symbol.species]`의 새 인스턴스를 반환한다.
 
 ### `Atomics`
@@ -382,50 +388,50 @@ Instance properties:
 
 #### 값 불러오기와 저장
 
-  - Atomics.load(ta: TypedArray<T>, index): T
+  - `Atomics.load(ta: TypedArray<T>, index): T`<br />
     값을 읽고 반환한다.
 
-  - Atomics.store(ta: TypedArray<T>, index, value: T): T
+  - `Atomics.store(ta: TypedArray<T>, index, value: T): T`<br />
     값을 쓰고 반환한다.
 
-  - Atomics.exchange(ta: TypedArray<T>, index, value: T): T
+  - `Atomics.exchange(ta: TypedArray<T>, index, value: T): T`<br />
     `ta[index]`에 값 `value`를 쓰고 변경 전의 값을 반환한다.
 
-  - Atomics.compareExchange(ta: TypedArray<T>, index, expectedValue, replacementValue): T
+  - `Atomics.compareExchange(ta: TypedArray<T>, index, expectedValue, replacementValue): T`<br />
     만약 `ta[index]` 가 `expectedValue`일 경우 그 값을 `replacementValue`로 바꾸고 ta[index]의 이전(또는 바뀌지 않은) 값을 반환한다.
 
 #### Typed Array요소의 단순 변경
 
 각 함수들은 주어진 TypedArray의 index요소 값을 변경한다. 그리고 변경 전의 값을 반환한다.
 
-  - Atomics.add(ta: TypedArray<T>, inex, value): T
+  - `Atomics.add(ta: TypedArray<T>, inex, value): T`<br />
     `ta[index] += value` 를 수행한다. 변경 전 값을 반환한다.
 
-  - Atomics.sub(ta: TypedArray<T>, inex, value): T
+  - `Atomics.sub(ta: TypedArray<T>, inex, value): T`<br />
     `ta[index] -= value` 를 수행한다. 변경 전 값을 반환한다.
 
-  - Atomics.and(ta: TypedArray<T>, inex, value): T
+  - `Atomics.and(ta: TypedArray<T>, inex, value): T`<br />
     `ta[index] &= value` 를 수행한다. 변경 전 값을 반환한다.
 
-  - Atomics.or(ta: TypedArray<T>, inex, value): T
+  - `Atomics.or(ta: TypedArray<T>, inex, value): T`<br />
     `ta[index] |= value` 를 수행한다. 변경 전 값을 반환한다.
 
-  - Atomics.xor(ta: TypedArray<T>, inex, value): T
+  - `Atomics.xor(ta: TypedArray<T>, inex, value): T`<br />
     `ta[index] ^= value` 를 수행한다. 변경 전 값을 반환한다.
 
 #### Waiting과 Waking
 
 Wating과 waking은 첫 번째 인자 ta를 `Int32Array`의 인스턴스로만 받을 수 있다.
 
-  - Atomics.wait(ta: Int32Array, index, value, timeout=Number.POSITIVE_INFINITY): ('not-equal' | 'ok' | 'timed-out')
+  - `Atomics.wait(ta: Int32Array, index, value, timeout=Number.POSITIVE_INFINITY): ('not-equal' | 'ok' | 'timed-out')`<br />
     `ta[index]`의 값이 `value`가 아닐 경우 `'not-equal'`을 반환한다. 아니라면 `Atomics.wake()`실행 전이나 타임아웃이 끝날 때까지 슬립 상태가 된다. 전자의 경우 'ok'를 반환하고. 후자의 경우 'timed-out' 문자를 반환한다. `timeout`은 밀리세컨드이다. `ta[index]가 value가 될때까지 기다린다`하고 기억하자.
 
-  - Atomics.wake(ta: Int32Array, index, count)
+  - `Atomics.wake(ta: Int32Array, index, count)`<br />
     `ta[index]`를 기다리는 워커를 `count`수 만큼 깨운다.
 
 #### 기타
 
-  - Atomics.isLockFree(size)
+  - `Atomics.isLockFree(size)`<br />
     자바스크립트 엔진이 `size` 바이트 만큼을 잠금 없이 수정할 수 있는지 여부를 반환하는 함수로 주로 코드 최적화에 사용된다. 반환되는 값을 토대로 빌트인 연산함수 (compareExchange() 등)을 사용할지 아니면 임의의 잠금 코드를 사용할 지 분기처리할 수 있다. 현재 알려진 모든 하드웨어는 4 값을 지원하기 때문에 `Atomics.isLockFree(4)`는 항상 `true`를 반환한다.
 
 
@@ -435,9 +441,9 @@ Wating과 waking은 첫 번째 인자 ta를 `Int32Array`의 인스턴스로만 �
 
 현재 내가 알고있는 브라우저는
 
-  - Firefox (50.1.0+): go to about:config and set javascript.options.shared_memory to true
-  - Safari Technology Preview (Release 21+): enabled by default.
-  - Chrome Canary (58.0+): There are two ways to switch it on. Via chrome://flags/ (“Experimental enabled SharedArrayBuffer support in JavaScript”) --js-flags=--harmony-sharedarraybuffer --enable-blink-feature=SharedArrayBuffer
+  - Firefox (50.1.0+): about:config 페이지에서 javascript.options.shared_memory를 true로 한 후 사용 가능
+  - Safari Technology Preview (Release 21+): 기본적으로 사용가능.
+  - Chrome Canary (58.0+): 기능을 활성화하는 두 가지 방법 존재. Via chrome://flags/ (“Experimental enabled SharedArrayBuffer support in JavaScript”) --js-flags=--harmony-sharedarraybuffer --enable-blink-feature=SharedArrayBuffer
 
 ## 읽을 거리
 
