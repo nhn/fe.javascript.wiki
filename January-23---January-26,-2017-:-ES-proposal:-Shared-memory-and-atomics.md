@@ -110,7 +110,7 @@ self.addEventListener('message', function(event) {
 
 만약 일반 메모리 사용하듯이 Shared Array Buffer를 사용하려고 하면, 두 가지 문제에 직면한다.
 
-## 문제1: 완전히 처리되지 않은 결과를 읽을 수 있다.
+### 문제1: 완전히 처리되지 않은 결과를 읽을 수 있다.
 
 다음의 코드를 보자. main.js 와 worker.js는 이전 예제처럼 설정되었다고 가정한다.
 
@@ -128,7 +128,7 @@ console.log(sharedArray[0]);  // (B)
 
 공유 상태를 전달하기까지는 시간이 소요되기 때문에 (A), (B)둘다 1이나 2가 아닐수도 있다.
 
-## 문제2: 쓰기 순서 조정 문제
+### 문제2: 쓰기 순서 조정 문제
 
 앞서 언급한 결과 값 문제를 무시하더라도. 데이터를 읽는 쪽이 (아래 예제의 `worker.js`) 쓰는 쪽의 (`main.js`) 처리 순서와 상관이 없이 동작한다는 문제에 직면한다.
 
@@ -380,7 +380,7 @@ Instance properties:
 
 모든 함수는 원자성을 보장한 연산을 한다. 연산 순서는 고정되며 컴파일러나 CPU에 의해 조정되지 않는다.
 
-### 값 불러오기와 저장
+#### 값 불러오기와 저장
 
   - Atomics.load(ta: TypedArray<T>, index): T
     값을 읽고 반환한다.
@@ -394,7 +394,7 @@ Instance properties:
   - Atomics.compareExchange(ta: TypedArray<T>, index, expectedValue, replacementValue): T
     만약 `ta[index]` 가 `expectedValue`일 경우 그 값을 `replacementValue`로 바꾸고 ta[index]의 이전(또는 바뀌지 않은) 값을 반환한다.
 
-### Typed Array요소의 단순 변경
+#### Typed Array요소의 단순 변경
 
 각 함수들은 주어진 TypedArray의 index요소 값을 변경한다. 그리고 변경 전의 값을 반환한다.
 
@@ -413,7 +413,7 @@ Instance properties:
   - Atomics.xor(ta: TypedArray<T>, inex, value): T
     `ta[index] ^= value` 를 수행한다. 변경 전 값을 반환한다.
 
-### Waiting과 Waking
+#### Waiting과 Waking
 
 Wating과 waking은 첫 번째 인자 ta를 `Int32Array`의 인스턴스로만 받을 수 있다.
 
@@ -423,7 +423,7 @@ Wating과 waking은 첫 번째 인자 ta를 `Int32Array`의 인스턴스로만 �
   - Atomics.wake(ta: Int32Array, index, count)
     `ta[index]`를 기다리는 워커를 `count`수 만큼 깨운다.
 
-### 기타
+#### 기타
 
   - Atomics.isLockFree(size)
     자바스크립트 엔진이 `size` 바이트 만큼을 잠금 없이 수정할 수 있는지 여부를 반환하는 함수로 주로 코드 최적화에 사용된다. 반환되는 값을 토대로 빌트인 연산함수 (compareExchange() 등)을 사용할지 아니면 임의의 잠금 코드를 사용할 지 분기처리할 수 있다. 현재 알려진 모든 하드웨어는 4 값을 지원하기 때문에 `Atomics.isLockFree(4)`는 항상 `true`를 반환한다.
