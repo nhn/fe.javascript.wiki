@@ -11,7 +11,7 @@ ECMAScript의 proposal 상태였던 Lars T. Hansen의 "Shared memory and atomics
 
 ## 병렬성 vs. 동시성
 
-시작하기 전에 "병렬성" 과 "동시성"에 대해 명확히 구분해 보자. 각 용어를 설명하기 위한 정의들은 많지만; 나는 주로 아래의 내용을 사용한다.
+시작하기 전에 "병렬성" 과 "동시성"에 대해 명확히 구분해 보자. 각 용어에 대한 정의는 많지만; 나는 주로 아래의 내용을 사용한다.
 
 - 병렬성 (parallel vs. serial): 여러 작업을 동시에 실행한다
 - 동시성 (concurrent vs. sequential): 여러 작업들을 일정 시간 내에 쪼개서 실행한다 (한번에 하나씩)
@@ -21,27 +21,27 @@ ECMAScript의 proposal 상태였던 Lars T. Hansen의 "Shared memory and atomics
 - 동시성 없는 병렬성: 단일 명령, 여러 데이터 처리(SIMD). 여러 계산이 동시에 일어나지만, 주어진 시간에는 단일 작업만 수행한다.
 - 병렬성 없는 동시성: 단일 코어 CPU의 시분할 시스템에서 수행하는 멀티태스킹.
 
-짧게나마 구분해보려 했지만 그래도 정확하게 구분하긴 어렵다. 용어를 교체해 사용해도 큰 문제가 없는 이유이기도 하다.
+짧게나마 구분해보려 했지만 그래도 정확하게 구분하기는 어렵다. 용어를 바꿔써도 큰 문제가 없는 이유이기도 하다.
 
 ## 병렬 처리 모델
 
 두 가지 병렬 처리 모델이 있다.
 
 - 데이터 병렬처리: 같은 코드가 여러 시간에 걸쳐 병렬 실행됨. 인스턴스들이 같은 데이터셋의 다른 위치에서 동작함. 예를 들어: MapReduce는 데이터 병렬 처리 프로그래밍 모델임.
-- 작업 병렬처리: 다른 코드 조각들이 병렬로 실행됨. 예를 들어: 웹 워커와 프로세스 생성을 위한 유닉스 모델.
+- 작업 병렬처리: 다른 코드 조각들이 병렬로 실행됨. 예를 들어: 웹 워커 와 프로세스 생성을 위한 유닉스 모델.
 
 
 ## 이전 JS병렬 처리
 
 - JavaScript가 단일 스레드에서 실행되기 시작했다. 일부 작업은 비동기로 수행되었다: 브라우저는 보통 그 작업들을 별도의 스레드에서 실행한 후에 단일 스레드에게 결과를 전달했다, 콜백을 통해서 말이다.
 
-- 웹 워커로 작업 병렬처리를 할 수 있게 되었다: 웹 워커들은 비교적 무거운 편에 속하는 프로세스들이다. 각 워커는 별도의 전역 환경을 가지고 있었다. 기본적으로 데이터 공유는 없었지만 웹 워커끼리 또는 웹 워커와 메인 스레드간의 데이터 통신 기능이 생겼다.
+- 웹 워커로 작업 병렬처리를 할 수 있게 되었다: 웹 워커는 비교적 무거운 편에 속하는 프로세스다. 각 워커는 별도의 전역 환경을 가지고 있었다. 기본적으로 데이터 공유는 없었지만 웹 워커끼리 또는 웹 워커와 메인 스레드간의 데이터 통신 기능이 생겼다.
 
   - 처음에는 문자열만 주고받을 수 있었다.
   - 그 후, [Structured cloning 알고리즘](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm)이 소개되었다. 복사된 데이터를 주고받을 수 있게 되었다. 거의 모든 데이터에 Structured cloning을 사용할 수 있었다(JSON data, Typed Arrays, regular expressions, `Blob` objects, `ImageData` objects, 등.). 순환참조 문제도 깔끔하게 해결해 주었다. 하지만 Error 객체, Function객체, DOM객체는 복사할 수 없었다.
   - 웹 워커 간[Transferable](https://developer.mozilla.org/ko/docs/Web/API/Transferable) 데이터 이동: 송신측과 수신측이 데이터 접근 권한을 주고받음.
 
-- WebGL을 통한 GPU연산: [조금의 편법이지만 아래처럼 잘 동작한다.](http://blog.stevensanderson.com/2014/06/11/write-massively-parallel-gpu-code-for-the-browser-with-webgl-ndc-2014/)
+- WebGL을 통한 GPU연산: [편법이지만 아래처럼 잘 동작한다.](http://blog.stevensanderson.com/2014/06/11/write-massively-parallel-gpu-code-for-the-browser-with-webgl-ndc-2014/)
 
   - 입력: 데이터를 이미지로 변환함 (픽셀단위)
   - OpenGL의 픽셀 셰이더가 GPU연산을 함. 입력된 이미지가 변경됨.
