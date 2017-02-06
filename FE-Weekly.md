@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2017
+* [January 23 - January 26, 2017](https://github.com/nhnent/fe.javascript/wiki/January-23---January-26,-2017-:-ES-proposal:-Shared-memory-and-atomics) ES proposal: Shared memory and atomics
 * [January 30 - February 3, 2017](https://github.com/nhnent/fe.javascript/wiki/January-30---February-3,-2017) : CSS의 진화 : CSS 부터 SASS, BEM, CSS 모듈, 스타일된  컴포넌트 까지
 * [January 16 - January 19, 2017](https://github.com/nhnent/fe.javascript/wiki/January-16-January-19,-2017) : 2017년에 배울 새로운 CSS기능 3가지
 * [January 9 - January 13, 2017](https://github.com/nhnent/fe.javascript/wiki/January-9-January-13,-2017) : Emoji.prototype.length - 유니코드 문자의 이야기
