@@ -225,7 +225,7 @@ CSS 모듈 역시 쉽게 확장이나 재사용이 가능하고 최소한의 노
 `.app-components-button-\_<sub>root</sub>&#x2013;3vvFf {}`
 
 `localIdentName` 질의 파라미터를 사용하면, 생성되는 고유한 이름을 설정할 수도 있다. 
-예를 들어 css-loader?localIdentName=[path][name]—[local]—[hash:base64:5] 와 같이 설정하면 좀더 쉽게 디버깅할 수 있다.
+예를 들어 `css-loader?localIdentName=[path][name]---[local]---[hash:base64:5]` 와 같이 설정하면 좀더 쉽게 디버깅할 수 있다.
 
 이것이 바로 로컬 CSS 모듈이 동작하는 간단한 원리이다. 
 여기서 볼 수 있듯이 로컬 모듈들은 BEM 표기법을 자동화해주는 방법이 되었고, 
