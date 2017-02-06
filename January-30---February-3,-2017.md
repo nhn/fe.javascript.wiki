@@ -29,13 +29,13 @@ CSS를 팀단위의 작업에서 사용하기 위해서는 부가적인 도구�
 !important를 사용해서 UI요소가 특정한 방식으로 보여지는 것을 강제할 수 있었다. 
 하지만 우리는 곧 깨달았다 :
 
-![!important Does not fix your bad css](https://cdn-images-1.medium.com/max/800/1*vePubKIIK_96qGEgKo5G4Q.jpeg)
+![!important Does not fix your bad css](https://cloud.githubusercontent.com/assets/12269489/22634313/d210a4e2-ec6b-11e6-9642-a9394feb20e6.jpeg)
 
 이러한 모든 시도들은 프로젝트의 규모나 복잡도가 커져갈수록 혹은 팀원들의 수가 많아질수록 더 명백하고 큰 문제들이 되었다. 
 스타일링을 위한 일관된 패턴이 없다는 것은 CSS를 작성하는 올바른 방법을 찾으려고 노력하던 개발자들에게 가장 큰 걸림돌이었다. 
 결국은 올바르거나 나쁜 방식이란 없었고, 우리는 그저 페이지가 제대로 표시되는 것에만 신경쓰게 되었다.
 
-![CSS](https://cdn-images-1.medium.com/max/800/1*3IDlXD210gSmF5jYko1RtQ.gif)
+![CSS](https://cloud.githubusercontent.com/assets/12269489/22634314/d2ed589c-ec6b-11e6-84a2-b13ec69634c9.gif)
 
 ## SASS 의 구원
 SASS는 CSS를 네스팅(nesting), 변수, 믹스인, 확장, 로직 등을 장착한 전처리 엔진 형태의 프로그래밍 언어로 변형시켰다.
@@ -814,4 +814,3 @@ SASS, BEM, CSS 모듈, 스타일된 컴포넌트 등 어떤 기술을 사용하�
 제대로 확장가능하게 만들기 위해서는 이 점이 가장 중요하며, 이는 기본 CSS든 BEM이든 어떤 것으로도 달성할 수 있다.
 중요한 차이점은 각각의 구현을 위해 얼마나 많은 작업이나 코드량이 필요한가일 것이다. 
 스타일된 컴포넌트는 아직 더 실전 테스트가 더 필요하긴 하지만, 모든 React 프로젝트에서 훌륭한 해결책이 될 것이라 기대한다.
-
