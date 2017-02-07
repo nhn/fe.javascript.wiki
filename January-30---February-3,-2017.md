@@ -263,18 +263,18 @@ const FormWrapper = () => <Input placeholder="hola" />
 커스텀 props(혹은 변경자)를 스타일드 컴포넌트에게 넘겨주는 방법은 다음과 같다.
 
 ```javascript
-import React from "react"
 import styled from "styled-components"
-// Simple form component
 
-const Input = styled.input`
-  background: green
-`
+const Sky = styled.section`
+  ${props => props.dusk && 'background-color: dusk' }
+  ${props => props.day && 'background-color: white' }
+  ${props => props.night && 'background-color: black' }
+`;
 
-const FormWrapper = () => <Input placeholder="hola" />
-
-// What this compiles to:
-<input placeholder="hola" class="dxLjPX">Send</input>
+// You can use it like so:
+<Sky dusk />
+<Sky day />
+<Sky night />
 ```
 
 props가 각각의 컴포넌트가 받을 수 있는 변경자가 되어 각기 다른 CSS를 처리하게 된 것을 볼 수 있을 것이다. 멋지지 않은가?
