@@ -48,7 +48,7 @@ _<sub>1MB 번들 파일에 대해 데스크톱과 모바일의 [파싱 시간](h
 
 ### 보통의 웹 사이트에서도 파싱과 컴파일의 병목 현상이 발생하는가?
 
-"나는 Facebook이 아니야.", "**일반적인 사이트의 Parse/Compile 시간은 얼마나 걸리지?**"라고 물을 수 있다. 측정해보자!
+"나는 Facebook이 아니야.", "**일반적인 사이트의 파싱과 컴파일 시간은 얼마나 걸리지?**"라고 물을 수 있다. 측정해보자!
 
 2개월 동안 React, Angular, Ember 및 Vue와 같은 다양한 라이브러리, 프레임 워크로 구축된 6000개 이상의 사이트들의 성능을 [측정](https://github.com/GoogleChrome/discovery/issues/1)했다. 최근, 대부분의 테스트를 WebPageTest에서 다시 측정하였고, 여러분도 직접 쉽게 측정할 수 있다. 다음 몇 가지 결과를 보자.
 
@@ -119,7 +119,7 @@ Etsy의 [DeviceTiming](https://github.com/danielmendel/DeviceTiming)도구는 �
 
 ### 자바스크립트의 파싱 시간을 줄이려면?
 
-* **보다 적은 Javascript 전송**. 파싱이 필요한 스크립트가 적을수록 파싱과 컴파일에 소요되는 시간이 줄어든다.
+* **보다 적은 사이즈의 자바스크립트 파일 전송**. 파싱이 필요한 스크립트가 적을수록 파싱과 컴파일에 소요되는 시간이 줄어든다.
 * **code-splitting을 사용하면 사용자가 필요로 하는 코드만 제공하고 나머지는 lazy-load를 수행할 수 있다.** 이는 한번에 너무 많은 자바스크립트 파싱을 피할 수 있게 한다. [RPRL](https://developers.google.com/web/fundamentals/performance/prpl-pattern/)과 같은 패턴은 라우트 기반의 청킹(route-based chunking)을 권장한다. Flipkart, Housing.com, 트위터에서 사용하는 방식이다.
 * **Script streaming**: 과거에 V8은 개발자들에게 `async/defer`를 사용하면 [Script streaming](https://blog.chromium.org/2015/03/new-javascript-techniques-for-rapid.html)에서 파싱 시간을 10~20% 향상시킬 수 있다고 말했다. 이는 HTML 파서가 리소스를 더 빠르게 분석하고, 스크립트 스트리밍 스레드에 작업을 전달하여 문서 파싱을 멈추지 않도록 한다. 이제 parser-blocking 스크립트에도 적용돼서, 사실 우리가 여기에서 무언가 더 할 것은 없다고 생각한다. **V8은 스트리머 스레드가 1개라서 더 큰 번들 파일을 먼저 불러오기를 권장한다.** (자세한 내용은 다음에 설명)
 * 라이브러리나 프레임워크와 같은 **의존 모듈들의 파싱 비용을 측정하자**. 가능하면 파싱 시간이 빠른 것들(예를 들어 React를 대체하는 Preact 또는 Inferno는 더 적은 바이트를 필요로 하고 파싱과 컴파일도 더 빠르다)로 대체하자. Paul Lewis는 최근 [framework bootup](https://aerotwist.com/blog/when-everything-is-important-nothing-is/) 비용에 대해 글을 작성했다. Sebastian Markbage도 [언급](https://twitter.com/sebmarkbage/status/829733454119989248)했듯, **.프레임워크의 start-up 비용을 측정하는 좋은 방법은 첫번째 뷰를 렌더링하고, 지우고 다시 렌더링하여 얼마나 차이가 있는지 보는 것이다**. 첫번째 렌더링은 lazy-compiled 코드들을 워밍업 시키는 경향이 있다.
