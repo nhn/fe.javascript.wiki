@@ -19,7 +19,7 @@ _<sub>V8의 동작을 간단히 나타낸 이상적인 파이프라인이다.</s
 
 이제 몇 가지 주요 단계에 초점을 맞춰보자.
 
-### 무엇이 우리의 웹 앱의 시작을 늦추는가?
+### 무엇이 웹 앱의 시작을 늦추는가?
 
 스크립트를 파싱하고 컴파일하여 수행하는 것은 자바스크립트의 엔진이 앱을 실행시키는데 상당한 시간을 소비한다. 그리고 이 시간이 사용자와 웹 페이지 간의 **상호작용**을 **지연**시킬 수 있다. 버튼이 보이는데 클릭하거나 터치해도 수초가 걸린다고 상상해보자. 이로 인해 사용자 경험이 **저하**될 수 있다.
 
@@ -37,7 +37,7 @@ _<sub>분홍색 영역(자바스크립트)은 V8과 Blink의 C++에서 소비되
 _<sub>[Sebastian Markbage 트윗](https://twitter.com/sebmarkbage/status/804072069608525824?ref_src=twsrc%5Etfw), [Rob Wormald 트윗](https://twitter.com/robwormald/status/808947196439601152?ref_src=twsrc%5Etfw)</sub>_
 
 ![planning-for-javascript](https://cdn-images-1.medium.com/max/600/1*nkJwMuE5PpgF_pE0e6RM6g.jpeg)<br>
-_<sub>Sam Saccone ['성능 계획'('Planning for Performance')](https://www.youtube.com/watch?v=RWLzUnESylc)에 분석 비용을 포함했다.</sub>_
+_<sub>Sam Saccone ['성능 계획'('Planning for Performance')](https://www.youtube.com/watch?v=RWLzUnESylc)에 파싱 비용을 포함했다.</sub>_
 
 점차 모바일 환경으로 옮겨가면서 **파싱과 컴파일 시간이 2-5배정도 더 늘어난다는 것은** 중요하다. 고사양의 폰들(예를 들어 iPhone이나 Pixel)은 Moto G4와는 매우 다른 성능을 보여줄 것이다. 이는 대표적인 하드웨어들(고사양 뿐만 아닌)에 대한 테스트의 중요성을 강조하고, 이를 통해 사용자 경험을 저하시키지 않을 수 있다.
 
