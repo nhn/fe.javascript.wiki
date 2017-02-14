@@ -157,7 +157,7 @@ _<sub>[V8의 code caching](https://cdn-images-1.medium.com/max/1200/1*xChjWSbT1r
 
 즉, **우리의 코드가 캐싱 대상인 경우 V8은 세번째 로드에서 파싱과 컴파일을 건너 뛴다**.
 
-_chrome://flags/#v8-cache-stragtegies-for-cache-storage_를 통해 그 차이점을 확인할 수 있다. 또한 _js-flags=profile-deserialization_을 통해 크롬을 실행하여 code-cache에서 로드된 것들을 확인(역-직렬화 이벤트 로그에 나타남)할 수 있다.
+_chrome://flags/#v8-cache-stragtegies-for-cache-storage_를 통해 그 차이점을 확인할 수 있다. 또한 _js-flags=profile-deserialization_을 통해 크롬을 실행하여 code-cache에서 로드된 것들을 확인(역직렬화 이벤트 로그에 나타남)할 수 있다.
 
 code-caching에 한가지 주의할 점은 적극적으로 컴파일된 것들만 캐싱한다는 것이다. 일반적으로 전역 값을 설정하기 위해 실행하는 최상위 코드들이다. 함수 정의는 보통 지연 컴파일되고 항상 캐쉬되는 것은 아니다. (optimize-js 사용자들의)**IIFEs**는 적극적으로 컴파일 되므로 V8의 code-cache에 포함된다.
 
