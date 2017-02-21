@@ -125,7 +125,7 @@ c.attr1 // 'a'
 11.  `Object.prototype` 에서 `__proto__` 속성을 찾는다. -> 없다.
 12.  undefined 리턴
 
-모든 프로토타입 체인의 끝은 항상 `Object.prototype` 이다 그래서 `Object.prototype` 은 `__proto__` 속성이 없다. `attr0` 라는 속성은 프로토타입의 마지막 단계인 `Object.prototype` 에 존재하지 않고 `Object.prototype` 에는 `__proto__` 속성이 존재하지 않으니 탐색을 종료하고 undefined를 리턴한다. 크롬과 Node.js의 자바스크립트 엔진인 V8은 이 과정을 최적화해 탐색 비용을 줄여 퍼포먼스를 향상시켰다. 단일 링크드리스트 형태로 한쪽으로 향하는 연결이다 상속이란 개념을 얼추 적용할 수 있다. c에서 a의 속성은 접근할 수 있지만 a에서 c의 속성은 접근할 수 없다.
+모든 프로토타입 체인의 끝은 항상 `Object.prototype` 이다 그래서 `Object.prototype` 은 `__proto__` 속성이 없다. `attr0` 라는 속성은 프로토타입의 마지막 단계인 `Object.prototype` 에 존재하지 않고 `Object.prototype` 에는 `__proto__` 속성이 존재하지 않으니 탐색을 종료하고 undefined를 리턴한다. 크롬과 Node.js의 자바스크립트 엔진인 V8은 이 과정을 최적화해 탐색 비용을 줄여 퍼포먼스를 향상시켰다. 단일 링크드리스트 형태로 한쪽 방향의 연결이다보니 상속이란 개념을 얼추 적용할 수 있다. c에서 a의 속성은 접근할 수 있지만 a에서 c의 속성은 접근할 수 없다.
 
 ```js
 var a = {
