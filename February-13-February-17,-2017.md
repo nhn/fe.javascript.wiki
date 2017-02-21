@@ -269,7 +269,7 @@ Child.prototype.getAge = function() {
 var c = new Child(); // (2)
 ```
 
-**(1)** 에서 `Object.create()` 을 이용해 Child의 `prototype` 객체를 교체했다. **(1)** 에서 만들어진 새 객체 즉 `Child.prototype` 는 `__proto__` 속성이 `Parent.prototype` 을 가르키게 되고 **(2)** 에서 Child의 인스턴스 c의 `__proto__=` 가 `Child.prototype` 을 참조하게 된다. 이렇게해서 *c -> Child.prototype -> Parent.prototype* 으로 연결되는 프로토타입이 만들어졌고 프로토타입 룩업시 우리가 의도한 탐색 경로로 식별자를 찾게 된다. 추가로 Child 생성자에서 Parent 생성자를 빌려써 객체를 확장한것은 생성자 빌려쓰기라는 오래된 기법으로 자바스크립트 상속에서 부모의 생성자를 실행하는 유일한 방법이다. 이렇게 해야 부모타입의 생성자의 내용도 상속 받는다.
+**(1)** 에서 `Object.create()` 을 이용해 Child의 `prototype` 객체를 교체했다. **(1)** 에서 만들어진 새 객체 즉 `Child.prototype` 는 `__proto__` 속성이 `Parent.prototype` 을 가르키게 되고 **(2)** 에서 Child의 인스턴스 c의 `__proto__` 가 `Child.prototype` 을 참조하게 된다. 이렇게해서 *c -> Child.prototype -> Parent.prototype* 으로 연결되는 프로토타입이 만들어졌고 프로토타입 룩업시 우리가 의도한 탐색 경로로 식별자를 찾게 된다. 추가로 Child 생성자에서 Parent 생성자를 빌려써 객체를 확장한것은 생성자 빌려쓰기라는 오래된 기법으로 자바스크립트 상속에서 부모의 생성자를 실행하는 유일한 방법이다. 이렇게 해야 부모타입의 생성자의 내용도 상속 받는다.
 
 `Object.create()` 을 사용하지 못하는 환경에서는 아까 다뤘던 꼼수를 이용해야 한다.
 
