@@ -202,7 +202,7 @@ p.__proto__ = Parent.prototype; // 프로토타입을 연결한다.
 p.getName(); // 'myName'
 ```
 
-위 코드는 생성자가 만들어 내는 객체가 어떻게 생성자의 =prototype=과 연결되는지 보여주고 있다. 위 과정을 통해서 프로토타입 룩업시 *p -> Parent.prototype* 의 탐색 과정을 만들어 낼 수 있다. 현재의 코드에선 Object 타입을 제외한다면 의도적으로 구현된 상속이란 개념은 아직 들어가있지 않다. Parent 타입을 상속받는 Child 타입라는 타입을 만들려 한다면 어떻게 해야할까? 프로토타입 체인의 연결 구조는 *Child 의 인스턴스 -> Child.prototype -> Parent.prorotype* 이런 연결 구조를 만들어야 한다. *Child의 인스턴스 -> Child.prototype* 으로의 연결은 바로 위 코드의 Parent의 경우와 다르지 않다. 여기서 중요한건 어떻게 Child.prototype과 Parent.prototype을 연결하는가이다. 이 과정이 프로토타입을 이해하는데 제일 애매한 부분이지만 이 과정만 이해한다면 몇 단계의 상속 구조도 쉽게 만들수 있다.
+위 코드는 생성자가 만들어 내는 객체가 어떻게 생성자의 `prototype` 과 연결되는지 보여주고 있다. 위 과정을 통해서 프로토타입 룩업시 *p -> Parent.prototype* 의 탐색 과정을 만들어 낼 수 있다. 현재의 코드에선 Object 타입을 제외한다면 의도적으로 구현된 상속이란 개념은 아직 들어가있지 않다. Parent 타입을 상속받는 Child 타입라는 타입을 만들려 한다면 어떻게 해야할까? 프로토타입 체인의 연결 구조는 *Child 의 인스턴스 -> Child.prototype -> Parent.prorotype* 이런 연결 구조를 만들어야 한다. *Child의 인스턴스 -> Child.prototype* 으로의 연결은 바로 위 코드의 Parent의 경우와 다르지 않다. 여기서 중요한건 어떻게 Child.prototype과 Parent.prototype을 연결하는가이다. 이 과정이 프로토타입을 이해하는데 제일 애매한 부분이지만 이 과정만 이해한다면 몇 단계의 상속 구조도 쉽게 만들수 있다.
 
 
 ## Object.create();
