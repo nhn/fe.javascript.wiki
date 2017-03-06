@@ -1,4 +1,4 @@
-## IE10에서 background-color: transparent 인 엘리먼트의 이상현상
+## Internet Explorer10에서 background-color: transparent 인 엘리먼트의 이상현상
 Interner Explorer11+, Edge, Chrome, Safari, Firefox에서는 `background-color`가 `transparent`일때와 `rgba(0, 0, 0, 0)`가 동일하다.
 실제로 `transparent`가 계산된 값이 `rgba(0, 0, 0, 0)`이기 때문.
 
