@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2017
+* [February 27 - March 3, 2017](https://github.com/nhnent/fe.javascript/wiki/February-27-March-3,-2017) : 자바스크립트 에러와 스택 트레이스 심화
 * [February 13 - February 17, 2017](https://github.com/nhnent/fe.javascript/wiki/February-13-February-17,-2017) : 쉽게 이해하는 자바스크립트 프로토타입 체인
 * [February 6 - February 10, 2017](https://github.com/nhnent/fe.javascript/wiki/February-6---February-10,-2017) : 자바스크립트 start-up 성능
 * [January 30 - February 3, 2017](https://github.com/nhnent/fe.javascript/wiki/January-30---February-3,-2017) : CSS의 진화 : CSS 부터 SASS, BEM, CSS 모듈, 스타일된  컴포넌트 까지
