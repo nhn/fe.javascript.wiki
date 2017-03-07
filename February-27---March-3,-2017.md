@@ -290,8 +290,8 @@ fs.readdir('/example/i-do-not-exist', function callback(err, dirs) {
 });
 ```
 
-`Error` 객체는 프라미스가 거부되었을 때도 사용할 수 있다.
-이것은 프라미스 리젝션(역자주: 오류가 발생해 프라미스가 거부되었을 때 reject 함수가 실행됨)을 쉽게 만들 수 있다.
+`Error` 객체는 프라미스를 거부할 때(`reject` 함수 실행) 사용할 수도 있다.
+이것은 프라미스 리젝션을 다룰 때 편리하다.
 
 ```js
 new Promise(function(resolve, reject) {
@@ -450,8 +450,7 @@ function AssertionError (message, _props, ssf) {
 ```
 
 위에서 볼 수 있듯이 스택 트레이스를 캡처하고 빌드하고 있는 `AssertionError`의 인스턴스를 저장하기 위해 `Error.captureStackTrace`를 사용한다.
-스택 트레이스에서 관계 없는 프레임을 제거하기 위해 시작 스택 함수(Start Stack Function, `ssf`에 해당)를 넘긴다.
-Chai의 내부 구현 내용만 보여주고 스택을 "더러운" 상태로 만든다.
+스택 트레이스에서 Chai의 내부 구현 내용을 보여주고 스택을 지저분하게 만드는 관계 없는 프레임을 제거하기 위해, 시작 스택 함수(Start Stack Function, `ssf`에 해당)를 넘긴다.
 
 이제 [@meeber](https://github.com/meeber)의 [멋진 PR](https://github.com/chaijs/chai/pull/922)를 살펴보자.
 
