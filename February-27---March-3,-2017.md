@@ -450,7 +450,7 @@ function AssertionError (message, _props, ssf) {
 ```
 
 위에서 볼 수 있듯이 스택 트레이스를 캡처하고 빌드하고 있는 `AssertionError`의 인스턴스를 저장하기 위해 `Error.captureStackTrace`를 사용한다.
-스택 트레이스에서 Chai의 내부 구현 내용을 보여주고 스택을 지저분하게 만드는 관계 없는 프레임을 제거하기 위해, 시작 스택 함수(Start Stack Function, `ssf`에 해당)를 넘긴다.
+스택 트레이스에서 Chai의 내부 구현 내용을 보여주고 스택을 지저분하게 만드는 관계 없는 프레임을 제거하기 위해 시작 스택 함수(Start Stack Function, `ssf`에 해당)를 전달한다.
 
 이제 [@meeber](https://github.com/meeber)의 [멋진 PR](https://github.com/chaijs/chai/pull/922)를 살펴보자.
 
