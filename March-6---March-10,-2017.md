@@ -143,7 +143,7 @@ JavaScript 구문은 배열 인덱스에 콜론을 넣을 수 없지만 문자�
 
 여기서 우리는 Proxy 객체(`logProxy`)를 사용하여 다른 Proxy(`myObj`) 에 대한 핸들러로 작동하여 모든 트랩을 동적으로 생성한다. 그래서 우리가  `myObj.a = 3` 할때, 보통은 핸들러의 `set`트랩이 작동한다. 그러나 handler(`logProxy`)가 Proxy 자체이기 때문에 핸들러의 `get`트랩은 
  `set`트랩을 가져오기 위해 다음과 같이 `logHandler.get(logProxy, 'set')`가 실행 된다. 거기에서 `Reflect[trap]` 호출 전후에 로그를 넣어 동적으로 생성 한 관련 트랩을 생성하고 반환한다. 읽기만 하면 혼란 스러울 수 있으므로 아래에 호출 상황을 보여주는 그림이 있다.(역자 주: 이미지 링크의 이미지를 찾을 수 없는 상태라서 이미지가 나오지 않습니다.)
-[proxy as handler](https://s27.postimg.org/ytsscno1v/proxy_as_handler.png)
+![proxy as handler](https://s27.postimg.org/ytsscno1v/proxy_as_handler.png)
 
 필자는 단지 하나의 용도로만 생각한다 : 만약 당신이 모든 트랩이 똑같이 보이도록 Proxy를 만들고 싶다면 (Reflect 호출 전후의 동일한 코드), 여러분은 한 묶음의 상용구 코드를 사용하지 않고 생성할 수 있을것이다.
 
