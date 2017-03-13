@@ -6,7 +6,7 @@
 ## Weekly Pick!
 > 원문 : http://dealwithjs.io/es6-features-10-use-cases-for-proxy/
 
-## ES6 기능 - 프락시 용 사용 사례 10 개
+## ES6 기능 - 프락시 사용 사례 10가지
 
 오늘 우리는 ES6의 기능 중 하나 인 Proxy의 사용 사례를 살펴볼 예정이다.
 
