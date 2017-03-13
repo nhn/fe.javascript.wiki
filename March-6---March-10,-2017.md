@@ -120,8 +120,8 @@ JavaScript에서 싱글 톤을 사용하는 것은 논란의 여지가 있다. �
 쿠키 대신에 실제 데이터베이스를 사용할 수도 있지만 일반적으로 비동기 API를 가지고 있기 때문에 값 대신 [Promise](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise)를 반환할 수 밖에없고, 이로 인해 클라이언트 코드가 어렵게 변하게 된다. 아마도 `console.log(dbObject.x, dbObject.y)` 대신에 `Promise.all([dbObject.x, dbObject.y]).then(console.log)`를 작성해야 할 것이다. 그래서 이 프록시는 실제 database API를 사용하는 것보다 전혀 간결하지 않을 수 있다. 
 하지만 이 부분에 대해서 깊게 생각할 필요가 있다고 생각한다. 필자는 이와같은 API가 멋지다고 생각하기 때문이다.
 
-### 파이썬과 같은 배열 슬라이싱 ^
-소스 코드 : [10-python-slicing.js]()
+### 파이썬과 같은 배열 슬라이싱
+소스 코드 : [10-python-slicing.js](https://github.com/gergob/jsProxy/blob/master/10-python-slicing.js)
 
 파이썬에 익숙한 사람들은 아마도 [목록](https://docs.python.org/2.3/whatsnew/section-slices.html)을 구문 분석하는 것을 좋아할 것이고, 필자도 자바 스크립트에서 비슷한 것을 갖고 싶어했다.
 
@@ -136,7 +136,7 @@ JavaScript 구문은 배열 인덱스에 콜론을 넣을 수 없지만 문자�
 
 이 예제에서는 특별한 것이 없지만 대부분의 코드는 분할 논리이다. 프록시 핸들러 자체는 약 3줄의 코드이며 `get`트랩 만 있다.
 
-### 프록시 처리기로 프록시 ^
+### 프록시 처리기로 프록시
 소스 코드 : [11-proxy-as-handler.js](https://github.com/gergob/jsProxy/blob/master/11-proxy-as-handler.js)
 
 이 예제는 유용하지는 않지만, 필자가 빼놓고 싶지 않은 재미있는 패턴이므로 보너스 11번째 예제로 추가했다.
@@ -149,19 +149,19 @@ JavaScript 구문은 배열 인덱스에 콜론을 넣을 수 없지만 문자�
 
 보시다시피, 특히 이런 이중 프록싱은 더 느리다(놀라운 일은 아니지만), 따라서 프로덕션 코드에서는 이 프록시를 사용하지 않는 것을 추천한다.
 
-### 성능 측정치 ^
+### 성능 측정치
 소스 코드 : [performance.js](https://github.com/gergob/jsProxy/blob/master/performance.js)
 
 나는 이 작은 성능 측정을하고 3개의 최신 브라우저에서 실행했다. (2015 MacBook Pro 기준)
 
 결과 :
 
-|개체 / 프록시 유형|Chrome (ms)|사파리 (ms)|Firefox (ms)|
-|--|--|--|--|
-|일반 오브젝트|623|764|1510|
-|No-op 포워딩 프록시|1506|1770|1950|
-|Reflect를 사용한 프록시|3335|4531|8435|
-|동적 핸들러로서의 프록시|5626|6005|10947|
+| 객체/프록시 유형 | Chrome (ms) | 사파리 (ms) | Firefox (ms) |
+| ---- |-----| ----- | ----- |
+| 일반 오브젝트 | 623 | 764 | 1510 |
+| No-op 포워딩 프록시 | 1506 | 1770 | 1950 |
+| Reflect를 사용한 프록시 | 3335 | 4531 | 8435 |
+| 동적 핸들러로서의 프록시 | 5626 | 6005 | 10947 |
 
 브라우저들 사이에는 상당한 차이가 있지만, 일반적으로 더 추상적인 프록시 패턴일수록 훨씬 느리다. 필자의 의견으로는, 말도 안되게 느리다고 생각한다. 필자는 추상화에 대한 일부 성능 충돌을 이해할 수 있지만, Reflect를 사용한 프록시는 대한 5-8배나 느리다는 것은 너무하다. 그러나 이것은 구현이 성숙 해짐에 따라 시간이 지남에 따라 향상 될 것이다.
 
