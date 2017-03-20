@@ -203,11 +203,13 @@ console.log(new BookCollection().getNameByISBN('sdaf'));
 // Function getNameByISBN retrieved result {"isbn":"some-isbn","name":"Proxy + Decorator = AOP"}
 // Object {isbn: "some-isbn", name: "Proxy + Decorator = AOP"}
 ```
-`@wove` Decorators에 당황하지 말자. 위의 `@wove`는 아래의 코드와 완벽히 동일한 코드이다. 좀 더 Descriptors에 대해 이해하고 싶다면 [Decorators](https://medium.com/google-developers/exploring-es7-decorators-76ecb65fb841#.yn607pj7t), [Decorators and functions](https://rreverser.com/ecmascript-decorators-and-functions/)
-를 읽어보자. 물론 aspect.js가 제공하는 방법은 더 복잡하다. 그러나 여기까지의 원리를 이해한다면 AOP를 소개하며 소개했던 코드가 어떤식으로 동작하게 되는지 상상해보는데는 충분하리라 본다.
+`@wove` Decorators에 당황하지 말자. 위의 `@wove`는 아래의 코드와 완벽히 동일한 코드이다. 
 ```js
 wove(/^get.*)(BookCollection);
 ```
+조금 더 Descriptors에 대해 이해하고 싶다면 [Decorators](https://medium.com/google-developers/exploring-es7-decorators-76ecb65fb841#.yn607pj7t), [Decorators and functions](https://rreverser.com/ecmascript-decorators-and-functions/)
+를 읽어보자. Decorators는 Stage2 Draft단계이며, 현재의 표준에도 이견이 이어지고 있는만큼 추후 바뀔 여지가 있다는 것을 감안하고 보자. 물론 aspect.js가 제공하는 방법은 위의 코드보다 훨씬 더 복잡하다. 그러나 여기까지의 원리를 이해한다면 AOP를 소개하며 소개했던 코드가 어떤식으로 동작하게 되는지 상상해보는데는 충분하리라 본다.
+
 ## 마치며
 자바 세상에서 AOP를 표현하는 단어로 **Black Magic** 이라는 말이 있다. 제임스 고슬링은 [eWeek과의 인터뷰](http://www.eweek.com/it-management/suns-gosling-new-java-flavors-brewing?page=3)에서 "위험한", "문제덩어리", 그리고 ["설명서 없이 전기톱을 쥐여주는 짓"](http://www.eweek.com/development/you-down-with-aop)이라고 말한 바 있다. 이는 OOP로 꼼꼼하게 짜인 자바 세상의 대원칙을 무시하고 AOP코드들이 싹둑 잘라 들어오는(말 그대로 Cross-cutting하는)것 처럼 보였기 때문이리라 생각한다. 그렇다면 자바스크립트의 AOP역시 **흑마법**같은 존재가 될까? 가만히 생각해보면 우리는 거창하게 AOP라는 말을 쓰지 않아도, AspectJ같은 도구가 없어도, 이미 더 무지막지한 레이저 블레이를 휘두를 수도 있다. 이미 짜인 코드에 Aspect를 적용하기 위해 AspectJ가 해야 하는 일을 생각해보면 아래의 자바스크립트 코드는 참 쉽고 자연스럽다.(이러면 안된다고 생각 할지라도)
 ```js
