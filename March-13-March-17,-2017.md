@@ -44,7 +44,7 @@ class BookCollection {
     ...
 }
 ```
-개발자의 할 일은 이렇게 간단히 끝날 리 없다. 여기에 더해서 캐시, 유효값 검증 등을 더 추가해보면 코드는 어떤 모양이 될까? `then().then().then()` 이 몇개 더 추가될 것 같다. 이런 식으로 코드는 점점 길어지는 코드를 보고 있자면, 나는 오로지 책 정보 하나를 가져오고 싶었을 뿐인데 배보다 배꼽이 커진 상태는 이미 한참 전이다. 이제는 클래스의 이름이 BookCollection이 맞는지도 의문이 들기 시작한다. 밥 삼촌은 한 클래스에서 하나씩만 신경 쓰라고 했는데 이래도 되는 걸까. 모양이 전혀 마음에 들지 않으니 이번에는 클래스를 나눠서 보기 좋게 바꿔보자.
+개발자의 할 일은 이렇게 간단히 끝날 리 없다. 여기에 더해서 캐시, 유효값 검증 등을 더 추가해보면 코드는 어떤 모양이 될까? `then().then().then()` 이 몇개 더 추가될 것 같다. 이런 식으로 점점 길어지는 코드를 보고 있자면, 나는 오로지 책 정보 하나를 가져오고 싶었을 뿐인데 배보다 배꼽이 커진 상태는 이미 한참 전이다. 이제는 클래스의 이름이 BookCollection이 맞는지도 의문이 들기 시작한다. 밥 삼촌은 한 클래스에서 하나씩만 신경 쓰라고 했는데 이래도 되는 걸까. 모양이 전혀 마음에 들지 않으니 이번에는 클래스를 나눠서 보기 좋게 바꿔보자.
 ```js
 class BookCollection extends Collection {
     ...
@@ -140,8 +140,76 @@ class BookCollection {
 ## 하지만 Decorators라니!
 Decorators는 ES7 표준으로 준비 중이다. 이미 위의 예제를 보면서 불평했겠지만, 해당 라이브러리는 아직 표준이 정해지지 않은 Decorators에 의존하고 있다([TC39 Notes, July 28 2016](https://esdiscuss.org/notes/2016-07-28), [Implement new decorator proposal when finalized](https://github.com/babel/babel/issues/2645)). [Babel Legacy Decorator plugin](https://github.com/loganfsmyth/babel-plugin-transform-decorators-legacy)을 사용해서 예제를 따라 해 볼 수는 있으나, 실제 프로젝트에 적용할 용감한 사람은 없으리라 믿는다. 물론 [aspect.js](https://github.com/mgechev/aspect.js)이외에 바로 사용할 수 있는 라이브러리들이 보이긴 했지만, 설명이 용이하고, 개념을 충실히 구현한 것으로 찾다보니 aspect.js가 선택되었다. 지금 바로 무언가에 적용해 보고 싶다면 [meld](https://github.com/cujojs/meld)나 다른 라이브러리들을 찾아 볼 수도 있다. 물론 meld를 포함한 다른 라이브러리들도 있다. 다만 이번에 AOP 자바스크립트 라이브러리들을 찾아보며 생각보다 많지 않은 옵션에 약간 실망한 것도 사실이다.
 
+## 직접 짜볼까?
+이 짧은 글로 모든 것을 설명하기는 힘드니 Proxy + Decorator가 어떻게 AOP가 될 수 있는지 짧막히 힌트가 될 코드만 적어본다. 먼저 맨 앞에서 AOP가 Proxy의 연관주제라고 했던 것을 기억하는가? 아래는 `AOP Advice`(실제 동작될 코드)가 작동하는 방식을 Proxy를 활용하여 흉내내는 코드이다. Proxy와 Class는 현시점에서 최신 브라우저에서 구현되어있으므로 아래 그대로 복사 붙여넣기 해봐도 잘 동작한다.(또 다른 힌트를 주자면 IE는 안된다.)
+``` javascript
+...
+function Logger(target, pattern) {
+    return new Proxy(target, {
+        get: function(obj, prop) {
+            var value, name;
+            if (!Reflect.has(obj, prop)) {
+                return;
+            }
+            name = target.name || target.constructor.name;
+            value = Reflect.get(obj, prop);
+            if (typeof value === 'function') {
+                value = function() {
+                    let result = Reflect.apply(obj[prop], obj, arguments);
+                    if (pattern.exec(prop)) {
+                        console.log(`Function ${prop} retrieved result ${JSON.stringify(result)}`);
+                    }
+                    return result;
+                }.bind(obj);
+            }
+            return value;
+        }
+    });
+}
+
+class BookCollection {
+    getNameByISBN(isbn) {
+        return {
+            isbn: isbn,
+            name: 'Proxy + Decorators = AOP'
+        };
+    }
+}
+BookCollection.prototype = Logger(BookCollection.prototype, /^get.*/);
+console.log(new BookCollection().getNameByISBN('sdaf'));
+// Function getNameByISBN retrieved result {"isbn":"some-isbn","name":"Proxy + Decorator = AOP"}
+// Object {isbn: "some-isbn", name: "Proxy + Decorator = AOP"}
+```
+위의 코드는 `BookCollection`프로토타입에 Proxy를 만들어 주어진 패턴의 함수가 실행될 경우에만 로그를 같이 실행하는 동작을 한다. [지난 주 Proxy주제의 위클리](https://github.com/nhnent/fe.javascript/wiki/March-6---March-10,-2017)를 읽고온 독자라면 충분히 이해할 수 있을 것이라 본다. 그럼 이제 Decorators를 사용해서 Logger를 묶어보는 방식으로 코드를 바꿔보자.
+```js
+function wove(pattern) {
+    return function (target) {
+        target.prototype = Logger(target.prototype, pattern);
+    };
+}
+
+
+@wove(/^get.*/)
+class BookCollection {
+    getNameByISBN(isbn) {
+        return {
+            isbn: isbn,
+            name: 'Proxy + Decorators = AOP'
+        };
+    }
+}
+
+console.log(new BookCollection().getNameByISBN('sdaf'));
+// Function getNameByISBN retrieved result {"isbn":"some-isbn","name":"Proxy + Decorator = AOP"}
+// Object {isbn: "some-isbn", name: "Proxy + Decorator = AOP"}
+```
+`@wove` Decorators에 당황하지 말자. 위의 `@wove`는 아래의 코드와 완벽히 동일한 코드이다. 좀 더 Descriptors에 대해 이해하고 싶다면 [Decorators](https://medium.com/google-developers/exploring-es7-decorators-76ecb65fb841#.yn607pj7t), [Decorators and functions](https://rreverser.com/ecmascript-decorators-and-functions/)
+를 읽어보자. 물론 aspect.js가 제공하는 방법은 더 복잡하다. 그러나 여기까지의 원리를 이해한다면 AOP를 소개하며 소개했던 코드가 어떤식으로 동작하게 되는지 상상해보는데는 충분하리라 본다.
+```js
+wove(/^get.*)(BookCollection);
+```
 ## 마치며
-자바 세상에서 AOP를 표현하는 단어로 **Black Magic** 이라는 말이 있다. 제임스 고슬링은 [eWeek과의 인터뷰](http://www.eweek.com/it-management/suns-gosling-new-java-flavors-brewing?page=3)에서 "위험한", "문제덩어리", 그리고 ["설명서 없이 전기톱을 쥐여주는 짓"](http://www.eweek.com/development/you-down-with-aop)이라고 말한 바 있다. 이는 OOP로 꼼꼼하게 짜인 자바 세상의 대원칙을 무시하고 AOP코드들이 싹둑 잘라 들어오는(말 그대로 Cross-cutting하는)것 처럼 보였기 때문이리라 생각한다. 그렇다면 자바스크립트의 AOP역시 **흑마법**같은 존재가 될까? 가만히 생각해보면 우리는 거창하게 AOP라는 말을 쓰지 않아도, AspectJ같은 도구가 없어도, 이미 더 무지막지한 레이저 블레이를 휘두를 수도 있다. 이미 짜인 코드에 Aspect를 적용하기 위해 AspectJ가 해야 하는 일을 생각해보면 아래의 자비스크립트 코드는 참 쉽고 자연스럽다.(이러면 안된다고 생각 할지라도)
+자바 세상에서 AOP를 표현하는 단어로 **Black Magic** 이라는 말이 있다. 제임스 고슬링은 [eWeek과의 인터뷰](http://www.eweek.com/it-management/suns-gosling-new-java-flavors-brewing?page=3)에서 "위험한", "문제덩어리", 그리고 ["설명서 없이 전기톱을 쥐여주는 짓"](http://www.eweek.com/development/you-down-with-aop)이라고 말한 바 있다. 이는 OOP로 꼼꼼하게 짜인 자바 세상의 대원칙을 무시하고 AOP코드들이 싹둑 잘라 들어오는(말 그대로 Cross-cutting하는)것 처럼 보였기 때문이리라 생각한다. 그렇다면 자바스크립트의 AOP역시 **흑마법**같은 존재가 될까? 가만히 생각해보면 우리는 거창하게 AOP라는 말을 쓰지 않아도, AspectJ같은 도구가 없어도, 이미 더 무지막지한 레이저 블레이를 휘두를 수도 있다. 이미 짜인 코드에 Aspect를 적용하기 위해 AspectJ가 해야 하는 일을 생각해보면 아래의 자바스크립트 코드는 참 쉽고 자연스럽다.(이러면 안된다고 생각 할지라도)
 ```js
 let originalFunction = Collection.prototype.getNameByISBN;
 Collection.prototype.getNameByISBN = function () {
@@ -163,6 +231,7 @@ Collection.prototype.getNameByISBN = function () {
 * ECMAScript Decorators
     * [TC39 Notes, July 28 2016](https://esdiscuss.org/notes/2016-07-28)
     * [Decorators](https://medium.com/google-developers/exploring-es7-decorators-76ecb65fb841#.yn607pj7t)
+    * [Decorators and functions](https://rreverser.com/ecmascript-decorators-and-functions/)
 * Babel
     * [Implement new decorator proposal when finalized](https://github.com/babel/babel/issues/2645)
 * Interviews with "fathers" of languages about AOP
