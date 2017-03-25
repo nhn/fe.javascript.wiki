@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2017
+* [March 20 - March 24, 2017](https://github.com/nhnent/fe.javascript/wiki/March-20-March-24,-2017) : 웹어셈블리는 왜 빠를까?
 * [March 13 - March 17, 2017](https://github.com/nhnent/fe.javascript/wiki/March-13-March-17,-2017) : 자바스크립트 AOP 맛보기
 * [March 6 - March 10, 2017](https://github.com/nhnent/fe.javascript/wiki/March-6---March-10,-2017) : ES6 기능 - 프락시 사용 사례 10가지
 * [February 27 - March 3, 2017](https://github.com/nhnent/fe.javascript/wiki/February-27---March-3,-2017) : 자바스크립트 에러와 스택 트레이스 심화
