@@ -160,7 +160,7 @@ renderer의 동작을 부분적으로 조금 더 자세히 설명하자면 아�
 ```js
 //...
 if (instance.shouldComponentUpdate) {
-    shouldUpdate = inst.shouldComponentUpdate(nextProps, nextState, nextContext);
+    shouldUpdate = instance.shouldComponentUpdate(nextProps, nextState, nextContext);
 } else if (instance.isPureComponent) {
      // PureComponent는 shouldComponentUpdate의 구현체가 없고 renderer에서 직접 shallow-compare를 수행한다.
      shouldUpdate = !shallowEqual(prevProps, nextProps) ||
