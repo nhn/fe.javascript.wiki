@@ -1,6 +1,6 @@
 # React 렌더링과 성능 알아보기
 
-React는 빠르고 간단하다. 하지만 착각하지 말자. 대충 만들어도 빠르다는 것은 아니다. React 애플리케이션은 잘 만들어야 빠르다. React의 동작 원리를 이해하고 애플리케이션이 느려질 수 있는 상황들을 찾아 해결하는 것이 중요하다. 다행히 React는 간단하고 이해하기 쉬운 라이브러리다.
+React는 간단하면서도 충분히 빠르다. 하지만 착각하지 말자. 대충 만들어도 빠르다는 것은 아니다. React 애플리케이션은 잘 만들어야 빠르다. React의 동작 원리를 이해하고 애플리케이션이 느려질 수 있는 상황들을 찾아 해결하는 것이 중요하다. 다행히 React는 간단하고 이해하기 쉬운 라이브러리다.
 
 React의 성능 최적화를 위해서는 React의 Element, Component, Instance의 의미와 렌더링에 대한 정확한 이해가 선행되어야 한다. ***이에 관해서는 [Dan Abramov의 React Components, Elements, and Instances](https://medium.com/@dan_abramov/react-components-elements-and-instances-90800811f8ca)에서 잘 설명하고 있으니 꼭 읽어보길 바란다.***
 
@@ -154,17 +154,18 @@ C8의 경우를 보자. SCU에서 `true`를 반환했기 때문에 엘리먼트�
 
 여기에서 주의할 점이 하나 있는데, 보통 PureComponent가 `shouldComponentUpdate`에서 shallow-compare를 한다고 설명한다. **그렇지만 PureComponent class가 `shouldComponentUpdate`를 정의하고 있다는 뜻은 아니며 실제로 정의하고 있지도 않다(React v15.4.2 기준)**. 
 
-renderer의 동작을 부분적으로 조금 더 자세히 설명하자면 아래와 같다.
+renderer의 동작을 부분적으로 조금 더 자세히 설명하자면 아래와 같다. (참고: [PR#7195](https://github.com/facebook/react/pull/7195))
 
-(참고: [PR#7195](https://github.com/facebook/react/pull/7195))
 ```js
 //...
 if (instance.shouldComponentUpdate) {
-    shouldUpdate = instance.shouldComponentUpdate(nextProps, nextState, nextContext);
+  shouldUpdate = instance.shouldComponentUpdate(nextProps, nextState, nextContext);
 } else if (instance.isPureComponent) {
-     // PureComponent는 shouldComponentUpdate의 구현체가 없고 renderer에서 직접 shallow-compare를 수행한다.
-     shouldUpdate = !shallowEqual(prevProps, nextProps) ||
-          !shallowEqual(inst.state, nextState);
+  // PureComponent는 shouldComponentUpdate의 구현체가 없고 renderer에서 직접 shallow-compare를 수행한다.
+  shouldUpdate = (
+    !shallowEqual(prevProps, nextProps) || 
+    !shallowEqual(instance.state, nextState)
+  );
 }
 //...
 
@@ -254,9 +255,11 @@ Perf.printOperations(measurements);
 **사실 위 2가지 경우 모두 같은 원인을 가지고 있다**. 그리고 위 경우가 아니더라도 React 렌더링에서 성능 저하가 발생할 수 있는 경우는 많지만, 그 경우들도 대부분은 모두 **불필요한 Reconciliation에서 처리하는 시간이 문제일 것이다.**
 
 ### 분리되지 않은 컴포넌트
+
 컴포넌트의 적절한 분리가 이루어지지 않는다면 가독성, 유지보수 등뿐만 아니라 성능적으로도 매우 큰 손해를 볼 수 있다. 다음 예시를 살펴보자.
 
 테스트용 애플리케이션의 App 컴포넌트는 Root 컴포넌트로 자신의 `title`과 `listItems`를 관리한다. 따라서 다음과 같은 state를 가지고 있다.
+
 ```js
 state = {
   listItmes: [],
@@ -304,13 +307,18 @@ render() {
 
 두 애플리케이션의 App 컴포넌트에서 `componentWillUpdate()`부터 `componentDidUpdate()`까지 시간을 [UserTimingAPI](http://www.html5rocks.com/en/tutorials/webperformance/usertiming/)로 측정하였다.
 
-* List 컴포넌트로 분리 되지 않은 경우<br>
+* List 컴포넌트로 분리 되지 않은 경우(App-bad)<br>
   ![app-bad](https://cloud.githubusercontent.com/assets/12269563/24344688/9e98ba6a-1307-11e7-9919-651d3a45cbd8.png)
 
-* List 컴포넌트로 분리된 경우<br>
+* List 컴포넌트로 분리된 경우(App)<br>
   ![app](https://cloud.githubusercontent.com/assets/12269563/24344687/9e97819a-1307-11e7-8656-498755349820.png)
 
-테스트용 앱은 매우 간단한 앱임에도 불구하고 약 30~40배의 확연한 차이가 있었다. 조금 더 복잡한, 조금 더 큰 애플리케이션이라면 그 차이는 더욱 벌어질 것이다. 
+* App의 트리
+  ![app-tree](https://cloud.githubusercontent.com/assets/12269563/24435721/f907c034-1471-11e7-8ea6-f708c08258a2.jpg)
+
+테스트용 앱은 매우 간단한 앱임에도 불구하고 약 30~40배의 확연한 차이가 있었다. 조금 더 복잡한, 조금 더 큰 애플리케이션이라면 그 차이는 더욱 벌어질 것이다.
+
+
 
 그리고 또 중요한 점은, `title`을 변경할 때 `Perf.start()`, `Perf.stop()`, `Perf.printWasted()` API로 성능을 측정했지만, 두 경우 모두 WastedTime이 발생하지 않았다(ReactPerf.js에서 아무런 로그를 남기지 않았다). 즉 ***컴포넌트를 제대로 분리하지 않으면 성능에 손해가 있어도 쉽게 알아챌 수 없다는*** 것이다.
 
@@ -351,14 +359,16 @@ class List extends PureComponent {
       return <Item key={item.id} {...item} onClickDeleteButton={this.props.deleteItem} />
     });
 
-    <ul>
-      {items}
-    </ul>
+    return (
+      <ul>
+        {items}
+      </ul>
+    );
   }
 }
 ```
 
-List에서 Item을 제거하기 위한 `deleteItem`이라는 함수를 `props`를 통해 전달하였다. 언뜻 보면 별문제 없어 보이지만 사실은 엄청난 성능 하락을 일으키고 있다.  
+List에서 Item을 제거하기 위한 `deleteItem`이라는 함수를 `props`를 통해 전달했다. 언뜻 보면 별문제 없어 보이지만 사실은 엄청난 성능 하락을 일으키고 있다.
 
 App 컴포넌트에서 `title`을 변경하는 경우에 대해 `react-addons-perf`로 측정한 성능을 보자.
 
@@ -389,15 +399,15 @@ export default connet(mapStateToProps)(List);
 ```
 
 ## 마치며
-React는 직접적인 UI 제어를 최소화시켜 동작하기 때문에 기본적으로 빠르다고 생각할 수 있지만, 제어를 최소화시키기 위해 선행되는 작업에 대한 비용을 무시해서는 안 된다. 
+React는 직접적인 UI 제어를 최소화시켜 동작하기 때문에 기본적으로 빠르다고 생각할 수 있지만, 제어를 최소화시키기 위해 선행되는 작업에 대한 비용을 무시해서는 안 된다.
 
 Reconciliation은 기본적인 개념이면서도 의도하지 않은 큰 성능 하락을 일으킬 수 있다. 사실 개발자가 모든 성능 하락에 대한 경우를 다 기억하고, 코드를 작성할 때 바로바로 파악하는 것은 어렵다. 처음부터 성능에 최적화된 애플리케이션을 고려하는 것 자체가 비효율적이다. 하지만 컴포넌트를 적절히 분리하는 것은 중요하다. 아무리 간단한 엘리먼트와 로직이라도 기능, 책임, 재사용성 등으로 컴포넌트를 적절히 분리하여 이슈를 빠르게 파악하고 대응할 수 있도록 개발하길 권장한다.
 
 ## Reference
 
-React Docs:
-  * Reconciliation: The diffing algorithm - https://facebook.github.io/react/docs/reconciliation.html#the-diffing-algorithm
-  * Avoid Reconciliation - https://facebook.github.io/react/docs/optimizing-performance.html#avoid-reconciliation
-  * ShouldComponentUpdate In Action - https://facebook.github.io/react/docs/optimizing-performance.html#shouldcomponentupdate-in-action
-  * PureComponent - https://facebook.github.io/react/docs/react-api.html#react.purecomponent
-  * React-Addons-Perf - https://facebook.github.io/react/docs/perf.html#using-perf
+### React Docs
+* Reconciliation: The diffing algorithm - https://facebook.github.io/react/docs/reconciliation.html#the-diffing-algorithm
+* Avoid Reconciliation - https://facebook.github.io/react/docs/optimizing-performance.html#avoid-reconciliation
+* ShouldComponentUpdate In Action - https://facebook.github.io/react/docs/optimizing-performance.html#shouldcomponentupdate-in-action
+* PureComponent - https://facebook.github.io/react/docs/react-api.html#react.purecomponent
+* React-Addons-Perf - https://facebook.github.io/react/docs/perf.html#using-perf
