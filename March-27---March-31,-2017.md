@@ -162,7 +162,8 @@ Redux의 [미들웨어](http://redux.js.org/docs/advanced/Middleware.html)는 di
 미들웨어를 분석하기 위해서 먼저 [함수 중첩(`compose`)](https://en.wikipedia.org/wiki/Function_composition_(computer_science))을 이해해야 한다. Redux는 이 `compose`를 메인 API로 노출하고 있지만 Redux와는 독립적인 유틸성에 가까운 함수로 앞서 설명한 고차 함수를 구현할 수 있도록 도와준다.
 
 ```
-f, g, h라는 함수가 있고, f와 g는 앞선 함수의 반환 값을 인자로 받도록 정의되어 있을 때, 아래와 같은 형태를 생각해볼 수 있다.
+f, g, h라는 함수가 있고, f와 g는 앞선 함수의 반환 값을 인자로 받도록 정의되어 있을 때, 
+아래와 같은 형태를 생각해볼 수 있다.
 
    x = h(...args)
    y = g(x) = g(h(...args))
