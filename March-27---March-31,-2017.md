@@ -181,7 +181,7 @@ compose(f, g, h) = (...args) => f(g(h(...args)))
 
 ![redux-3](https://cloud.githubusercontent.com/assets/12269563/24623107/5099f7c6-18e2-11e7-80ed-df7b4ded4e6b.png)
 
-Redux는 미들웨어의 개입이 없는 [기본 dispatch 함수]((http://redux.js.org/docs/api/Store.html#dispatch))와 미들웨어로 인해 고차 함수가 된 [dispatching 함수](http://redux.js.org/docs/Glossary.html#dispatching-function)를 구분하고 있다. 이런 고차 함수는 앞서 살펴본 `compose`를 활용해 구현한다. 앞으로는 이 글에서 `baseDispatch`와 `dispatch`를 구분하여 사용한다.
+Redux는 미들웨어의 개입이 없는 [기본 dispatch 함수](http://redux.js.org/docs/api/Store.html#dispatch)와 미들웨어로 인해 고차 함수가 된 [dispatching 함수](http://redux.js.org/docs/Glossary.html#dispatching-function)를 구분하고 있다. 이런 고차 함수는 앞서 살펴본 `compose`를 활용해 구현한다. 앞으로는 이 글에서 `baseDispatch`와 `dispatch`를 구분하여 사용한다.
 
 미들웨어는 store API인 `{getState, dispatch}`를 인자로 받는다. 그리고 `next`라는 체이닝 함수를 전달받는 새로운 `wrapDispatch` 함수를 반환한다. 즉, 미들웨어는 3개의 중첩된 함수를 구현하고 있어야 한다.
 
