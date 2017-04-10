@@ -255,6 +255,6 @@ sudo make install
 brew install ninja
 ```
 
--   LLVM은 다운로드하고 컴파일 하는 과정은 정말 오랜 시간이 걸린다.
+-   LLVM은 다운로드하고 컴파일 하는 과정이 정말 오래 걸린다.
 -   역자의 경우 스텝 3의 첫번째 LLVM 설치하는 부분에서 **ninja install** 은 **sudo ninja install** 로 권한을 주고 설치해야 했다.
 -   binaryen 을 make 로 빌드한뒤 **sudo make install** 로 인스톨 해야 툴들의 경로가 제대로 잡힌다.
