@@ -111,7 +111,7 @@ sudo ninja install
 
 ## 스텝 4: HELLO WORLD 예제
 
-웹어셈블리 Hello wolrd 어플리케이션을 실행하려면 html 템플릿과 필요한 코드를 준비해야 한다. 아래의 **hello\_world** 라는 새 디렉터리를 만들고 그 안에 아래의 html 코드를 index.html로 저장한다.
+웹어셈블리 Hello world 어플리케이션을 실행하려면 html 템플릿과 필요한 코드를 준비해야 한다. 아래의 **hello\_world** 라는 새 디렉터리를 만들고 그 안에 아래의 html 코드를 index.html로 저장한다.
 
 ```html
 <!DOCTYPE html>
