@@ -239,7 +239,7 @@ sudo make install
 
 ### Error: Uncaught ReferenceError: Wasm is not defined
 
-**Wasm.instatiateModule()** 대신 **WebAssembly.instance()** 를 사용한다.
+**Wasm.instantiateModule()** 대신 **WebAssembly.instance()** 를 사용한다.
 
 
 ### Error: Uncaught Error: memory access out of bounds
