@@ -96,7 +96,7 @@ cmake .
 make
 ```
 
-컴파일이 끝나면 bin 디렉터리에 필요한 실행파일들을 얻게 된다. 필요에 따라 **sudo make install** 을 수행할 수 있다. 마지막으로 WABT(The WebAssembly Binary Toolkit을 아래의 순서에 따라 설치한다.
+컴파일이 끝나면 bin 디렉터리에 필요한 실행파일들을 얻게 된다. 필요에 따라 **sudo make install** 을 수행할 수 있다. 마지막으로 WABT(The WebAssembly Binary Toolkit)을 아래의 순서에 따라 설치한다.
 
 ```
 git clone https://github.com/WebAssembly/wabt.git
