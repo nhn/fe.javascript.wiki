@@ -613,16 +613,15 @@ ES5에서는 서브클래스는 특히 부모 생성자와 속성들을 참조�
 ES6는 extends 절을 통해 내장된 서브클래싱을 지원한다.
 
 ```javascript
-    function Employee(name, title) {
-        Person.call(this, name); // super(name)
-        this.title = title;
+    class Employee extends Person {
+        constructor(name, title) {
+            super(name);
+            this.title = title;
+        }
+        describe() {
+            return super.describe() + ' (' + this.title + ')';
+        }
     }
-    Employee.prototype = Object.create(Person.prototype);
-    Employee.prototype.constructor = Employee;
-    Employee.prototype.describe = function () {
-        return Person.prototype.describe.call(this) // super.describe()
-               + ' (' + this.title + ')';
-    };
 ```
 
 더 자세한 정보 : Exploring ES6의 챕터 [Classes](http://exploringjs.com/es6/ch_classes.html)
