@@ -206,7 +206,7 @@ console.log(new BookCollection().getNameByISBN('sdaf'));
 ```
 `@wove` Decorators에 당황하지 말자. 위의 `@wove`는 아래의 코드와 완벽히 동일한 코드이다. 
 ```js
-wove(/^get.*)(BookCollection);
+wove(/^get.*/)(BookCollection);
 ```
 조금 더 Descriptors에 대해 이해하고 싶다면 [Decorators](https://medium.com/google-developers/exploring-es7-decorators-76ecb65fb841#.yn607pj7t), [Decorators and functions](https://rreverser.com/ecmascript-decorators-and-functions/)
 를 읽어보자. Decorators는 Stage2 Draft단계이며, 현재의 표준에도 이견이 이어지고 있는만큼 추후 바뀔 여지가 있다는 것을 감안하고 보자. 물론 aspect.js가 제공하는 방법은 위의 코드보다 훨씬 더 복잡하다. 그러나 여기까지의 원리를 이해한다면 AOP를 소개하며 소개했던 코드가 어떤식으로 동작하게 되는지 상상해보는데는 충분하리라 본다.
