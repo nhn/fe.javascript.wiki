@@ -1,3 +1,4 @@
+![javascript_aop](https://cloud.githubusercontent.com/assets/1215767/24938326/66956c0a-1f71-11e7-9f52-092da1f75556.png)
 ## Weekly Magazine
 * [Javascript Weekly] [Issue 325 — March 16, 2017](http://javascriptweekly.com/issues/326)
 * [FrontEnd Focus] [Issue 280 — March 15, 2017](http://frontendfocus.co/issues/281)
