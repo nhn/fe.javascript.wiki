@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2017
+* [April 3 - April 7, 2017](https://github.com/nhnent/fe.javascript/wiki/April-3---April-7,-2017) : 자바스크립트 모듈, 모듈 포맷, 모듈 로더와 모듈 번들러에 대한 10분 입문서
 * [March 27 - March 31, 2017](https://github.com/nhnent/fe.javascript/wiki/March-27---March-31,-2017) : Redux 분석하기
 * [March 20 - March 24, 2017 (2)](https://github.com/nhnent/fe.javascript/wiki/March-20---March-24,-2017-(2)) : React 렌더링과 성능 알아보기
 * [March 20 - March 24, 2017](https://github.com/nhnent/fe.javascript/wiki/March-20-March-24,-2017) : 웹어셈블리는 왜 빠를까?
