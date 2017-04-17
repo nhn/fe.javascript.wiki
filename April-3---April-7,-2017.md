@@ -1,7 +1,7 @@
 ## Weekly Magazine
 * [Javascript Weekly] [Issue 330 — April 14, 2017](http://javascriptweekly.com/issues/330)
-* [FrontEnd Focus] [Issue 183 — April 13, 2017](http://frontendfocus.co/issues/183)
-* [Node Weekly] [Issue 285 — April 12, 2017](http://nodeweekly.com/issues/285)
+* [FrontEnd Focus] [Issue 285 — April 13, 2017](http://frontendfocus.co/issues/285)
+* [Node Weekly] [Issue 183 — April 12, 2017](http://nodeweekly.com/issues/183)
 
 ## Weekly Pick!
 > 원문 : http://jvandemo.com/a-10-minute-primer-to-javascript-modules-module-formats-module-loaders-and-module-bundlers/?utm_source=javascriptweekly&utm_medium=email#
