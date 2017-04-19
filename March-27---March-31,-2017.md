@@ -19,7 +19,7 @@ Redux의 3가지 기본 원칙을 보자. ([Redux 3-principles](http://redux.js.
 
 1. Sinlge source of truth (SSOT)
 2. Read-only state
-3. Changes from fure functions
+3. Changes from pure functions
 
 이 원칙들을 통해 Redux가 관리하는 상태가 읽기 전용의 SSOT이며, 순수 함수를 통해 변화시킬 수 있다는 것을 알 수 있다.
 
