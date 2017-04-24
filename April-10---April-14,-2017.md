@@ -6,7 +6,7 @@
 ## Weekly Pick!
 > 원문 : https://medium.com/javascript-scene/familiarity-bias-is-holding-you-back-its-time-to-embrace-arrow-functions-3d37e1a9bb75
 
-## 익숙함의 편애가 당신의 발목을 붙잡는다 : 이제는 화살표 함수를 받아들일때
+## 익숙함의 늪이 당신의 발목을 붙잡는다 : 이제는 화살표 함수를 받아들일때
 
 !["Anchor"- Actor212 - (CC BY-NC-ND 2.0)](https://cdn-images-1.medium.com/max/800/1*Dwv24VW3sEuGBo4BqrsRQg.jpeg)
 > "Anchor"- Actor212 - (CC BY-NC-ND 2.0)
@@ -59,7 +59,7 @@ mySecret(); // 'hi'
 
 화살표 함수에 대해 몇 시간의 수업과 학습 세션 동안 학습을 위한 초기 투자를 하고 난 후, 필자는 그들이 배우고, 읽거나 이해하기 "힘든" 티를 내는 것을 보지 못했다.
 
-그들은 전에 보지 못했던 화살표 curry 함수를 쉽게 읽을 수 있게 된 위데 무슨 일이 일어났는지 나에게 설명해 준다. 학생들은 자연스럽게 사용하며 나는 그들에게 도전을 제시한다.
+그들은 전에 보지 못했던 화살표 curry 함수를 쉽게 읽을 수 있게 된 뒤에 무슨 일이 일어났는지 나에게 설명해 준다. 학생들은 자연스럽게 사용하며 나는 그들에게 도전을 제시한다.
 
 다른 말로 하자면, 화살표 curry 함수에 익숙해지자마자 사용하는 데 문제가 없어졌다. 그들은 화살표 curry 함수를 지금 당신이 이 문장을 읽듯이 쉽게 읽는다. 그리고 그들의 이해는 더 간단한 코드와 적은 버그를 통해 알 수 있다.
 
@@ -274,6 +274,12 @@ ES5 버전의 모든 추가된 코드는 그냥 잡음이었다. 구문 잡음. 
 같은 스타일 지침이 소스 코드에도 적용된다. 그것을 받아들이면 당신의 코드는 향상될 것이다.
 
 하루의 끝, 어둠 속에서 곧 빛이 날 것이다. ES6 버전이 가독성이 낮다고 말하는 또 다른 트윗에 대한 응답으로 :
+
+### 다음 단계
+> (역: 자신의 강의 홍보인 것 같습니다.)
+[“Learn JavaScript with Eric Elliott”](https://ericelliottjs.com/product/lifetime-access-pass/) 회원들은 [55분 ES6 Curry & Composition](https://ericelliottjs.com/premium-content/es6-curry-composition/) 강의를 볼 수 있다.
+만약, 회원이라면 놓치지 마세요.
+
 --- 
 
 ![Blake nweman](https://pbs.twimg.com/profile_images/805492508826419200/tabo2HEa_normal.jpg) 
@@ -283,13 +289,6 @@ ES5 버전의 모든 추가된 코드는 그냥 잡음이었다. 구문 잡음. 
 10:24 PM - 19 Apr 2017
 
 ---
-
-### 다음 단계
-> (역: 자신의 강의 홍보인 것 같습니다.)
-[“Learn JavaScript with Eric Elliott”](https://ericelliottjs.com/product/lifetime-access-pass/) 회원들은 [55분 ES6 Curry & Composition](https://ericelliottjs.com/premium-content/es6-curry-composition/) 강의를 볼 수 있다.
-만약, 회원이라면 놓치지 마세요.
-
-
 
 Eric Elliott 은 ["Programming JavaScript Applications" (O'Reilly)](http://pjabook.com/), ["Eric Elliott와 JavaScript를 배우십시오"](http://ericelliottjs.com/product/lifetime-access-pass/) 의 저자이다. 그는 **Adobe Systems, Zumba Fitness, 월스트리트 저널, ESPN, BBC** 를위한 소프트웨어 경험에 기여했고 **어셔, 프랭크 오션, 메탈리카** 등을 포함한 최고의 레코딩 아티스트 이다.
 
