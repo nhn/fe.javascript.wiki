@@ -6,7 +6,7 @@
 ## Weekly Pick!
 > 원문 : https://medium.com/javascript-scene/familiarity-bias-is-holding-you-back-its-time-to-embrace-arrow-functions-3d37e1a9bb75
 
-## 친숙함의 편애가 당신의 발목을 붙잡는다 : 이제는 화살표 함수를 받아들일때
+## 익숙함의 편애가 당신의 발목을 붙잡는다 : 이제는 화살표 함수를 받아들일때
 
 !["Anchor"- Actor212 - (CC BY-NC-ND 2.0)](https://cdn-images-1.medium.com/max/800/1*Dwv24VW3sEuGBo4BqrsRQg.jpeg)
 > "Anchor"- Actor212 - (CC BY-NC-ND 2.0)
@@ -17,7 +17,7 @@
 
 > 참고 : 필자의 코스는 한 번도 코드를 작성한 적 없는 사람들을 위한 코스가 아니다. 학생 대부분은 적어도 몇 달을 자신의 코드를, 부트 캠프에서, 또는 전문적으로 코딩한 후에 참여한다. 그러나 필자는 경험이 적거나 거의 없는 주니어 개발자들이 이 주제를 선택하는 것을 자주 보았다.
 
-필자는 한 무리의 학생들이 단 한 번의 한 시간짜리 수업으로 화살표 curry 함수 사용이 익숙해진 것을 보았다. (["Eric Elliott과 자바 스크립트 배우기"](https://ericelliottjs.com/product/lifetime-access-pass/) 회원이라면 55분짜리 [ES6 Curry & Composition](https://ericelliottjs.com/premium-content/es6-curry-composition/) 강의를 지금 시청할 수 있습니다).
+필자는 한 무리의 학생들이 단 한 번의 한 시간짜리 수업으로 화살표 curry 함수 사용이 익숙해진 것을 보았다. (["Eric Elliott과 자바 스크립트 배우기"](https://ericelliottjs.com/product/lifetime-access-pass/) 회원이라면 55분짜리 [ES6 Curry & Composition](https://ericelliottjs.com/premium-content/es6-curry-composition/) 강의를 지금 시청할 수 있다).
 
 학생들이 새롭게 얻은 curry의 힘을 얼마나 빨리 사용하는지 보면서 필자는 트위터에 화살표 curry 함수를 게시할 때마다 약간 놀랐다. 그리고 트위터 세상에서는 "읽을 수 없는" 코드라고 강력하게 반발했다.
 
@@ -67,7 +67,7 @@ mySecret(); // 'hi'
 
 **익숙함에 대한 편애**는 우리가 더 나은 선택을 알고 있음에도 불구하고 자기 파괴적인 결정을 내릴 수있게 하는 측정 가능한 [인간인지 편견](https://www.psychologytoday.com/blog/mind-my-money/200807/familiarity-bias-part-i-what-is-it) 이다. 우리는 위안과 습관에서 더 나은 패턴을 알고 있음에도 불구하고 동일한 오래된 패턴을 계속 사용한다.
 
-["Undoing Project : 우리의 마음을 바꾼 우정"](https://www.amazon.com/Undoing-Project-Friendship-Changed-Minds-ebook/dp/B01GI6S7EK/ref=as_li_ss_tl?ie=UTF8&qid=1492606452&sr=8-1&keywords=the+undoing+project&linkCode=ll1&tag=eejs-20&linkId=4ebd1476f97023e8acb4bba37ea18b90) 에서 친숙함에 대한 편애 (그리고 우리가 속이는 다른 많은 방법)에 대해 더 많이 배울 수 있다. 이 책을 통해 다양한 인지적 함정에 빠지는 것을 피하기 위해 자신의 가정을 더 비판적으로 생각하고 테스트 할 것을 권장하기 때문에 모든 소프트웨어 개발자들이 읽어 보아야 한다. 그리고 그 인지적 함정이 어떻게 발견되었는지에 대한 이야기를 하는것또한 정말 좋다.
+["Undoing Project : 우리의 마음을 바꾼 우정"](https://www.amazon.com/Undoing-Project-Friendship-Changed-Minds-ebook/dp/B01GI6S7EK/ref=as_li_ss_tl?ie=UTF8&qid=1492606452&sr=8-1&keywords=the+undoing+project&linkCode=ll1&tag=eejs-20&linkId=4ebd1476f97023e8acb4bba37ea18b90) 에서 익숙함에 대한 편애 (그리고 우리가 속이는 다른 많은 방법)에 대해 더 많이 배울 수 있다. 이 책을 통해 다양한 인지적 함정에 빠지는 것을 피하기 위해 자신의 가정을 더 비판적으로 생각하고 테스트 할 것을 권장하기 때문에 모든 소프트웨어 개발자들이 읽어 보아야 한다. 그리고 그 인지적 함정이 어떻게 발견되었는지에 대한 이야기를 하는것또한 정말 좋다.
 
 ### 레거시 함수 표현식이 코드에서 버그를 유발할 수 있다
 
@@ -111,7 +111,7 @@ var composeMixins = function () {
 
 이 경우 이것은 함수의 믹스인들을 합성하는데 사용되지만, 이것은 (다른 전체 글에는)관련없는 세부 정보이다. 중요한 세부 사항은 다음과 같다.
 
-이 함수는 여러 가지 함수 믹스인들을 사용하고 어셈블리 라인과 같이 파이프 라인에서 하나씩 차례대로 적용하는 함수를 반환합니다. 각 함수 믹스인은
+이 함수는 여러 가지 함수 믹스인들을 사용하고 어셈블리 라인과 같이 파이프 라인에서 하나씩 차례대로 적용하는 함수를 반환한다. 각 함수 믹스인은
 `instance`를 입력으로 받아 들여 파이프 라인의 다음 함수로 전달하기 전에 일부 항목을 채운다.
 
 `instance`를 생략하면 새 객체가 생성된다.
@@ -124,7 +124,7 @@ var composeMixins = function () {
 
 다음은 이 예제에 대한 가독성 측면의 객관적인 사실이다.
 
-- 나는 ES5와 ES6 함수 표현, 화살표 또는 다른 방법으로 여러 해 동안의 경험이 있다. 친밀함 편애는 이 데이터의 변수가 아니다.
+- 나는 ES5와 ES6 함수 표현, 화살표 또는 다른 방법으로 여러 해 동안의 경험이 있다. 익숙함에 대한 편애는 이 데이터의 변수가 아니다.
 - 나는 몇 초 안에 ES6 버전을 썼다. 그것은 버그를 한 개도 포함하고 있지 않다. (내가 알고 있는 것은 모든 유닛 테스트를 통과했다.)
 - ES5 버전을 작성하는 데 몇 분이 걸렸다. 적어도 시간 적으로는 많이 걸린 것이다. 분 vs 초. 함수 들여쓰기에서 두 번이나 내 위치를 잃어버렸다. 나는 3개의 버그를 작성했고, 모두 디버그하고 수정해야 했다. 그 중 2가지는 `console.log()`로 무슨일이 일어나고 있는지 알아내야했다.
 - ES6 버전은 4줄의 코드이다.
@@ -170,7 +170,7 @@ const composeMixins = (...mixins) => (
 
 ES5 최적화와 마찬가지로 이 버전은 더 장황하다(이것은 이전에는 없었던 새로운 변수를 추가한다). ES5 버전과 달리 이 버전은 파이프 정의를 추상화한 후에 훨씬 **더 읽기 어려워졌다**. `mix`는 이미 함수 시그니처에 변수 이름이 명확하게 지정되어 있다. 
 
-`mix`의 정의가 이미 그 줄에 포함되어있으므로 어디서 끝나는지, 그 뒤로 이어지는 함수가 무엇인지 혼란스러울 수 있습니다.
+`mix`의 정의가 이미 그 줄에 포함되어있으므로 어디서 끝나는지, 그 뒤로 이어지는 함수가 무엇인지 혼란스러울 수 있다.
 
 이제 우리는 1개의 변수 대신에 같은 것을 나타내는 2개의 변수를 가진다. 우리가 많이 얻었습니까? 그것은 분명히 아니다.
 
@@ -255,11 +255,11 @@ const composeMixins = (...mixins) => (
 
 이제 우리는 원래의 함수로 되돌아가 보자. 그 과정에서 우리는 어떤 의미도 버리지 않았다. 실제로 매개변수와 기본값을 인라인으로 선언하여 함수가 사용되는 방식과 매개 변수의 값이 어떻게 보이는지에 대한 정보를 추가했다.
 
-ES5 버전의 모든 추가된 코드는 그냥 잡음이었습니다. 구문 잡음. 필자는 화살표 curry 함수에 **친숙하지 않은** 사람들을 이해시키기 위한 목적을 제외하면, 어떠한 유용성도 제공하지 않았다.
+ES5 버전의 모든 추가된 코드는 그냥 잡음이었다. 구문 잡음. 필자는 화살표 curry 함수에 **친숙하지 않은** 사람들을 이해시키기 위한 목적을 제외하면, 어떠한 유용성도 제공하지 않았다.
 
 일단 화살표 curry 함수에 대해 충분히 익숙해지면 원래 버전이 **더 읽기 쉬워진다**는 것은 분명하다. 왜냐하면, 구문 생략이 훨씬 적기 때문이다.
 
-또한 **오류가 발생하기 쉽지 않다**. 왜냐하면 버그가 숨어있는 표면적이 훨씬 적기 때문입니다.
+또한 **오류가 발생하기 쉽지 않다**. 왜냐하면 버그가 숨어있는 표면적이 훨씬 적기 때문이다.
 
 레거시 함수에서 화살표 함수로 업그레이드한다면, 레거시 함수에 숨어있는 많은 버그가 발견되고 제거될 것으로 생각한다.
 
@@ -277,7 +277,7 @@ ES5 버전의 모든 추가된 코드는 그냥 잡음이었습니다. 구문 �
 
 ### 다음 단계
 > (역: 자신의 강의 홍보인 것 같습니다.)
-[“Learn JavaScript with Eric Elliott”](https://ericelliottjs.com/product/lifetime-access-pass/) 회원들은 [55분 ES6 Curry & Composition](https://ericelliottjs.com/premium-content/es6-curry-composition/) 강의를 볼 수 있습니다.
+[“Learn JavaScript with Eric Elliott”](https://ericelliottjs.com/product/lifetime-access-pass/) 회원들은 [55분 ES6 Curry & Composition](https://ericelliottjs.com/premium-content/es6-curry-composition/) 강의를 볼 수 있다.
 만약, 회원이라면 놓치지 마세요.
 
 --- 
