@@ -65,7 +65,7 @@ mySecret(); // 'hi'
 
 ### 레거시 함수 표현식이 "읽기 쉽다"고 생각하는 이유
 
-**익숙함에 대한 편애**는 우리가 더 나은 선택을 알고 있음에도 불구하고 자기 파괴적인 결정을 내릴 수있게 하는 측정 가능한 [인간인지 편견](https://www.psychologytoday.com/blog/mind-my-money/200807/familiarity-bias-part-i-what-is-it) 이다. 우리는 위안과 습관에서 더 나은 패턴을 알고 있음에도 불구하고 동일한 오래된 패턴을 계속 사용한다.
+**익숙함에 대한 편애**는 우리가 더 나은 선택을 알고 있음에도 불구하고 자기 파괴적인 결정을 내릴 수있게 하는 측정 가능한 [인간인지 편견](https://www.psychologytoday.com/blog/mind-my-money/200807/familiarity-bias-part-i-what-is-it) 이다. 우리는 더 나은 패턴을 알고 있지만, 습관때문에 오래된 패턴을 계속 사용한다.
 
 ["Undoing Project : 우리의 마음을 바꾼 우정"](https://www.amazon.com/Undoing-Project-Friendship-Changed-Minds-ebook/dp/B01GI6S7EK/ref=as_li_ss_tl?ie=UTF8&qid=1492606452&sr=8-1&keywords=the+undoing+project&linkCode=ll1&tag=eejs-20&linkId=4ebd1476f97023e8acb4bba37ea18b90) 에서 익숙함에 대한 편애 (그리고 우리가 속이는 다른 많은 방법)에 대해 더 많이 배울 수 있다. 이 책을 통해 다양한 인지적 함정에 빠지는 것을 피하기 위해 자신의 가정을 더 비판적으로 생각하고 테스트 할 것을 권장하기 때문에 모든 소프트웨어 개발자들이 읽어 보아야 한다. 그리고 그 인지적 함정이 어떻게 발견되었는지에 대한 이야기를 하는것또한 정말 좋다.
 
