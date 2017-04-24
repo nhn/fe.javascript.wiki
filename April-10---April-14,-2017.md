@@ -274,12 +274,6 @@ ES5 버전의 모든 추가된 코드는 그냥 잡음이었다. 구문 잡음. 
 같은 스타일 지침이 소스 코드에도 적용된다. 그것을 받아들이면 당신의 코드는 향상될 것이다.
 
 하루의 끝, 어둠 속에서 곧 빛이 날 것이다. ES6 버전이 가독성이 낮다고 말하는 또 다른 트윗에 대한 응답으로 :
-
-### 다음 단계
-> (역: 자신의 강의 홍보인 것 같습니다.)
-[“Learn JavaScript with Eric Elliott”](https://ericelliottjs.com/product/lifetime-access-pass/) 회원들은 [55분 ES6 Curry & Composition](https://ericelliottjs.com/premium-content/es6-curry-composition/) 강의를 볼 수 있다.
-만약, 회원이라면 놓치지 마세요.
-
 --- 
 
 ![Blake nweman](https://pbs.twimg.com/profile_images/805492508826419200/tabo2HEa_normal.jpg) 
@@ -289,6 +283,13 @@ ES5 버전의 모든 추가된 코드는 그냥 잡음이었다. 구문 잡음. 
 10:24 PM - 19 Apr 2017
 
 ---
+
+### 다음 단계
+> (역: 자신의 강의 홍보인 것 같습니다.)
+[“Learn JavaScript with Eric Elliott”](https://ericelliottjs.com/product/lifetime-access-pass/) 회원들은 [55분 ES6 Curry & Composition](https://ericelliottjs.com/premium-content/es6-curry-composition/) 강의를 볼 수 있다.
+만약, 회원이라면 놓치지 마세요.
+
+
 
 Eric Elliott 은 ["Programming JavaScript Applications" (O'Reilly)](http://pjabook.com/), ["Eric Elliott와 JavaScript를 배우십시오"](http://ericelliottjs.com/product/lifetime-access-pass/) 의 저자이다. 그는 **Adobe Systems, Zumba Fitness, 월스트리트 저널, ESPN, BBC** 를위한 소프트웨어 경험에 기여했고 **어셔, 프랭크 오션, 메탈리카** 등을 포함한 최고의 레코딩 아티스트 이다.
 
