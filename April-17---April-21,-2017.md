@@ -81,7 +81,6 @@ Shadow DOM 역시 v1로의 업데이트가 얼마 되지 않았으며, Polyfill 
 * [Web Components in production use – are we there yet?](https://vaadin.com/blog/-/blogs/web-components-in-production-use-are-we-there-yet-)
 * [I/O 2016 Recap: #UseThePlatform](https://www.polymer-project.org/blog/2016-05-26-IO-2016-Recap)
 * [Polymer and Progressive Web Apps: Building on the modern web - Google I/O 2016]( https://youtu.be/fFF2Yup2dMM?list=PLOU2XLYxmsILe6_eGvDN3GyiodoV3qNSC)
-* [I/O 2016 Recap: #UseThePlatform](https://www.polymer-project.org/blog/2016-05-26-IO-2016-Recap)
 * [Bringing componentization to the web: An overview of Web Components](https://blogs.windows.com/msedgedev/2015/07/14/bringing-componentization-to-the-web-an-overview-of-web-components/)
 * [chrome status](https://www.chromestatus.com/features/4696261944934400)
 * [edge status](https://developer.microsoft.com/en-us/microsoft-edge/platform/status/customelements/?q=custom%20elements)
