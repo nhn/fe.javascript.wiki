@@ -36,10 +36,12 @@ Google I/O 2016에서 등장한 이 모토(Keep calm and #UseThePlatform)는 [Pr
 * 더 적은 자바스크립트 코드를 사용하게 되어
 * 표준 코드로 만든 성능 좋은 Awesome APP! 이 된다는 결론
 
+다시 한번 짧게는,  “**프레임워크 키우지 말고 그러한 기능을 표준으로 정하고 표준대로 코딩하자.**”라고 할 수 있을 것 같다. 
+
 ![image.png](https://cloud.githubusercontent.com/assets/1215767/25599201/2c9b9c82-2f15-11e7-8c2c-d6db2dd0f936.png)
 
 ## WebComponents
-다시 한번 짧게는,  “**프레임워크 키우지 말고 그러한 기능을 표준으로 정하고 표준대로 코딩하자.**”라고 할 수 있을 것 같다. 오! 역시 구글은 다르구나! 다들 프레임워크 만들어 내기 위해 몰두해 있을 때, 프레임워크를 줄이는 것으로 방법을 찾다니! 
+오! 역시 구글은 다르구나! 다들 프레임워크 만들어 내기 위해 몰두해 있을 때, 프레임워크를 줄이는 것으로 방법을 찾다니! 
 그러한 시도의 중심에 WebComponents가 있다. WebComponents는 JavaScript, CSS, HTML들을 컴포넌트화하기 위해 필요한 4개의 표준을 묶어서 부르는 이름인데, 자세한 설명은 추후 붙이기로 하겠다.
 
 프레임워크를 줄이려는 이러한 시도는 WebComponents의 최전방에 있는 Polymer를 보면 확인할 수 있는데,  Polymer는 2.0으로 업데이트 되면서 1.0에서 가지고 있던 자체적인 문법들을 WebComponent 표준에 맞게 변경하였고, 프레임워크 사이즈는 최소 10kb까지 줄였다. jQuery 도 30kb는 되는 것을 생각해보면 참 놀라운 일이다.
@@ -51,7 +53,7 @@ Google I/O 2016에서 등장한 이 모토(Keep calm and #UseThePlatform)는 [Pr
 
 #UseThePlatform 모토는 프레임워크를 선택해 그 위에서 개발하던 흐름에서, 동적인 브라우저 표준 위에서 개발하는 흐름으로의 변화라고도 볼 수 있다. 이는 구시대의 유물인 IE의 은퇴와 더불어 진정한 EverGreen 브라우저들의 시대와 함께하기에 가능한 이야기이다. 이러한 변화에 빠르게 올라타지 못하게 만드는 우리나라 IE점유율을 생각해보면 눈물이 날 지경이다. 만약 Window11과 함께 Edge2를 내보낸다거나 하는 만행을 저지른다면 정말 죽을 때까지 MS를 저주하고 싶을 것이다.
 
-## #UseThePlatform은 왜 안보일까?
+## WebComponents는 왜 안보일까?
 ![image.png](https://cloud.githubusercontent.com/assets/1215767/25599211/38cf917a-2f15-11e7-8ffa-8c9d28550ca4.png)
 _(우리 국사책 표현식을 빌리자면 “프론트엔드 문제를 해결하기 위해 시작한 #UseThePlatform 운동” 이라고 할 수 있지 않을까?)_
 
