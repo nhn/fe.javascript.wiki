@@ -48,6 +48,7 @@ Google I/O 2016에서 등장한 이 모토(Keep calm and #UseThePlatform)는 [Pr
 
 ## Living Standard
 ![image.png](https://cloud.githubusercontent.com/assets/1215767/25599208/32b13b04-2f15-11e7-8f9e-d4503b5cf1bd.png)
+_(이제는 Edge 역시 기특하게도 이러한 일을 하고 있다)_
 
 하지만 이러한 시도는 브라우저 제조사들끼리 표준의 합의가 필요할 뿐만 아니라, 프레임워크들이 업데이트 되듯, 브라우저가 빠르게 업데이트 될 수 있어야만 의미 있지 않을까? 다행히도 우리는 IE의 은퇴를 목전에 두고 있다. IE를 제외하고 봤을 때, 현재 주요 브라우저 제조사들(Google, Apple, MS, Mozilla …)은 Living HTML Standard라고 불리는 WHATWG에서 표준을 논의하며, 빠른 주기로 업데이트를 배포하고 있다. 또한 제조사들은 브라우저의 Status 페이지를 통해 브라우저가 현재 표준을 어떻게 지원하고 있는지, 계획 중인지, 개발 중인지 실시간으로 보여주기도 한다.
 
@@ -57,7 +58,7 @@ Google I/O 2016에서 등장한 이 모토(Keep calm and #UseThePlatform)는 [Pr
 ![image.png](https://cloud.githubusercontent.com/assets/1215767/25599211/38cf917a-2f15-11e7-8ffa-8c9d28550ca4.png)
 _(우리 국사책 표현식을 빌리자면 “프론트엔드 문제를 해결하기 위해 시작한 #UseThePlatform 운동” 이라고 할 수 있지 않을까?)_
 
-그렇다면 왜 우리는 아직 이러한 얘기의 중심에 있는 WebComponents를 얘기하는 사람이 내 주변에는 없는 것일까? 주변에서는 일단 시작하고 보는 AngularJS, 한창 뜨거운 React 얘기로 만 풍성하다. 이유야 여러 가지 있겠지만 종합하자면 WebComponents가 실제 프로젝트에 도입하기에 아직 준비되지 않았기 때문인 것 같다. 
+그렇다면 왜 우리는 아직 이러한 얘기의 중심에 있는 WebComponents를 얘기하는 사람이 주변에는 없는 것일까? 주변에서는 일단 시작하고 보는 AngularJS, 한창 뜨거운 React 얘기로 만 풍성하다. 이유야 여러 가지 있겠지만 종합하자면 WebComponents가 실제 프로젝트에 도입하기에 아직 준비되지 않았기 때문인 것 같다. 
 
 Custom Elements, v1은 v0에서 업데이트 되지 얼마 되지 않아, 브라우저 지원은 순차적으로 될 것이라 보이지만 Polyfill 조차 최근까지 활발히 커밋되고 있다.
 Shadow DOM 역시 v1로의 업데이트가 얼마 되지 않았으며, Polyfill 을 사용 하더라도 성능 문제를 가지고 있다.
