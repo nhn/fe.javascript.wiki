@@ -75,7 +75,7 @@ Shadow DOM 역시 v1로의 업데이트가 얼마 되지 않았으며, Polyfill 
 이처럼 #UseThePlatform을 브라우저로 해석하면 WebComponents의 목표가 될 것이며, React, Angular 등의 프레임워크로 해석하더라도 그 효용을 찾을 수 있다 하겠다. WebComponents의 이러한 유연성은 이것이 기존 프레임워크를 대체하는 또 다른 프레임워크가 아닌 웹 표준을 따르는 기술이기에 가지는 강점이다.
 
 ## 마치며
-본 글을 시작할 때에는 WebComponents의 표준 중 하나인 CustomElements 소개하고자 이를 써야 하는 타당성에 대한 이야기로 시작했으나, 글이 길어지며로 여기까지 마감해야 하겠다. 많은 얘기를 담지 못해 아쉽지만 이번 글을 통해서 WebComponents에 대한 관심이 생겼기를 바라며, 이번에는 WebComponents 자체의 소개도 모자랐던 만큼 다음 글에서 소개와 함께 CustomElements에 대한 이야기를 해보도록 하겠다.
+본 글을 시작할 때에는 WebComponents의 표준 중 하나인 CustomElements 소개하고자 이를 써야 하는 타당성에 대한 이야기로 시작했으나, 글이 길어지며 여기까지로 마감해야 하겠다. 많은 얘기를 담지 못해 아쉽지만 이번 글을 통해서 WebComponents에 대한 관심이 생겼기를 바라며, 이번에는 WebComponents 자체의 소개도 모자랐던 만큼 다음 글에서 소개와 함께 CustomElements에 대한 이야기를 해보도록 하겠다.
 
 ## 참고
 * [Web Components in production use – are we there yet?](https://vaadin.com/blog/-/blogs/web-components-in-production-use-are-we-there-yet-)
