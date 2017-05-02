@@ -13,6 +13,7 @@
 
 ![image.png](https://cloud.githubusercontent.com/assets/1215767/25599193/200f289e-2f15-11e7-9dad-d79cc267ecb0.png)
 
+## 프레임워크 전쟁
 지난 몇 해 자바스크립트 세계는 전쟁이라 해도 과언이 아니라 할 만큼 수많은 자바스크립트 프레임워크들이 폭탄처럼 쏟아져 내렸다. AngularJS, React, Bootstrap, ExtJS 등등. 이 전에는 jQuery 하나로도 모든 일이 될 때도 있었다. 당시 자바스크립트는 정적인 페이지 내에서의 제한된 역할을 맡았고, 복잡도는 페이지를 새로 로드 하는 것으로도 충분했다. AJAX의 도입으로 자바스크립트의 역할이 늘어남과 함께 코드의 복잡도는 올라갔고, 모바일을 필두로 SPA의 득세는 코드를 한없이 복잡하게 만들었다. 이를 해결하기 위한 다양한 프레임워크들의 등장은 필연적이었다 하겠다.
 
 하루가 멀다 하고 나타나는 자바스크립트 프레임워크들을 대면하고 있자면, 이를 마치 전쟁이라 할 수 있겠지만 **Keep calm and #UseThePlatform**(침착하고 그 플랫폼을 사용해)은 과연 무슨 뜻이란 말인가?
@@ -20,6 +21,7 @@
 ![image.png](https://cloud.githubusercontent.com/assets/1215767/25599195/2552a51a-2f15-11e7-864b-82f4803fe7ba.png)
 _(Framework = DOM, Platform = Browser)_
 
+## #UseThePlatform - Browser
 Google I/O 2016에서 등장한 이 모토(Keep calm and #UseThePlatform)는 [Progressive, Performant, Polymer: Pick Three – Google I/O 2016](https://youtu.be/J4i0xJnQUzU)세션에서 잘 설명해주고 있다. 
 
 요약하면,
@@ -36,15 +38,13 @@ Google I/O 2016에서 등장한 이 모토(Keep calm and #UseThePlatform)는 [Pr
 
 ![image.png](https://cloud.githubusercontent.com/assets/1215767/25599201/2c9b9c82-2f15-11e7-8c2c-d6db2dd0f936.png)
 
+## WebComponents
 다시 한번 짧게는,  “**프레임워크 키우지 말고 그러한 기능을 표준으로 정하고 표준대로 코딩하자.**”라고 할 수 있을 것 같다. 오! 역시 구글은 다르구나! 다들 프레임워크 만들어 내기 위해 몰두해 있을 때, 프레임워크를 줄이는 것으로 방법을 찾다니! 
 그러한 시도의 중심에 WebComponents가 있다. WebComponents는 JavaScript, CSS, HTML들을 컴포넌트화하기 위해 필요한 4개의 표준을 묶어서 부르는 이름인데, 자세한 설명은 추후 붙이기로 하겠다.
 
 프레임워크를 줄이려는 이러한 시도는 WebComponents의 최전방에 있는 Polymer를 보면 확인할 수 있는데,  Polymer는 2.0으로 업데이트 되면서 1.0에서 가지고 있던 자체적인 문법들을 WebComponent 표준에 맞게 변경하였고, 프레임워크 사이즈는 최소 10kb까지 줄였다. jQuery 도 30kb는 되는 것을 생각해보면 참 놀라운 일이다.
 
 하지만 이러한 시도는 브라우저 제조사들끼리 표준의 합의가 필요할 뿐만 아니라, 프레임워크들이 업데이트 되듯, 브라우저가 빠르게 업데이트 될 수 있어야만 의미 있지 않을까? 다행히도 우리는 IE의 은퇴를 목전에 두고 있다. IE를 제외하고 봤을 때, 현재 주요 브라우저 제조사들(Google, Apple, MS, Mozilla …)은 Living HTML Standard라고 불리는 WHATWG에서 표준을 논의하며, 빠른 주기로 업데이트를 배포하고 있다. 또한 제조사들은 브라우저의 Status 페이지를 통해 브라우저가 현재 표준을 어떻게 지원하고 있는지, 계획 중인지, 개발 중인지 실시간으로 보여주기도 한다.
-
-![image.png](https://cloud.githubusercontent.com/assets/1215767/25599208/32b13b04-2f15-11e7-8f9e-d4503b5cf1bd.png)
-_(이제는 Edge도 이런 기특한 일을 하고있다)_
 
 #UseThePlatform 모토는 프레임워크를 선택해 그 위에서 개발하던 흐름에서, 동적인 브라우저 표준 위에서 개발하는 흐름으로의 변화라고도 볼 수 있다. 이는 구시대의 유물인 IE의 은퇴와 더불어 진정한 EverGreen 브라우저들의 시대와 함께하기에 가능한 이야기이다. 이러한 변화에 빠르게 올라타지 못하게 만드는 우리나라 IE점유율을 생각해보면 눈물이 날 지경이다. 만약 Window11과 함께 Edge2를 내보낸다거나 하는 만행을 저지른다면 정말 죽을 때까지 MS를 저주하고 싶을 것이다.
 
@@ -58,8 +58,7 @@ Shadow DOM 역시 v1로의 업데이트가 얼마 되지 않았으며, Polyfill 
 더욱이 HTML Import의 경우는 여러 브라우저 개발사 가운데 그 효용에 대해서 이견이 있어 언제 지원이 될지 모르는 사정이다.
 그나마 Template Element가 IE 제외하면 일찍이 모든 주요 브라우저에서 지원되고 있다.
 
-![image.png](https://cloud.githubusercontent.com/assets/1215767/25599214/3e73209c-2f15-11e7-936c-76119b32798a.png)
-_(아직도 참 바쁘다!)_
+## #UseThePlatform - Frameworks
 
 그렇다면 나는 WebComponents가 준비되지 않았다는 이야기를 하기 위해 #UseThePlatform를 시작으로 이처럼 긴 이야기를 했단 말인가? 물론 그렇지 않다. 이제부터는 다른 의미로 #UseThePlatform을 보려 한다. 비록 구글은 프레임워크 대신 브라우저 표준을 사용하라는 뜻을 밝혔지만 정 반대로, 괜찮아 이것은 또 다른 프레임워크가 아니니 “**침착하고 쓰던 플랫폼(react, angular) 써.**”라고 해석해 보려 한다.
 
@@ -69,10 +68,10 @@ _(아직도 참 바쁘다!)_
 
 이처럼 #UseThePlatform을 브라우저로 해석하면 WebComponents의 목표가 될 것이며, React, Angular 등의 프레임워크로 해석하더라도 그 효용을 찾을 수 있다 하겠다. WebComponents의 이러한 유연성은 이것이 기존 프레임워크를 대체하는 또 다른 프레임워크가 아닌 웹 표준을 따르는 기술이기에 가지는 강점이다.
 
-마치며.
+## 마치며
 본 글을 시작할 때에는 WebComponents의 표준 중 하나인 CustomElements 소개하고자 이를 써야 하는 타당성에 대한 이야기로 시작했으나, 글이 길어지며로 여기까지 마감해야 하겠다. 많은 얘기를 담지 못해 아쉽지만 이번 글을 통해서 WebComponents에 대한 관심이 생겼기를 바라며, 이번에는 WebComponents 자체의 소개도 모자랐던 만큼 다음 글에서 소개와 함께 CustomElements에 대한 이야기를 해보도록 하겠다.
 
-참고
+## 참고
 * [Web Components in production use – are we there yet?](https://vaadin.com/blog/-/blogs/web-components-in-production-use-are-we-there-yet-)
 * [I/O 2016 Recap: #UseThePlatform](https://www.polymer-project.org/blog/2016-05-26-IO-2016-Recap)
 * [Polymer and Progressive Web Apps: Building on the modern web - Google I/O 2016]( https://youtu.be/fFF2Yup2dMM?list=PLOU2XLYxmsILe6_eGvDN3GyiodoV3qNSC)
