@@ -44,12 +44,14 @@ Google I/O 2016에서 등장한 이 모토(Keep calm and #UseThePlatform)는 [Pr
 
 프레임워크를 줄이려는 이러한 시도는 WebComponents의 최전방에 있는 Polymer를 보면 확인할 수 있는데,  Polymer는 2.0으로 업데이트 되면서 1.0에서 가지고 있던 자체적인 문법들을 WebComponent 표준에 맞게 변경하였고, 프레임워크 사이즈는 최소 10kb까지 줄였다. jQuery 도 30kb는 되는 것을 생각해보면 참 놀라운 일이다.
 
+## Living Standard
 ![image.png](https://cloud.githubusercontent.com/assets/1215767/25599208/32b13b04-2f15-11e7-8f9e-d4503b5cf1bd.png)
 
 하지만 이러한 시도는 브라우저 제조사들끼리 표준의 합의가 필요할 뿐만 아니라, 프레임워크들이 업데이트 되듯, 브라우저가 빠르게 업데이트 될 수 있어야만 의미 있지 않을까? 다행히도 우리는 IE의 은퇴를 목전에 두고 있다. IE를 제외하고 봤을 때, 현재 주요 브라우저 제조사들(Google, Apple, MS, Mozilla …)은 Living HTML Standard라고 불리는 WHATWG에서 표준을 논의하며, 빠른 주기로 업데이트를 배포하고 있다. 또한 제조사들은 브라우저의 Status 페이지를 통해 브라우저가 현재 표준을 어떻게 지원하고 있는지, 계획 중인지, 개발 중인지 실시간으로 보여주기도 한다.
 
 #UseThePlatform 모토는 프레임워크를 선택해 그 위에서 개발하던 흐름에서, 동적인 브라우저 표준 위에서 개발하는 흐름으로의 변화라고도 볼 수 있다. 이는 구시대의 유물인 IE의 은퇴와 더불어 진정한 EverGreen 브라우저들의 시대와 함께하기에 가능한 이야기이다. 이러한 변화에 빠르게 올라타지 못하게 만드는 우리나라 IE점유율을 생각해보면 눈물이 날 지경이다. 만약 Window11과 함께 Edge2를 내보낸다거나 하는 만행을 저지른다면 정말 죽을 때까지 MS를 저주하고 싶을 것이다.
 
+## #UseThePlatform은 왜 안보일까?
 ![image.png](https://cloud.githubusercontent.com/assets/1215767/25599211/38cf917a-2f15-11e7-8ffa-8c9d28550ca4.png)
 _(우리 국사책 표현식을 빌리자면 “프론트엔드 문제를 해결하기 위해 시작한 #UseThePlatform 운동” 이라고 할 수 있지 않을까?)_
 
