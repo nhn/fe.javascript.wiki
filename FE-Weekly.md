@@ -5,7 +5,7 @@
 * [April 24 - April 28, 2017](https://github.com/nhnent/fe.javascript/wiki/April-24---April-28,-2017) : Web Components: Keep calm and #UseThePlatform(침착하고 그 플랫폼을 써)
 * [April 17 - April 21, 2017](https://github.com/nhnent/fe.javascript/wiki/April-17---April-21,-2017) : 익숙함의 편애가 당신의 발목을 붙잡는다 : 이제는 화살표 함수를 받아들일때
 * [April 10 - April 14, 2017](https://github.com/nhnent/fe.javascript/wiki/April-10---April-14,-2017) : 자바스크립트 모듈, 모듈 포맷, 모듈 로더와 모듈 번들러에 대한 10분 입문서
-* [April 3 - April 7, 2017](https://github.com/nhnent/fe.javascript/wiki/April-3---April-7,-2017) : 웹어셈블리 바로 사용 해보기
+* [April 3 - April 7, 2017](https://github.com/nhnent/fe.javascript/wiki/April-3-April-7,-2017) : 웹어셈블리 바로 사용 해보기
 * [March 27 - March 31, 2017](https://github.com/nhnent/fe.javascript/wiki/March-27---March-31,-2017) : Redux 분석하기
 * [March 20 - March 24, 2017 (2)](https://github.com/nhnent/fe.javascript/wiki/March-20---March-24,-2017-(2)) : React 렌더링과 성능 알아보기
 * [March 20 - March 24, 2017](https://github.com/nhnent/fe.javascript/wiki/March-20-March-24,-2017) : 웹어셈블리는 왜 빠를까?
