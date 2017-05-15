@@ -210,7 +210,7 @@ define(['dep1', 'dep2'], function (dep1, dep2) {
 });
 ```
 
-#### CommontJS 포맷
+#### CommonJS 포맷
 
 [CommonJS](http://www.commonjs.org/) 포맷은 Node.js에서 사용되고 `require`와 `module.exports`를 사용해서 의존성과 모듈을 정의한다.
 
