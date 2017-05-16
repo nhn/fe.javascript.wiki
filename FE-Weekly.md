@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2017
+* [May 8 - May 12, 2017](https://github.com/nhnent/fe.javascript/wiki/May-8---May-12,-2017) : 자바스크립트의 재귀, PTC, TCO, STC 에 대한 모든 것
 * [April 24 - April 28, 2017](https://github.com/nhnent/fe.javascript/wiki/April-24---April-28,-2017) : Web Components: Keep calm and #UseThePlatform(침착하고 그 플랫폼을 써)
 * [April 17 - April 21, 2017](https://github.com/nhnent/fe.javascript/wiki/April-17---April-21,-2017) : 익숙함의 편애가 당신의 발목을 붙잡는다 : 이제는 화살표 함수를 받아들일때
 * [April 10 - April 14, 2017](https://github.com/nhnent/fe.javascript/wiki/April-10---April-14,-2017) : 자바스크립트 모듈, 모듈 포맷, 모듈 로더와 모듈 번들러에 대한 10분 입문서
