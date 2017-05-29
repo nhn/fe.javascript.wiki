@@ -2,6 +2,8 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2017
+* [May 22 - May 26, 2017](https://github.com/nhnent/fe.javascript/wiki/May-22---May-26,-2017
+) : 모던 자바스크립트 애플리케이션 해부학
 * [May 15 - May 19, 2017](https://github.com/nhnent/fe.javascript/wiki/May-15---May-19,-2017) : Redux Saga - WebSocket(socket.io) 이벤트 처리
 * [May 8 - May 12, 2017](https://github.com/nhnent/fe.javascript/wiki/May-8---May-12,-2017) : 자바스크립트의 재귀, PTC, TCO, STC 에 대한 모든 것
 * [April 24 - April 28, 2017](https://github.com/nhnent/fe.javascript/wiki/April-24---April-28,-2017) : Web Components: Keep calm and #UseThePlatform(침착하고 그 플랫폼을 써)
