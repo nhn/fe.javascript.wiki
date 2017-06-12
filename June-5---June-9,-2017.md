@@ -6,7 +6,7 @@
 ## Weekly Pick!
 > 원글: 최규우(FE개발랩)
 
-# Web Components(2) - Custom Elements
+# 웹 컴포넌트(2) - 커스텀 엘리먼트
 오늘은 이전에 썼던 글 [WebComponents: Keep calm and #UseThePlatform](https://github.com/nhnent/fe.javascript/wiki/April-24---April-28,-2017)에 이어지는 것으로, Web Components의 주요 표준 중 하나인 Custom Elements에 대한 글이다.
 
 ## tl;dr
