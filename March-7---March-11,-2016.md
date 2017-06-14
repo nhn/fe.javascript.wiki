@@ -11,10 +11,8 @@
 ### Overview
 ![javascript-overview](https://cloud.githubusercontent.com/assets/12269563/15454578/fb3be3e2-2077-11e6-9ec2-c6553a77c74c.png)
 
-<br>
 기본적으로 자바스크립트는 ECMAScript 언어 명세를 따르고있다. 이 명세 **8장의 실행코드와 실행컨텍스트부분에서 스코프에 관한 동작 방식을 확인**할 수 있으며, 또 중요한 개념인 1급 객체로서의 함수는 그 특징을 명세의 전반적인 부분에서 나타내고 있다. 그리고, **클로저(Closure)에 대한 정의는 없다.** 클로저는 자바스크립트가 채용하고 있는 기술적 기반 혹은 컨셉으로, 자바스크립트는 클로저를 이용하여 스코프적 특징과 일급 객체로서의 함수에 대한 명세를 구현한 것이다.
 
-<br>
 ## 스코프
 
 김춘수 시인의 "꽃"이라는 시를 보면, 어떤 하나의 몸짓은 이름을 통해 의미를 부여받고 꽃이 된다. 
@@ -26,7 +24,6 @@
 자바스크립트도 마찬가지로 자신의 스코프 규칙이 있다.<br>
 자바스크립트(ES6)는 `함수 레벨과 블록 레벨`의 `렉시컬 스코프`규칙을 따른다.
 
-<br>
 ### 스코프 레벨
 자바스크립트는 전통적으로 함수 레벨 스코프를 지원해왔고, 얼마전까지만 해도 블록 레벨 스코프는 지원하지 않았다. 하지만 가장 최신 명세인 ES6(ECMAScript 6)부터 블록 레벨 스코프를 지원하기 시작했다.
 
@@ -62,17 +59,16 @@ foo();
 ```
 `let color`를 `if`블록 내부에서 선언하였다. 때문에 `if`블록 내부에서 참조할 수 있으며, 그 밖의 영역에서 잘못된 참조로 에러가 발생한다.
 
-<br>
 #### `var` vs `let`, `const`
 ES6가 표준화되면서, 블록 레벨과 함수 레벨을 모두 지원하게 되었다. "You don't know JS" 시리즈의 저자인 Kyle Simpson은  `var`, `let`, `const`가 서로 다르기에 필요한 상황에 알맞게 사용할 줄 알아야 한다고 설명하고 있다.
 
 그렇지만 요즈음 ES6 코드 대부분은 `var`를 사용하지 않는다. `var`는 `let`과 `const`로 모두 대체가 가능하고, `var`자체가 함수 레벨의 스코프를 가지기 때문에 블록 레벨 스코프보다 더 많은 혼란을 야기하기 때문이다.
 
-<br>
 ### 렉시컬 스코프
 렉시컬 스코프(Lexical scope)는 보통 동적 스코프(Dynamic scope)와 많이 비교한다.
 
 위키피디아를 보면 동적 스코프와 렉시컬 스코프를 다음과 같이 정의하고 있다.
+
 * 동적 스코프
     > The name resolution depends upon the program state when the name is encountered which is determined by the execution context or calling context.
 
@@ -88,7 +84,7 @@ ES6가 표준화되면서, 블록 레벨과 함수 레벨을 모두 지원하게
 
 렉시컬 스코프 규칙을 따르는 자바스크립트의 함수는 **호출 스택과 관계없이 각각의 (`this`를 제외한)대응표를 소스코드 기준으로 정의하고, 런타임에 그 대응표를 변경시키지 않는다.** (사실 런타임에 렉시컬 스코프를 수정할 수 있는 방법들(`eval`, `with`)이 있지만, 권장하지 않는다.)
 
-<br>
+
 ### 중첩 스코프(스코프 체인 또는 스코프 버블)
 우리가 말하는 이 자바스크립트의 스코프는 ECMAScript 언어 명세에서 렉시컬 환경(`Lexical environment`)과 환경 레코드(`Environment Record`)라는 개념으로 정의되었다.
 > 6.2.5 The Lexical Environment and Environment Record Specification Types
@@ -106,7 +102,6 @@ ES6가 표준화되면서, 블록 레벨과 함수 레벨을 모두 지원하게
 
 참고: ECMA-262 Edition3를 보면 자바스크립트의 스코프적 특징은 `Scope chain`(=list)과 `Activation Object`등의 개념으로 설명하였다. 그리고 이 설명들이 전반적으로 널리 알려졌지만, 이 다음 명세인 ECMA262 Edition5부터는 `Lexical Environment`와 `Environment Record`의 개념으로 스코프를 설명하고 있다.
 
-<br>
 ## 호이스팅
 전통적인 자바스크립트 스코프의 특징은 다음 두 가지라는 것을 알았다.
 * 렉시컬 스코프
@@ -144,13 +139,11 @@ foo();
 
 변수 선언(생성) 단계와 초기화 단계를 나누고, 선언 단계에서는 그 선언이 소스코드의 어디에 위치하든 해당 스코프의 컴파일단계에서 처리해버리는 것이다. (언어 스펙상으로 변수는 렉시컬 환경이 인스턴스화되고 초기화될때 생성된다고 한다.) 때문에 이런 **선언단계가 스코프의 꼭대기로 호이스팅("끌어올림")되는 작업**이라고 볼 수 있는것이다.
 
-<br>
 참고: 블록스코프인 `let`도 호이스팅이 된다. 그렇지만 선언전에 참조할 경우 `undefined`를 반환하지 않고 ReferenceError를 발생시키는 특징이 있다.
 > **Temporal dead zone and errors with let**
 >
 > In ECMAScript 2015, let will hoist the variable to the top of the block. However, referencing the variable in the block before the variable declaration results in a ReferenceError. The variable is in a "temporal dead zone" from the start of the block until the declaration is processed.
 
-<br>
 ## 클로저(Closure)
 
 자바스크립트에서 (언어 명세에 없는) 클로저에 대한 정의는 꽤 많은 사람들이 가장 궁금해하는 부분이다. 
@@ -174,7 +167,6 @@ foo();
 
 이제 이 클로저가 자바스크립트에 어떻게 녹아들어갔는지 살펴보도록 하자.
 
-<br>
 ### 자바스크립트의 클로저
 * 자바스크립트에서 클로저는 함수가 생성되는 시점에 생성된다.<br>
 = 함수가 생성될 때 그 함수의 렉시컬 환경을 포섭(closure)하여 실행될 때 이용한다.
@@ -241,7 +233,6 @@ baz(); // 4
 
 ![gc-closure](https://cloud.githubusercontent.com/assets/12269563/15634093/96894122-25f6-11e6-909e-66f5acb5dedb.png)
 
-<br>
 ### 유명하고 또 유명한 반복문 클로저
 
 ```js
