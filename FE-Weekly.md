@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2017
+* [Jun 12 - Jun 16, 2017](https://github.com/nhnent/fe.javascript/wiki/June-12---June-16,-2017) : flexbox 스펙을 읽고 배운 11가지
 * [June 5 - June 9, 2017](https://github.com/nhnent/fe.javascript/wiki/June-5---June-9,-2017) : 웹 컴포넌트(2) - 커스텀 엘리먼트
 * [May 22 - May 26, 2017](https://github.com/nhnent/fe.javascript/wiki/May-22---May-26,-2017
 ) : 모던 자바스크립트 애플리케이션 해부학
