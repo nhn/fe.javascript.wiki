@@ -3,14 +3,12 @@
 * [HTML5 Weekly] [Issue 210 — October 7, 2015](http://html5weekly.com/issues/210)
 * [Node Weekly] [Issue 108 — October 8, 2015](http://nodeweekly.com/issues/108)
 
-<br>
 # Weekly Pick!
 ### Javascript의 Iterator와 Generator
 
 > 원문<br>
 http://www.ociweb.com/resources/publications/sett/javascript-iterators-and-generators
 
-<br>
 ECMAScript 2015(a.k.a. ES6)에서 새롭고 많은 기능들이 추가되었다. 대부분은 이해하기 쉽지만, Iterator와 Generator를 이해하기 위해선 조금 더 노력이 필요하다.<br>
 이 글은 여러분이 Iterator와 Generator를 활용할 수 있도록 가이드(base line)를 제공한다.
 
@@ -72,7 +70,6 @@ Iterable Object
 4. DOM `NodeList` - `Node`객체들을 탐색한다.
 5. primitive `string` - 각 유니코드별로 탐색한다.
 
-<br>
 `Array(typed array 포함)`, `Set`, `Map`의 아래 메서드들은 Iterator를 반환한다.
 
 1. `entries` - key,value쌍 [key, value]
@@ -120,7 +117,6 @@ Iterable Consumers
 
 다음 문법들은 Iterable을 사용한다.
 
-<br>
 **for-of loop**
 
 ```javascript
@@ -129,7 +125,6 @@ for (const value of someIterable) {
 }
 ```
 
-<br>
 **spread Operator**
 
 ```javascript
@@ -141,7 +136,7 @@ someFunction(firstArg, ...someIterable, lastArg);
 ```
 ![spread](http://leeminkyu.github.io/images/javascript/spread.png)
 
-<br>
+
 **Positional Destructing**
 
 ```javascript
@@ -187,7 +182,7 @@ for (const n of myGenFn()) {
     console.log(n);
 }
 ```
-<br>
+
 ![generator](http://leeminkyu.github.io/images/javascript/generator.png)
 
 `return`문을 사용하지 않았다면, 마지막 `next`호출에서 value가 3이 아닌 undefined가 반환되었을 것이다.
@@ -282,7 +277,8 @@ Generator Methods
 ```
 
 * `return(value)`<br>
-이 메서드는 매개변수로 온 값을 value로써 반환하고, Generator를 종료시킨다.<br>`{value: value, done: true}`
+이 메서드는 매개변수로 온 값을 value로써 반환하고, Generator를 종료시킨다.<br>
+`{value: value, done: true}`
 
 * `throw(exception)`<br>
 이 메서드는 인자로 받은 에러 발생시키고, Generator를 종료시킨다. generator함수 내부의 catch 구문을 통해 처리할 수도 있다. 또한 내부에서 catch 구문으로 처리한 경우 Generator는 종료되지 않는다.<br>
