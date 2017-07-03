@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2017
+* [Jun 26 - Jun 30, 2017](https://github.com/nhnent/fe.javascript/wiki/June-26---June-30,-2017) : 자바스크립트 함수 (1) - 함수 객체, 함수 객체 생성
 * [Jun 19 - Jun 23, 2017](https://github.com/nhnent/fe.javascript/wiki/June-19---June-23,-2017) : npm 5에 대해 알아야 할 것들
 * [Jun 12 - Jun 16, 2017](https://github.com/nhnent/fe.javascript/wiki/June-12---June-16,-2017) : flexbox 스펙을 읽고 배운 11가지
 * [June 5 - June 9, 2017](https://github.com/nhnent/fe.javascript/wiki/June-5---June-9,-2017) : 웹 컴포넌트(2) - 커스텀 엘리먼트
