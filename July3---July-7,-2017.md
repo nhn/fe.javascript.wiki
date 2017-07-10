@@ -197,7 +197,7 @@ Safari를 사용하면 사용자가 캡처 장치에 대한 웹사이트 접근�
 (역자주: [핑거프린팅(Fingerprinting)](https://en.wikipedia.org/wiki/Device_fingerprint)은 고유 값을 가지고 장치를 식별하는 일을 뜻한다.)
 
 [`navigator.mediaDevices.enumerateDevices`](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/enumerateDevices) 메서드는 사용 가능한 캡처 장치 목록을 노출하며, 허용하지 않는 장치들에 접근할때 웹사이트는 사용자에게 사용 여부를 물어볼 수 있다. 이 메서드의 반환 값에는 사용자 정의 카메라와 마이크를 설정한 사용자들에 대한 고유한 식별 값도 추가될 수 있다.
-접근이 요청되지 않았거나 명시적으로 거부되었을 때, WebKit은 사용 가능한 실제 장치 집합과 일치하지 않는 장치의 기본 목록을 반환(`then`에서 반환된 파라미터 값 `devices`에 해당)하여 추가 정보를 노출하지 않는다.
+접근이 요청되지 않았거나 명시적으로 거부되었을 때, WebKit은 사용 가능한 실제 장치 집합과 일치하지 않는 장치의 기본 목록을 반환(`then`에서 반환된 파라미터 값 `devices` 해당)하여 추가 정보를 노출하지 않는다.
 또한 `devices`에는 [명세](https://w3c.github.io/mediacapture-main/#access-control-model)에 따라 `label` 값이 누락되어 있다.
 접근에 대한 권한이 부여되면, 전체 장치 목록과 `label` 값들을 사용할 수 있다.
 
