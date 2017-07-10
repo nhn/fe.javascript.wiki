@@ -80,7 +80,7 @@ Safari에 대한 지원을 원하는 웹사이트에서 다른 조정을 해야�
 기존 웹사이트는 여전히 레거시 API들에 의존할 수 있고, 이것은 **Develop > WebRTC** 메뉴에서 "Enable Legacy WebRTC API"를 선택하면 된다.
 
 더 정확하게 다음 API들은 기존 API 스위치를 켠 상태에서만 사용할 수 있으며 업데이트 방법이 포함되어 있다.
-```
+```c#
 partial interface Navigator {
     // Switch to navigator.mediaDevices.getUserMedia
     void getUserMedia(MediaStreamConstraints constraints, NavigatorUserMediaSuccessCallback successCallback, NavigatorUserMediaErrorCallback errorCallback);
