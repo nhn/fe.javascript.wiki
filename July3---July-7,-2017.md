@@ -221,6 +221,6 @@ CPU, 메모리 및 네트워크는 사용자 환경에 심각하게 영향을 �
 
 ### 피드백
 
-이것으로 WebRTC와 미디어 캡체에 대한 깊은 탐구를 마친다.
+이것으로 WebRTC와 미디어 캡처에 대한 깊은 탐구를 마친다.
 당신의 피드백을 듣기 위한 문은 언제든지 열려있다.
 [File a bug](https://bugs.webkit.org/), 이메일 web-evangelist@apple.com 또는 트위터 [@webkit](https://twitter.com/webkit)로 보내달라.
