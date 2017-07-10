@@ -192,9 +192,10 @@ Safari를 사용하면 사용자가 캡처 장치에 대한 웹사이트 접근�
 마지막으로, 예상하지 못한 캡처를 피하기 위해서 WebKit은 한 번에 하나의 탭에서만 비디오 또는 오디오를 캡처할 수 있다.
 이미 캡처 장치를 사용하고 있는 탭은 새로운 탭 접근을 하려고 할 때, 음소거된 `MediaStreamTracks`를 볼 수 있으며 `mute` 이벤트를 수신할 것이다.
 
-### 지문 채취
+### Fingerprinting
 
-`navigator.mediaDevices.enumerateDevices`는 사용 가능한 캡처 장치 목록을 노출하며, 허용하지 않는 장치들에 대한 접근이 있을 때도 웹사이트에서 쿼리할 수 있다.
+(역자주: [핑거프린팅(Fingerprinting)](https://en.wikipedia.org/wiki/Device_fingerprint)은 
+`navigator.mediaDevices.enumerateDevices`는 사용 가능한 캡처 장치 목록을 노출하며, 허용하지 않는 장치들에 접근할때 웹사이트는 사용자에게 사용 여부를 물어볼 수 있다.
 사용자 정의 카메라와 마이크를 설정한 사용자들을 위해, 사용자의 지문 표면에 추가할 수 있다.
 접근이 요청되지 않았거나 명시적으로 거부되었을 때, WebKit은 사용 가능한 실제 장치 집합과 일치하지 않는 장치의 기본 목록을 반환하여 추가적인 정보를 노출하는 것을 피한다.
 또한 장치에는 [명세](https://w3c.github.io/mediacapture-main/#access-control-model)에 따라 각 `label` 값이 누락되어 있다.
