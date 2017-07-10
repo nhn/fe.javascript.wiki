@@ -71,7 +71,7 @@ Server Reflexive 및 TURN ICE 후보들은 일반적으로 비디오나 임의�
 WebRTC 표준화 프로세스를 통해, `RTCPeerConnection` API는 다양한 방식으로 개선되었다.
 API는 초기 콜백 기반이었다가 완전히 프라미스 기반으로 변경되었다.
 `MediaStream`에 초점을 맞추었던 API는 `MediaStreamTrack`으로 이동했다.
-[WebKit 팀의 WebRTC](http://www.webrtcinwebkit.org/blog/2016/11/9/openwebrtc-in-webkit-upstream-complete) 업스트림 노력 덕분에, `RTCPeerConnection` API는 두 가지 중요한 변화와 함께 정리되었다.
+[WebKit 팀의 WebRTC](http://www.webrtcinwebkit.org/blog/2016/11/9/openwebrtc-in-webkit-upstream-complete) 노력 덕분에, `RTCPeerConnection` API는 두 가지 중요한 변화와 함께 정리되었다.
 
 Safari 기술 미리보기 34에서 기본적인 레거시 WebRTC API들이 사용 중지되었다.
 그리고 이 API들 없이 macOS High Sierra 및 iOS 11에서 Safari 11를 출시할 계획이다.
@@ -196,8 +196,7 @@ Safari를 사용하면 사용자가 캡처 장치에 대한 웹사이트 접근�
 
 (역자주: [핑거프린팅(Fingerprinting)](https://en.wikipedia.org/wiki/Device_fingerprint)은 고유 값을 가지고 장치를 식별하는 일을 뜻한다.)
 
-`navigator.mediaDevices.enumerateDevices`는 사용 가능한 캡처 장치 목록을 노출하며, 허용하지 않는 장치들에 접근할때 웹사이트는 사용자에게 사용 여부를 물어볼 수 있다.
-`navigator.mediaDevices.enumerateDevices`에는 사용자 정의 카메라와 마이크를 설정한 사용자들에 대한 고유한 식별 값을 추가할 수 있다.
+[`navigator.mediaDevices.enumerateDevices`](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/enumerateDevices)는 사용 가능한 캡처 장치 목록을 노출하며, 허용하지 않는 장치들에 접근할때 웹사이트는 사용자에게 사용 여부를 물어볼 수 있다. 이 메서드 반환 값에는 사용자 정의 카메라와 마이크를 설정한 사용자들에 대한 고유한 식별 값도 추가될 수 있다.
 접근이 요청되지 않았거나 명시적으로 거부되었을 때, WebKit은 사용 가능한 실제 장치 집합과 일치하지 않는 장치의 기본 목록을 반환하여 추가적인 정보를 노출하지 않는다.
 또한 장치에는 [명세](https://w3c.github.io/mediacapture-main/#access-control-model)에 따라 각 `label` 값이 누락되어 있다.
 접근에 대한 권한이 부여되면, 전체 장치 목록과 `label` 값들을 사용할 수 있다.
