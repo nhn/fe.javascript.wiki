@@ -119,7 +119,7 @@ partial interface RTCPeerConnection {
 최신 버전으로 업데이트하는 것은 API 차이를 덮을 수 있는 방법이지만, 명세에 리스트된 API로 직접 변경하는 것을 추천한다.
 
 최신 API를 사용하는 방법에 대한 몇 가지 예가 있다.
-전형적인 수신 전용 / 웨비나형(receive-only/webinar-like) WebRTC 호출은 다음과 같이 처리할 수 있다.
+전형적인 수신 전용/웨비나형(receive-only/webinar-like) WebRTC 호출은 다음과 같이 처리할 수 있다.
 
 ```js
 var pc = new RTCPeerConnection();
