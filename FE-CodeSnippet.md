@@ -29,10 +29,12 @@ CodeSnippet에서 제공되는 **다양한 기능과 관련 API 등 자세한 �
 ***
 
 <br><br>
+
 ## CodeSnippet 다운받기
 앞에서 언급했듯이 CodeSnippet은 프로젝트의 성격에 따라 전체를 사용할 수도 있고, 필요한 모듈만을 선택적으로 사용할 수도 있다.<br>
 
 <br>
+
 ### 전체 사용하기
 CodeSnippet은 상속과 타입 체크, 배열 처리와 같은 유용한 기능을 다양하게 제공하고 있기 때문에 CodeSnippet 전체를 받아 사용하면 번거로운 작업들을 줄 일 수 있다.<br>
 특히 **Toast UI Component를 사용한 경우는 CodeSnippet 전체 사용을 권장한다.**<br>
@@ -53,6 +55,7 @@ bower install 명령을 통해 아래와 같이 필요한 버전을 다운받을
     특정 버전 다운로드         bower install "tui-code-snippet#1.0.0"
 
 <br>
+
 ### 필요한 모듈만 사용하기
 최신 브라우저 지원 및 크로스브라우징 이슈 처리 등 지속적인 관리를 위해 CodeSnippet 전체를 그대로 다운로드해 사용하는 것을 기본 정책으로 한다.<br>
 하지만 프로젝트의 특성상 CodeSnippet 전체를 사용하는 것이 어렵다면 필요한 모듈을 파일 단위 또는 함수 단위로 사용할 수 있다.<br>
@@ -61,6 +64,7 @@ bower install 명령을 통해 아래와 같이 필요한 버전을 다운받을
 특별한 경우를 제외하고는 **가급적 CodeSnippet 전체를 사용하기 바란다.**<br>
 
 <br>
+
 ### 파일명
 CodeSnippet은 기본적으로 code-snippet.js와 code-snippet.min.js 두가지 이름으로 배포된다.<br>
 프로젝트의 성격에 따라 파일명을 재정의할 수 있지만, 혼란을 줄이기위해 가급적 **파일명은 변경하지 않고 그대로 사용하기를 권장한다.**<br>
