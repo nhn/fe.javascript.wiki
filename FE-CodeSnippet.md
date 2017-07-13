@@ -69,6 +69,7 @@ CodeSnippet은 기본적으로 code-snippet.js와 code-snippet.min.js 두가지 
     code-snippet.min.js : 압축된 버전으로 서비스 배포 시 적합
 
 <br>
+
 ### 네임스페이스
 CodeSnippet은 기본적으로 **tui.util**을 네임스페이스로 갖는다.<br>
 하지만 **프로젝트의 성격에 따라 이를 재정의하여 사용할 수 있다.**<br>
