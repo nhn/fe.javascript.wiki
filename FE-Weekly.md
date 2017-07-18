@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2017
+* [July 10 - July 14, 2017](https://github.com/nhnent/fe.javascript/wiki/July10---July-14,-2017) : CSS Grid 레이아웃을 사용해도 괜찮을까?
 * [July 3 - July 7, 2017](https://github.com/nhnent/fe.javascript/wiki/July3---July-7,-2017) : Safari 11에서 WebRTC 자세히 보기
 * [June 26 - June 30, 2017](https://github.com/nhnent/fe.javascript/wiki/June-26---June-30,-2017) : 자바스크립트 함수 (1) - 함수 객체, 함수 객체 생성
 * [June 19 - June 23, 2017](https://github.com/nhnent/fe.javascript/wiki/June-19---June-23,-2017) : npm 5에 대해 알아야 할 것들
