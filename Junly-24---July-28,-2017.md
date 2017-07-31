@@ -9,19 +9,19 @@
 웹 어셈블리를 보다 쉽게 웹 어플리케이션에 적용하는 방법을 소개하고 자바스크립트와 WebAssembly의 간단한 성능 테스트에 대해서 소개한다.
 
 # 웹 어셈블리를 보다 쉽게 웹 어플리케이션에 적용하는 방법
-세상에는 많은 프로그래밍 언어들이 있고 여러 가지 측면에서 장단점을 이야기 하곤 한다. 내가 다루어 본 언어 중에서 성능 측면에서는 C/C++ > 자바 > 자바스크립트가 될 것이고 생산성 측면에서는 사람마다 다를 수 있지만 자바스크립트 > 자바 > C/C++ 정도 인 것 같다. 자바스크립트 세계에서는  JIT(Just-In-Time) 컴파일러가 등장하면서 성능의 비약적인 발전을 이루었고 웹 어플리케이션의 규모도 점점 더 커질 수 있는 초석이 되었다. 그럼에도 불구하고 여전히 성능에 대한 목마름은 해소가 되지 않았고 WebAssembly 라는 것이 등장하였다. WebAssembly는 Weekly Pick 에서도 여러 번 다루어 왔던 주제이다.
+세상에는 많은 프로그래밍 언어들이 있고 여러 가지 측면에서 장단점을 이야기 하곤 한다. 내가 다루어 본 언어 중에서 성능 측면에서는 C/C++ > 자바 > 자바스크립트가 될 것이고 생산성 측면에서는 사람마다 다를 수 있지만 자바스크립트 > 자바 > C/C++ 정도 인 것 같다. 자바스크립트 세계에서는  JIT(Just-In-Time) 컴파일러가 등장하면서 성능의 비약적인 발전을 이루었고 웹 어플리케이션의 규모도 점점 더 커질 수 있는 초석이 되었다. 그럼에도 불구하고 여전히 성능에 대한 목마름은 해소가 되지 않았고 WebAssembly라는 것이 등장하였다. WebAssembly는 Weekly Pick 에서도 여러 번 다루어 왔던 주제이다.
 * [웹어셈블리 바로 사용 해보기](https://github.com/nhnent/fe.javascript/wiki/April-3-April-7,-2017)
 * [웹어셈블리는 왜 빠를까?](https://github.com/nhnent/fe.javascript/wiki/March-20-March-24,-2017)
 * [당신의 첫 웹어셈블리 컴포넌트를 만들어보자](https://github.com/nhnent/fe.javascript/wiki/July-4-July-8,-2016)
  
 성능에 있어서 가장 큰 차이점은 컴파일을 언제 하는가(컴파일 언어와 인터프리터 언어), 실행 코드가 Assembly로 바로 실행되는가 중간코드를 실행하기 위한 VM(Virtual Machine)이 있는가로 볼 수 있겠다. 아시다시피 자바스크립트는 그 유연함과 생산성에 이점이 있는 대신 런타임에 해석되고 컴파일 및 실행되기 때문에 성능에 있어서는 포기해야 할 부분이 있다.
 
-## WebAssembly 로 변환할 수 있는 방법들
+## WebAssembly로 변환할 수 있는 방법들
 이미 작성된 파이어폭스에서 구동되던 asm.js 코드, C/C++ 코드를 아래와 같은 툴체인을 사용하여 WebAssembly 모듈로 변환할 수 있다. 
-* asm.js 로 작성하고 WebAssembly로 변환하기([binaryen](https://github.com/WebAssembly/binaryen))
-* C/C++ 로 작성하고 WebAssembly로 변환하기([Emscripten](http://kripken.github.io/emscripten-site/))
+* asm.js로 작성하고 WebAssembly로 변환하기([binaryen](https://github.com/WebAssembly/binaryen))
+* C/C++로 작성하고 WebAssembly로 변환하기([Emscripten](http://kripken.github.io/emscripten-site/))
 
-하지만 프론트엔드 개발자에게 빠른 성능을 얻기 위해 WebAssembly 모듈을 얻기에는 너무나도 먼 길이 기다리고 있다. make, llvm, C/C++, Compile, Linking 등과 같은 생소한 과정들을 난감함과 고통과 배움을 통해 WebAssembly로 승화시켜야 하는 것이다. 그리고 만들어진 모듈을  Webpack이나 rollup 같은 개발환경에서 통합시켜야 하는 과정을 거쳐야 한다. WebAssembly 소개글들의 대다수가 C/C++에서 main 함수를 만들고 "Hello World"라는 인사만 하는 것도 어느 정도 이해가 간다. 
+하지만 프론트엔드 개발자에게 빠른 성능을 얻기 위해 WebAssembly 모듈을 얻기에는 너무나도 먼 길이 기다리고 있다. make, llvm, C/C++, Compile, Linking 등과 같은 생소한 과정들을 난감함과 고통과 배움을 통해 WebAssembly로 승화시켜야 하는 것이다. 그리고 만들어진 모듈을  Webpack이나 rollup 같은 개발환경에서 통합시켜야 하는 과정을 거쳐야 한다. WebAssembly 소개글의 대다수가 C/C++에서 main 함수를 만들고 "Hello World"라는 인사만 하는 것도 어느 정도 이해가 간다. 
 
 아마 실전에서 써먹을 만한 모듈을 만들기도 전에 지치고 말 것이다.
 
@@ -39,7 +39,7 @@ AssemblyScript로 WebAssembly를 작성할 때 주의 사항은 아래와 같다
 [assemblyscript](https://www.npmjs.com/package/assemblyscript)를 NPM으로 설치하면 커맨드라인에서 보다 쉽게 컴파일 하여 .wasm 파일을 만들어 낼 수가 있다. 또한 생성된 wasm파일을 모듈로 사용할 수 있는 [assemblyscript-loader](https://www.npmjs.com/package/assemblyscript-loader)나 [wasm-loader](https://www.npmjs.com/package/wasm-loader) 도 있는데 둘의 차이점은 전자는 코드 내에서 wasm 모듈을 로딩할 수 있고 옵션이 많고, 후자는 webpack 로더로 제공되고 좀 더 쉽게 사용하고 번들링도 가능하다는 점이다. 
 
 ## AssemblyScript를 좀 더 사용하기 쉽게 하자
-앞서 말했듯이 C, C++과 같은 네이티브 언어로부터 컴파일하여 WebAssembly 를 사용하기에는 절차가 너무 복잡하다. 익숙한 자바스크립트 언어 계열로 작성하고 바로 WebAssembly로 컴파일 되면서 Webpack을 사용하여 바로 번들링 되도록 해보자.
+앞서 말했듯이 C, C++과 같은 네이티브 언어로부터 컴파일하여 WebAssembly를 사용하기에는 절차가 너무 복잡하다. 익숙한 자바스크립트 언어 계열로 작성하고 바로 WebAssembly로 컴파일 되면서 Webpack을 사용하여 바로 번들링 되도록 해보자.
 
 ## [assemblyscript-live-loader](https://github.com/dongsik-yoo/assemblyscript-live-loader)
 앞에 소개한 두 NPM 패키지를 사용하면 그나마 쉽게 사용할 수가 있지만 Webpack 개발환경에서 자바스크립트 코드를 작성하고 바로 번들링 되는 것처럼 편하게 사용하기 위해서는 각각 조금씩 부족한 모습이 있어서 Webpack 로더를 직접 작성하였다. 로더는 두 가지 기능을 지원한다.
@@ -120,7 +120,7 @@ npx webpack
 
 
 # Javascript와 WebAssembly 성능 테스트
-글을 쓰기 전에는 WebAssembly 가 보통 빠를 것이라는 기대감으로 시작하였다. 간단한 사칙 연산과 factorial 를 자바스크립트와 AssemblyScript를 컴파일한 WebAssembly버전으로 작성하여 성능 측정을 진행했다. 그런데 생각보다 WebAssembly에 대한 성능측정 결과는 기대와는 다르게 나왔다. 
+글을 쓰기 전에는 WebAssembly가 보통 빠를 것이라는 기대감으로 시작하였다. 간단한 사칙 연산과 factorial 를 자바스크립트와 AssemblyScript를 컴파일한 WebAssembly버전으로 작성하여 성능 측정을 진행했다. 그런데 생각보다 WebAssembly에 대한 성능측정 결과는 기대와는 다르게 나왔다. 
 
 참고: 크롬과 파이어폭스는 이제 WebAssembly를 기본으로 적용하여 테스트해 볼 수가 있다. 
 
@@ -245,7 +245,7 @@ export function factorialWithLoopCount(count: int, num: int) {
 * WebAssembly 함수를 호출 할 때 드는 비용
 * WebAssembly 컴파일러 최적화
 
-이 테스트에서는 반복적인 루프를 수행하면서 간단한 사칙연산들은 JIT에서 반복적인 코드가 Assembly로 컴파일이 되면서 오히려 더 빠르지 않았을까 한다. 또한 이른바 “트램폴린(trampolining)”이라고 하는 자바스크립트에서 WebAssembly 로 컨텍스트를 전환하는 과정에서 상당한 성능을 깎아 먹은 것으로 보인다. 크롬과 파이어폭스 사이에서도 차이도 크다.
+이 테스트에서는 반복적인 루프를 수행하면서 간단한 사칙연산들은 JIT에서 반복적인 코드가 Assembly로 컴파일이 되면서 오히려 더 빠르지 않았을까 한다. 또한 이른바 “트램폴린(trampolining)”이라고 하는 자바스크립트에서 WebAssembly로 컨텍스트를 전환하는 과정에서 상당한 성능을 깎아 먹은 것으로 보인다. 크롬과 파이어폭스 사이에서도 차이도 크다.
 
   JIT가 등장하면서 자바스크립트 엔진의 불꽃 튀는 성능 경쟁 구도가 그려졌다면, 앞으로 펼쳐질 WebAssembly의 성능 경쟁도 한 번 눈여겨 볼만 하다.
 
