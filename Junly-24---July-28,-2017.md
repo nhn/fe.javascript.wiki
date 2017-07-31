@@ -23,10 +23,12 @@
 
 하지만 프론트엔드 개발자에게 빠른 성능을 얻기 위해 WebAssembly 모듈을 얻기에는 너무나도 먼 길이 기다리고 있다. make, llvm, C/C++, Compile, Linking 등과 같은 생소한 과정들을 난감함과 고통과 배움을 통해 WebAssembly로 승화시켜야 하는 것이다. 그리고 만들어진 모듈을  Webpack이나 rollup 같은 개발환경에서 통합시켜야 하는 과정을 거쳐야 한다. WebAssembly 소개글들의 대다수가 C/C++에서 main 함수를 만들고 "Hello World"라는 인사만 하는 것도 어느 정도 이해가 간다. 
 
-그 과정을 모두 거치쳐서 실전에서 써먹을 만한 모듈을 만드려고 하는 생각은 내 손가락까지 타고 넘어오지는 못할 것이다.
+아마 실전에서 써먹을 만한 모듈을 만들기도 전에 지치고 말 것이다.
 
 ## [AssemblyScript](https://github.com/dcodeIO/AssemblyScript)
 WebAssembly로 변환할 수 있는 언어의 조건은 변수의 타입을 확인할 수 있는 언어이어야 한다는 특징이 있다. C/C++, [Rust](https://medium.com/@ianjsikes/get-started-with-rust-webassembly-and-webpack-58d28e219635), TypeScript([WebAssembly 컴파일 타겟 추가에 대한 논의](https://github.com/Microsoft/TypeScript/issues/9202)) 등의 언어들이 WebAssembly로 변환될 수 있는데, Typescript의 하위집합인 **"AssemblyScript"** 또한 WebAssembly로 변환이 가능하다. AssemblyScript를 선택한 이유는 사용성이다. NPM에 등록이 되어 있고 프론트 엔드 개발자가 보다 쉽게 WebAssembly 코드를 테스트할 수 있기 때문이다.
+
+이 글에서는 AssemblyScript를 사용하여 WebAssembly 모듈로 변환해 볼 것이다.
 
 AssemblyScript로 WebAssembly를 작성할 때 주의 사항은 아래와 같다.
 * 암시적인 형변환을 막기 위해 타입을 명시할 것
