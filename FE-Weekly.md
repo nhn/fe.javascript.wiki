@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2017
+* [July 24 - July 28, 2017](https://github.com/nhnent/fe.javascript/wiki/Junly-24---July-28,-2017) : 웹 어셈블리를 보다 쉽게 웹 어플리케이션에 적용하는 방법
 * [July 17 - July 21, 2017](https://github.com/nhnent/fe.javascript/wiki/July-17---July-21,-2017) : 웹 컴포넌트(3) - 쉐도우 돔(#Shadow DOM)
 * [July 10 - July 14, 2017](https://github.com/nhnent/fe.javascript/wiki/July-10---July-14,-2017) : CSS Grid 레이아웃을 도입해도 정말 괜찮을까?
 * [July 3 - July 7, 2017](https://github.com/nhnent/fe.javascript/wiki/July3---July-7,-2017) : Safari 11에서 WebRTC 자세히 보기
