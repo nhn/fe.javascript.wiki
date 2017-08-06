@@ -5,6 +5,7 @@
 
 <br>
 # Weekly Pick!
+
 ### Javascript Promise Basic
 
 <br>
@@ -187,10 +188,10 @@ connection.setRemoteDescription(new RTCSessionDescription(offer))
     });
 ```
 
-여기에서 확인할 수 있는것은 콜백-헬을 ***완화***한 것과,<br>
+여기에서 확인할 수 있는것은 콜백-헬을 **_완화_**한 것과,<br>
 에러처리 메커니즘이 하나로 줄었다는 것이다.<br>
 
-*꼭 명심해야 할 것은, Promise는 콜백-헬을 <strong>완화</strong>시켰지, 해결하진 않는다는 것이다.*<br>
+*꼭 명심해야 할 것은, Promise는 콜백-헬을 **완화**시켰지, 해결하진 않는다는 것이다.*<br>
 위의 코드는 단순하게 중첩되지 않는 형태로 변환했을 뿐, 콜백-헬 문제를 해결했다고 보기는 어렵다.
 
 <br><br>
