@@ -70,7 +70,7 @@ DST 뿐만 아니라 국가의 표준시가 변경되기도 하는데, 예를 �
 
 이 IANA time zone database는 많은 개발자들과 역사학자들의 커뮤니티들에 의해 관리되고 있으며, 역사적 발견이 추가되거나 정부 정책이 바뀌는 경우 바로 갱신되기 때문에 신뢰도가 가장 높다. 또한 리눅스, macOS등 유닉스 기반의 OS들이나 자바, PHP 등 유명 프로그래밍 언어들 등 이미 많은 시스템에서 이 데이터베이스를 내부적으로 사용하고 있다. 
 
-> 위의 지원 환경 목록에 Windows가 없는 것을 눈치챈 사람이 있을 것이다. 사실, Windows는 별도의 Database를 내장하고 있는데, 이를 [Microsoft Time Zone Database](https://support.microsoft.com/en-us/help/22803/daylight-saving-time)라 부른다. 이 데이터 내부에는 역사적인 변경 내역들이 누락되어 있고, Microsoft라는 회사에 의해서만 관리되기 때문에, 정확도나 신뢰도 면에서 IANA 에 비해 떨어진다고 볼 수 있다.
+> 위의 지원 환경 목록에 Windows가 없는 것을 눈치챈 사람이 있을 것이다. 사실, Windows는 별도의 데이터베이스를 내장하고 있는데, 이를 [Microsoft Time Zone Database](https://support.microsoft.com/en-us/help/22803/daylight-saving-time)라 부른다. 이 데이터베이스에는 역사적인 변경 내역들이 누락되어 있고, Microsoft라는 회사에 의해서만 관리되기 때문에, 정확도나 신뢰도 면에서 IANA 에 비해 떨어진다고 볼 수 있다.
 
 ### 자바스크립트와 IANA time zone database
 
