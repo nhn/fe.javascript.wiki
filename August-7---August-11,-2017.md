@@ -28,7 +28,7 @@ ECMAScript 2017은 함수 호출을 `Call(F, V, [, argumentsList])`으로 표현
 
 참고로 ECMAScript에서 함수를 호출하는 동작을 위와 같이 표현한 것일 뿐, 실제 자바스크립트 엔진이 ECMAScript2017의 `Call`이라는 연산을 위와 똑같이 정의한 것은 아니다. 
 
-## 함수 객체의 [[Call]] - _`F.[[Call]](thisArgument, argumentsList)`_
+## 함수 객체의 \[\[Call]] - _`F.[[Call]](thisArgument, argumentsList)`_
 
 지난 글에서 설명했듯 `[[Call]]`은 함수 객체의 내부 메서드(Internal method)다. 인자로 `this`값과 `argumentsList`를 받는다.
 
