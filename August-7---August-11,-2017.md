@@ -41,7 +41,7 @@ ECMAScript 2017은 함수 호출을 `Call(F, V, [, argumentsList])`으로 표현
 7. `calleeContext`를 execution context stack에서 제거하고, `callerContext`를 다시 running execution context로 지정한다.
 7. `result`를 반환한다.
 
-위 동작에서 **Execution Context**, **Lexical Environment**, **execution context stack**, **running exeuction context** 내용이 조금 난해할 수 있을 것 같다. 우선은 이런 게 있다 정도로만 생각하고, 앞으로 차근차근 알아가 보도록 하자.
+위 동작에서 **Execution Context**, **execution context stack**, **running exeuction context** 내용이 조금 난해할 수 있을 것 같다. 우선은 이런 게 있다 정도로만 생각하고, 앞으로 차근차근 알아가 보도록 하자.
 
 함수 호출을 조금 더 쉽게 정리해보면 다음과 같다.
 
