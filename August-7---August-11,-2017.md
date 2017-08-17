@@ -104,14 +104,14 @@ PrepareOrdinayCall은 결국 EC를 만들고 초기화 시키는 내용을 가�
 
 1. 새로운 EC를 생성한다. (`calleeContext`)
 2. `calleeContext` 들어갈 Lexical Environment를 생성한다.
-3. `calleeContext`를 EC Stack에 추가하고, `calleeContext`가 running execution context가 된다.
+3. `calleeContext`를 EC Stack에 추가(push)한다. 따라서 `calleeContext`가 running execution context가 된다.
 
 ### OrdinayCallBindThis
 
 OrdinayCallBindThis는 함수 객체의 `[[ThisMode]]`에 따른 `this`값 참조를 결정한다. 화살표 함수(Arrow Function), Strict mode, Environment와 연결된다.
 
-1. `[[ThisMode]]`가 lexical인 경우는 다른 처리를 하지 않는다.
-2. `[[ThisMode]]`가 strict인 경우 인자로 넘어온 thisArgument를 Envrionment record에 설정한다.
+1. `[[ThisMode]]`가 lexical인 경우는 다른 처리를 하지 않는다. (arrow function)
+2. `[[ThisMode]]`가 strict인 경우 인자로 넘어온 thisArgument를 Environment record에 설정한다.
 3. `[[ThisMode]]`가 lexical도 아니고 strict도 아닌 경우 global에 있는 `[[thisValue]]`를 Environment record에 설정한다.
 
 ### OrdinaryCallEvaluateBody
@@ -125,9 +125,9 @@ OrdinaryCallEvaluateBody는 다음 두개 동작으로 나눌 수 있다.
 
 ## 그래서..
 
-결국, 함수의 호출을 이해하기 위해서는 EC와 EC 내부의 LexicalEnvironment, VariableEnvironment를 이해해야 한다. 함수 한번 호출하는데 참 많은 내용을 알아야 하면서도 이렇게까지 알아야 하나 싶기도 하는 마음도 들기 시작했다. 하지만 그래도 ECMAScript의 함수를 이해하고 코드를 작성하는 것은 자유도가 높은 자바스크립트에서 예기치 않은 버그를 방지할 수 있는 데 많은 도움이 될 것 같다.
+결국, 함수의 호출을 이해하기 위해서는 EC와 EC 내부의 LexicalEnvironment, VariableEnvironment를 이해해야 한다. 함수 한번 호출하는데 참 많은 내용을 알아야 하면서도 이렇게까지 알아야 하나 싶기도 하는 마음도 들기 시작했다. 하지만 그래도 ECMAScript의 함수를 이해하고 코드를 작성하는 것은 자유도가 높은 자바스크립트에서 예기치 않은 버그를 방지할 수 있는 데 많은 도움이 될 것 같다. 
 
-앞으로 이어질 글에서 다룰 내용을 잠시 예고를 하자면, Environment의 동작을 이해하고, 다음과 같은 JS 코드가 어떻게 수행되고 또 왜 에러가 발생하는지 그 이유를 알 수 있을 것 같다!
+그리고 앞으로 이어질 글에서 Environment와 Record, 변수 선언 초기화 등에 대해 더 자세히 알아보려 한다. 잠시 예고를 하자면, 아래에 있는 JS 코드가 어떻게 수행되고 또 왜 에러가 발생하는지 그 이유를 알 수 있을 것이다.
 
 ```js
 function add(a, b) {
