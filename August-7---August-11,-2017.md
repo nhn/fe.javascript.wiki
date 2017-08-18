@@ -92,15 +92,15 @@ ECMAScript 코드 수행을 위한 EC에는 LexicalEnvironment와 VariableEnvrir
 
 위에서 알아본 `[[Call]]`의 동작에서 OrdinaryCall 이라는 단어가 3번 등장했다.
 
-1. PrepareOrdinayCall
+1. PrepareForOrdinayCall
 2. OrdinaryCallBindThis
 3. OrdinaryCallEvaluateBody
 
 위 3개는 ECMAScript에서 정의하고 있는 내부 동작인데 하나씩 살펴볼 필요가 있을 것 같다.
 
-### PrepareOrdinayCall
+### PrepareForOrdinayCall
 
-PrepareOrdinayCall은 결국 EC를 만들고 초기화 시키는 내용을 가진 동작을 추상적으로 표현한것인데 조금 더 자세히 보면 아래 3단계를 갖는다. (Realm은 이 글에서는 큰 관련이 없어 설명에서 제외하였다.)
+PrepareForOrdinayCall은 결국 EC를 만들고 초기화 시키는 내용을 가진 동작을 추상적으로 표현한것인데 조금 더 자세히 보면 아래 3단계를 갖는다. (Realm은 이 글에서는 큰 관련이 없어 설명에서 제외하였다.)
 
 1. 새로운 EC를 생성한다. (`calleeContext`)
 2. `calleeContext` 들어갈 Lexical Environment를 생성한다.
