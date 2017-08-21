@@ -108,7 +108,7 @@ console.log(appName);
 
 ### 번들 상태로 제공할 것인가 vs 말 것인가?
 
-[`lodash`](https://lodash.com/)처럼 npm에 등록된 모듈은 보통 번들되지 않은 상태로 제공된다. 필요에 따라 모듈은 CSS 또는 HTML 관련 로더를 포함해야 될 때가 있는데 이 경우 번들링 과정에서 문제가 발생한다. 예를 들어 'my-app' 모듈에서 템플릿 처리를 위해 [handlebars](http://handlebarsjs.com/)를 사용한다면, 'my-app' 모듈을 사용하는 다른 모듈에서도 사용된 템플릿 엔진을 처리할 수 있어야 한다.  즉, 'my-app' 모듈에서 필요한 개발 디펜던시 모듈들을 'my-app'을 사용하는 다른 다른 모듈에서도 가지고 있어야 한다.
+[`lodash`](https://lodash.com/)처럼 npm에 등록된 모듈은 보통 번들되지 않은 상태로 제공된다. 필요에 따라 모듈은 CSS 또는 HTML 관련 로더를 포함해야 될 때가 있는데 이 경우 번들링 과정에서 문제가 발생한다. 예를 들어 'my-app' 모듈에서 템플릿 처리를 위해 [handlebars](http://handlebarsjs.com/)를 사용한다면, 'my-app' 모듈을 사용하는 다른 모듈에서도 사용된 템플릿 엔진을 처리할 수 있어야 한다.  즉, 'my-app' 모듈에서 필요한 개발 디펜던시 모듈들을 'my-app'을 사용하는 다른 모듈에서도 가지고 있어야 한다.
 
 ``` js
 // my-app/src/index.js
@@ -158,7 +158,7 @@ myApp.render(); // executed error when this module is bunding!
 }
 ```
 
-### 네임스페이스 + require
+### require 함수 사용하기
 
 첫 번째 이슈가 해결되었으니 TUI 그리드가 npm에 등록되었다는 가정하에 다른 모듈에서 사용이 가능한지 테스트 해보기로 했다. 그 전에 기존에 TUI 그리드를 사용하던 방식을 이해하고 넘어가야 한다. 현재 TUI 제품군들은 전역 범위(Global Scope)의 네임스페이스에 정의되고, 해당 네임스페이스로 접근해 사용하도록 디자인되어 있다. 다음은 'my-app' 모듈에서 TUI 그리드를 사용하는 예제 코드이며, 네임스페이스 형태로 가져와 사용하게 된다.
 
