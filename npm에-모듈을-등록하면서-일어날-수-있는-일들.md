@@ -106,7 +106,7 @@ var appName = myApp.getName();
 console.log(appName);
 ```
 
-### 번들 상태로 제공할 것인가 Vs. 말 것인가?
+### 번들 상태로 제공할 것인가 vs 말 것인가?
 
 [`lodash`](https://lodash.com/)처럼 npm에 등록된 모듈은 보통 번들되지 않은 상태로 제공된다. 필요에 따라 모듈은 CSS 또는 HTML 관련 로더를 포함해야 될 때가 있는데 이 경우 번들링 과정에서 문제가 발생한다. 예를 들어 'my-app' 모듈에서 템플릿 처리를 위해 [handlebars](http://handlebarsjs.com/)를 사용한다면, 'my-app' 모듈을 사용하는 다른 모듈에서도 사용된 템플릿 엔진을 처리할 수 있어야 한다.  즉, 'my-app' 모듈에서 필요한 개발 디펜던시 모듈들을 'my-app'을 사용하는 다른 다른 모듈에서도 가지고 있어야 한다.
 
@@ -227,7 +227,7 @@ module.exports = {
 
 위 옵션들을 설정하고 TUI 그리드를 다시 번들링하면, 번들 파일 상단에 UMD 처리 코드가 추가된 것을 볼 수 있다. Webpack이 처리한 방식에서 특이한 점으로 CommonJS2까지 처리하는 것인데 CommonJS, CommonJS2 이 둘의 차이점은 [Webpack 이슈](https://github.com/webpack/webpack/issues/1114) 내용을 참조하길 바란다.
 
-드디어 `require`를 호출해 TUI 그리드를 가져오고 사용할 수 있게 되었다.
+이제 네임스페이스뿐만 아니라 다양한 형태로 TUI 그리드를 가져와 사용할 수 있게 되었다. `require` 함수를 호출해도 문제가 없다!
 
 ``` js
 // tui-grid/dist/grid.js
