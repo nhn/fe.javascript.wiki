@@ -148,7 +148,7 @@ myApp.render(); // executed error when this module is bunding!
 
 해결책으로 _번들 상태의 모듈_ 을 제공하는 것이다. [jQuery](https://www.npmjs.com/package/jquery)의 `package.json`을 보면 `main` 옵션 값으로 소스 코드의 엔트리 파일이 아닌 번들 파일이 설정되어 있다.
 
-대부분의 TUI 제품군은 CSS 로더를 포함하고 있어 같은 이슈가 발생하므로 번들 상태로 제공한다.
+대부분의 TUI 제품들은 CSS 로더를 포함하고 있어 같은 이슈가 발생하므로 번들 상태로 제공한다.
 
 ``` js
 // tui-grid/package.json
