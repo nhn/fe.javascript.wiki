@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2017
+* [August 14 - August 18, 2017](https://github.com/nhnent/fe.javascript/wiki/August-14---August-18,-2017) : npm에 모듈을 등록하면서 일어날 수 있는 일들
 * [August 7 - August 11, 2017](https://github.com/nhnent/fe.javascript/wiki/August-7---August-11,-2017) : 자바스크립트 함수 (2) - 함수 호출
 * [July 31 - August 4, 2017](https://github.com/nhnent/fe.javascript/wiki/July-31---August-4,-2017) : 자바스크립트에서 타임존 다루기
 * [July 24 - July 28, 2017](https://github.com/nhnent/fe.javascript/wiki/Junly-24---July-28,-2017) : 웹 어셈블리를 보다 쉽게 웹 어플리케이션에 적용하는 방법
