@@ -34,7 +34,7 @@ FE개발랩은 웹 브라우저 환경에서 구동되는 서비스에 필요한
 
 자바스크립트 테스팅 프레임워크는 아래의 설문 결과 차트에 나와있듯 Mocha, Jasmine, Enzyme, Jest, Cucumber, Ava등이 있다. 
 
-![Inline-image-2017-08-28 10.32.44.527.png](/files/2026519624736282644)
+![1](https://user-images.githubusercontent.com/7088720/29802469-5b1a2904-8cb0-11e7-8082-5160a8c4246f.png)
 
 > 자바스크립트 테스팅 프레임워크 선호도 및 관심도 ([링크](https://stateofjs.com/2016/testing/))
 
@@ -83,7 +83,7 @@ Karma가 동작되는 방식을 요약하면 다음과 같다.
 $ npm install karma karma-chrome-launcher jasmine-core --save-dev
 ```
 
-![Inline-image-2017-08-28 20.49.19.745.png](/files/2026829963182143686)
+![2](https://user-images.githubusercontent.com/7088720/29802471-5dc4caf6-8cb0-11e7-9bc0-eaba11d707c6.png)
 
 그리고 다음 명령어로 글로벌에 `karma-cli`도 설치해준다.
 
@@ -145,7 +145,8 @@ $ karma init
 
 명령어를 실행하면 카르마 설정 파일을 간단하게 생성할 수 있도록 karma-cli가 몇가지 물어볼 것이다.
 
-![Inline-image-2017-08-28 17.15.28.529.png](/files/2026722327180444999)
+![3](https://user-images.githubusercontent.com/7088720/29802473-5f479a2a-8cb0-11e7-9afd-5d40614c9ca4.png)
+
 
 지금과 같은 구성에서는 대부분 'Return'키를 눌러서 진행하면 되지만 4번째 질문인 `What is the location of your source and test files?` 의 대답에만 올바른 경로를 적으면 된다.
 만약 잘못 작성했다면 설정 파일(`karma.config.js`)을 열어서 `files`의 배열의 인자로 실제 경로를 추가하면 된다.
@@ -173,7 +174,7 @@ $ npm run test
 
 아마 터미널에서 다음과 같은 콘솔이 한줄씩 차례차례 나오면서 방금 전 설정해놓은 크롬 브라우저가 뜰 것이다.
 
-![Inline-image-2017-08-28 17.25.21.769.png](/files/2026727303674665315)
+![4](https://user-images.githubusercontent.com/7088720/29802475-606e4aac-8cb0-11e7-9d45-35e3799f0c5c.png)
 
 테스트가 성공했다는 녹색의 텍스트가 반갑다. :)
 
