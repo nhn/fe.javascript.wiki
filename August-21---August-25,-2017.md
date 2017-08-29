@@ -9,6 +9,8 @@
 # Front-End 테스트 환경 1) 간단하게 테스트 환경 구축하기
 
 이 글에서는 간단하게 Front-End 테스트 환경을 구축하는 방법에 대해 공유하고자 한다.
+참고) 본 글은 Karma 설정과 Jasmine의 API에 대해서는 깊게 다루지 않는다. 우선 Front-End 테스트를 실행할 수 있는 환경을 빠르게 구축함을 목적으로 작성되었다.
+자세한 API와 설정에 대해서는 글 최하단의 [참조](https://github.com/nhnent/fe.javascript/wiki/August-21---August-25,-2017#%EC%B0%B8%EC%A1%B0)의 각 Github Page에서 확인할 수 있다.
 
 
 ## 자바스크립트 테스트
@@ -270,7 +272,7 @@ module.exports = function(config) {
 
 
 # 참조
-
+- Node.js - https://nodejs.org/
 - Karma - https://karma-runner.github.io/
 - Jasmine - https://jasmine.github.io/
 - 테스트 환경 선호도 차트 - https://stateofjs.com/2016/testing/
