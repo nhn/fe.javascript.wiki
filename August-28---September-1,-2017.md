@@ -44,7 +44,7 @@ document.querySelect('#target').innerHTML = [
 그러나 리스트처럼 반복적인 엘리먼트를 생성하는 경우, 조건에 따라 템플릿이 바뀌어야 하는 경우 등 다양한 요구사항을 해결하기에는 부족하다. 더불어 내부의 엘리먼트에 접근하기 위해서는 `querySelector`를 사용해야하는 문제도 있다.
 
 ## Template Engines
-문자열의 간단한 조합에서 해결할 수 없는 요구사항들을 해결하기 위해 템플릿 엔진들이 사용되기 시작했다. *Mustache*, *Handlebars* 등 템플릿 엔진들은 비슷한 목적으로 쓰이면서도 각자의 개성을 가지고 있다. 또한 *Vue.js*, *Angular*, *Polymer(과거)* 들도 카테고리에 속한다 할 수 있다. 이 템플릿 엔진들은 여전히 많은 상황에서 유용하게 사용되고 있다.
+문자열의 간단한 조합에서 해결할 수 없는 **Loop**, **If** 등의 요구사항들을 해결하기 위해 템플릿 엔진들이 사용되기 시작했다. *Mustache*, *Handlebars* 등 템플릿 엔진들은 비슷한 목적으로 쓰이면서도 각자의 개성을 가지고 있다. 또한 *Vue.js*, *Angular*, *Polymer(과거)* 들도 카테고리에 속한다 할 수 있다. 이 템플릿 엔진들은 여전히 많은 상황에서 유용하게 사용되고 있다.
 
 ```html
 <!-- angular: loop -->
@@ -92,7 +92,7 @@ render(element);
 ## \<Template\> Element
 드디어 Template Element의 이야기 이다. 템플릿 엔진들은 유용하지만 문자열로 처리되면서 어쩔 수 없는 문제점들도 가지고 있다.
 문자열이 DOM을 구성하기에 *XSS* 공격에 노출될 위험이 늘어나며, `innerHTML`의 사용이 강제되는 점, DOM API들을 템플릿에 사용할 수 없다는 점 등이다.
-이러한 문제들을 해결하기 위해 템플릿의 문자열 처리를 지양하고 엘리먼트로 처리하는 방법으로 Template Element 가 표준으로 만들어 졌다.
+이러한 문제들을 해결하기 위해 템플릿의 문자열 처리를 지양하고 엘리먼트로 처리하는 방법으로 **Template Element** 가 표준으로 만들어 졌다.
 
 ```html
 <template id="productrow">
@@ -111,7 +111,7 @@ tableElement.appendChild(clone);
 Template Element는 스크립트와 스타일도 포함할 수 있으며, 복사되어 Document에 붙을 때에 스크립트와 스타일이 적용된다. 또한 HTML에 한 번 정의되면 필요할 때마다 복사하여 사용하고, 필요한 부분만 DOM API 를 사용하여 업데이트 할 수 있다.
 
 ## \<Template\> Element + Web Components
-이러한 장점으로 Template Element는 웹 컴포넌트를 구성하는 표준이 되었다. Template Element는 자바스크립트 코드로 많은 양의 코드를 적지 않아도 되고, 조건에 따라 DOM의 변경도 가능하다. 잘 짜인 DOM API들을 그대로 사용할 수 있는 장점도 있다. 웹 컴포넌트의 템플릿 기능을 수행하는 데 충분한 장점이라 할 수 있다.
+이러한 장점으로 Template Element는 **웹 컴포넌트를 구성하는 표준**이 되었다. Template Element는 자바스크립트 코드로 많은 양의 코드를 적지 않아도 되고, 조건에 따라 DOM의 변경도 가능하다. 잘 짜인 DOM API들을 그대로 사용할 수 있는 장점도 있다. 웹 컴포넌트의 템플릿 기능을 수행하는 데 충분한 장점이라 할 수 있다.
 ```html
 <div id="nameTag">Bob</div>
 <template id="nameTagTemplate">
@@ -141,7 +141,7 @@ shadow.appendChild(clone);
 
 ## 구원자 HTML Imports
 
-이제 HTML Imports가 역할을 할 때가 되었다. HTML Imports는 스크립트 기반의 CommonJS, RequireJS와는 달리 HTML 기반의 의존성 해결사 역할을 한다. HTML에서 HTML을 읽어와 붙여주기에 아래처럼 깔끔한 처리도 가능하다. 스크립트, 스타일, HTML 엘리먼트들의 의존성을 한 번에 해결해 준다.
+이제 HTML Imports가 역할을 할 때가 되었다. HTML Imports는 스크립트 기반의 CommonJS, RequireJS와는 달리 **HTML 기반의 의존성 해결사** 역할을 한다. HTML에서 HTML을 읽어와 붙여주기에 아래처럼 깔끔한 처리도 가능하다. 스크립트, 스타일, HTML 엘리먼트들의 의존성을 한 번에 해결해 준다.
 
 ```html
 <!-- main page -->
@@ -199,7 +199,7 @@ customElements.define('name-tag', NameTag);
 ```
 
 ## Firefox는 HTML Imports를 싫어해
-구글을 필두로 한 웹 컴포넌트 그룹은 위의 모양으로 Custom Elements, Shadow DOM, Template Element, HTML Imports 4개의 표준을 웹 컴포넌트 표준이라 정했다. 이후 Template Element는 가장 먼저 안정화 되었고 IE를 제외한 모든 브라우저에서 native로 지원한다. Custom Element와 Shadow DOM은 구현에 있어 몇 가지 의견을 수렴하면서 v1 스펙으로 역시 IE를 제외한 브라우저에서 이미 지원되고 있거나 개발 중이다.
+구글을 필두로 한 웹 컴포넌트 그룹은 위의 모양으로 Custom Elements, Shadow DOM, Template Element, HTML Imports 4개의 표준을 웹 컴포넌트 표준이라 정했다. 이후 Template Element는 가장 먼저 안정화 되었고 IE를 제외한 모든 브라우저에서 native로 지원한다. Custom Element와 Shadow DOM은 구현에 있어 몇 가지 의견을 수렴하면서 v1 스펙이 정의되어, IE를 제외한 브라우저에서 이미 지원되고 있거나 개발 중이다.
 그런데 HTML Imports에서 문제가 생겼다. Firefox가 HTML Imports를 지원하지 않겠다고 선언한 것을 시작으로 다른 브라우저들도 구현에 나서지 않고 있기 때문이다.
 
 > Mozilla will not ship an implementation of HTML Imports. We expect that once JavaScript modules — a feature derived from JavaScript libraries written by the developer community — is shipped, the way we look at this problem will have changed. We have also learned from Gaia and others, that lack of HTML Imports is not a problem as the functionality can easily be provided for with a polyfill if desired.
@@ -210,12 +210,12 @@ customElements.define('name-tag', NameTag);
 * 브라우저만을 위한 표준화 작업을 또 하고 싶지 않다.
 * 표준이 아니어도 폴리필로 매우 쉽게 구현 가능하다(현재 폴리필도 1000라인이 안되며, 기능만을 구현만 고려하면 500여 라인 정도면 충분하다)
 * HTTP/2를 사용하면 여러 개 파일을 빠르게 받을 수 있다 해도, 여전히 번들링한 단일 파일을 받는 것이 빠르다. (정확히 표준에 관한 이야기는 아니지만, 구조상 같이 언급되는 경우가 많다)
-* De-Duping 할 수 없음(CDN 경로를 import 할 경우가 많을 텐데 같은 파일인지 파악하여 처리하기 힘들다. ex) code.jquery.com/jquery-2.1.1.min.js vs maxcdn.bootstrapcdn.com/bootstrap/2.3.0/js/bootstrap.min.js)
+* De-Duping 할 수 없음(CDN 경로를 import 할 경우를 예상할 수 있는데, 동일한 파일들을 파악하여 처리하기 힘들다. ex) code.jquery.com/jquery-2.1.1.min.js vs maxcdn.bootstrapcdn.com/bootstrap/2.3.0/js/bootstrap.min.js)
 
 위에서 제기한 이유 외에도 실제 프로젝트를 구성해보려면 바로 만나게 되는 장벽이 있다. HTML 베이스의 웹 컴포넌트는 이미 표준 같은 힘을 지닌 웹팩, 롤업과 같이 사용할 수 없다. 현재는 [polymer-webpack-loader](https://github.com/webpack-contrib/polymer-webpack-loader)가 나와있지만 겨우 2달 되었고 직접 사용해본 결과 기본적인 문제들의 해결이 더 필요해 보인다. 결국, 웹 컴포넌트를 작성하기 위해서는 polymer등의 지원 프레임워크를 사용해야 하는 결론으로 흐르게 된다.
 
 ## HTML Imports NO! Template Literals YES? 
-브라우저 지원이 안 될 것이라는 점, 웹팩 생태계와 따로 놀고 있다는 점등을 인식하고 결국 방향이 바뀌고 있다. 본인 의견으로도 Polymer가 웹팩 로더만 빠르게 지원했어도 더 나은 결과였을 것으로 생각한다. 지난주 있었던 [Polymer Summit 2017](https://summit.polymer-project.org/)에서는 [Polymer 3.0 preview](https://www.polymer-project.org/blog/2017-08-23-hands-on-30-preview)를 발표하며 새로운 방향을 보여주었다. 바로 HTML Imports를 포기하는 것이다. HTML Imports는 ES Modules로 대체되었고, HTML Template는 ES Template literals로 바뀌었다. 이로써 webpack 생태계의 시민이 되게 된 것이다.
+브라우저 지원이 안 될 것이라는 점, 웹팩 생태계와 따로 놀고 있다는 점등을 인식하고 결국 방향이 바뀌고 있다. 본인 의견으로도 Polymer가 웹팩 로더만 빠르게 지원했어도 더 나은 결과였을 것으로 생각한다. 지난주 있었던 [Polymer Summit 2017](https://summit.polymer-project.org/)에서는 [Polymer 3.0 preview](https://www.polymer-project.org/blog/2017-08-23-hands-on-30-preview)를 발표하며 새로운 방향을 보여주었다. 바로 HTML Imports를 포기하는 것이다. HTML Imports는 ES Modules로 대체되었고, HTML Template는 ES Template literals로 바뀌었다. 이로써 webpack 생태계의 시민이 된 것이다.
 의존성 문제는 해결되었지만, 템플릿은? 결국, 문자열 기반의 템플릿으로 돌아가면 Template Element의 장점을 읽어버리게 되는 것 아닌가? 다행히도 ES6 Template literals는 단순한 문자열이 아니고 템플릿 역할을 수행할 멋진 가능성을 가지고 있다.
 ```js
 el.innerHTML = `
@@ -228,7 +228,7 @@ el.innerHTML = `
 
 여기에 더 나아가 최근 [hyper(HTML)](https://github.com/WebReflection/hyperHTML), [lit-html](https://github.com/PolymerLabs/lit-html), [hyperx](https://github.com/choojs/hyperx)등의 Template Literals를 사용한 프로젝트가 인기를 얻고 있다. lit-html의 설명에 따르면 이는 templte literal을 받아 Template Element를 생성하고 같은 템플릿으로 재생성되는 엘리먼트들은 이미 생성한 Template Element를 사용해서 효율을 높이는 방향으로 만들어졌다고 한다. 크기도 minified기준으로 2kb가 채 안 된다고 하니 ECMA 표준 내에서 작성할 수 있는 템플릿으로는 Template Literals를 이용한 프로젝트들을 사용하는 것이 좋아 보인다.
 
-종합하면, 모양새는 Custom Element와 Shadow DOM이 자리를 지키고, HTML Imports의 하차로 인해 Template Element까지 쓰지 못하게 되었다. 그리고 그 자리를 표준인 ES Modules와 Template Literals가 차지할 것으로 보인다. Polymer Summit의 발표가 웹 컴포넌트의 방향을 정한다 볼 수 없으나, 많은 사람이 이미 고민하고 있던 문제들이 해결되는 모습이고, 무엇보다 웹팩의 시민이 된 것이 앞으로 Web Components의 행보에 가속을 줄 수 있을 것으로 예상해본다.
+종합하면, 모양새는 Custom Element와 Shadow DOM이 자리를 지키고, HTML Imports의 하차로 인해 Template Element까지 쓰지 못하게 되었다. 그리고 그 자리를 표준인 ES Modules와 Template Literals가 차지할 것으로 보인다. Polymer Summit의 발표가 웹 컴포넌트의 방향을 정한다 볼 수 없으나, 많은 사람이 이미 고민하고 있던 문제들이 해결되는 모습이다. 무엇보다 웹팩의 시민이 된 것이 앞으로 Web Components의 행보에 가속을 줄 수 있을 것으로 예상해본다.
 
 ## 마치며
 오늘 Template Element와 HTML Imports에 대해 생각하며, 이미 힘을 잃은 이 두 기술을 어떻게 쓸지 고민이 많아 시작이 쉽지 않았다. 두 기술을 자세히 설명하는 것은 의미 없을 것으로 생각해 프론트엔드에서의 템플릿의 흐름, 의존성과의 연관성, 최근의 흐름에 대해 하나의 이야기로 풀어 마무리한다. 다행인 것은 최근의 흐름이 웹 컴포넌트에 관심이 있던 한 명으로서 고민되던 문제가 해결되는 모양이라 기쁘다. 무엇보다 추천하는 것은 지난주 Polymer Summit 2017의 [lit-html 세션](https://www.youtube.com/watch?v=ruql541T7gc&index=16&list=PLNYkxOF6rcIDP0PqVaJxqNWwIgvoEPzJi)영상이다. 이 글 역시 해당 세션의 흐름을 따라가며 작성하였고, 이 영상은 Template Literals에 대한 이해와 React에 대한 이야기, 그리고 이들을 이용해서 어떻게 영리하게 문제를 해결하는지를 담고 있다. 분명 실망하지 않을 것이므로 한 번 꼭 보기를 바란다.
