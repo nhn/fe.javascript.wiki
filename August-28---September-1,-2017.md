@@ -15,7 +15,7 @@
 이번 글은 웹 컴포넌트 소개 연재 4번째로 **Template Element**과 **HTML Imports**에 대한 글이다. 서두에 밝히자면, 이 두 표준의 흐름은 웹 컴포넌트 개발에서 제외될 것으로 보인다. 따라서 두 표준을 자세히 알아보기보다는 이것들이 웹 컴포넌트로써 사용되게 된 배경과 한계점, 그리고 현재의 동향을 이야기로 풀어보았다. 직접 실습할 내용도 없으니 가볍게 이야기 읽듯 따라가 보자.
 
 ## Old School Template
-자바스크립트에서 HTML Element를 만드는 일은 어떠한 일은 일반적이다. 고민 없이 엘리먼트를 하나 만들어서 body에 붙여보자. `document.createElement`, `appnedChild` 두 개의 함수 실행으로 간단히 할 수 있다. 그러나 템플릿을 사용해야 할 요구사항에 따라 이런 방식으로 해결하려면 코드는 너무 길어져 버린다.
+자바스크립트에서 HTML Element를 만드는 일은 어떠한 일은 일반적이다. 고민 없이 엘리먼트를 하나 만들어서 body에 붙여보자. `document.createElement`, `appnedChild` 두 개의 함수 실행으로 간단히 할 수 있다. 그러나 요구사항에 따라 이런 방식을 적용하면 코드는 너무 길어져 버린다.
 ```js
 const wrapper = document.createElement('div');
 const content = document.createElement('div');
@@ -41,7 +41,7 @@ document.querySelect('#target').innerHTML = [
 ].join('');
 ```
 
-그러나 리스트처럼 반복적인 엘리먼트를 생성하는 경우 혹은 조건에 따라 생성해야하는 경우 등 다양한 요구사항을 해결하기에는 부족하다. 더불어 내부의 엘리먼트에 접근하기 위해서는 `querySelector`를 사용해야하는 문제도 있다.
+그러나 리스트처럼 반복적인 엘리먼트를 생성하는 경우, 조건에 따라 템플릿이 바뀌어야 하는 경우 등 다양한 요구사항을 해결하기에는 부족하다. 더불어 내부의 엘리먼트에 접근하기 위해서는 `querySelector`를 사용해야하는 문제도 있다.
 
 ## Template Engines
 문자열의 간단한 조합에서 해결할 수 없는 요구사항들을 해결하기 위해 템플릿 엔진들이 사용되기 시작했다. *Mustache*, *Handlebars* 등 템플릿 엔진들은 비슷한 목적으로 쓰이면서도 각자의 개성을 가지고 있다. 또한 *Vue.js*, *Angular*, *Polymer(과거)* 들도 카테고리에 속한다 할 수 있다. 이 템플릿 엔진들은 여전히 많은 상황에서 유용하게 사용되고 있다.
@@ -111,7 +111,7 @@ tableElement.appendChild(clone);
 Template Element는 스크립트와 스타일도 포함할 수 있으며, 복사되어 Document에 붙을 때에 스크립트와 스타일이 적용된다. 또한 HTML에 한 번 정의되면 필요할 때마다 복사하여 사용하고, 필요한 부분만 DOM API 를 사용하여 업데이트 할 수 있다.
 
 ## \<Template\> Element + Web Components
-위에서 알아본 Template Element의 장점을 받아들여 웹 컴포넌트를 구성하는 표준이 되었다. Template Element는 자바스크립트 코드로 많은 양의 코드를 적지 않아도 되고, 조건에 따라 DOM의 변경도 가능하다. 잘 짜인 DOM API들을 그대로 사용할 수 있는 장점도 있다. 웹 컴포넌트의 템플릿 기능을 수행하는 데 충분한 장점이라 할 수 있다.
+이러한 장점으로 Template Element는 웹 컴포넌트를 구성하는 표준이 되었다. Template Element는 자바스크립트 코드로 많은 양의 코드를 적지 않아도 되고, 조건에 따라 DOM의 변경도 가능하다. 잘 짜인 DOM API들을 그대로 사용할 수 있는 장점도 있다. 웹 컴포넌트의 템플릿 기능을 수행하는 데 충분한 장점이라 할 수 있다.
 ```html
 <div id="nameTag">Bob</div>
 <template id="nameTagTemplate">
@@ -137,7 +137,7 @@ var template = document.querySelector('#nameTagTemplate');
 var clone = document.importNode(template.content, true);
 shadow.appendChild(clone);
 ```
-그러나 Template Element는 템플릿이 HTML로 작성되어야 한다는 것이 오히려 단점이 되기도 한다. 컴포넌트의 컨트롤러에 해당하는 자바스크립트와 템플릿 뷰에 해당하는 HTML이 분리되어야 한다는 점이다. 컴포넌트와 모듈이 정확히 동의어라고 할 수는 없지만, 모듈로서 분리되어 재사용 될 수 있어야 의미가 있다. 그러나 HTML로 작성된 Template Element는 그 자체로서 모듈로써의 장점을 가지기 힘들다.
+그러나 Template Element는 템플릿이 HTML로 작성되어야 한다는 것이 오히려 단점이 되기도 한다. 컴포넌트의 컨트롤러에 해당하는 자바스크립트와 템플릿 뷰에 해당하는 HTML이 분리되어야 한다는 점이다. 컴포넌트와 모듈이 정확히 동의어라고 할 수는 없지만, 모듈로서 분리되어 재사용 될 수 있어야 의미가 있다. 그러나 HTML로 작성된 Template Element는 모듈로써의 장점을 가지기 힘들다.
 
 ## 구원자 HTML Imports
 
@@ -228,11 +228,11 @@ el.innerHTML = `
 
 여기에 더 나아가 최근 [hyper(HTML)](https://github.com/WebReflection/hyperHTML), [lit-html](https://github.com/PolymerLabs/lit-html), [hyperx](https://github.com/choojs/hyperx)등의 Template Literals를 사용한 프로젝트가 인기를 얻고 있다. lit-html의 설명에 따르면 이는 templte literal을 받아 Template Element를 생성하고 같은 템플릿으로 재생성되는 엘리먼트들은 이미 생성한 Template Element를 사용해서 효율을 높이는 방향으로 만들어졌다고 한다. 크기도 minified기준으로 2kb가 채 안 된다고 하니 ECMA 표준 내에서 작성할 수 있는 템플릿으로는 Template Literals를 이용한 프로젝트들을 사용하는 것이 좋아 보인다.
 
-종합하면, 모양새는 Custom Element와 Shadow DOM이 자리를 지키고, HTML Imports 덕분에 Template Element가 같이 하차하여, 그 자리를 표준인 ES Modules와 Template Literals가 차지하는 것으로 보인다. Polymer Summit의 발표가 웹 컴포넌트의 방향을 정한다 볼 수 없으나, 많은 사람이 이미 고민하고 있던 문제들이 해결되는 모습이고, 무엇보다 웹팩의 시민이 된 것이 앞으로 Web Components의 행보에 가속을 줄 수 있을 것으로 예상해본다.
+종합하면, 모양새는 Custom Element와 Shadow DOM이 자리를 지키고, HTML Imports의 하차로 인해 Template Element까지 쓰지 못하게 되었다. 그리고 그 자리를 표준인 ES Modules와 Template Literals가 차지할 것으로 보인다. Polymer Summit의 발표가 웹 컴포넌트의 방향을 정한다 볼 수 없으나, 많은 사람이 이미 고민하고 있던 문제들이 해결되는 모습이고, 무엇보다 웹팩의 시민이 된 것이 앞으로 Web Components의 행보에 가속을 줄 수 있을 것으로 예상해본다.
 
 ## 마치며
 오늘 Template Element와 HTML Imports에 대해 생각하며, 이미 힘을 잃은 이 두 기술을 어떻게 쓸지 고민이 많아 시작이 쉽지 않았다. 두 기술을 자세히 설명하는 것은 의미 없을 것으로 생각해 프론트엔드에서의 템플릿의 흐름, 의존성과의 연관성, 최근의 흐름에 대해 하나의 이야기로 풀어 마무리한다. 다행인 것은 최근의 흐름이 웹 컴포넌트에 관심이 있던 한 명으로서 고민되던 문제가 해결되는 모양이라 기쁘다. 무엇보다 추천하는 것은 지난주 Polymer Summit 2017의 [lit-html 세션](https://www.youtube.com/watch?v=ruql541T7gc&index=16&list=PLNYkxOF6rcIDP0PqVaJxqNWwIgvoEPzJi)영상이다. 이 글 역시 해당 세션의 흐름을 따라가며 작성하였고, 이 영상은 Template Literals에 대한 이해와 React에 대한 이야기, 그리고 이들을 이용해서 어떻게 영리하게 문제를 해결하는지를 담고 있다. 분명 실망하지 않을 것이므로 한 번 꼭 보기를 바란다.
-이번이 웹 컴포넌트 마지막 글이 될 것으로 계획했다. 그러나 한 번 더 바뀐 흐름을 좆아 어떻게 웹 컴포넌트 개발을 시작할 수 있는지 튜토리얼 프로젝트를 하나 만들어 여러분과 같이 첫 시작을 해 볼 예정이다.
+이번이 웹 컴포넌트 마지막 글이 될 것으로 계획했다. 그러나 한 번 더 바뀐 흐름을 쫒아 어떻게 웹 컴포넌트 개발을 시작할 수 있는지 튜토리얼 프로젝트를 하나 만들어 여러분과 같이 첫 시작을 해 볼 예정이다.
 
 ## References
 - [Mozilla and Web Components: Update](https://hacks.mozilla.org/2014/12/mozilla-and-web-components/)
