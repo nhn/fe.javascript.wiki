@@ -236,7 +236,8 @@ el.innerHTML = `
 오늘 Template Element와 HTML Imports에 대해 생각하며, 이미 힘을 잃은 이 두 기술을 어떻게 쓸지 고민이 많아 시작이 쉽지 않았다. 두 기술을 자세히 설명하는 것은 의미 없을 것으로 생각해 프론트엔드에서의 템플릿의 흐름, 의존성과의 연관성, 최근의 흐름에 대해 하나의 이야기로 풀어 마무리한다. 다행인 것은 최근의 흐름이 웹 컴포넌트에 관심이 있던 한 명으로서 웹 컴포넌트가 좋은 방향으로 진행 되는것 같아 기쁘다.
 
 또한 이 글을 재미있게 읽었다면 지난주 Polymer Summit 2017의 [lit-html 세션](https://www.youtube.com/watch?v=ruql541T7gc&index=16&list=PLNYkxOF6rcIDP0PqVaJxqNWwIgvoEPzJi)영상을 추천한다. 이 글 역시 해당 세션의 흐름을 따라가며 작성하였고, 이 영상은 Template Literals에 대한 이해와 React에 대한 이야기, 그리고 이들을 이용해서 lit-html이 어떻게 영리하게 문제를 해결하는지를 담고 있다. 이들 Template Literals 라이브러리들이 웹 컴포넌트를 React보다 멋진 모습을 만들어 줄 것이라는 기대도 생긴다.
-이번을 웹 컴포넌트 마지막 글로 계획했다. 그러나 한 번 더 바뀐 흐름을 따라, 어떻게 웹 컴포넌트 개발을 시작할 수 있는지 튜토리얼 프로젝트를 하나 만들어 여러분과 같이 첫 시작을 해 볼 예정이다.
+
+이번을 웹 컴포넌트 마지막 글로 계획했다. 그러나 한 번 더 바뀐 흐름을 따라, 어떻게 웹 컴포넌트 개발을 시작할 수 있는지 튜토리얼 성격의 글을 여러분과 같이 시작해 볼 예정이다.
 
 ## References
 - [Polymer Summit 2017](https://summit.polymer-project.org/)
