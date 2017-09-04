@@ -237,6 +237,7 @@ el.innerHTML = `
 이번이 웹 컴포넌트 마지막 글이 될 것으로 계획했다. 그러나 한 번 더 바뀐 흐름을 쫒아 어떻게 웹 컴포넌트 개발을 시작할 수 있는지 튜토리얼 프로젝트를 하나 만들어 여러분과 같이 첫 시작을 해 볼 예정이다.
 
 ## References
+- [Polymer Summit 2017](https://summit.polymer-project.org/)
 - [Mozilla and Web Components: Update](https://hacks.mozilla.org/2014/12/mozilla-and-web-components/)
     - [Re: HTML imports in Firefox](https://lists.w3.org/Archives/Public/public-webapps/2014OctDec/0614.html)
     - [Re: HTML imports in Firefox](https://lists.w3.org/Archives/Public/public-webapps/2014OctDec/0616.html)
