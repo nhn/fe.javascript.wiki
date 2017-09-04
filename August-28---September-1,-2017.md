@@ -12,7 +12,9 @@
 - [웹 컴포넌트(2) - 커스텀 엘리먼트](https://github.com/nhnent/fe.javascript/wiki/June-5---June-9,-2017)
 - [웹 컴포넌트(3) - 쉐도우 돔](https://github.com/nhnent/fe.javascript/wiki/July-17---July-21,-2017)
 
-이번 글은 웹 컴포넌트 소개 연재 4번째로 **Template Element**과 **HTML Imports**에 대한 글이다. 서두에 밝히자면, 이 두 표준의 흐름은 웹 컴포넌트 개발에서 제외될 것으로 보인다. 따라서 두 표준을 자세히 알아보기보다는 이것들이 웹 컴포넌트로써 사용되게 된 배경과 한계점, 그리고 현재의 동향을 이야기로 풀어보았다. 직접 실습할 내용도 없으니 가볍게 이야기 읽듯 따라가 보자.
+![image](https://user-images.githubusercontent.com/1215767/30017755-5a818930-9195-11e7-88a6-116180e8bd55.png)
+
+이번 글은 웹 컴포넌트 소개 연재 4번째로 **Template Element**과 **HTML Imports**에 대한 글이다. 서두에 밝히자면, 이 두 표준의 흐름은 웹 컴포넌트 개발에서 제외될 것으로 보인다. 따라서 두 표준을 자세히 알아보기보다는 이것들이 웹 컴포넌트로써 사용되게 된 배경과 한계점, 그리고 Polymer Summit 2017에서 나온 현재의 동향을 이야기로 풀어보았다. 직접 실습할 내용도 없으니 가볍게 이야기 읽듯 따라가 보자.
 
 ## Old School Template
 자바스크립트에서 HTML Element를 만드는 일은 어떠한 일은 일반적이다. 고민 없이 엘리먼트를 하나 만들어서 body에 붙여보자. `document.createElement`, `appnedChild` 두 개의 함수 실행으로 간단히 할 수 있다. 그러나 요구사항에 따라 이런 방식을 적용하면 코드는 너무 길어져 버린다.
