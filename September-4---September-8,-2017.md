@@ -9,7 +9,7 @@
 ## 역자 서문
 Binary AST는 자바스크립트를 더욱 빠르게 파싱하기 위한 표준이며 최근에 ECMA TC-39에 채택되었다. 캐시와 같은 기법은 아니고, 텍스트 형태의 자바스크립트를 바이너리 형태로 변환하여 전송 속도를 높이고 자바스크립트 파싱 자체를 빠르게 하는 것이 목표이다. 소개 글 외에도 추가적인 참고 자료를 덧붙인다.
 * https://github.com/syg/ecmascript-binary-ast
-* [Babel Binary AST(Stage 1)](https://github.com/babel/proposals/issues/21)
+* [Babel Binary AST(Stage 1)](https://github.com/babel/proposals/issues/21): 짧지만 Babel에서도 논의 대상이다.
 
 # 자바스크립트 Binary AST를 향하여
 이 글에서 나는 웹 페이지를 더 빠르게 로딩할 수 있게 하는 JavaScript Binary AST를 소개할 것이다. 이 프로젝트는 현재 진행 중인 상태이며 그 외에도 많은 장점이 있다.
