@@ -1,7 +1,7 @@
 ## Weekly Magazine
-* [Javascript Weekly] [Issue 351 — September 15, 2017](http://javascriptweekly.com/issues/352)
-* [FrontEnd Focus] [Issue 306 — September 13, 2017](http://frontendfocus.co/issues/307)
-* [Node Weekly] [Issue 204 — September 14, 2017](http://nodeweekly.com/issues/205)
+* [Javascript Weekly] [Issue 352 — September 15, 2017](http://javascriptweekly.com/issues/352)
+* [FrontEnd Focus] [Issue 307 — September 13, 2017](http://frontendfocus.co/issues/307)
+* [Node Weekly] [Issue 205 — September 14, 2017](http://nodeweekly.com/issues/205)
 
 ## Weekly Pick!
 > 원문 : 김성호
