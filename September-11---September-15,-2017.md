@@ -4,7 +4,7 @@
 * [Node Weekly] [Issue 205 — September 14, 2017](http://nodeweekly.com/issues/205)
 
 ## Weekly Pick!
-> 원문 : 김성호
+> 작성자: 김성호
 
 
 # 웹 기술로 구현하는 Adaptive HTTP Streaming
@@ -292,5 +292,5 @@ appendBuffer를 사용한 이후에는 MediaSource 내부에서 데이터를 디
 
 ## 마치며
 
-웹 브라우저상에서 Adaptive HTTP Streaming을 구현하는 전반적인 기술들을 훑어봤다. 그리고 이제 MSE는 [Encrypted Media Extensions](https://www.w3.org/TR/encrypted-media/) 와 연계하여 DRM까지 커버할 수 있게 되었다. 과거에는 플래시나 실버라이트가 아니면 불가능 했던 일들이 점점 표준 웹기술만으로 가능해지고 있고 이런 웹기술이 나오는 속도는 점점 가속화되고 있다. 앞으로 또 어떤 기술이 나와서 무엇을 가능하게 할지 프론트엔드 개발자로서 두렵지만(?) 매우 기대된다.
+웹 브라우저상에서 Adaptive HTTP Streaming을 구현하는 전반적인 기술들을 훑어봤다. 그리고 이제 MSE는 [Encrypted Media Extensions](https://www.w3.org/TR/encrypted-media/) 와 연계하여 DRM까지 커버할 수 있게 되었다. 과거에는 플래시나 실버라이트가 아니면 불가능 했던 일들이 점점 표준 웹기술만으로 가능해지고 있고 이런 웹기술이 나오는 속도는 점점 가속화되고 있다. 앞으로 또 어떤 기술이 나와서 무엇을 가능하게 할지 프론트엔드 개발자로서 두렵지만(?) 기대된다.
 
