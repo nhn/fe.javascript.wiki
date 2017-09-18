@@ -146,6 +146,7 @@ MediaSource가 정상적으로 준비가 되면 SourceBuffer 객체를 만든다
 addSourceBuffer는 코덱 정보를 인자로 받아 해당 코덱의 데이터를 디코딩할 수 있는 SourceBuffer객체를 리턴한다.
 이후에 서버에서 미디어 세그먼트 정보를 받아와 소스 버퍼에 제공하는 작업은 SourceBuffer객체의 appendBuffer 메서드를 사용한다. Ajax로 미디어 세그먼트 정보를 받아올 때의 response type은 [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer)을 사용한다.
 
+```js
     var xhr = new XMLHttpRequest;
     xhr.open('get', url);
     xhr.responseType = 'arraybuffer';
@@ -153,6 +154,7 @@ addSourceBuffer는 코덱 정보를 인자로 받아 해당 코덱의 데이터�
       sourceBuffer.appendBuffer(xhr.response);
     };
     xhr.send();
+```
 
 appendBuffer를 사용한 이후에는 MediaSource 내부에서 데이터를 디코딩하는 작업을 수행되며 이때는 새로운 버퍼 데이터가 제공되면 안 된다. 이후 비디오 객체의 progress이벤트등을 이용해 지속해서 버퍼를 받아와 제공하는 작업을 해야 한다.
 간략하게 주요 인터페이스를 위주로 흐름을 살펴봤다. 이제 w3c스펙문서 하단에 있는 예제 코드를 주석과 함께 살펴보자.
