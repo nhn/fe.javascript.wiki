@@ -131,7 +131,7 @@ HLS의 경우 맥용 사파리나 모바일용 사파리에서 바로 미디어 
 MediaSource는 HTMLMediaElement의 미디어 데이터 소스를 나타낸다. 동영상 플레이어에서 플레이되고 있는 한 종류의 미디어라고 이해하면 된다. SourceBuffer를 이용해 MediaSource에 미디어 세그먼트를 전달해주고 HTMLMediaElement(Video)는 플레이하면서 필요한 데이터를 MediaSource로 부터꺼내와 사용한다.
 구조적으로 HTMLMediaELement가 MediaSource를 사용하고 MediaSource는 SourceBuffer를 소유하고 사용한다.
 
-![미디어 소스 파이프라인](https://www.w3.org/TR/media-source/pipeline_model.svg)]
+![미디어 소스 파이프라인](https://www.w3.org/TR/media-source/pipeline_model.svg)
 
 
 ## HTML5 Video와 MSE 연동하기
