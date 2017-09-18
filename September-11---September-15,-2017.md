@@ -266,7 +266,7 @@ appendBuffer를 사용한 이후에는 MediaSource 내부에서 데이터를 디
           mediaSource.sourceBuffers[0].abort();
         }
     
-        // 어플리케이션 코드로 현재 비디오 객체의 위치를 읽어 해당 미디어 세그먼트를 준비하게 한다.
+        // 어플리케이션 코드로 비디오 객체에서 현재 동영상이 플레이되는 위치를 읽어 해당 미디어 세그먼트를 준비하게 한다.
         SeekToMediaSegmentAt(video.currentTime);
     
         // MediaSource에 변경된 버퍼를 제공한다.
