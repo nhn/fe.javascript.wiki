@@ -66,7 +66,7 @@ Adaptive HTTP Streaming을 제공하기 위한 Manifest 포맷으로 대표적�
 -   미디어 컨테이너 포맷: mp2ts, mp4(2016)
 -   Manifest로 m3u8을 사용
 
-'''m3u8
+```m3u8
     #EXTM3U
     #EXT-X-STREAM-INF:PROGRAM-ID=1, BANDWIDTH=200000, RESOLUTION=720x480
     http://ALPHA.mycompany.com/lo/prog_index.m3u8
