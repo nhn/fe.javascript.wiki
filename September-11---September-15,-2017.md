@@ -66,6 +66,7 @@ Adaptive HTTP Streaming을 제공하기 위한 Manifest 포맷으로 대표적�
 -   미디어 컨테이너 포맷: mp2ts, mp4(2016)
 -   Manifest로 m3u8을 사용
 
+'''m3u8
     #EXTM3U
     #EXT-X-STREAM-INF:PROGRAM-ID=1, BANDWIDTH=200000, RESOLUTION=720x480
     http://ALPHA.mycompany.com/lo/prog_index.m3u8
@@ -77,7 +78,7 @@ Adaptive HTTP Streaming을 제공하기 위한 Manifest 포맷으로 대표적�
     #EXT-X-STREAM-INF:PROGRAM-ID=1, BANDWIDTH=500000, RESOLUTION=1920x1080
     http://BETA.mycompany.com/md/prog_index.m3u8
     ....중략....
-
+```
 
 ### Mpeg-DASH
 
@@ -89,6 +90,7 @@ MPEG과 ISO에 의해 비준된 표준 포맷이다. 특정 벤더에서 독자�
 -   광고의 삽입이 수월하고 자연스럽다(Period 구성)
 -   Manifest가 XML로 구성되어 있어 풍성한 표현이 가능해 다양한 정보를 한 개의 MPD로 제공한다. (DRM 정보까지)
 
+```xml
     <?xml version="1.0"?>
     <MPD xmlns="urn:mpeg:dash:schema:mpd:2011" profiles="urn:mpeg:dash:profile:full:2011" minBufferTime="PT1.5S">
         <!-- Ad -->
@@ -112,7 +114,7 @@ MPEG과 ISO에 의해 비준된 표준 포맷이다. 특정 벤더에서 독자�
                     </SegmentBase>
                 </Representation>
     ....중략....
-
+```
 
 ## MSE(Media Source Extensions)
 
