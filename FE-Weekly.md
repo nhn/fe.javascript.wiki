@@ -2,7 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2017
-* [September 18 - September 22, 2017] (https://github.com/nhnent/fe.javascript/wiki/September-18---September-22,-2017): 자바스크립트에서 타임존 다루기 (2)
+* [September 18 - September 22, 2017](https://github.com/nhnent/fe.javascript/wiki/September-18---September-22,-2017): 자바스크립트에서 타임존 다루기 (2)
 * [September 11 - September 15, 2017](https://github.com/nhnent/fe.javascript/wiki/September-11---September-15%2C-2017): 웹 기술로 구현하는 Adaptive HTTP streaming
 * [September 4 - September 8, 2017](https://github.com/nhnent/fe.javascript/wiki/September-4---September-8,-2017): 자바스크립트 Binary AST에 대한 소개
 * [August 28 - September 1, 2017](https://github.com/nhnent/fe.javascript/wiki/August-28---September-1,-2017) : 웹 컴포넌트(4) - Template Element & HTML Imports
