@@ -124,7 +124,7 @@ Environment Record는 식별자들의 바인딩을 기록하는 객체를 말한
 Function Environment Record     Module Environment Record
 ```
 
-우리는 함수에 관심이 있으므로 이제 Function Environment Record를 살펴보자. Declarative Environment Record에 변수나 함수의 정보가 담겨있다면, Function Environment Record는 추가로 [NewFunctionEnvironment](#NewFunctionEnvironment)에서 언급한 `new.target`, `this`, `super` 등에 대한 정보를 갖는 것이다.
+우리는 함수에 관심이 있으므로 이제 Function Environment Record를 살펴보자. Declarative Environment Record에 변수나 함수의 정보가 담겨있다면, Function Environment Record는 추가로 [NewFunctionEnvironment](#newfunctionenvironment)에서 언급한 `new.target`, `this`, `super` 등에 대한 정보를 갖는 것이다.
 
 ```js
 {
