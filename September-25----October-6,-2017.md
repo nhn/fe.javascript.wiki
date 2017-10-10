@@ -141,7 +141,7 @@ Function Environment Record     Module Environment Record
 }
 ```
 
-aksdir ECMAScript 5까지의 Execution Context를 잘 알고 있었다면 여기에서 한 가지 다른 점을 찾아낼 수 있을 것이다. 바로 `this` 바인딩이다. 이 전까지는 `this` 바인딩을 Execution Context에서 관리했다면 ECMAScript 2015(ES6)부터는 Environment Record에서 관리한다. 따라서 `this`, `super`, `new.target` 등 모두 Function Environment Record에서 찾아볼 수 있으며, Record가 식별자들의 정보를 관리하는 객체이기 때문에 이게 더 합리적이라 볼 수 있을 것 같다.
+만약 ECMAScript 5까지의 Execution Context를 잘 알고 있었다면 여기에서 한 가지 다른 점을 찾아낼 수 있을 것이다. 바로 `this` 바인딩이다. 이 전까지는 `this` 바인딩을 Execution Context에서 관리했다면 ECMAScript 2015(ES6)부터는 Environment Record에서 관리한다. 따라서 `this`, `super`, `new.target` 등 모두 Function Environment Record에서 찾아볼 수 있으며, Record가 식별자들의 정보를 관리하는 객체이기 때문에 이게 더 합리적이라 볼 수 있을 것 같다.
 
 (드디어 첫 번째 목적이었던 `this`, `new.target`, `super` 참조가 어디에서 저장되고 가져오는지 알 수 있게 됐다.)
 
