@@ -6,7 +6,7 @@
 ## Weekly Pick!
 > 작성자: 이민규
 
-# 자바스크립트의 함수 (3) - Lexical Environment
+# 자바스크립트 함수 (3) - Lexical Environment
 
 지난 글을 통해 [함수의 생성](https://github.com/nhnent/fe.javascript/wiki/June-26---June-30,-2017)과 [함수의 호출 과정](https://github.com/nhnent/fe.javascript/wiki/August-7---August-11,-2017)에 대해 간략히 알아보았다.
 
