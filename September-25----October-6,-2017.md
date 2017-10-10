@@ -10,17 +10,17 @@
 
 지난 글을 통해 [함수의 생성](https://github.com/nhnent/fe.javascript/wiki/June-26---June-30,-2017)과 [함수의 호출 과정](https://github.com/nhnent/fe.javascript/wiki/August-7---August-11,-2017)에 대해 간략히 알아보았다.
 
-앞선 글(함수의 호출)에서 간단히 설명한 Execution Context에는 LexicalEnvironment와 VariableEnvironment라는 컴포넌트가 있다. 기본적으로 두 컴포넌트는 Lexical Environment에 대한 참조이며 이름만 다르다.
+앞선 글(함수의 호출)에서 간단히 설명한 Execution Context에는 LexicalEnvironment와 VariableEnvironment라는 컴포넌트가 있다. 기본적으로 두 컴포넌트는 Lexical Environment에 대한 참조이며 처음에는 같은 Lexical Environment를 참조한다.
 
 ```js
 executionContext.LexicalEnvironment = executionContext.VariableEnvironment;
 ```
 
-자바스크립트 코드에 따라 LexicalEnvironment의 참조가 바뀌기도 한다.
+그리고 자바스크립트 코드에 따라 VariableEnvironment나 LexicalEnvironment의 참조가 바뀌기도 한다.
 
 이제 Lexical Environment가 무엇인지 조금 더 자세히 알아보자.
 
-참고로 이 글에서는 LexicalEnvironment와 VariableEnvironment의 차이를 다루진 않을 것이다. 혹시 궁금하다면 [이 글](http://dmitrysoshnikov.com/ecmascript/es5-chapter-3-2-lexical-environments-ecmascript-implementation/)을 꼭 읽어보길 바란다.
+참고로 이 글에서는 LexicalEnvironment와 VariableEnvironment의 차이를 더 다루진 않을 것이다. 혹시 궁금하다면 [이 글](http://dmitrysoshnikov.com/ecmascript/es5-chapter-3-2-lexical-environments-ecmascript-implementation/)을 꼭 읽어보길 바란다.
 
 ## Lexical Environment
 
