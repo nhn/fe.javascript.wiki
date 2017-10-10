@@ -272,7 +272,7 @@ foo(); // 'outerText'
 
 ## 마치며
 
-지금까지 함수의 생성과 호출, 그리고 Execution context와 Lexical Environment에 대해 알아보았다. 기본적인 함수 호출만 알아보는데도 생각보다 복잡한 내용이 많았지만, `this` binding, 함수 객체가 갖는 속성들, [[Call]]의 동작, Execution context, `this` binding, 기본값 매개변수와 Lexical Environment 등 많은 변화와 그 동작들을 직접 확인할 수 있었다. 혹시 이 글이 ECMAScript를 이해하는 데 조금이라도 도움이 됐다면 이제 Generator 함수, Async 함수, Class 등을 ECMAScript 명세를 통해 직접 확인해보자. 직접 명세를 읽고 확인하는 것이 어려울 수도 있지만, 이런 노력을 하다 보면 빠르게 발전하는 ECMAScript를 보다 먼저 이해하는 데 큰 도움이 되지 않을까 생각한다.
+지금까지 함수의 생성과 호출, 그리고 Execution context와 Lexical Environment에 대해 알아보았다. 기본적인 함수 호출만 알아보는데도 생각보다 복잡한 내용이 많았지만, `this` binding, 함수 객체가 갖는 속성들, `[[Call]]`의 동작, Execution context, `this` binding, 기본값 매개변수와 Lexical Environment 등 많은 변화와 그 동작들을 직접 확인할 수 있었다. 혹시 이 글이 ECMAScript를 이해하는 데 조금이라도 도움이 됐다면 이제 Generator 함수, Async 함수, Class 등을 ECMAScript 명세를 통해 직접 확인해보자. 직접 명세를 읽고 확인하는 것이 어려울 수도 있지만, 이런 노력을 하다 보면 빠르게 발전하는 ECMAScript를 보다 먼저 이해하는 데 큰 도움이 되지 않을까 생각한다.
 
 ## Reference
 
