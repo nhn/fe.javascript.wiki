@@ -589,4 +589,4 @@ WebVR을 사용하여 작업할 때도 중요하다.
 WebVR에서는 각 눈마다 4K 해상도에서 90 FPS로 다른 프레임을 렌더링해야 한다.
 
 WebRender는 아직 통합 작업이 진행 중이므로, 완성될 때까지 성능이 좋지 않을 수 있다.
-WebRender 개발 내용을 따라잡고 싶다면 [GitHub](https://github.com/servo/webrender) 또는 [Firefox Nightly on Twitter(https://twitter.com/firefoxnightly)를 팔로우 하라.
+WebRender 개발 내용을 따라잡고 싶다면 [GitHub](https://github.com/servo/webrender) 또는 [Firefox Nightly on Twitter](https://twitter.com/firefoxnightly)를 팔로우 하라.
