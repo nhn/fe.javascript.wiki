@@ -575,7 +575,7 @@ GPU에서 이 작업을 수행 할 수도 있지만, 컴퓨터가 다른 응용 
 
 이 페인팅 작업은 CPU에 머무르고 있지만, 지금보다 더 빠르게 만들 수 있다.
 예를 들어 폰트로 문자를 그릴 때, 모든 코어에서 다른 문자들을 분리한다.
-Stylo가 [스타일 계산을 병렬 처리하기 위해 사용한 것과 동일한 기술](https://hacks.mozilla.org/2017/08/inside-a-super-fast-css-engine-quantum-css-aka-stylo/#work-stealing)을 사용해 작업을 수행한다.
+[Stylo가 스타일 계산을 병렬 처리하기 위해 사용한 것](https://hacks.mozilla.org/2017/08/inside-a-super-fast-css-engine-quantum-css-aka-stylo/#work-stealing)과 동일한 기술을 사용해 작업을 수행한다.
 
 
 ### WebRender 다음 단계는 무엇인가?
