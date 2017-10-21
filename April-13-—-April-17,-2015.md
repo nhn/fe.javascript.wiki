@@ -3,16 +3,17 @@
 * [HTML5 Weekly] [Issue 184 — April 15, 2015](http://html5weekly.com/issues/184)
 * [Node Weekly] [Issue 82 - April 16, 2015](http://nodeweekly.com/issues/82)
 
-<br><br>
+
 # Weekly Pick!
+
 ### "arrow function? 그게 뭐야?"
 
     ES6 arrow functions, syntax and lexical scoping
 
-> 원문<br>
-http://toddmotto.com/es6-arrow-functions-syntaxes-and-lexical-scoping/?utm_source=javascriptweekly&utm_medium=email
+> 원문
+>
+> http://toddmotto.com/es6-arrow-functions-syntaxes-and-lexical-scoping/?utm_source=javascriptweekly&utm_medium=email
 
-<br>
 ### 요약 내용
 ES6/Harmony의 arrow function 소개.
 (`function` 키워드 없이 `=>` 를 사용하는 함수 정의 문법)
