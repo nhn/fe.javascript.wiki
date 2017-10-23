@@ -11,8 +11,8 @@
 ## 로컬 테스트 환경의 한계
 [이전 글](https://github.com/nhnent/fe.javascript/wiki/August-21---August-25,-2017)에서는 단일 PC에서 테스트 환경을 구축하고 테스트를 실행하는 과정을 설명했다.
 로컬 PC 내에서 브라우저 자동화 테스트를 수행하는 테스트의 경우 `karma-chrome-launcher`가 현재 karma 실행 환경에 설치된 Chrome 브라우저를 실행한다.
-로컬 PC 내에서 다른 브라우저들을 동시에 테스트 하려면 Firefox, OSX인 경우 Safari, Windows의 경우 Internet Explorer 나 Edge의 karma launcher를 추가로 등록하여 테스트를 수행 할 수 있다.
-하지만 이런 경우 OSX에서 Internet Explorer테스트, Windows에서 Safari 테스트는 수행할 수 없다는 한계가 있다.
+로컬 PC 내에서 다른 브라우저들을 동시에 테스트하려면 Firefox, OSX인 경우 Safari, Windows의 경우 Internet Explorer 나 Edge의 karma launcher를 추가로 등록하여 테스트를 수행할 수 있다.
+하지만 이런 경우 OSX에서 Internet Explorer 테스트, Windows에서 Safari 테스트는 수행할 수 없다는 한계가 있다.
 
 그래서 이번에는 로컬 PC에서 테스트가 수행되는 것이 아닌 다양한 OS, 브라우저 환경에서 브라우저 자동화 테스트를 수행하는 방법을 알아볼 것이다.
 
@@ -26,8 +26,8 @@
 karma가 WebDriber를 통해 각 브라우저에 자동화 테스트를 실행할 수 있게 해주는 모듈이다.
 이후 설명할 Selenium Standalone Server (hub)(이하 hub)에게 테스트를 수행하도록 정보를 전달한다.
 
-우리 FE개발랩은 개발자의 pc에 hub를 두는것이 아닌, 별개의 PC로 따로 분리해서 관리하고 있다. 
-기존 karma-webdriver-launcher는 hub의 로컬에 있는 karma와 연결만을 지원해서 fork하여 별도로 관리하는 [karma-webdriver-launcher](https://github.com/nhnent/karma-webdriver-launcher)를 이용한다.
+FE개발랩은 개발자의 pc에 hub를 두는 것이 아닌, 별개의 PC로 따로 분리해서 관리하고 있다. 
+기존 karma-webdriver-launcher는 Hub의 로컬에 있는 karma와 연결만을 지원하므로 fork 하여 확장한 [github.com/nhnent/karma-webdriver-launcher](https://github.com/nhnent/karma-webdriver-launcher)를 이용한다.
 
 ### Selenium-WebDriver
 W3C WebDriver 표준을 준수하는 브라우저 원격 테스트를 위해 브라우저를 실행해주는 binary이다.
@@ -35,18 +35,18 @@ Internet Explorer를 위한 WebDriver는 selenium에서 개발하여 제공하�
 [다운로드 링크](http://www.seleniumhq.org/download/)
 
 ### Selenium Standalone Server
-원격 selenium 테스트를 위한 Java로 구현된 서버이다.
-이 서버에 hub, node 둘 중 한가지 역할을 부여하여 사용 할 수 있다.
-예를들어 테스트가 수행될 PC들에는 node, 각 node에 테스트 수행 명령을 내릴 PC에서는 hub로 역할을 부여하면 된다.
+브라우저 자동화 테스트를 위한 Java로 구현된 서버이다.
+이 서버에 Hub, Node 둘 중 한가지 역할을 부여하여 사용할 수 있다.
+예를 들어 브라우저 자동화 테스트가 수행될 PC 들에는 `Node` 역할을, 각 Node에 테스트 수행 명령을 내릴 PC에서는 `Hub`로 역할을 부여하면 된다.
 
 ## 원격 브라우저 자동화 테스트 수행 절차
 
 테스트는 다음과 같은 절차로 수행된다.
 
 1. 개발자의 로컬 pc에서 karma 명령어를 통해 브라우저 자동화 테스트 수행.
-2. `karma-webdriver-launcher`가 Selenium Standalone Server(hub) (이하 hub)로 자동화 테스트를 시작.
-3. hub는 들어온 테스트 요청의 브라우저 요구조건에 맞는  Selenium Standalone Server(node) (이하 node)를 찾아서 각 node들에 테스트를 수행.
-4. 테스트가 수행되는 node는 WebDriver를 이용해서 브라우저를 실행하고 테스트가 개시된 개발자의 karma 서버로 접속하여 테스트를 수행 후 종료.
+2. `karma-webdriver-launcher`가 Selenium Standalone Server(Hub) (이하 Hub)로 자동화 테스트를 시작.
+3. hub는 들어온 테스트 요청의 브라우저 요구 조건에 맞는  Selenium Standalone Server(Node) (이하 Node)를 찾아서 각 Node 들에 테스트를 수행.
+4. 테스트가 수행되는 Node는 WebDriver를 이용해서 브라우저를 실행하고 테스트가 개시된 개발자의 karma 서버로 접속하여 테스트를 수행 후 종료.
 5. 테스트 수행 결과 보고.
 
 
@@ -59,9 +59,9 @@ Internet Explorer를 위한 WebDriver는 selenium에서 개발하여 제공하�
 ### 1. hub 준비
 
 Selenium Standalone Server를 다운받아 원하는 경로에 위치시킨다. [다운로드 링크](http://www.seleniumhq.org/download/)
-Server의 hub와 node의 역할을 부여하는 방법은 java 명령어로 수행시 role 옵션에 각 역할의 이름을 넘기면 된다. 
+Server의 Hub와 Node의 역할을 부여하는 방법은 Java 명령어로 수행시 `-role` 옵션에 각 역할의 이름을 넘기면 된다. 
 
-ex) 서버의 역할을 hub로 설정하기
+ex) 서버의 역할을 Hub로 설정하기
 ```
 java -jar selenium-server-standalone-3.6.0.jar -role hub -hubConfig hubConfig.json
 ```
@@ -84,7 +84,7 @@ java -jar selenium-server-standalone-3.6.0.jar -role hub -hubConfig hubConfig.js
 
 ```
 
-hub서버가 실행될 port를 변경하는 등 설정은 커맨드라인 옵션 혹은 json 파일로 정의한다. [참고](http://www.seleniumhq.org/docs/07_selenium_grid.jsp#configuring-selenium-grid)
+Hub서버가 실행될 포트를 변경하는 등 설정은 커맨드라인 옵션 혹은 JSON 파일로 정의한다. [참고](http://www.seleniumhq.org/docs/07_selenium_grid.jsp#configuring-selenium-grid)
 
 위 설정을 이용하면 Hub를 4444 포트를 이용해서 실행한다.
 
@@ -109,13 +109,13 @@ Internet Explorer 8은 karma 지원 브라우저에서 제외되어 테스트 �
 
 ###  3. 테스트를 실행시킬 node들
 
-이제 각 PC에서 구동될 브라우저의 WebDriver를 설치한다. WebDriver 설치는 실행할 node와 같은 경로에 binary를 위치시키면 된다.
+이제 각 PC에서 구동될 브라우저의 WebDriver를 설치한다. WebDriver 설치는 실행할 Node와 같은 경로에 바이너리를 위치시키면 된다.
 Safari의 경우 [Safari의 자동화 테스트](https://webkit.org/blog/6900/webdriver-support-in-safari-10/)를 참고하면 된다.
 
-hub와는 다르게 `-role node` 옵션과 `-nodeConfig nodeConfig.json` 옵션으로 역할 및 기타 옵션을 설정한다.
+Hub와는 다르게 `-role node` 옵션과 `-nodeConfig nodeConfig.json` 옵션으로 역할 및 기타 옵션을 설정한다.
 각 OS 및 브라우저를 가진 PC에서 실제 사용하는 설정 파일들은 아래와 같다. 
 
-(실제 hub의 주소는 별도의 ipv4주소를 사용한다. 설정파일 예시를 위해 임의의 도메인인 fe.test.com으로 설명한다.)
+(실제 hub의 주소는 별도의 ipv4주소를 사용한다. 설정파일 예시를 위해 임의의 도메인인 multi.test.com으로 설명한다.)
 
 - nodeConfig.json (Windows 7 | Internet Explorer 9, Firefox)
 ``` json
@@ -139,9 +139,9 @@ hub와는 다르게 `-role node` 옵션과 `-nodeConfig nodeConfig.json` 옵션�
   "maxSession": 5,
   "register": true,
   "registerCycle": 5000,
-  "hub": "http://fe.test.com:4444",
+  "hub": "http://multi.test.com:4444",
   "hubPort": 4444,
-  "hubHost": "fe.test.com"
+  "hubHost": "multi.test.com"
 }
 ```
 
@@ -194,9 +194,9 @@ hub와는 다르게 `-role node` 옵션과 `-nodeConfig nodeConfig.json` 옵션�
   "maxSession": 5,
   "register": true,
   "registerCycle": 5000,
-  "hub": "http://fe.test.com:4444",
+  "hub": "http://multi.test.com:4444",
   "hubPort": 4444,
-  "hubHost": "fe.test.com"
+  "hubHost": "multi.test.com"
 }
 ```
 
@@ -211,19 +211,19 @@ hub와는 다르게 `-role node` 옵션과 `-nodeConfig nodeConfig.json` 옵션�
   ],
   "port": 5555,
   "maxSession": 10,
-  "hub": "http://fe.test.com:4444",
+  "hub": "http://multi.test.com:4444",
   "register": true,
   "registerCycle": 5000,
   "hubPort": 4444,
-  "hubHost": "fe.test.com",
+  "hubHost": "multi.test.com",
   "Dwebdriver.safari.driver=/usr/bin/safaridriver": ""
 }
 ```
 
-위 설정파일들을 보면 `capabilities` 배열이 있는데, 이 node에 어떤 브라우저가 사용 가능한지 hub에 등록하는데 사용된다.
+위 설정파일들을 보면 `capabilities` 배열이 있는데, 이 Node에 어떤 브라우저가 사용 가능한지 Hub에 등록하는데 사용된다.
 
 
-설정 파일이 모두 준비가 되었다면, 각각의 PC에서 node 역할의 Selenium Standalone Server를 실행한다.
+설정 파일이 모두 준비가 되었다면, 각각의 PC에서 Node 역할의 Selenium Standalone Server를 실행한다.
 
 Safari 브라우저는 Hub와 동일한 PC에서 5555 포트로 실행한다.
 
@@ -243,7 +243,7 @@ java -jar selenium-server-standalone-3.6.0.jar -role node -nodeConfig nodeConfig
 
 // WebDriver 설정
 var webdriverConfig = {
-  hostname: 'fe.nhnent.com',
+  hostname: 'multi.test.com',
   port: 4444,
   remoteHost: true
 };
@@ -326,10 +326,10 @@ module.exports = function(config) {
 }
 ```
 
-수정된 설정 파일을 확인해 보면 `autoWatch`가 제거 되었으며, `customLaunchers`, `browsers`, `plugins`가 추가되었다.
+수정된 설정 파일을 확인해 보면 `autoWatch`가 제거되었으며, `customLaunchers`, `browsers`, `plugins`가 추가되었다.
 
-`customLaunchers`는 사용자가 정의하는 launcher들 이다. 앞서 설정한 Internet Explorer 8~11, Edge, Chrome, Firefox, Safari를 정의한다.
-`browsers`는 `karma start` 명령어가 실행될때 테스트를 수행할 브라우저들을 나열하는 배열이다. customLaunchers에서 테스트를 수행할 key값들을 적어놓았다.
+`customLaunchers`는 사용자가 정의하는 launcher 들이다. 앞서 설정한 Internet Explorer 8~11, Edge, Chrome, Firefox, Safari를 정의한다.
+`browsers`는 `karma start` 명령어가 실행될 때 테스트를 수행할 브라우저들을 나열하는 배열이다. customLaunchers에서 테스트를 수행할 브라우저의 키 값들이 적혀있다.
 그리고 `plugins` 배열에는 위에서 설명한 `karma-webdriver-launcher`와 ['karma-jasmine'](https://github.com/karma-runner/karma-jasmine), ['karma-spec-reporter'](https://github.com/mlex/karma-spec-reporter)가 적혀있다. 
 이 디펜던시들은 package.json 파일에 아래와 같이 추가한 뒤 npm install 명령어를 실행해서 설치한다.
 
@@ -353,7 +353,7 @@ module.exports = function(config) {
 }
 
 ```
-그리고 npm script도 `test:multi`가 추가 되었는데 karma start 명령어 뒤에 위에서 새로 만든 config파일을 적어 넣었다.
+그리고 npm script도 `test:multi`가 추가 되었는데 karma start 명령어 뒤에 새로 만든 config파일을 적어 넣었다.
 
 ## 테스트 실행해보기
 
@@ -374,7 +374,7 @@ npm run test:multi
 브라우저 자동화 테스트를 위한 다른 방법으로는 [BrowserStack](https://www.browserstack.com/), [Sauce Labs](https://saucelabs.com/) 등의 서비스를 이용하는 방법도 있다.
 하지만 우리 FE개발랩은 소규모로 비용이 들지 않는 자동화 테스트 환경을 구축할 수 있고, 외부와 망 분리된 환경에서도 테스트가 가능한 점, Hub와 Node 모두 개발자와 같은 망 내에 있으므로 테스트 실행을 위해 소요되는 지연 시간도 짧다는 장점이 있어서 Selenium을 이용하고 있다.
 
-이상으로 간단한 소스코드와 테스트를 로컬 PC가 아닌 별도의 다양한 환경에서 테스트 할 수 있게 되었다.
+이상으로 간단한 소스코드와 테스트를 로컬 PC가 아닌 별도의 다양한 환경에서 테스트할 수 있게 되었다.
 위에서 살펴본 기본적인 내용을 바탕으로 새로운 reporter를 추가하거나 Webpack 과 함께 사용하는 등 개발에 필요한 여러가지 모듈을 추가하여 테스트 및 생산성을 높이는데 도움이 되었으면 한다.
 
 # 참고
