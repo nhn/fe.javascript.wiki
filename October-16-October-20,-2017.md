@@ -23,7 +23,7 @@
 우선, 테스트 환경 구축에 사용할 karma-webdriver-launcher, Selenium-WebDriver 와 Selenium Standalone Server를 간단하게 소개하고자 한다.
 
 ### karma-webdriver-launcher
-karma가 WebDriber를 통해 각 브라우저에 자동화 테스트를 실행할 수 있게 해주는 모듈이다.
+karma가 WebDriver를 통해 각 브라우저에 자동화 테스트를 실행할 수 있게 해주는 모듈이다.
 이후 설명할 Selenium Standalone Server (hub)(이하 hub)에게 테스트를 수행하도록 정보를 전달한다.
 
 FE개발랩은 개발자의 pc에 hub를 두는 것이 아닌, 별개의 PC로 따로 분리해서 관리하고 있다. 
