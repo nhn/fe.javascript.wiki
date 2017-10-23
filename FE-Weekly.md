@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2017
+* [October 16 - October 20, 2017](https://github.com/nhnent/fe.javascript/wiki/October-16-October-20,-2017): Front-End 테스트 환경 2) 멀티 브라우저 테스트 환경 구축하기
 * [October 9 - October 13, 2017](https://github.com/nhnent/fe.javascript/wiki/October-9----October-13,-2017): 웹에서 최대 FPS : WebRender가 끊김(jank)을 없애는 방법
 * [September 25 - October 6, 2017](https://github.com/nhnent/fe.javascript/wiki/September-25----October-6,-2017): 자바스크립트 함수(3) - Lexical Environment
 * [September 18 - September 22, 2017](https://github.com/nhnent/fe.javascript/wiki/September-18---September-22,-2017): 자바스크립트에서 타임존 다루기 (2)
