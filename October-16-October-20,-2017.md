@@ -18,10 +18,9 @@
 
 ## 멀티 브라우저 테스트 환경
 
-이 글에서는 FE개발랩에서 실제 사용하는 테스트 환경인 Internet Explorer 8 ~ 11, Microsoft Edge, Chrome, Firefox, Safari가 포함된 브라우저 자동화 테스트 환경이다.
+이 글에서는 FE개발랩에서 실제 사용하는 테스트 환경인 Internet Explorer 8 ~ 11, Microsoft Edge, Chrome, Firefox, Safari가 포함된 브라우저 자동화 테스트 환경을 설명할 예정이다.
 
-
-우선, 테스트 환경 구축에 사용할 Selenium-WebDriver, Selenium Standalone Server와 karma-webdriver-launcher를 간단하게 소개하고자 한다.
+우선, 테스트 환경 구축에 사용할 karma-webdriver-launcher, Selenium-WebDriver 와 Selenium Standalone Server를 간단하게 소개하고자 한다.
 
 ### karma-webdriver-launcher
 karma가 WebDriber를 통해 각 브라우저에 자동화 테스트를 실행할 수 있게 해주는 모듈이다.
@@ -53,10 +52,9 @@ Internet Explorer를 위한 WebDriver는 selenium에서 개발하여 제공하�
 
 ## 멀티 브라우저 테스트 환경 구축
 
-
 이제 본격적으로 테스트 환경 구축에 들어갈 것이다.
 
-![2017-10-23 4 59 50](https://user-images.githubusercontent.com/7088720/31878040-9e9691a2-b813-11e7-8413-e54dfafc9781.png)
+![Architecture](https://user-images.githubusercontent.com/7088720/31878040-9e9691a2-b813-11e7-8413-e54dfafc9781.png)
 
 ### 1. hub 준비
 
@@ -88,7 +86,7 @@ java -jar selenium-server-standalone-3.6.0.jar -role hub -hubConfig hubConfig.js
 
 hub서버가 실행될 port를 변경하는 등 설정은 커맨드라인 옵션 혹은 json 파일로 정의한다. [참고](http://www.seleniumhq.org/docs/07_selenium_grid.jsp#configuring-selenium-grid)
 
-FE개발랩에서는 Mac 에서 hub를 4444 port로 실행한다.
+위 설정을 이용하면 Hub를 4444 포트를 이용해서 실행한다.
 
 
 ###  2. 테스트를 수행할 PC에 브라우저 설치
@@ -98,7 +96,7 @@ Firefox와 Chrome은 두 운영체제 모두 지원하므로 편의를 위해 Wi
 
 Internet Explorer 각 버전과 Edge를 수행하려면 Windows 장비는 여러 대가 필요하다. (VM을 사용하는 경우 물리장비의 수는 1대일 수 있다)
 각 장비에는 Chrome, Firefox도 설치 되도록 조합하고, Safari를 테스트하는 OSX도 준비한다.
-Internet Explorer 8은 karma 지원에서 제외되어 테스트 수행에 폴리필이 필요하므로 제외하도록 하겠다.
+Internet Explorer 8은 karma 지원 브라우저에서 제외되어 테스트 수행에 폴리필이 필요하므로 이 글의 설명에서는 제외하도록 하겠다.
 
 이렇게 준비한 PC 환경은 아래와 같다.
 
@@ -115,7 +113,7 @@ Internet Explorer 8은 karma 지원에서 제외되어 테스트 수행에 폴�
 Safari의 경우 [Safari의 자동화 테스트](https://webkit.org/blog/6900/webdriver-support-in-safari-10/)를 참고하면 된다.
 
 hub와는 다르게 `-role node` 옵션과 `-nodeConfig nodeConfig.json` 옵션으로 역할 및 기타 옵션을 설정한다.
-실제 사용하는 설정 파일은 아래와 같다. 
+각 OS 및 브라우저를 가진 PC에서 실제 사용하는 설정 파일들은 아래와 같다. 
 
 (실제 hub의 주소는 별도의 ipv4주소를 사용한다. 설정파일 예시를 위해 임의의 도메인인 fe.test.com으로 설명한다.)
 
@@ -201,6 +199,7 @@ hub와는 다르게 `-role node` 옵션과 `-nodeConfig nodeConfig.json` 옵션�
   "hubHost": "fe.test.com"
 }
 ```
+
 - nodeConfig.jsom (OSX Sierra | Safari 10)
 ``` json
 {
@@ -226,7 +225,7 @@ hub와는 다르게 `-role node` 옵션과 `-nodeConfig nodeConfig.json` 옵션�
 
 설정 파일이 모두 준비가 되었다면, 각각의 PC에서 node 역할의 Selenium Standalone Server를 실행한다.
 
-Safari 브라우저는 hub와 동일한 Mac에서 5555 포트로 실행한다.
+Safari 브라우저는 Hub와 동일한 PC에서 5555 포트로 실행한다.
 
 ```
 java -jar selenium-server-standalone-3.6.0.jar -role node -nodeConfig nodeConfig.json
@@ -313,7 +312,11 @@ module.exports = function(config) {
         'Firefox-WebDriver',
         'Safari-WebDriver'
     ],
-    plugins: ['karma-webdriver-launcher'],
+    plugins: ['karma-jasmine','karma-webdriver-launcher', 'karma-spec-reporter'],
+    specReporter: {
+      suppressPassed: true,
+      suppressSkipped: true
+    },
     // 변경된 부분  - 끝
     
 
@@ -327,7 +330,8 @@ module.exports = function(config) {
 
 `customLaunchers`는 사용자가 정의하는 launcher들 이다. 앞서 설정한 Internet Explorer 8~11, Edge, Chrome, Firefox, Safari를 정의한다.
 `browsers`는 `karma start` 명령어가 실행될때 테스트를 수행할 브라우저들을 나열하는 배열이다. customLaunchers에서 테스트를 수행할 key값들을 적어놓았다.
-그리고 `plugins` 배열에는 위에서 설명한 `karma-webdriver-launcher`가 적혀있는데, package.json 파일에 아래처럼 `karma-webdriver-launcer`를 추가한 뒤 npm install 명령어를 실행해서 설치한다.
+그리고 `plugins` 배열에는 위에서 설명한 `karma-webdriver-launcher`와 ['karma-jasmine'](https://github.com/karma-runner/karma-jasmine), ['karma-spec-reporter'](https://github.com/mlex/karma-spec-reporter)가 적혀있다. 
+이 디펜던시들은 package.json 파일에 아래와 같이 추가한 뒤 npm install 명령어를 실행해서 설치한다.
 
 - package.json
 ``` json
@@ -341,7 +345,9 @@ module.exports = function(config) {
   "devDependencies": {
     "jasmine-core": "^2.8.0",
     "karma": "^1.7.0",
+    "karma-jasmine": "^1.1.0",
     "karma-chrome-launcher": "^2.2.0",
+    "karma-spec-reporter": "^0.0.31",
     "karma-webdriver-launcher": "git+https://github.com/nhnent/karma-webdriver-launcher.git#v1.1.0"
   }
 }
@@ -364,11 +370,22 @@ npm run test:multi
 
 ## 마무리
 
-이상으로 간단한 코드와 테스트를 로컬 PC가 아닌 별도의 다양한 환경에서 동시에 테스트 할 수 있게 되었다.
+이번 글은 Selenium을 이용한 다중 브라우저 자동화 테스트 환경 구축의 한가지 예시이다.
+브라우저 자동화 테스트를 위한 다른 방법으로는 [BrowserStack](https://www.browserstack.com/), [Sauce Labs](https://saucelabs.com/) 등의 서비스를 이용하는 방법도 있다.
+하지만 우리 FE개발랩은 소규모로 비용이 들지 않는 자동화 테스트 환경을 구축할 수 있고, 외부와 망 분리된 환경에서도 테스트가 가능한 점, Hub와 Node 모두 개발자와 같은 망 내에 있으므로 테스트 실행을 위해 소요되는 지연 시간도 짧다는 장점이 있어서 Selenium을 이용하고 있다.
 
-위의 과정은 Selenium을 이용한 다중 브라우저 자동화 테스트 환경 구축의 한가지 예시이다.
-다른 방법으로는 [BrowserStack](https://www.browserstack.com/), [Sauce Labs](https://saucelabs.com/) 등의 서비스가 있지만, 소규모로 비용이 들지 않는 자동화 테스트 환경을 구축할 수 있고, Hub와 Node 모두 같은 망 내에 있으므로 테스트 결과 및 실행에 드는 시간도 빠르다는 장점이 있어서 Selenium을 사용하고 있다.
+이상으로 간단한 소스코드와 테스트를 로컬 PC가 아닌 별도의 다양한 환경에서 테스트 할 수 있게 되었다.
+위에서 살펴본 기본적인 내용을 바탕으로 새로운 reporter를 추가하거나 Webpack 과 함께 사용하는 등 개발에 필요한 여러가지 모듈을 추가하여 테스트 및 생산성을 높이는데 도움이 되었으면 한다.
 
+# 참고
 
-
+- http://www.seleniumhq.org/docs/
+- http://www.seleniumhq.org/projects/webdriver/
+- https://webkit.org/blog/6900/webdriver-support-in-safari-10/
+- https://github.com/SeleniumHQ/selenium/wiki
+- https://github.com/karma-runner/karma-jasmine
+- https://github.com/mlex/karma-spec-reporter
+- https://www.browserstack.com/
+- https://saucelabs.com/
+- https://www.w3.org/TR/webdriver/
 
