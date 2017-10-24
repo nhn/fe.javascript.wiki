@@ -200,7 +200,7 @@ Hub와는 다르게 `-role node` 옵션과 `-nodeConfig nodeConfig.json` 옵션�
 }
 ```
 
-- nodeConfig.jsom (OSX Sierra | Safari 10)
+- nodeConfig.json (OSX Sierra | Safari 10)
 ``` json
 {
   "capabilities": [
