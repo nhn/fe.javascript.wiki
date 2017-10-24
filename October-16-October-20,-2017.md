@@ -24,9 +24,9 @@
 
 ### karma-webdriver-launcher
 karma가 WebDriver를 통해 각 브라우저에 자동화 테스트를 실행할 수 있게 해주는 모듈이다.
-이후 설명할 Selenium Standalone Server (hub)(이하 hub)에게 테스트를 수행하도록 정보를 전달한다.
+이후 설명할 Selenium Standalone Server (Hub)(이하 Hub)에게 테스트를 수행하도록 정보를 전달한다.
 
-FE개발랩은 개발자의 pc에 hub를 두는 것이 아닌, 별개의 PC로 따로 분리해서 관리하고 있다. 
+FE개발랩은 개발자의 PC에 Hub를 두는 것이 아닌, 별개의 PC로 따로 분리해서 관리하고 있다. 
 기존 karma-webdriver-launcher는 Hub의 로컬에 있는 karma와 연결만을 지원하므로 fork 하여 확장한 [github.com/nhnent/karma-webdriver-launcher](https://github.com/nhnent/karma-webdriver-launcher)를 이용한다.
 
 ### Selenium-WebDriver
@@ -45,7 +45,7 @@ Internet Explorer를 위한 WebDriver는 selenium에서 개발하여 제공하�
 
 1. 개발자의 로컬 pc에서 karma 명령어를 통해 브라우저 자동화 테스트 수행.
 2. `karma-webdriver-launcher`가 Selenium Standalone Server(Hub) (이하 Hub)로 자동화 테스트를 시작.
-3. hub는 들어온 테스트 요청의 브라우저 요구 조건에 맞는  Selenium Standalone Server(Node) (이하 Node)를 찾아서 각 Node 들에 테스트를 수행.
+3. Hub는 들어온 테스트 요청의 브라우저 요구 조건에 맞는  Selenium Standalone Server(Node) (이하 Node)를 찾아서 각 Node 들에 테스트를 수행.
 4. 테스트가 수행되는 Node는 WebDriver를 이용해서 브라우저를 실행하고 테스트가 개시된 개발자의 karma 서버로 접속하여 테스트를 수행 후 종료.
 5. 테스트 수행 결과 보고.
 
@@ -56,7 +56,7 @@ Internet Explorer를 위한 WebDriver는 selenium에서 개발하여 제공하�
 
 ![Architecture](https://user-images.githubusercontent.com/7088720/31878040-9e9691a2-b813-11e7-8413-e54dfafc9781.png)
 
-### 1. hub 준비
+### 1. Hub 준비
 
 Selenium Standalone Server를 다운받아 원하는 경로에 위치시킨다. [다운로드 링크](http://www.seleniumhq.org/download/)
 Server의 Hub와 Node의 역할을 부여하는 방법은 Java 명령어로 수행시 `-role` 옵션에 각 역할의 이름을 넘기면 된다. 
@@ -115,7 +115,7 @@ Safari의 경우 [Safari의 자동화 테스트](https://webkit.org/blog/6900/we
 Hub와는 다르게 `-role node` 옵션과 `-nodeConfig nodeConfig.json` 옵션으로 역할 및 기타 옵션을 설정한다.
 각 OS 및 브라우저를 가진 PC에서 실제 사용하는 설정 파일들은 아래와 같다. 
 
-(실제 hub의 주소는 별도의 ipv4주소를 사용한다. 설정파일 예시를 위해 임의의 도메인인 multi.test.com으로 설명한다.)
+(실제 Hub의 주소는 별도의 ipv4주소를 사용한다. 설정파일 예시를 위해 임의의 도메인인 multi.test.com으로 설명한다.)
 
 - nodeConfig.json (Windows 7 | Internet Explorer 9, Firefox)
 ``` json
@@ -365,7 +365,7 @@ npm run test:multi
 ```
 ![Test result](https://user-images.githubusercontent.com/7088720/31879087-2cd8697e-b817-11e7-9ce2-17de3c8cdb1c.png)
 
-테스트를 수행한 브라우저 들에서 테스트가 정상적으로 수행된 것을 확인할 수 있다.
+테스트를 수행한 브라우저들에서 테스트가 정상적으로 수행된 것을 확인할 수 있다.
 
 
 ## 마무리
