@@ -6,7 +6,7 @@
 ## Weekly Pick!
 > 원글 : https://medium.com/dev-channel/treebo-a-react-and-preact-progressive-web-app-performance-case-study-5e4f450d5299
 
-*역자 주: 직역이 어색한 경우 부득이 의역이 하였다. 또한 원문에서는 문어체로 사용되었으나 first-paint, time-to-interactive등 중요한 값을 이야기 하는 경우는 번역하지 않고 이탤릭으로 표현하였다.*
+*역자 주: 직역이 어색한 경우 부득이 의역 하였다. 또한 원문에서는 문어체로 사용되었으나 first-paint, time-to-interactive등 중요한 값을 이야기 하는 경우는 번역하지 않고 이탤릭으로 표현하였다.*
 
 # 프로그래시브 웹앱 성능에 대한 React, Preact 케이스 스터디 : Treebo
 
@@ -194,7 +194,7 @@ Preload의 한가지 단점은 크로스 브라우징이 되지 않는다는 것
 
 ![image](https://cdn-images-1.medium.com/max/2000/1*6PgaKR-HCQctzQVE7dIRqg.png)
 
-여기서 단점은 클라이언트와 서버 간 어느 정도 긴 시간 연결을 열어 두었기 때문에, 만약 대기 시간이 길어지게 되면 문제가 발생할 수 있다는 것이다. 트리보는 HTML 스트리밍을 하기 위해, `<head>`에 early chunk를 넣었다. 그다음에 메인 콘텐츠와 late chunk를 넣었어요. 이 모든 것들은 그 페이지에 삽입된다. 아래와 같이 말이다.
+여기서 단점은 클라이언트와 서버 간 어느 정도 긴 시간 연결을 열어 두었기 때문에, 만약 대기 시간이 길어지게 되면 문제가 발생할 수 있다는 것이다. 트리보는 HTML 스트리밍을 하기 위해, `<head>`에 early chunk를 넣었다. 그다음에 메인 콘텐츠와 late chunk를 넣었다. 이 모든 것들은 그 페이지에 삽입된다. 아래와 같이 말이다.
 
 ```js
 earlyChunk(route) {
@@ -393,7 +393,7 @@ Service Worker에서 Cache API를 사용하여, javascript를 캐싱하면 ([Jav
 Preact는 React ES2015 API에 상응하는 3kb 용량의 대체 라이브러리이다. Preact는 React 호환 레이어를 통해 React 에코 시스템에서 동작하면서도 높은 성능을 제공하기 위해 만들어졌다.
 
 Preact는 React의 Synthetic Event와 PropType validation을 제거하여 작은 용량만을 가진다.
-또한 아래의 특징도 가지고 있지요.
+또한 아래의 특징도 가지고 있다.
 * Virtual DOM을 직접 DOM에 diff
 * for, class 같은 props 허용
 * render에 props, state 전달
@@ -422,7 +422,7 @@ resolve: {
 
 이 접근 방식의 단점은 트리보의 경우 Preact가 React의 생태계(플러그인들)와 동일하게 작동하도록 몇 가지 workaround를 해야 했다는 것이다.
 
-React를 사용하려 한다면, 대부분(95%)의 경우 Preact를 사용할 수 있습니다. 나머지 5% 정도는 edge case를 해결하기 위해 버그를 신고해야 할지도 모른다.
+React를 사용하려 한다면, 대부분(95%)의 경우 Preact를 사용할 수 있다. 나머지 5% 정도는 edge case를 해결하기 위해 버그를 신고해야 할지도 모른다.
 
 *참고 : WebPageTest는 현재 인도에서 직접 실제 Moto G4를 테스트할 수 있는 방법을 제공하지 않으므로 "Mumbai - EC2 - Chrome - Emulated Motorola G (gen 4) - 3GSlow - Mobile"설정에서 성능 테스트를 수행했다. 이 내용을 보고 싶다면 [여기](https://gist.github.com/addyosmani/d2fc259e1f1d19b64ae0fcbdfac025a2)를 참조하자.*
 
@@ -538,7 +538,7 @@ moment.js의 크기를 최적화하기 위해 사용할 수 있는 webpack 플�
 
 ![image](https://cdn-images-1.medium.com/max/800/0*ZjW0M4b_xhN_GFaE.)
 
-moment.js 로케일을 제거하는 효과로 가장 큰 개선점은 vendor 번들 크기가 ~179kb에서 ~119kb로 떨어졌다는 것이다. vendor 번들은 제일 먼저 로드되는 모듈이다. 이 중요한 번들에서 작지 않은 60kb가 줄어든 것이다. 이 모든 것이 *first-interaction-time*을 크게 줄여줍니다. [여기](https://github.com/jmblog/how-to-optimize-momentjs-with-webpack)서 moment.js 최적화에 대해 더 자세히 읽어보자.
+moment.js 로케일을 제거하는 효과로 가장 큰 개선점은 vendor 번들 크기가 ~179kb에서 ~119kb로 떨어졌다는 것이다. vendor 번들은 제일 먼저 로드되는 모듈이다. 이 중요한 번들에서 작지 않은 60kb가 줄어든 것이다. 이 모든 것이 *first-interaction-time*을 크게 줄여준다. [여기](https://github.com/jmblog/how-to-optimize-momentjs-with-webpack)서 moment.js 최적화에 대해 더 자세히 읽어보자.
 
 ### 기존의 깊은 곳에 있는 dependencies 재사용
 트리보는 초기에 "qs"모듈을 사용하여 쿼리 문자열 작업을 하고 있었다. 트리보는 webpack-bundle-analyzer를 사용하여 "react-router"에는 "history"모듈이 포함되어 있으며, 이 모듈에는 "query-string"모듈이 포함되어 있음을 찾아냈다.
