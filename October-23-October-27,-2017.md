@@ -179,7 +179,7 @@ PRPL은 다음의 약자입니다 :
 
 ![image](https://cdn-images-1.medium.com/max/1000/1*wSy1jUPr08N8UKL_fHhXlw.png)
 
-"푸시 (Push)"는 HTTP/2를 지원하는 서버/브라우저에 맞게 디자인 된 번들하지 않은 빌드(unbundled build)를 하길 권장합니다. 이는 브라우저가 빠르게 *first-paint* 하면서도 캐시를 최적화하기 위함 입니다. 이러한 리소스의 전달은 `<link rel="preload">` 또는 [HTTP/2 Push](https://developers.google.com/web/fundamentals/performance/http2/#server-push)를 통해 효율적으로 시작 할 수 있습니다.
+"푸시 (Push)"패턴은 HTTP/2-서버/브라우저를 대상으로 하는 빌드는 번들링하지 않기를 권장합니다.(unbundled bulid) 이는 브라우저가 빠르게 *first-paint* 하면서도 캐시를 최적화하기 위함 입니다. 이러한 리소스의 전달은 `<link rel="preload">` 또는 [HTTP/2 Push](https://developers.google.com/web/fundamentals/performance/http2/#server-push)를 통해 효율적으로 시작 할 수 있습니다.
 
 트리보는 `<link rel="preload"/>`를 사용하여 미리 현재 경로의 chunk를 미리 로드하기로 했습니다. 이것은 *first-interactive-time*을 줄이는데 영향을 미칩니다. 왜냐하면 초기 번들들이 실행된 이후, Webpack이 현재 경로의 chunk를 서버에서 가져오려 할때면 이미 캐시에 있을 것이기 때문입니다. 이 작업으로 시간이 조금 줄어 들었고 *first-interactive*는 4.6초가 되었습니다.
 
