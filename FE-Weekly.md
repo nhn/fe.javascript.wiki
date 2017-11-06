@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2017
+* [October 30 - November 3, 2017](https://github.com/nhnent/fe.javascript/wiki/October-30---November-3,-2017): Napa.js: 멀티스레드 자바스크립트 런타임
 * [October 23 - October 27, 2017](https://github.com/nhnent/fe.javascript/wiki/October-23-October-27,-2017): 프로그래시브 웹앱 성능에 대한 React, Preact 케이스 스터디 : Treebo
 * [October 16 - October 20, 2017](https://github.com/nhnent/fe.javascript/wiki/October-16-October-20,-2017): Front-End 테스트 환경 2) 멀티 브라우저 테스트 환경 구축하기
 * [October 9 - October 13, 2017](https://github.com/nhnent/fe.javascript/wiki/October-9----October-13,-2017): 웹에서 최대 FPS : WebRender가 끊김(jank)을 없애는 방법
