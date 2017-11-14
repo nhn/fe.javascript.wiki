@@ -144,7 +144,7 @@ iedit은 실시간으로 수정 내용이 보이는 일괄 편집 기능이다. 
 
 ![36](https://user-images.githubusercontent.com/389021/32759174-60c1763e-c92b-11e7-93d1-67620eb1dd45.gif)
 
-그리고 텍스트기 때문에 당연히 iedit을 사용해 일괄로 변경도 가능하다.
+그리고 그랩버퍼도 텍스트 버퍼기 때문에 당연히 iedit을 사용해 일괄로 변경도 가능하다.
 
 ![37](https://user-images.githubusercontent.com/389021/32759175-60fab39a-c92b-11e7-9900-f1e1ee636fb6.gif)
 
