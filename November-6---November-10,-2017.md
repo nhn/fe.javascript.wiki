@@ -131,6 +131,22 @@ iedit은 실시간으로 수정 내용이 보이는 일괄 편집 기능이다. 
 
 사실 다른 개발 도구에서도 지원하는 기능이지만 직관적인 이 손맛은 iedit 만한 게 없다.
 
+### 프로젝트 내 grep 후 한개의 버퍼에서 모든 파일 수정: [[https://github.com/mhayashi1120/Emacs-wgrep][wgrep]]
+프로젝타일에서 살펴봤듯 그랩류 프로그램을 이용해 프로젝트 내 파일 내용을 검색할 수 있는데 그랩류 프로그램을 이용해 검색 결과를 버퍼로 만들면 그랩모드의 텍스트 형태로 결과가 만들어지는데 이때 wgrep을 사용할 수 있게 된다. wgrep은 한개의 버퍼로 여러개의 파일을 일괄 편집할 수 있게 해준다. 즉 검색된 결과 버퍼에서 내용을 수정하면 실제 파일에도 적용되게 할 수 있다는 것이다 (!)
+
+우선 검색을 해서 그랩 버퍼로 만들고
+
+![35](https://user-images.githubusercontent.com/389021/32759173-604c75d2-c92b-11e7-8149-a3fff4e7cf6b.gif)
+
+그렙 버퍼에서 wgrep을 활성화(C-c C-p)하고 내용을 수정한 뒤 저장(C-x C-s)한다. 편의상 각 파일들을 미리 열어두었다.
+
+![36](https://user-images.githubusercontent.com/389021/32759174-60c1763e-c92b-11e7-93d1-67620eb1dd45.gif)
+
+그리고 텍스트기 때문에 당연히 iedit을 사용해 일괄로 변경도 가능하다.
+
+![37](https://user-images.githubusercontent.com/389021/32759175-60fab39a-c92b-11e7-9900-f1e1ee636fb6.gif)
+
+나는 여기서 감동을 할 수 밖에 없었다.
 
 ### 자동 완성: [Company-mode](http://company-mode.github.io/)(컴패니모드)
 
