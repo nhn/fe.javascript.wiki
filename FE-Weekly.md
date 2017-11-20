@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2017
+* [November 13 - November 17, 2017](https://github.com/nhnent/fe.javascript/wiki/November-13---November-17,-2017): 리액트 HOC 집중 탐구 (1)
 * [November 6 - November 10, 2017](https://github.com/nhnent/fe.javascript/wiki/November-6---November-10,-2017): 이맥스와 함께하는 개발환경
 * [October 30 - November 3, 2017](https://github.com/nhnent/fe.javascript/wiki/October-30---November-3,-2017): Napa.js: 멀티스레드 자바스크립트 런타임
 * [October 23 - October 27, 2017](https://github.com/nhnent/fe.javascript/wiki/October-23-October-27,-2017): 프로그래시브 웹앱 성능에 대한 React, Preact 케이스 스터디 : Treebo
