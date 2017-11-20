@@ -117,7 +117,7 @@ function logger(f) {
   }
 }
 
-const add3Log = (logger(add3));
+const add3Log = logger(add3);
 
 console.log(add3Log(10)); // 13, 13
 console.log(add3Log(15)); // 18, 18
