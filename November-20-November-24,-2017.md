@@ -1,7 +1,7 @@
 ## Weekly Magazine
-* [Javascript Weekly] [Issue 362 — November 25, 2017](http://javascriptweekly.com/issues/362)
-* [FrontEnd Focus] [Issue 317 — November 23, 2017](http://frontendfocus.co/issues/317)
-* [Node Weekly] [Issue 215 — November 24, 2017](http://nodeweekly.com/issues/215)
+* [Javascript Weekly] [Issue 362 — November 24, 2017](http://javascriptweekly.com/issues/362)
+* [FrontEnd Focus] [Issue 317 — November 22, 2017](http://frontendfocus.co/issues/317)
+* [Node Weekly] [Issue 215 — November 23, 2017](http://nodeweekly.com/issues/215)
 
 ## Weekly Pick!
 > 작성자: 이민규
