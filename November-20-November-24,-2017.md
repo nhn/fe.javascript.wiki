@@ -1,3 +1,12 @@
+## Weekly Magazine
+* [Javascript Weekly] [Issue 362 — November 25, 2017](http://javascriptweekly.com/issues/362)
+* [FrontEnd Focus] [Issue 317 — November 23, 2017](http://frontendfocus.co/issues/317)
+* [Node Weekly] [Issue 215 — November 24, 2017](http://nodeweekly.com/issues/215)
+
+## Weekly Pick!
+> 작성자: 이민규
+
+
 # Redux-Saga: 사이드 이펙트 관리
 
 지난 1년 6개월 동안 [리액트](https://reactjs.org/), [리덕스](https://github.com/reactjs/redux)를 공부하고 활용해 웹 애플리케이션을 개발했다. 지금도 개발하고 있고, 여전히 비동기 처리와 같은 사이드 이펙트(Side effects)를 고민하고 있다. 리액트, 리덕스는 함수의 응용, 순수 함수, 불변성 등 함수형 프로그래밍을 지향한다. 그리고 사이드 이펙트를 원하지 않는다. 하지만 세상일은 뜻대로 되지 않는다는 말을 증명하듯 서비스는 사이드 이펙트 없이 개발할 수 없었다. 사실 처음에는 사이드 이펙트라는 개념도 몰랐다. 그냥 무언가 개발에 어려운 점이 있는데, 그 무언가가 무엇인지 표현도 못 했다.
