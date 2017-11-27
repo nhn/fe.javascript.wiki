@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2017
+* [November 20 - November 24, 2017](https://github.com/nhnent/fe.javascript/wiki/November-20---November-24,-2017): Redux-Saga: 사이드 이펙트 관리 
 * [November 13 - November 17, 2017](https://github.com/nhnent/fe.javascript/wiki/November-13---November-17,-2017): 리액트 HOC 집중 탐구 (1)
 * [November 6 - November 10, 2017](https://github.com/nhnent/fe.javascript/wiki/November-6---November-10,-2017): 이맥스와 함께하는 개발환경
 * [October 30 - November 3, 2017](https://github.com/nhnent/fe.javascript/wiki/October-30---November-3,-2017): Napa.js: 멀티스레드 자바스크립트 런타임
