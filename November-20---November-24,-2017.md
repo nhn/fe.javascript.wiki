@@ -56,7 +56,7 @@ Redux-Saga는 애플리케이션에서 필요한 사이드 이펙트를 별도�
 
 ### Saga의 방식
 
-처음 Redux-Saga를 접했을 때 어떤 개념인지까지는 그래도 좀 이해했지만, 리덕스의 액션과 Saga를 어떻게 구성하고 처리하는지는 여전히 감을 잡지 못했다. `effect`, `channel`, `task`, `blocking과 non-blocking`, `async`, `watcher`, `worker`, `fork`, `spawn` 등 Redux-Saga의 용어만으로도 경력이 얼마 안되는 FrontEnd 주니어를 바보로 만드는 데 충분했다. 지금 와서 보면, 저런 용어와 개념도 중요하지만 사실 그보다 선행되어야 할 것은 Saga의 흐름(Workflow)을 이해하는 것이 아닐까 생각한다. Saga는 액션을 연주하는 연주자처럼 보인다. Redux 애플리케이션은 액션을 통해 데이터(state)가 업데이트되고 뷰(View)가 변화한다. Saga는 이 액션과 데이터(state) 사이를 연주한다. 그리고 Saga의 [Beginner's tutorial](https://redux-saga.js.org/docs/introduction/BeginnerTutorial.html)을 보면서 Saga의 흐름을 이해하는 데 많은 도움이 됐다.
+처음 Redux-Saga를 접했을 때 어떤 개념인지까지는 그래도 좀 이해했지만, 리덕스의 액션과 Saga를 어떻게 구성하고 처리하는지는 여전히 감을 잡지 못했다. `effect`, `channel`, `task`, `blocking과 non-blocking`, `async`, `watcher`, `worker`, `fork`, `spawn` 등 Redux-Saga의 용어만으로도 경력이 얼마 안되는 FrontEnd 주니어를 바보로 만드는 데 충분했다. 지금 와서 보면, 저런 용어와 개념도 중요하지만 사실 그보다 선행되어야 할 것은 Saga의 흐름(Workflow)을 이해하는 것이 아닐까 생각한다. Saga는 액션을 연주하는 연주자처럼 보인다. Redux 애플리케이션은 액션을 통해 데이터(state)가 업데이트되고 뷰(View)가 변화한다. Saga는 이 액션과 데이터(state) 사이를 연주한다. 그리고 Saga의 [Beginner's tutorial](https://redux-saga.js.org/docs/introduction/BeginnerTutorial.html)을 보면서 Saga의 흐름을 조금 더 수월하게 이해할 수 있었다.
 
 1초마다 state가 1씩 증가하는 애플리케이션에는 두 가지 액션 `INCREMENT`와 `INCREMENT_ASYNC`가 있다. `INCREMENT`는 리듀서에서 받아서 직접 처리하는 액션으로 `state =+ 1` 코드를 처리한다. `INCREMENT_ASYNC`는 1초 후에 `state += 1`을 처리하고자 하는 액션이지만 직접적으로 리듀서에서 처리되지는 않는다. 대략적인 흐름은 다음과 같다.
 
@@ -129,7 +129,7 @@ function sagaMiddleware({getState, dispatch}) {
 1. 병렬 처리
 2. A 액션이 Dispatch 된 이후 B 액션의 Dispatch까지 한 번 더 기다린 이후 어떤 작업 처리
 3. 일괄적인 실패, 에러 처리
-4. React 컴포넌트의 성능 (일부 상황에 대해 컴포넌트의 Reconciliation을 방지할 수도 있다.)
+4. 리액트 컴포넌트의 성능 (일부 상황에 대해 컴포넌트의 Reconciliation을 방지할 수도 있다.)
 5. 비동기 코드들이 포함된 서비스 코드에 대한 테스트
 6. Socket 연동
 7. ...
