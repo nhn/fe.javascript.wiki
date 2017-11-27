@@ -33,16 +33,16 @@ _"사이드 이펙트는 함수의 스코프부터 사용자의 액션이나 네
 
 ## Redux-Saga
 
-Redux-Saga는 사이드 이펙트만을 관리하기 위해 만들어졌다. 리덕스가 처음 나왔을 때부터, 액션 생성자와 리듀서는 순수해야 하는데 사이드 이펙트는 어떻게 처리하는가에 대한 많은 의견이 있었고, Redux-Saga가 등장했다.
+Redux-Saga는 처음부터 사이드 이펙트를 관리하기 위해 만들어졌다. 리덕스가 처음 나왔을 때, 액션 생성자와 리듀서는 순수해야 하는데 사이드 이펙트는 어떻게 처리하는가에 대한 많은 의견이 있었다. 그리고 Redux-Saga가 등장했다.
 
 ![to-end-this-war](https://user-images.githubusercontent.com/12269563/33253239-d9d5cf20-d385-11e7-9fa3-763ce6ba48eb.jpg)
 (아마도 이렇게...?)
 
-Redux-Saga의 README를 조금만 더 보면,
+Redux-Saga의 README에는 다음과 같은 내용이 있다.
 
 > _The mental model is that a saga is like a separate thread in your application that's solely responsible for side effects. redux-saga is a redux middleware, which means this thread can be started, paused and cancelled from the main application with normal redux actions, it has access to the full redux application state and it can dispatch redux actions as well._
 
-위 설명을 보면, Redux-Saga는 애플리케이션에서 필요한 사이드 이펙트를 별도의 스레드로 분리해서 관리할 수 있고, 리덕스의 미들웨어로 리덕스의 액션은 스레드를 시작, 중지, 취소시킬 수 있다고 한다. 그런데 이렇게만 봐서는 좀 이해가 되지 않는 부분도 있었다. 일단 처음엔 `Saga`가 무엇인지도 몰랐다.
+Redux-Saga는 애플리케이션에서 필요한 사이드 이펙트를 별도의 스레드로 분리해서 관리할 수 있고, 리덕스의 미들웨어로 리덕스의 액션은 스레드를 시작, 중지, 취소시킬 수 있다고 한다. 그런데 이렇게만 봐서는 좀 이해가 되지 않는 부분도 있었다. 일단 처음엔 `Saga`가 무엇인지도 몰랐다.
 
 ### Saga
 
