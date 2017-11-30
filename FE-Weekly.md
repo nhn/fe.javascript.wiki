@@ -26,8 +26,7 @@
 * [June 19 - June 23, 2017](https://github.com/nhnent/fe.javascript/wiki/June-19---June-23,-2017) : npm 5에 대해 알아야 할 것들
 * [June 12 - June 16, 2017](https://github.com/nhnent/fe.javascript/wiki/June-12---June-16,-2017) : flexbox 스펙을 읽고 배운 11가지
 * [June 5 - June 9, 2017](https://github.com/nhnent/fe.javascript/wiki/June-5---June-9,-2017) : 웹 컴포넌트(2) - 커스텀 엘리먼트
-* [May 22 - May 26, 2017](https://github.com/nhnent/fe.javascript/wiki/May-22---May-26,-2017
-) : 모던 자바스크립트 애플리케이션 해부학
+* [May 22 - May 26, 2017](https://github.com/nhnent/fe.javascript/wiki/May-22---May-26,-2017) : 모던 자바스크립트 애플리케이션 해부학
 * [May 15 - May 19, 2017](https://github.com/nhnent/fe.javascript/wiki/May-15---May-19,-2017) : Redux Saga - WebSocket(socket.io) 이벤트 처리
 * [May 8 - May 12, 2017](https://github.com/nhnent/fe.javascript/wiki/May-8---May-12,-2017) : 자바스크립트의 재귀, PTC, TCO, STC 에 대한 모든 것
 * [April 24 - April 28, 2017](https://github.com/nhnent/fe.javascript/wiki/April-24---April-28,-2017) : 웹 컴포넌트(1): Keep calm and #UseThePlatform(침착하고 그 플랫폼을 써)
@@ -139,6 +138,6 @@
 * [April 13 — April 17, 2015](https://github.com/nhnent/fe.javascript/wiki/April-13-—-April-17,-2015) : ES6/Harmony의 arrow function 소개
 * [April 6 — April 10, 2015](https://github.com/nhnent/fe.javascript/wiki/April-6-—-April-10,-2015) : 요즘 "핫!"하다는 AngularJS2는 어떻게 렌더링 될까?
 * [March 30 — April 3, 2015](https://github.com/nhnent/fe.javascript/wiki/March-30-—-April-3,-2015) : AngularJS? 그게 뭔데?
-* [March 23 — March 27, 2015](https://github.com/nhnent/fe.javascript/wiki/March-23-—-March-27,-2015)
-* [March 16 — March 20, 2015](https://github.com/nhnent/fe.javascript/wiki/March-16-—-March-20,-2015)
-* [March 9 — March 13, 2015](https://github.com/nhnent/fe.javascript/wiki/March-9-—-March-13,-2015)
+* [March 23 — March 27, 2015](https://github.com/nhnent/fe.javascript/wiki/March-23-—-March-27,-2015) : JavaScript Weekly
+* [March 16 — March 20, 2015](https://github.com/nhnent/fe.javascript/wiki/March-16-—-March-20,-2015) : JavaScript Weekly
+* [March 9 — March 13, 2015](https://github.com/nhnent/fe.javascript/wiki/March-9-—-March-13,-2015) : JavaScript Weekly
