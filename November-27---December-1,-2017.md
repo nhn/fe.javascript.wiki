@@ -31,7 +31,7 @@ tl;dr: less code = less parse/compile + less transfer + less to decompress
 * **사용자가 필요로 하는 코드만 전송한다.** 코드 분리(code-splitting)가 도움이 될 수 있다.
 * **[축소](https://developers.google.com/web/fundamentals/performance/optimizing-content-efficiency/optimize-encoding-and-transfer)한다.** (ES5를 위한 Uglify, [bable-minify](https://github.com/babel/minify) 또는 ES2015를 위한 [uglify-es](https://github.com/babel/minify) 사용)
 * **[크게 압축](https://developers.google.com/web/fundamentals/performance/optimizing-content-efficiency/optimize-encoding-and-transfer)한다.** ([Brotli](https://www.smashingmagazine.com/2016/10/next-generation-server-compression-with-brotli/)~[q11](https://twitter.com/paulcalvano/status/924660429846208514), Zopfli 또는 gzip 사용)
-Brotil는 gzip보다 압축률이 좋다.
+Brotli는 gzip보다 압축률이 좋다.
 이것은 CertSimple의 자바스크립트 바이트 압축 크기를 [17%](https://speakerdeck.com/addyosmani/the-browser-hackers-guide-to-instant-loading?slide=30) 절약하고 LinkedIn의 로드 시간을 [4%](https://engineering.linkedin.com/blog/2017/05/boosting-site-speed-using-brotli-compression) 절약하는데 도움이 되었다.
 * **사용하지 않는 코드를 제거한다.**
 [개발자 도구 코드 커버리지(DevTools code coverage)](https://developers.google.com/web/updates/2017/04/devtools-release-notes)로 식별한다.
