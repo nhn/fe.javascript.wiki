@@ -35,7 +35,7 @@ Brotil는 gzip보다 압축률이 좋다.
 이것은 CertSimple의 자바스크립트 바이트 압축 크기를 [17%](https://speakerdeck.com/addyosmani/the-browser-hackers-guide-to-instant-loading?slide=30) 절약하고 LinkedIn의 로드 시간을 [4%](https://engineering.linkedin.com/blog/2017/05/boosting-site-speed-using-brotli-compression) 절약하는데 도움이 되었다.
 * **사용하지 않는 코드를 제거한다.**
 [개발자 도구 코드 커버리지(DevTools code coverage)](https://developers.google.com/web/updates/2017/04/devtools-release-notes)로 식별한다.
-코드 제거에 대해서는 [트리 쉐이킹(tree-shaking)](https://webpack.js.org/guides/tree-shaking/), Moment.js와 같은 라이브러리를 위한 [lodash-babel-plugin](https://github.com/lodash/babel-plugin-lodash)이나 Webpack의 [ContextReplacementPlugin](https://iamakulov.com/notes/webpack-front-end-size-caching/#moment-js)과 같은 [클로저 컴파일러(Colsure Compiler)](https://developers.google.com/closure/compiler/)의 고급 최적화 및 라이브러리 트리밍 플러그인을 참조하라.
+코드 제거에 대해서는 [트리 쉐이킹(tree-shaking)](https://webpack.js.org/guides/tree-shaking/), [클로저 컴파일러(Colsure Compiler)](https://developers.google.com/closure/compiler/)의 고급 최적화와 [lodash-babel-plugin](https://github.com/lodash/babel-plugin-lodash)와 같은 라이브러리 트리밍 플러그인을 참조하라.
 모던 브라우저에서는 미리 트랜스파일링하는 기능을 막기 위해 babel-preset-env와 browserlist를 사용한다.
 고급 개발자들은 [웹팩 번들 파일 분석기](https://github.com/webpack-contrib/webpack-bundle-analyzer)를 사용해 불필요한 의존성들을 제거한다.
 * **[캐싱](https://developers.google.com/web/fundamentals/performance/optimizing-content-efficiency/http-caching)하여 네트워크 순회를 최소화한다.**
