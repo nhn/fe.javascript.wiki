@@ -1,6 +1,6 @@
 ## Weekly Magazine
 * [Javascript Weekly] [Issue 363 — December 1, 2017](http://javascriptweekly.com/issues/363)
-* [FrontEnd Focus] [Issue 381 — November 29, 2017](https://frontendfoc.us/issues/318)
+* [FrontEnd Focus] [Issue 318 — November 29, 2017](https://frontendfoc.us/issues/318)
 * [Node Weekly] [Issue 216 — November 30, 2017 ](https://nodeweekly.com/issues/216)
 
 ## Weekly Pick!
