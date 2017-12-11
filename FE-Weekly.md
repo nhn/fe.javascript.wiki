@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2017
+* [December 4 - December 8, 2017](https://github.com/nhnent/fe.javascript/wiki/December-4---December-8,-2017): 웹이 나아갈 길을 Sonarwhal로 검사하자
 * [November 27 - December 1, 2017](https://github.com/nhnent/fe.javascript/wiki/November-27---December-1,-2017
 ): 자바스크립트의 비용 
 * [November 20 - November 24, 2017](https://github.com/nhnent/fe.javascript/wiki/November-20---November-24,-2017): Redux-Saga: 사이드 이펙트 관리 
