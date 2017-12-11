@@ -29,16 +29,16 @@ Sonawhal은 한 웹 커뮤니티에서 만든 검사 도구이다. 오픈소스�
 
 항상 최신의 지식으로 유지하는 것이 이 탐지 도구를 개발하게 한 원동력이다. 당신이 갓 시작한 개발자건, 학생이건, 10년 이상의 경험이 있건 Sonarwhal팀은  모든 브라우저에서 잘 동작하는 당신의 웹사이트를 만드는 것을 돕는다.
 
-현재 Sonarwhal은 5개의 모범 실무 범주를 확인한다. 접근성, 상호 운용성, 성능, Progressive Web Apps, 보안이다. 각각의 확인은 규칙(rule)이라고 불린다. 여러분은 자신만의 규칙을 만들어서 프로젝트에 특화된 지침을 따르도록할 수 있다. (예를들어 통계 지표 검증이나, 페이지의 형태 등 이 있다.)
+현재 Sonarwhal은 5개의 모범 실무 범주를 확인한다. [접근성, 상호 운용성, 성능, Progressive Web Apps, 보안](https://sonarwhal.com/docs/user-guide/rules/)이다. 각각의 확인은 규칙(rule)이라고 불린다. 여러분은 [자신만의 규칙을 만들어서](https://sonarwhal.com/docs/contributor-guide/rules/) 프로젝트에 특화된 지침을 따르도록할 수 있다. (예를들어 통계 지표 검증이나, 페이지의 형태 등 이 있다.)
 
 Sonarwhal 사용에는 두 가지 방법이 있다.
 
-1. 온라인 검사기 버전. 공개된 웹사이트를 빠르고 쉽게 검사할 수 있다.
-2. 명령 줄 도구. 검사의 설정을 원하는 대로 수정하거나, 개발과정에 포함기 위해 사용할 수 있다.
+1. [온라인 검사기](https://sonarwhal.com/scanner) 버전. 공개된 웹사이트를 빠르고 쉽게 검사할 수 있다.
+2. [명령 줄 도구](https://npmjs.com/packages/sonarwhal). 검사의 설정을 원하는 대로 수정하거나, 개발과정에 포함하기 위해 사용할 수 있다.
 
 
 ## 온라인 검사기
-온라인 검사기는 간소화된 웹사이트 검사 방법을 제공한다. URL을 입력하면 여러분은 웹 페이지 검사 결과를 영구적 링크로 받아볼 수 있다. 그리고 그 주소를 언제든 공유하고 재방문할 수 있다.
+[온라인 검사기](https://sonarwhal.com/scanner)는 간소화된 웹사이트 검사 방법을 제공한다. URL을 입력하면 여러분은 웹 페이지 검사 결과를 영구적 링크로 받아볼 수 있다. 그리고 그 주소를 언제든 공유하고 재방문할 수 있다.
 
 ![](https://media.24ways.org/2017/drescher/scanner.gif)
 
@@ -126,21 +126,21 @@ Sonarwhal https://example.com
 
 ![](https://media.24ways.org/2017/drescher/delorean.png)
 
-Microsoft Edge팀인 우리는, 개발자들이 멋진 웹사이트를 개발하는 데 도움을 주는데에 몰두해있다. 매일 많은 웹사이트가 우리의 이슈 추적 시스템으로 들어오는 것을 보고 있다.(그런 버그들을 작성해 주는 것에 감사를 전한다. 그들은 Microsoft Edge를 더욱더 좋게 만들고 있다) 계속해서 발생하는 몇 가지 이슈들은 안타까운 실수이거나, 뒤떨어진 '모범 실무들'이며 반드시 피해야 한다. 그래서 우리는 이 도구를 만들어서 모두가 웹을 더 좋은 모습으로 만들도록 돕고 있다.
+Microsoft Edge팀인 우리는, 개발자들이 멋진 웹사이트를 개발하는 데 도움을 주는데에 몰두해있다. 매일 많은 웹사이트가 우리의 [이슈 추적 시스템](https://developer.microsoft.com/en-us/microsoft-edge/platform/issues/)으로 들어오는 것을 보고 있다.(그런 버그들을 작성해 주는 것에 감사를 전한다. 그들은 Microsoft Edge를 더욱더 좋게 만들고 있다) 계속해서 발생하는 몇 가지 이슈들은 안타까운 실수이거나, 뒤떨어진 '모범 실무들'이며 반드시 피해야 한다. 그래서 우리는 이 도구를 만들어서 모두가 웹을 더 좋은 모습으로 만들도록 돕고 있다.
 
 우리가 Sonarwhal을 만들기로 했을 때, 우린 사람들이 더 좋은, 최신 기술의 코드를 그들의 웹 사이트에 사용하길 바랐다. 우리는 sonarwhal을 누구에게나 유용하게 사용하기를 바라므로, 초기에 우리가 사용했던 3가지 지침을 정했다:
 
 1. **커뮤니티에 의해 주도된다.** 우리는 커뮤니티의 가장 큰 관심사를 위해 개발한다. 웹을 모두의 것이며 이 프로젝트 또한 그렇다. 오픈소스이기 때문만 아니다. 우리도 JS Foundation에 기부하고 있고, 개인이나 단체 모두의 협업을 환영하는 포괄적인 관리 모델도 가지고 있다.
 2. **사용자 중심적으로 개발하라.** 우리는 사용자를 중심에 두고 Sonarwhal을 여러분이 하고자 하는 것들을 여러분의 기술 역량이 어떻든 간에 설정하기 쉽게 만들기를 원한다.
-3. **협업하라.** 우리는 이미 발명된 것에 대해 재발명하려 하지 않는다. 그래서 우리는 기존에 존재하는 웹사이트를 만들기 위한 도구와 서비스들과 협업한다. 예를들자면 aXe, synk.io, Cloudinary 등이 있다.
+3. **협업하라.** 우리는 이미 발명된 것에 대해 재발명하려 하지 않는다. 그래서 우리는 기존에 존재하는 웹사이트를 만들기 위한 도구와 서비스들과 협업한다. 예를들자면 [aXe](https://www.deque.com/blog/microsoft-selects-deque-axe-sonar-project/), [synk.io](https://snyk.io/blog/announcing-snyk-in-sonar/), [Cloudinary](https://cloudinary.com/blog/cloudinary_offers_support_for_sonar/) 등이 있다.
 
 이것은 시작에 불과하며 우리는 여전히 해야 할 일이 많다. 우리는 앞으로의 릴리스를 위한 끝내주는 기능들을 열심히 목록으로 만드는 중이다. 그 기능들은 다음과 같다:
 
-- 성능, 접근성, 보안, Progressive Web Apps 등을 위한 다양한 새로운 규칙들
+- [성능](https://github.com/sonarwhal/sonar/labels/rule-category%3Aperformance), [접근성](https://github.com/sonarwhal/sonar/labels/rule-category%3Aa11y), [보안](https://github.com/sonarwhal/sonar/labels/rule-category%3Asecurity), [Progressive Web Apps](https://github.com/sonarwhal/sonar/labels/rule-category%3Apwa) 등을 위한 다양한 새로운 규칙들
 - Visual Studio Code를 위한 플러그인: 우리는 Sonarwhal을 통해 여러분이 더 나은 웹사이트를 개발하길 원하며, 그것이 여러분의 에디터보다 좋을 것이다.
 - 온라인 서비스를 위한 환경 설정 옵션: 기반시설을 미세 조정을 통해 우리의 스캐너 규칙 설정이 잠겨있지만, 우리는 더 나아가 명령 줄 도구의 사용자 정의 옵션을 온라인에서도 지원하려고 준비 중이다.
 
 이것은 웹 커뮤니티를 위한, 웹 커뮤니티에 의한 도구이다. 여러분이 Sonarwhal에 관심을 가지거나, 더 좋은 웹을 만들고 싶거나, Sonarwhal에 기여하기를 원한다면 우리에게 연락하길 바란다. 우리의 이슈 중 몇 가지는 여러분이 도울 수 있을지 모른다.
-Sonarwhal을 알기 위해 Github organization도 방문하는 것도 잊지 마라. PR은 언제나 여러분에게 열려있다.
+Sonarwhal을 알기 위해 [Github organization](https://github.com/sonarwhal)도 방문하는 것도 잊지 마라. PR은 언제나 여러분에게 열려있다.
 
-@NarwhalNellie Twitter로 스캐너에 대해 어떻게 생각하는지 여러분의 의견을 알려주길 기다리겠다. 우리와 함께 웹의 미래를 검사하자!
+[@NarwhalNellie Twitter](https://twitter.com/narwhalnellie)로 스캐너에 대해 어떻게 생각하는지 여러분의 의견을 알려주길 기다리겠다. 우리와 함께 웹의 미래를 검사하자!
