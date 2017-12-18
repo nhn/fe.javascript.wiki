@@ -674,9 +674,9 @@ export default base =>
 ```
 
 ## 컴포넌트들: todoList.js, todoItem.js, todoInput.js, todoToolbar.js
-### connectedCallback / disconnectedCallback
 Todo 애플리케이션을 구성하는 개별 컴포넌트들을 정의한다. *todoApp.js* 코드를 보면 `<todo-list>`, `<todo-toolbar>`등의 형태로 사용하는 것을 확인할 수 있다.
 
+### connectedCallback / disconnectedCallback
 ```javascript
 import { toggle, remove, replace } from '../libs/actions';
 ...
