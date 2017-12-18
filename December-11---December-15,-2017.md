@@ -322,7 +322,7 @@ const style = html`
 `;
 ...
 ```
-`render`함수가 조금 복잡졌다. **lit-HTML** `html` 템플릿 리터럴 함수는 템플릿 리터럴을 인자로 받아 **HTMLTemplateElement**를 포함하는 오브젝트 **TemplateResult**를 반환한다.
+`render`함수가 조금 복잡해졌다. **lit-HTML** `html` 템플릿 리터럴 함수는 템플릿 리터럴을 인자로 받아 **HTMLTemplateElement**를 포함하는 오브젝트 **TemplateResult**를 반환한다.
 `${something}`에는 변수나 상수표현 이외에도 **TemplateResult**, **Promise**, **Array**, **Iterables** 등을 지원한다.
 여러 방식을 조합하여 자유롭게 템플릿을 구성하면 된다.
 위의 코드에서도 템플릿이 복잡해 보이지 않게 `<style>`, `<input>`등을 분리한 후, `html` 템플릿 리터럴을 중복하여 사용하고 있다.
