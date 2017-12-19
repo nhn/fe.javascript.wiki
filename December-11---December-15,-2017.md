@@ -17,7 +17,7 @@
 글을 읽기 전에 아래의 링크에서 예제 페이지를 열어두고 시작하자.
 > [Todo Web Components 앱 저장소](https://github.com/kyuwoo-choi/todo-web-components)
 
-> [Todo Web Components 앱 데모](https://github.com/kyuwoo-choi/todo-web-components)
+> [Todo Web Components 앱 데모](https://kyuwoo-choi.github.io/todo-web-components/)
 
 이번 글에서 사용하는 [Todo Web Components](https://github.com/kyuwoo-choi/todo-web-components) 예제는 [TodoMVC](http://todomvc.com/)를 따라 만들었다.
 [TodoMVC](http://todomvc.com/)는 수 많은 프론트엔드 프레임워크 중에 선택을 해야 하는 개발자를 돕기 위해 만들어졌다.
