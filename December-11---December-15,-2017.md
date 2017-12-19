@@ -1,3 +1,8 @@
+## Weekly Magazine
+* [Javascript Weekly] [Issue 365 — December 15, 2017](http://javascriptweekly.com/issues/365)
+* [FrontEnd Focus] [Issue 320 — December 13, 2017](https://frontendfoc.us/issues/320)
+* [Node Weekly] [Issue 218 — December 14, 2017 ](https://nodeweekly.com/issues/218)
+
 ## Weekly Pick!
 > 원글 : 최규우(FE개발랩)
 
