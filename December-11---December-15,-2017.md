@@ -105,10 +105,10 @@ npm run serve
 이처럼 커스텀 엘리먼트를 사용하는 입장에서는 자바스크립트 파일과 태그를 하나를 사용하는 것뿐으로 매우 편리하다.
 
 ## todoApp.js: 애플리케이션 컴포넌트
-### imports
 *todoApp.js*는 *src/components*에서 찾을 수 있으며, 위 *index.html*에서 사용한 `<todo-app>`태그를 커스텀 엘리먼트로 정의한다.
 더불어 하나의 애플리케이션으로서 필요한 **API**도 제공하고 있다.
 
+### imports
 ```javascript
 import { html } from 'lit-html';
 
