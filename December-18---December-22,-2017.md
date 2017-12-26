@@ -63,7 +63,7 @@
 
 ### contentEditable
 
-글자의 입력과 문서의 표현을 Canvas로 표현한 [에디터](https://github.com/danielearwicker/carota)도 있고 [WebODF](http://webodf.org/)의 [ODT Editor](http://www.webodf.org/demo/ci/wodotexteditor-0.5.9/localeditor.html)처럼 SVG를 사용할 수도 있다. HTML을 사용하지만 커서의 입력 기능과 커서 렌더링을 따로 구현하는 [에디터](https://github.com/nhnent/tui.editor)도 있다. contentEditable은 말도 많고 탈도 많은 기능이지만 누가 뭐래도 가장 빠르게 편집 기능을 지원할 수 있는 방법이다.
+글자의 입력과 문서의 표현을 Canvas로 표현한 [에디터](https://github.com/danielearwicker/carota)도 있고 [WebODF](http://webodf.org/)의 [ODT Editor](http://www.webodf.org/demo/ci/wodotexteditor-0.5.9/localeditor.html)처럼 SVG를 사용할 수도 있다. HTML을 사용하지만 커서의 입력 기능과 커서 렌더링을 따로 구현하는 [Toast UI Editor](https://github.com/nhnent/tui.editor)도 있다. contentEditable은 말도 많고 탈도 많은 기능이지만 누가 뭐래도 가장 빠르게 편집 기능을 지원할 수 있는 방법이다.
 
 #### contentEditable의 장점
 
