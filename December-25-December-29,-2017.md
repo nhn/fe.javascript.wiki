@@ -71,9 +71,9 @@ Good: ‘098057fbf586fd939a034da9b1175b2f06cb2b261c4879246688647d699ddde8’
 ```js
 Example to hash:
 {
-last_name: ‘Divine’,
-first_name: ‘Patrick’,
-count: 0,
+  last_name: ‘Divine’,
+  first_name: ‘Patrick’,
+  count: 0,
 }
 
 Difficulty 0 (Found on 1st Attempt):
