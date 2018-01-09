@@ -7,13 +7,13 @@
 ## Weekly Pick!
 > 원글 : https://medium.com/@pddivine/bitcoin-mining-under-the-hood-an-example-in-javascript-e90ad99c6713
 
-# Render Prop 을 사용하자!
+# Render Prop을 사용하자!
 
-몇달 전에 나는 이런 내용을 [트위터에 올렸다](https://twitter.com/mjackson/status/885910701520207872?ref_src=twsrc%5Etfw&ref_url=https%3A%2F%2Fcdb.reacttraining.com%2Fmedia%2F81d51832a444ecc437fa9288cc33d28a%3FpostId%3D50de598f11ce).
+몇 달 전에 나는 이런 내용을 [트위터에 올렸다](https://twitter.com/mjackson/status/885910701520207872?ref_src=twsrc%5Etfw&ref_url=https%3A%2F%2Fcdb.reacttraining.com%2Fmedia%2F81d51832a444ecc437fa9288cc33d28a%3FpostId%3D50de598f11ce).
 
 > 나는 일반 컴포넌트와 render prop을 이용해서 당신이 HOC로 하고 있는 무엇이든 할 수 있다. 덤벼라 (Come fight me).
 
-나는 많은 리액트 코드베이스에서 재사용을 위해 사용되고 있는 유명한 방식인 HOC(Higher Order Component) 패턴이 일반 컴포넌트와 “render prop” 으로 100% 대체될 수 있다고 제안했다. “덤벼라” 라고 했던 부분은, 나머지 리액트 커뮤니티를 친근하게 비꼬면서 좋은 토론을 이끌어내려 했던 것이었는데,  결국 나는 내가 말하고자 하는 바를 140글자 내에 온전히 표현할 수 없는 무능력함에 절망할 수 밖에 없었다. 대신에 나는 좀더 긴 글을 써서 기존의 글을 재평가 받기로 결심했다.
+나는 많은 리액트 코드베이스에서 재사용을 위해 사용되고 있는 유명한 방식인 HOC(Higher Order Component) 패턴이 일반 컴포넌트와 "render prop" 으로 100% 대체될 수 있다고 제안했다. "덤벼라" 라고 했던 부분은, 나머지 리액트 커뮤니티를 친근하게 비꼬면서 좋은 토론을 이끌어내려 했던 것이었는데,  결국 나는 내가 말하고자 하는 바를 140글자 내에 온전히 표현할 수 없는 무능력함에 절망할 수 밖에 없었다. 대신에 나는 좀더 긴 글을 써서 기존의 글을 재평가 받기로 결심했다.
 
 [타일러](https://twitter.com/tylercollier)가 2주 전 나에게 [Phoenix ReactJS 밋업](https://www.meetup.com/Phoenix-ReactJS/events/242296327/)에서 발표를 해달라고 요청했을 때, 나는 이 생각을 좀더 발전시킬 좋은 기회라고 생각했다. 그 주에 이미 나는 [리액트 기초와 상급 리액트 워크샵](https://reacttraining.com/)을 위해 Phoenix에 있을 예정이었고, [4월에 그곳에서 강연을 했던](https://www.youtube.com/watch?v=hEGg-3pIHlE) 내 사업 파트너인 [Ryan](https://medium.com/@ryanflorence)으로부터 그 밋업에 대한 좋은 이야기를 들었었다.
 
@@ -27,7 +27,7 @@
 
 나는 HOC가 해결하려고 하는 주된 문제인 **코드 재사용**에 대해 논의하면서 발표를 시작했다.
 
-React.createClass 를 사용하던 2015년 쯤으로 돌아가보자. 마우스의 위치를 트랙킹하면서 화면에 출력해주는 간단한 리액트 앱을 만들었다고 가정해 본다면, 코드는 아마 다음과 같을 것이다.
+`React.createClass` 를 사용하던 2015년 즈음으로 돌아가보자. 마우스의 위치를 트랙킹하면서 화면에 출력해주는 간단한 리액트 앱을 만들었다고 가정한다면, 코드는 아마 다음과 같을 것이다.
 
 ```js
 import React from 'react'
@@ -194,12 +194,13 @@ HOC로부터 반환되는 컴포넌트는 자신이 감싸고 있는 컴포넌�
 
 믹스인과 HOC의 단점들을 피할 수 있는 또다른 코드 재사용 기법이 있다. [React Training](https://reacttraining.com/)에서, 우리는 이 기법을 "Render Props" 라고 부른다.
 
-내가 처음 render prop을 본 건 React Europe에서 [Cheng Lou](https://medium.com/@chenglou)의 [react-motion 발표](https://www.youtube.com/watch?v=1tavDv5hXpo)를 볼 때였는데,
-삽입된 애니메이션 값들을 부모 컴포넌트와 공유하기 위해 사용하는 `<Motion Children>` API에서 사용되고 있었다. 이 기법을 정의해 보라고 한다면, 이렇게 말 할 수 있을 같다.
+내가 render prop을 처음 본 건 React Europe에서 [Cheng Lou](https://medium.com/@chenglou)의 [react-motion 발표](https://www.youtube.com/watch?v=1tavDv5hXpo)를 볼 때였는데,
+삽입된 애니메이션 값들을 부모 컴포넌트와 공유하기 위해 사용하는 `<Motion Children>` API에서 사용되고 있었다. 
+이 기법을 정의해 보라고 한다면, 이렇게 말 할 수 있을 같다.
 
-> render prop은 컴포넌트가 무엇을 렌더링해야 할지를 알기 위해 사용하는 함수 prop 이다.
+> render prop은 컴포넌트가 무엇을 렌더링해야 할 지를 알기 위해 사용하는 함수 prop이다.
 
-더 일반적으로 말하자면, 아이디어는 다음과 같다. 행위를 공유하기 위해 "첨가(mixing in)" 하거나 컴포넌트를 장식하는 대신에, **그저 상태를 공유하기 위해 사용할 수 있는 함수 prop를 이용해서 일반 컴포넌트를 렌더링하면 된다.**
+더 일반적으로 말하자면, 개념은 다음과 같다. 행위를 공유하기 위해 "첨가(mixing in)" 하거나 컴포넌트를 장식하는 대신에, **그저 상태를 공유하기 위해 사용할 수 있는 함수 prop를 이용해서 일반 컴포넌트를 렌더링하면 된다.**
 
 위의 예제를 이어가보면, `withMouse` HOC를 단순화하여 함수 형식의 `render` prop을 받는 일반 `<Mouse>` 컴포넌트로 만들 수 있다. 그러면 `<Mouse>`의 `render` 메소드 내에서, 무엇을 렌더링할 지를 알기 위해 해당 prop을 사용할 수 있다!
 
@@ -284,7 +285,7 @@ const withMouse = (Component) => {
 }
 ```
 
-주의 깊은 독자들은 아마 React Router의 코드베이스에 있는 실제 `withRouter` HOC가 [render prop](https://github.com/ReactTraining/react-router/blob/f77440ec9025d463c6713039ab1a6db1faca99bb/packages/react-router/modules/withRouter.js#L13) 으로 구현되었다는 것을 눈치챘을 것이다!
+주의 깊은 독자들은 아마 React Router의 코드베이스에 있는 실제 `withRouter` HOC가 [render prop](https://github.com/ReactTraining/react-router/blob/f77440ec9025d463c6713039ab1a6db1faca99bb/packages/react-router/modules/withRouter.js#L13)으로 구현되었다는 것을 눈치챘을 것이다!
 
 더 나아가서, 당신의 코드베이스에서 render prop을 적용해보자! 몇가지 HOC를 찾아서 일반 컴포넌트와 render prop으로 변경해 보자.
 하면 할 수록, HOC를 위한 많은 불필요한 코드들이 사라지고, 리액트가 우리에게 주는 (엄청나게 멋진 😎) 동적 조합 모델의 더 많은 이점들을 누리기 시작할 것이다.
