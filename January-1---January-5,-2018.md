@@ -5,7 +5,7 @@
 * [Node Weekly] [Issue 219 — December 21, 2017 ](https://nodeweekly.com/issues/219)
 
 ## Weekly Pick!
-> 원글 : https://medium.com/@pddivine/bitcoin-mining-under-the-hood-an-example-in-javascript-e90ad99c6713
+> 원글 : https://cdb.reacttraining.com/use-a-render-prop-50de598f11ce
 
 # Render Prop을 사용하자!
 
