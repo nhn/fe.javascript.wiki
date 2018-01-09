@@ -1,8 +1,10 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
+### 2018
+* [January 1 - January 5, 2018](https://github.com/nhnent/fe.javascript/wiki/January-1---January-5,-2018) : Render Prop을 사용하자!
 
 ### 2017
-* [December 25 December 29, 2017](https://github.com/nhnent/fe.javascript/wiki/December-25-December-29,-2017): 비트코인 채굴이란 무엇인가?
+* [December 25 - December 29, 2017](https://github.com/nhnent/fe.javascript/wiki/December-25-December-29,-2017): 비트코인 채굴이란 무엇인가?
 * [December 18 - December 22, 2017](https://github.com/nhnent/fe.javascript/wiki/December-18---December-22,-2017): 웹 워드프로세서 기초 만들어 보기(1)
 * [December 11 - December 15, 2017](https://github.com/nhnent/fe.javascript/wiki/December-11---December-15,-2017): 웹 컴포넌트(5) - lit-html로 React 처럼 코딩하기
 * [December 4 - December 8, 2017](https://github.com/nhnent/fe.javascript/wiki/December-4---December-8,-2017): 웹이 나아갈 길을 Sonarwhal로 검사하자
