@@ -100,13 +100,13 @@ const App = React.createClass({
 ReactDOM.render(<App/>, document.getElementById('app'))
 ```
 
-문제는 해결됐다. 그렇지 않나? 이제 누구든 쉽게 `MouseMixin`을  자신의 컴포넌트 클래스에 “첨가(mix in)”해서 `this.state`에 있는 `x`와 `y` 값을 얻을 수 있다!
+문제는 해결됐다. 그렇지 않나? 이제 누구든 쉽게 `MouseMixin`을  자신의 컴포넌트 클래스에 "첨가(mix in)"해서 `this.state`에 있는 `x`와 `y` 값을 얻을 수 있다!
 
 ## HOC는 새로운 믹스인이다.
 
 이후, 작년(2016년)에 ES6 클래스가 출현했고, 리액트 팀은 `createClass` 대신에 ES6 클래스를 쓰기로 결정했다. 이는 현명한 판단이었다. 자바스크립트가 이미 내장된 클래스 모델을 갖고 있는데 누가 자신만의 것을 만들기를 원하겠는가?
 
-하지만 문제가 하나 있었는데, **ES6 클래스는 믹스인을 지원하지 않는다** 는 것이었다. 또한 믹스인은 ES6의 클래스 명세에 속하지 않는다는 사실 외에 다른 문제점들도 갖고 있었는데, 이는 [리액트 블로그에 있는 Dan의 글](https://facebook.github.io/react/blog/2016/07/13/mixins-considered-harmful.html)에 상세하게 설명되어 있다.
+하지만 문제가 하나 있었는데, **ES6 클래스는 믹스인을 지원하지 않는다**는 것이었다. 또한 믹스인은 ES6의 클래스 명세에 속하지 않는다는 사실 외에 다른 문제점들도 갖고 있었는데, 이는 [리액트 블로그에 있는 Dan의 글](https://facebook.github.io/react/blog/2016/07/13/mixins-considered-harmful.html)에 상세하게 설명되어 있다.
 
 요약하자면, 믹스인의 문제점들은 :
 
@@ -163,7 +163,7 @@ const AppWithMouse = withMouse(App)
 ReactDOM.render(<AppWithMouse/>, document.getElementById('app'))
 ```
 
-이는 ES6 클래스의 눈부시게 새로운 세상에서 코드 재사용의 문제를 우아하게 해결한 좋은 방법이었으며, 리액트 커뮤니티에서 상당수가 채택하였다.
+이는 새로운 ES6 클래스의 세상에서 코드 재사용의 문제를 우아하게 해결한 좋은 방법이었으며, 리액트 커뮤니티에서 상당수가 채택하였다.
 
 이 시점에서 잠깐 멈추고 질문을 던져보겠다. HOC로 전환해서 무엇을 얻을 수 있을까? 우리는 믹스인에 있던 문제들을 해결했을까?
 
