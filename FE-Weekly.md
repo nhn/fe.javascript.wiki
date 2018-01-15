@@ -1,6 +1,7 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 ### 2018
+* [Jaunary 15 - January 19, 2018](https://github.com/nhnent/fe.javascript/wiki/January-15---January-19,-2018): JavaScript는 어떻게 동작하나: V8 엔진 속으로 + 최적화된 코드를 작성하기 위한 5가지 팁
 * [January 1 - January 5, 2018](https://github.com/nhnent/fe.javascript/wiki/January-1---January-5,-2018) : Render Prop을 사용하자!
 
 ### 2017
