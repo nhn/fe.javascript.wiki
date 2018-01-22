@@ -100,7 +100,8 @@ Saga에서 다음과 같이 표현할 수 있다.
 
 ```js
 function* asyncIncrement() {
-  yield call(delay, 1000); // {CALL: {fn: delay, args: [1000]}} <-- 이러한 간단한 형태의 명령만 yield한다.
+  // Saga는 아래와 같이 간단한 형태의 명령만 yield 한다.
+  yield call(delay, 1000); // {CALL: {fn: delay, args: [1000]}}
   yield put({type: 'INCREMENT'}); //  {PUT: {type: 'INCREMENT'}}
 }
 ```
