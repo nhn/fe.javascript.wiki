@@ -86,7 +86,7 @@ Redux-Saga 입장으로 보면 미들웨어는 Caller이고, 우리가 작성한
 지금까지 제너레이터함수, Caller(=Runner)와 Callee에 대해 간단히 알아보았다. 그리고 Redux-Saga에서 말하는 **Saga는 바로 제너레이터함수다.** 그럼 왜 Saga를 제너레이터함수로 구현할까? 이는 곧 Redux-Saga가 이펙트라 부르는 것들을 어떻게 만들고 사용하는지와 연관된다. 우리가 Redux-Saga를 사용한다는 것은 곧 **Redux-Saga 미들웨어에 우리의 Saga를 등록하고 수행시킨다**는 뜻이다. 미들웨어는 Saga를 끊임없이 동작시킨다.
 
 ```js
-// 사가의 초기화, 시작 코드에는 항상 "Run"이 있다.
+// Saga의 초기화, 시작 코드에는 항상 "run"이 있다.
 middleware.run(RootSaga);
 ```
 
