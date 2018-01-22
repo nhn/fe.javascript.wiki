@@ -6,14 +6,6 @@
 ## Weekly Pick!
 > 원글: 이민규
 
-## Weekly Magazine
-* [Javascript Weekly] [Issue 369 — January 19, 2018](http://javascriptweekly.com/issues/369)
-* [FrontEnd Focus] [Issue 323 — January 17, 2018](https://frontendfoc.us/issues/323)
-* [Node Weekly] [Issue 221 — January 18, 2018](https://nodeweekly.com/issues/221)
-
-## Weekly Pick!
-> 원글: 이민규
-
 # Redux-Saga: 제너레이터와 이펙트
 
 [지난 글](https://github.com/nhnent/fe.javascript/wiki/November-20---November-24,-2017)에서 Redux-Saga와 사이드 이펙트를 가지고 공부 겸 정리 겸 글을 작성했다. 이번 글에선 Redux-Saga에서 사용하는 제너레이터함수, 이펙트에 대해 정리해보려 한다. 제너레이터함수는 협력적이고, run-to-completion이 아니며, 그렇다고 비동기도 아닌 그런 함수다. 그리고 이펙트는 Redux-Saga의 가장 중심이 되는 특징이다. 마치 Redux의 Action처럼 단순한, 일반적인 객체인데 개발자에겐 어마어마한 마법을 보여준다. 그리고 대부분의 서비스 로직을 이 이펙트로 작성한다. 이 두 가지를 이해한다면 이제 Redux-Saga는 `뭔지 모르겠는데 엄청 대단해 보이는 것`에서 `엄청 대단한 건데 난 이해함ㅋ`이 될거라 생각한다.
