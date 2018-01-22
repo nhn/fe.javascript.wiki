@@ -139,7 +139,7 @@ expect(gen.next().value).toEqual(put({type: 'INCREMENT'}));
 
 Saga의 이펙트는 10가지 이상으로 우리가 활용하는 데 큰 문제가 없을 만큼 다양하다. 비록 이 글에서 이펙트들을 하나하나 설명하진 못했지만, [Effect creators](https://redux-saga.js.org/docs/api#effect-creators) API를 참고한다면 Saga를 적극적으로 활용하는 데 많은 도움이 될 것이다. 이펙트는 단순히 테스트만을 위해서 만든 것이 아니다. 이런 이펙트들은 pulling이나, non-blocking, blocking, parallel 등의 다양한 특징들을 가지고 있고, 이런 특징들을 이용해서 정말 수많은 동작들을 손쉽게 처리할 수 있다. 공식 문서의 [Advanced Concepts](https://redux-saga.js.org/docs/advanced/)에 그 내용들이 잘 나타나 있다.
 
-그리고 최근 [1.0 beta 릴리스](https://github.com/redux-saga/redux-saga/releases/tag/v1.0.0-beta.0)에 이펙트 미들웨어가 추가됐다. 이는 기본적으로 제공해주는 이펙트가 아닌 커스텀한 이펙트를 만들어 활용할 수도 있다는 뜻이다. 이펙트를 직접 만들어 사용하는 것은 어렵지 않다. 이미 우리는 Redux의 액션을 지금까지 마음껏 사용했던 것처럼 이런 일반 객체에 익숙하다.
+그리고 최근 [1.0 beta 릴리스](https://github.com/redux-saga/redux-saga/releases/tag/v1.0.0-beta.0)에 이펙트 미들웨어가 추가됐다. 이는 기본적으로 제공해주는 이펙트가 아닌 커스텀한 이펙트를 만들어 활용할 수도 있다는 뜻이다. 이펙트를 직접 만들어 사용하는 것은 어렵지 않다. 지금까지 우리는 Redux의 액션을 마음껏 사용해왔으니, 이런 일반 객체를 다루는 것에 익숙해져 있을 것이다.
 
 ## 마치며
 
