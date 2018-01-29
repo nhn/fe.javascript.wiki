@@ -33,7 +33,7 @@ _가상의 웹 개발자_
 
 ![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/fba25daa-8a96-4af0-84d1-b8141825ce35/intersectionobserver-now-you-see-me-opt.jpg)
 
-신사 숙녀 여러분, 교차 관찰자(Intersection Observer) API에 대해 이야기해 보자.
+신사 숙녀 여러분, 교차 영역 관찰자 API(Intersection Observer API)에 대해 이야기해 보자.
 시작하기 전에, `IntersectionObserver`로 우리를 인도한 현대 도구의 풍경을 살펴보겠다.
 
 2017년은 브라우저에서 내장된 도구들이 굉장히 좋았던 해였다.
@@ -129,7 +129,7 @@ _IntersectionObserver 분석_
 먼저 `IntersectionObserver`가 무엇인지 알아보겠다.
 
 [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API)에 따르면
-> 교차 영역 관찰자 API는 조상 엘리먼트 또는 최상위 도큐먼트 뷰포트와 대상 엘리먼트의 교차 영역에서 발생한 변경 사항을 비동기적으로 감시하는 방법을 제공한다.
+> 교차 영역 관찰자 API(Intersection Observer API)는 조상 엘리먼트 또는 최상위 도큐먼트 뷰포트와 대상 엘리먼트의 교차 영역에서 발생한 변경 사항을 비동기적으로 감시하는 방법을 제공한다.
 
 간단히 말해 `IntersectionObserver`는 어떤 엘리먼트가 다른 엘리먼트와 겹쳐진 영역을 비동기적으로 관찰한다.
 `IntersectionObserver`에서 말하는 엘리먼트들에 대해 이야기해보자.
