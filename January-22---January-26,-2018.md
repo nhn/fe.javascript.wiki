@@ -14,9 +14,9 @@ __옛날 옛적에 어떤 성공한 웹 개발자가 살았었다.__
 그러나 그의 마음 속 깊은 곳에는 성능에 대한 열정이 있었다.
 그는 지속적으로 자신의 프로젝트를 [최적화, 최소화, 모니터링하고 심지어 심리적 속임수](https://www.smashingmagazine.com/2018/01/front-end-performance-checklist-2018-pdf-pages/)까지 동원했다.
 
-그러던 어느 날, 그는 이미지와 다른 어셋(Asset, 사용자가 즉시 볼 수 없으며 화면에서 의미있는 콘텐츠를 표시하는데 필수적이지 않은 것들)에 대한 레이지 로드(lazy-loading) 방식을 배우게 되었다.
+그러던 어느 날, 그는 이미지와 다른 에셋(Asset, 사용자가 즉시 볼 수 없으며 화면에서 의미있는 콘텐츠를 표시하는데 필수적이지 않은 것들)에 대한 레이지 로드(lazy-loading) 방식을 배우게 되었다.
 이 개발자는 [jQuery 플러그인의 지옥](http://www.jquerybyexample.net/2014/02/awesome-jquery-lazy-load-plugins.html)(또는 `async` 및 `defer` 속성의 지옥)에 들어서게 되었다.
-어떤 사람들은 그가 악의 주축인 [`scroll` 이벤트 리스너](https://css-tricks.com/snippets/javascript/lazy-loading-images/)의 세상에 놓여졌다고도 말한다.
+어떤 사람들은 그가 악의 주축인 [`scroll` 이벤트 리스너](https://css-tricks.com/snippets/javascript/lazy-loading-images/)의 세계에 놓여졌다고도 말한다.
 우리는 그가 어디에서 끝났는지 결국 알지 못할 것이다.
 그러나 이 개발자는 완벽히 가상의 인물이며, 어떤 개발자와 일치할지라도 그것은 우연일 것이다.
 
@@ -27,8 +27,8 @@ _가상의 웹 개발자_
 현대에는 [스크롤 없이 볼 수 있는 콘텐츠의 우선 순위를 정하는 것](https://developers.google.com/speed/docs/insights/PrioritizeVisibleContent)이 속도와 페이지의 가중치 관점에서 웹 프로젝트를 수행하는데에 아주 중요해졌다.
 
 이번 아티클에서 우리는 `scroll`의 어둠에서 벗어나 최신 레이지 로드 방식에 대해 이야기할 것이다.
-이미지 레이지 로드 뿐만 아니라 모든 어셋들을 로드하는 것에 대한 문제이다.
-오늘 우리가 이야기 할 기술은 어셋 레이지 로드 외에도 많은 기능을 제공한다.
+이미지 레이지 로드 뿐만 아니라 모든 에셋들을 로드하는 것에 대한 문제이다.
+오늘 우리가 이야기 할 기술은 에셋 레이지 로드 외에도 많은 기능을 제공한다.
 엘리먼트의 가시성에 기초한 모든 유형의 지연 기능들을 사용자들에게 제공할 수 있을 것이다.
 
 ![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/fba25daa-8a96-4af0-84d1-b8141825ce35/intersectionobserver-now-you-see-me-opt.jpg)
@@ -104,7 +104,7 @@ _옵저버는 이벤트를 대체하기 위한 것이 아니다. 옵저버와 �
 let observer = new YOUR-TYPE-OF-OBSERVER(function (entries) {
   // entries: 관찰되는 엘리먼트들의 배열
   entries.forEach(entry => {
-      // 각 특정 엔트리를 사용하는 코드 작성
+    // 각 특정 엔트리를 사용하는 코드 작성
   });
 });
 
@@ -181,7 +181,7 @@ const config = {
   threshold: 0.5
 };
 let observer = new IntersectionObserver(function(entries) {
-    …
+  …
 }, config);
 ```
 
@@ -232,7 +232,7 @@ new IntersectionObserver(function(entries, SELF) {…});
 옵저버 자기 자신의 참조를 가져오는 것(SELF 인자 해당)은 `IntersectionObserver`에 의해 엘리먼트가 처음 감지된 후 일부 엘리먼트 관찰을 중단하려는 많은 시나리오에서 유용하다.
 이미지 레이지 로드(lazy loading)나 다른 자원들을 지연시켜 가져오기 등이 이런 시나리오에 해당된다.
 엘리먼트 관찰을 중단하려고 할 때, `IntersectionObserver`은 [unobserve(element-to-stop-observing) 메서드](https://w3c.github.io/IntersectionObserver/#dom-intersectionobserver-unobserve)를 제공한다.
-이 메서드는 관찰되는 엘리먼트(예: 레이지 로드 이미지)에 대해 몇 가지 작업들을 수행한 후에 콜백 함수를 실행할 수 있다.
+이 메서드는 관찰되는 엘리먼트(예: 레이지 로드된 이미지)에 대해 몇 가지 작업들을 수행한 후에 콜백 함수를 실행할 수 있다.
 
 이러한 시나리오 중 일부는 이후 아티클에서 자세히 살펴볼 예정이다.
 다음은 콜백 함수 동작의 주인공을 만나보자.
@@ -358,7 +358,7 @@ observer.observe(carousel);
 이는 기본 설정 옵션에 의존한다는 것을 의미한다.
 회전 엘리먼트가 뷰포트에서 사라지면, 더 이상 중요하지 않은 엘리먼트에 대한 자원을 낭비하지 않기 위해 회전 재생을 멈춰야 한다.
 
-### 어셋 레이지 로드(LAZY LOADING OF ASSETS)
+### 에셋 레이지 로드(LAZY LOADING OF ASSETS)
 
 이것은 아마도 `IntersectionObserver`에 대한 가장 명백한 사용 사례일 것이다.
 우리는 지금 당장 필요로 하지 않는 무언가를 다운로드 하기 위해 사용자가 자원을 낭비하는 것을 원하지 않는다.
@@ -367,7 +367,7 @@ observer.observe(carousel);
 당연히 이는 애플리케이션 성능에도 도움이 될 것이다.
 
 ![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/5d01eaff-5c1d-40fd-ba02-16a4fc32aec5/intersectionobserver-gallery-second-screen-opt.jpg)
-_첫 화면 아래에 위치한 이미지처럼 레이지 로드된 어셋들 - IntersectionObserver의 가장 명확한 응용 방식_
+_첫 화면 아래에 위치한 이미지처럼 레이지 로드된 에셋들 - IntersectionObserver의 가장 명확한 응용 방식_
 
 이전에는 사용자가 화면에 요소들을 표시할 때까지 다운로드 및 자원 처리를 지연시키기 위해, `scroll`과 같은 이벤트에서 이벤트 리스너를 처리했었다.
 이렇게하면 리스너가 굉장히 많이 발생한다는 문제가 있다.
@@ -376,7 +376,7 @@ _첫 화면 아래에 위치한 이미지처럼 레이지 로드된 어셋들 - 
 
 레이지 로드 시나리오에서 `IntersectionObserver`로 돌아가보자.
 우리는 계속 무엇을 감시해야 하는가?
-[간단한 레이지 로드 이미지 예제](https://codepen.io/mishunov/full/qpmWYP)를 살펴보자.
+[간단한 이미지 레이지 로드 예제](https://codepen.io/mishunov/full/qpmWYP)를 살펴보자.
 
 [![example01](https://user-images.githubusercontent.com/4476469/35491243-8d352dac-04e8-11e8-94ae-d175ad6d7ce3.png)](https://codepen.io/mishunov/full/qpmWYP)
 
@@ -525,7 +525,7 @@ _우리는 옵저버가 top에서 50px, bottom에서 뷰포트의 55% 사이의 
 대신에 다음 사항들을 염두에 두어라.
 
 * 그렇다, `IntersectionObserver` 비동기 넌블로킹 API다. 알고 있는 것이 좋다! API 자체는 비동기임에도 불구하고 기본적으로 콜백에서 실행되는 코드들은 비동기적으로 실행되지 않는다는 것을 이해해야 한다. 만약 콜백 함수의 계산으로 메인 스레드가 응답하지 않는 경우라면, `IntersectionObserver`으로부터 얻을 수 있는 모든 이점들을 제거할 수 있는 기회이지만 이건 다른 이야기다.
-* 만약 이미지와 같은 어셋 레이지 로드를 위해 `IntersectionObserver`를 사용한다면, 어셋들을 로드한 후 ` .unobserve(asset)`를 실행한다.
+* 만약 이미지와 같은 에셋 레이지 로드를 위해 `IntersectionObserver`를 사용한다면, 에셋들을 로드한 후 ` .unobserve(asset)`를 실행한다.
 * `IntersectionObserver`는 도큐먼트의 [포매팅 구조(formatting structure)](https://www.w3.org/TR/CSS2/intro.html#formatting-structure)에 있는 엘리먼트에 대해서만 교차 영역을 감지할 수 있다. 관찰 가능한 엘리먼트는 박스를 생성하고 어떻게든 레이아웃에 영향을 미친다. 여기 이해하기 좋은 몇 가지 예제들이 있다.
   * `display: none`인 엘리먼트는 문제되지 않는다.
   * `opacity: 0` 또는 `visibility:hidden`은 보이지 않더라도 박스가 생성되므로 감지한다.
