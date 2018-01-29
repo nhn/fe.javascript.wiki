@@ -279,7 +279,7 @@ let isLeaving = false;
 let observer = new IntersectionObserver(function(entries) {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      // "캡처 프레임"을 '통과'하면 플레그를 설정한다.
+      // "캡처 프레임"을 '통과'하면 플래그를 설정한다.
       isLeaving = true;
       // 통과한 엔트리로 무언가를 처리한다.
     } else if (isLeaving) {
