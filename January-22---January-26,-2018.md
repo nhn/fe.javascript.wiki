@@ -329,7 +329,7 @@ _애플리케이션 내 스크롤 없이 볼 수 있는 영역 아래에 회전�
 
 회전 실행은 힘든 작업이다.
 일반적으로 자바스크립트 타이머를 포함하거나 엘리먼트를 자동으로 스크롤하는 계산 등이 포함된다.
-이러한 모든 작업들은 메인 스레드를 로드하고, 자동 재생 모드일 때는 메인 스레드가 이 작업이 언제 실행될지 알기 힘들다.
+이러한 모든 작업들은 메인 스레드를 로드하고, 자동 재생 모드일 때 메인 스레드는 이 작업이 언제 실행될지 알기 어려울 수 있다.
 처음 화면에서 콘텐츠의 우선 순위를 지정하고 가능한 빨리 [의미있는 첫 페인트(First Meaningful Paint)](https://developers.google.com/web/tools/lighthouse/audits/first-meaningful-paint)와 [상호작용을 위한 시간(Time To Interactive)](https://developers.google.com/web/tools/lighthouse/audits/time-to-interactive)에 도달하려고 할 때, 
 차단된 메인 스레드는 성능 병목 현상의 원인이 된다.
 
