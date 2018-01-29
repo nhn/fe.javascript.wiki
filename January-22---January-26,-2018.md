@@ -6,7 +6,7 @@
 ## Weekly Pick!
 > 원문 : https://www.smashingmagazine.com/2018/01/deferring-lazy-loading-intersection-observer-api/?utm_source=frontendfocus&utm_medium=email
 
-# 너는 나를 본다: 지연 방법, 레이지 로드와 IntersectionObserver의 동작
+# 너는 나를 본다: 지연 방법, 지연 로드(Lazy-Load)와 IntersectionObserver의 동작
 
 __옛날 옛적에 어떤 성공한 웹 개발자가 살았었다.__
 그는 고객들에게 모든 브라우저에서 사이트가 동일하게 보이지 않는다는 것을 깨닫게 해주었고 접근성에 대해 걱정했다.
@@ -14,7 +14,7 @@ __옛날 옛적에 어떤 성공한 웹 개발자가 살았었다.__
 그러나 그의 마음 속 깊은 곳에는 성능에 대한 열정이 있었다.
 그는 지속적으로 자신의 프로젝트를 [최적화, 최소화, 모니터링하고 심지어 심리적 속임수](https://www.smashingmagazine.com/2018/01/front-end-performance-checklist-2018-pdf-pages/)까지 동원했다.
 
-그러던 어느 날, 그는 이미지와 사용자가 즉시 볼 수 없으며 화면에서 의미있는 콘텐츠를 표시하는데 필수적이지 않은 다른 에셋(Asset)에 대한 레이지 로드(lazy-loading) 방식을 배우게 되었다.
+그러던 어느 날, 그는 이미지와 사용자가 즉시 볼 수 없으며 화면에서 의미있는 콘텐츠를 표시하는데 필수적이지 않은 다른 에셋(Asset)에 대한 지연 로드(lazy-loading) 방식을 배우게 되었다.
 이 개발자는 [jQuery 플러그인의 지옥](http://www.jquerybyexample.net/2014/02/awesome-jquery-lazy-load-plugins.html)(또는 `async` 및 `defer` 속성의 지옥)에 들어서게 되었다.
 어떤 사람들은 그가 악의 주축인 [`scroll` 이벤트 리스너](https://css-tricks.com/snippets/javascript/lazy-loading-images/)의 세계에 놓여졌다고도 말한다.
 우리는 그가 결국 어떻게 되었는지 알지 못할 것이다.
@@ -26,9 +26,9 @@ _가상의 웹 개발자_
 이제 판도라의 상자가 열렸고, 가상의 개발자로 인해 문제를 덜 현실적으로 만들지는 않을 것이다.
 현대에는 [스크롤 없이 볼 수 있는 콘텐츠의 우선 순위를 정하는 것](https://developers.google.com/speed/docs/insights/PrioritizeVisibleContent)이 속도와 페이지의 가중치 관점에서 웹 프로젝트를 수행하는데에 아주 중요해졌다.
 
-이번 아티클에서 우리는 `scroll`의 어둠에서 벗어나 최신 레이지 로드 방식에 대해 이야기할 것이다.
-이미지 레이지 로드 뿐만 아니라 모든 에셋들을 로드하는 것에 대한 문제이다.
-오늘 우리가 이야기 할 기술은 에셋 레이지 로드 외에도 많은 기능을 제공한다.
+이번 아티클에서 우리는 `scroll`의 어둠에서 벗어나 최신 지연 로드 방식에 대해 이야기할 것이다.
+이미지 지연 로드 뿐만 아니라 모든 에셋들을 로드하는 것에 대한 문제이다.
+오늘 우리가 이야기 할 기술은 에셋 지연 로드 외에도 많은 기능을 제공한다.
 엘리먼트의 가시성에 기초한 모든 유형의 지연 기능들을 사용자들에게 제공할 수 있을 것이다.
 
 ![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/fba25daa-8a96-4af0-84d1-b8141825ce35/intersectionobserver-now-you-see-me-opt.jpg)
@@ -230,9 +230,9 @@ _`IntersectionObserver`는 관찰되는 모든 엘리먼트들이 등록될 때 
 new IntersectionObserver(function(entries, SELF) {…});
 ```
 옵저버 자기 자신의 참조를 가져오는 것(`SELF` 파라미터 해당)은 `IntersectionObserver`에 의해 엘리먼트가 처음 감지된 후 일부 엘리먼트 관찰을 중단하려는 많은 시나리오에서 유용하다.
-이미지 레이지 로드(lazy loading)나 다른 자원들을 지연시켜 가져오기 등이 이런 시나리오에 해당된다.
+이미지 지연 로드나 다른 자원들을 지연시켜 가져오기 등이 이런 시나리오에 해당된다.
 엘리먼트 관찰을 중단하려고 할 때, `IntersectionObserver`은 [unobserve(element-to-stop-observing) 메서드](https://w3c.github.io/IntersectionObserver/#dom-intersectionobserver-unobserve)를 제공한다.
-이 메서드는 관찰되는 엘리먼트(예: 레이지 로드된 이미지)에 대해 몇 가지 작업들을 수행한 후에 콜백 함수를 실행할 수 있다.
+이 메서드는 관찰되는 엘리먼트(예: 지연 로드된 이미지)에 대해 몇 가지 작업들을 수행한 후에 콜백 함수를 실행할 수 있다.
 
 이러한 시나리오 중 일부는 이후 아티클에서 자세히 살펴볼 예정이다.
 다음은 콜백 함수 동작의 주인공을 만나보자.
@@ -330,7 +330,7 @@ _애플리케이션 내 스크롤 없이 볼 수 있는 영역 아래에 회전�
 회전 실행은 힘든 작업이다.
 일반적으로 자바스크립트 타이머를 포함하거나 엘리먼트를 자동으로 스크롤하는 계산 등이 포함된다.
 이러한 모든 작업들은 메인 스레드를 로드하고, 자동 재생 모드일 때 메인 스레드가 언제 회전 엘리먼트를 쳤는지 알기 어렵게 한다.
-첫 화면에서 콘텐츠의 우선 순위를 지정하고 가능한 빨리 [첫 번째 의미있는 페인트(First Meaningful Paint)](https://developers.google.com/web/tools/lighthouse/audits/first-meaningful-paint)와 [상호작용을 위한 시간(Time To Interactive)](https://developers.google.com/web/tools/lighthouse/audits/time-to-interactive)에 도달하려고 할 때, 
+처음 화면에서 콘텐츠의 우선 순위를 지정하고 가능한 빨리 [의미있는 첫 페인트(First Meaningful Paint)](https://developers.google.com/web/tools/lighthouse/audits/first-meaningful-paint)와 [상호작용을 위한 시간(Time To Interactive)](https://developers.google.com/web/tools/lighthouse/audits/time-to-interactive)에 도달하려고 할 때, 
 차단된 메인 스레드는 성능 병목 현상의 원인이 된다.
 
 이러한 문제를 해결하기 위해서 브라우저의 뷰포트에 도달할 때까지 회전 재생을 지연시킬 수 있다.
@@ -358,25 +358,25 @@ observer.observe(carousel);
 이는 기본 설정 옵션에 의존한다는 것을 의미한다.
 회전 엘리먼트가 뷰포트에서 사라지면, 더 이상 중요하지 않은 엘리먼트에 대한 자원을 낭비하지 않기 위해 회전 재생을 멈춰야 한다.
 
-### 에셋 레이지 로드(LAZY LOADING OF ASSETS)
+### 에셋 지연 로드(LAZY LOADING OF ASSETS)
 
 이것은 아마도 `IntersectionObserver`에 대한 가장 명백한 사용 사례일 것이다.
 우리는 지금 당장 필요로 하지 않는 무언가를 다운로드 하기 위해 사용자가 자원을 낭비하는 것을 원하지 않는다.
-레이지 로드 방식은 당신의 사용자들에게 큰 이익을 줄 것이다.
+지연 로드 방식은 당신의 사용자들에게 큰 이익을 줄 것이다.
 즉, 사용자는 다운로드 할 필요가 없고 모바일 디바이스에서는 현재 필요하지 않은 쓸모 없는 정보를 파싱 또는 컴파일할 필요가 없다.
 당연히 이는 애플리케이션 성능에도 도움이 될 것이다.
 
 ![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/5d01eaff-5c1d-40fd-ba02-16a4fc32aec5/intersectionobserver-gallery-second-screen-opt.jpg)
-_첫 화면 아래에 위치한 이미지처럼 레이지 로드된 에셋들 - IntersectionObserver의 가장 명확한 응용 방식_
+_첫 화면 아래에 위치한 이미지처럼 지연 로드된 에셋들 - IntersectionObserver의 가장 명확한 응용 방식_
 
 이전에는 사용자가 화면에 요소들을 표시할 때까지 다운로드 및 자원 처리를 지연시키기 위해, `scroll`과 같은 이벤트에서 이벤트 리스너를 처리했었다.
 이렇게하면 리스너가 굉장히 많이 발생한다는 문제가 있다.
 그래서 우리는 콜백 실행 쓰로틀링(throttling) 또는 디바운싱(debouncing) 개념을 생각해냈다.
 그러나 이러한 방법들은 필요할 때 메인 스레드에 많은 압력을 가했다.
 
-레이지 로드 시나리오에서 `IntersectionObserver`로 돌아가보자.
+지연 로드 시나리오에서 `IntersectionObserver`로 돌아가보자.
 우리는 계속 무엇을 감시해야 하는가?
-[간단한 이미지 레이지 로드 예제](https://codepen.io/mishunov/full/qpmWYP)를 살펴보자.
+[간단한 이미지 지연 로드 예제](https://codepen.io/mishunov/full/qpmWYP)를 살펴보자.
 
 [![example01](https://user-images.githubusercontent.com/4476469/35491243-8d352dac-04e8-11e8-94ae-d175ad6d7ce3.png)](https://codepen.io/mishunov/full/qpmWYP)
 
@@ -442,7 +442,7 @@ if (entry.isIntersecting) {
 `preloadImage()`는 여기서 언급할 필요도 없을 만큼 굉장히 간단한 함수다.
 그냥 소스를 보아라.
 
-03. 마지막 단계: 레이지 로드는 일회성 작업이므로 "캡처 프레임"에 엘리먼트가 들어갈 때마다 이미지를 다운로드할 필요가 없다. 이미 처리된 이미지에 대해 관찰을 멈추어야(`unobserve`) 한다.
+03. 마지막 단계: 지연 로드는 일회성 작업이므로 "캡처 프레임"에 엘리먼트가 들어갈 때마다 이미지를 다운로드할 필요가 없다. 이미 처리된 이미지에 대해 관찰을 멈추어야(`unobserve`) 한다.
 더 이상 필요로 하지 않는 엘리먼트가 있을 때, 코드에서 메모리 누수를 막기 위해 일반 이벤트에서 `element.removeEventListener()`로 처리하는 것과 같은 방식이다.
 
 ```js
@@ -459,7 +459,7 @@ __참고__: `unobserve(event.target)` 대신에 ` disconnect()`를 호출할 수
 우리 예제의 경우, 옵저버가 이미지를 계속 모니터링 해야하므로 연결을 끊으면 안된다.
 
 [예제](https://codepen.io/mishunov/pen/qpmWYP)를 포크한 다음 다른 설정과 옵션을 가지고 놀아보자.
-레이지 로드를 하려는 경우 __언급할 흥미로운 점__ 이 하나 있다.
+지연 로드를 하려는 경우 __언급할 흥미로운 점__ 이 하나 있다.
 관찰되는 엘리먼트에 의해 생성된 박스(box)를 항상 신경쓰고 있어야 한다.
 위 예제를 살펴보면, 41-47번째 줄에서 `min-height: 100px`를 포함해 이미지에 대한 CSS에 중복된 스타일이 포함되어 있음을 알 수 있다.
 이것은 이미지 플레이스홀더(`src` 속성 없이 `<img>`)에 일부 수직 치수(vertical dimension)를 주기 위해 처리되었다.
@@ -472,14 +472,14 @@ __참고__: `unobserve(event.target)` 대신에 ` disconnect()`를 호출할 수
 
 ### 현재 영역 강조
 
-역시 `IntersectionObserver`는 레이지 로드보다 더 좋다.
+역시 `IntersectionObserver`는 지연 로드보다 더 좋다.
 `IntersectionObserver` 기술로 `scroll` 이벤트를 교체하는 [다른 예제](https://codepen.io/mishunov/full/opeRdL)가 여기 있다.
 여기에도 꽤나 일반적인 시나리오가 있다.
 고정된 네비게이션 바에서 도큐먼트의 스크롤 위치를 기반으로 현재 영역을 강조하려고 할 때 사용될 수 있다.
 
 [![example02](https://user-images.githubusercontent.com/4476469/35491527-5522e402-04ea-11e8-879c-efb8992766d9.png)](https://codepen.io/mishunov/full/opeRdL)
 
-이 예제는 다음 사항들을 제외하고 이미지 레이지 로드 예제와 구조적으로 동일한 기본 구조를 가진다.
+이 예제는 다음 사항들을 제외하고 이미지 지연 로드 예제와 구조적으로 동일한 기본 구조를 가진다.
 
 * 이미지 대신 페이지의 영역을 관찰한다.
 * 콜백에서 엔트리들을 처리하기 위한 다른 함수(`intersectionHandler(entry)`)를 가진다. 그러나 이것은 그다지 흥미롭지 않다. CSS 클래스 토글링으로 처리할 수 있다.
@@ -491,8 +491,8 @@ const config = { rootMargin: '-50px 0px -55% 0px' };
 ```
 
 왜 `rootMargin`의 기본 값이 `0px`이 아닐까?
-현재 영역을 강조하는 것은 이미지 레이지 로드와 매우 다르기 때문이다.
-레이지 로드에서는 이미지를 보기 전에 로드를 시작해야 한다.
+현재 영역을 강조하는 것은 이미지 지연 로드와 매우 다르기 때문이다.
+지연 로드에서는 이미지를 보기 전에 로드를 시작해야 한다.
 따라서 하단(bottom)에서부터 50px 크기로 "캡처 프레임"을 확장했었다.
 반대로 현재 영역을 강조하려면, 영역이 실제로 화면 상에 보여야 한다.
 뿐만 아니라 사용자가 실제로 이 섹션을 읽고있거나 읽을 것이라는 것을 보장해야 한다.
@@ -525,7 +525,7 @@ _우리는 옵저버가 top에서 50px, bottom에서 뷰포트의 55% 사이의 
 대신에 다음 사항들을 염두에 두어라.
 
 * 그렇다, `IntersectionObserver` 비동기 넌블로킹 API다. 알고 있는 것이 좋다! API 자체는 비동기임에도 불구하고 기본적으로 콜백에서 실행되는 코드들은 비동기적으로 실행되지 않는다는 것을 이해해야 한다. 만약 콜백 함수의 계산으로 메인 스레드가 응답하지 않는 경우라면, `IntersectionObserver`으로부터 얻을 수 있는 모든 이점들을 제거할 수 있는 기회이지만 이건 다른 이야기다.
-* 만약 이미지와 같은 에셋 레이지 로드를 위해 `IntersectionObserver`를 사용한다면, 에셋들을 로드한 후 ` .unobserve(asset)`를 실행한다.
+* 만약 이미지와 같은 에셋 지연 로드를 위해 `IntersectionObserver`를 사용한다면, 에셋들을 로드한 후 ` .unobserve(asset)`를 실행한다.
 * `IntersectionObserver`는 도큐먼트의 [포매팅 구조(formatting structure)](https://www.w3.org/TR/CSS2/intro.html#formatting-structure)에 있는 엘리먼트에 대해서만 교차 영역을 감지할 수 있다. 관찰 가능한 엘리먼트는 박스를 생성하고 어떻게든 레이아웃에 영향을 미친다. 여기 이해하기 좋은 몇 가지 예제들이 있다.
   * `display: none`인 엘리먼트는 문제되지 않는다.
   * `opacity: 0` 또는 `visibility:hidden`은 보이지 않더라도 박스가 생성되므로 감지한다.
