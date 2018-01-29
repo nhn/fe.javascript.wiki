@@ -15,7 +15,7 @@ __옛날 옛적에 어떤 성공한 웹 개발자가 살았었다.__
 그는 지속적으로 자신의 프로젝트를 [최적화, 최소화, 모니터링하고 심지어 심리적 속임수](https://www.smashingmagazine.com/2018/01/front-end-performance-checklist-2018-pdf-pages/)까지 동원했다.
 
 그러던 어느 날, 그는 이미지와 사용자가 즉시 볼 수 없으며 화면에서 의미있는 콘텐츠를 표시하는데 필수적이지 않은 다른 에셋(Asset)에 대한 지연 로드(lazy-loading) 방식을 배우게 되었다.
-이 개발자는 [jQuery 플러그인의 지옥](http://www.jquerybyexample.net/2014/02/awesome-jquery-lazy-load-plugins.html)(`async`나 `defer` 속성을 사용했으면 그나마 jQuery 플러그인보다 나을 것이다)에 들어서게 되었다.
+이 개발자는 [jQuery 플러그인의 지옥](http://www.jquerybyexample.net/2014/02/awesome-jquery-lazy-load-plugins.html)(`async`나 `defer` 속성을 사용했으면 그나마 jQuery 플러그인보다 덜 지옥이었을 것이다)에 들어서게 되었다.
 어떤 사람들은 그가 악의 주축인 [`scroll` 이벤트 리스너](https://css-tricks.com/snippets/javascript/lazy-loading-images/)의 세계에 놓여졌다고도 말한다.
 우리는 그가 결국 어떻게 되었는지 알지 못할 것이다.
 그러나 이 개발자는 완벽히 가상의 인물이며, 어떤 개발자와 일치할지라도 그것은 우연일 것이다.
