@@ -15,7 +15,7 @@ __옛날 옛적에 어떤 성공한 웹 개발자가 살았었다.__
 그는 지속적으로 자신의 프로젝트를 [최적화, 최소화, 모니터링하고 심지어 심리적 속임수](https://www.smashingmagazine.com/2018/01/front-end-performance-checklist-2018-pdf-pages/)까지 동원했다.
 
 그러던 어느 날, 그는 이미지와 사용자가 즉시 볼 수 없으며 화면에서 의미있는 콘텐츠를 표시하는데 필수적이지 않은 다른 에셋(Asset)에 대한 지연 로드(lazy-loading) 방식을 배우게 되었다.
-이 개발자는 [jQuery 플러그인의 지옥](http://www.jquerybyexample.net/2014/02/awesome-jquery-lazy-load-plugins.html)(또는 `async` 및 `defer` 속성의 지옥)에 들어서게 되었다.
+이 개발자는 [jQuery 플러그인의 지옥](http://www.jquerybyexample.net/2014/02/awesome-jquery-lazy-load-plugins.html)(`async`나 `defer` 속성을 사용했으면 그나마 jQuery 플러그인보다 나을 것이다)에 들어서게 되었다.
 어떤 사람들은 그가 악의 주축인 [`scroll` 이벤트 리스너](https://css-tricks.com/snippets/javascript/lazy-loading-images/)의 세계에 놓여졌다고도 말한다.
 우리는 그가 결국 어떻게 되었는지 알지 못할 것이다.
 그러나 이 개발자는 완벽히 가상의 인물이며, 어떤 개발자와 일치할지라도 그것은 우연일 것이다.
@@ -329,7 +329,7 @@ _애플리케이션 내 스크롤 없이 볼 수 있는 영역 아래에 회전�
 
 회전 실행은 힘든 작업이다.
 일반적으로 자바스크립트 타이머를 포함하거나 엘리먼트를 자동으로 스크롤하는 계산 등이 포함된다.
-이러한 모든 작업들은 메인 스레드를 로드하고, 자동 재생 모드일 때 메인 스레드가 언제 회전 엘리먼트를 쳤는지 알기 어렵게 한다.
+이러한 모든 작업들은 메인 스레드를 로드하고, 자동 재생 모드일 때는 메인 스레드가 이 작업이 언제 실행될지 알기 힘들다.
 처음 화면에서 콘텐츠의 우선 순위를 지정하고 가능한 빨리 [의미있는 첫 페인트(First Meaningful Paint)](https://developers.google.com/web/tools/lighthouse/audits/first-meaningful-paint)와 [상호작용을 위한 시간(Time To Interactive)](https://developers.google.com/web/tools/lighthouse/audits/time-to-interactive)에 도달하려고 할 때, 
 차단된 메인 스레드는 성능 병목 현상의 원인이 된다.
 
@@ -524,10 +524,10 @@ _우리는 옵저버가 top에서 50px, bottom에서 뷰포트의 55% 사이의 
 만약에 `IntersectionObserver`의 기능을 `window.addEventListener('scroll')`의 세계와 비교해 본다면 옵저버의 단점을 찾기 어려울 것이다.
 대신에 다음 사항들을 염두에 두어라.
 
-* 그렇다, `IntersectionObserver` 비동기 넌블로킹 API다. 알고 있는 것이 좋다! API 자체는 비동기임에도 불구하고 기본적으로 콜백에서 실행되는 코드들은 비동기적으로 실행되지 않는다는 것을 이해해야 한다. 만약 콜백 함수의 계산으로 메인 스레드가 응답하지 않는 경우라면, `IntersectionObserver`으로부터 얻을 수 있는 모든 이점들을 제거할 수 있는 기회이지만 이건 다른 이야기다.
+* 그렇다, `IntersectionObserver` 비동기 넌블로킹 API다. 알고 있는 것이 좋다! API 자체는 비동기임에도 불구하고 기본적으로 콜백에서 실행되는 코드들은 비동기적으로 실행되지 않는다는 것을 이해해야 한다. 만약 콜백 함수의 계산으로 메인 스레드가 응답하지 않는 경우라면, `IntersectionObserver`으로부터 얻을 수 있는 모든 이점들을 상실할 수도 있지만 이건 다른 이야기다.
 * 만약 이미지와 같은 에셋 지연 로드를 위해 `IntersectionObserver`를 사용한다면, 에셋들을 로드한 후 ` .unobserve(asset)`를 실행한다.
 * `IntersectionObserver`는 도큐먼트의 [포매팅 구조(formatting structure)](https://www.w3.org/TR/CSS2/intro.html#formatting-structure)에 있는 엘리먼트에 대해서만 교차 영역을 감지할 수 있다. 관찰 가능한 엘리먼트는 박스를 생성하고 어떻게든 레이아웃에 영향을 미친다. 여기 이해하기 좋은 몇 가지 예제들이 있다.
-  * `display: none`인 엘리먼트는 문제되지 않는다.
+  * `display: none`인 엘리먼트는 당연히 감지되지 않는다.
   * `opacity: 0` 또는 `visibility:hidden`은 보이지 않더라도 박스가 생성되므로 감지한다.
   * 절대적으로 배치된 `width:0px; height:0px`인 엘리먼트는 괜찮다. 하지만 절대적으로 배치된 엘리먼트는 부모 엘리먼트의 경계 _밖_ (음수 margin, 음수 top, 음수 left 등)에 배치된다. 그리고 부모 엘리먼트의 `overflow:hidden` 속성에 의해 가려져서 감지되지 않을 수도 있다. 이 박스는 포매팅 구조 범위에서 벗어나 있다.
 
