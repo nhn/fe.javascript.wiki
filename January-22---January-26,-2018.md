@@ -281,11 +281,11 @@ let observer = new IntersectionObserver(function(entries) {
     if (entry.isIntersecting) {
       // "캡처 프레임"을 '통과'하면 플레그를 설정한다.
       isLeaving = true;
-      // 통과한 엔트릐로 무언가를 처리한다.
+      // 통과한 엔트리로 무언가를 처리한다.
     } else if (isLeaving) {
       // "캡처 프레임" 안에 '존재'한다.
       isLeaving = false;
-      // 존재하는 엔티리로 무언가를 처리한다.
+      // 존재하는 엔트리로 무언가를 처리한다.
     }
   });
 }, config);
@@ -330,7 +330,7 @@ _애플리케이션 내 스크롤 없이 볼 수 있는 영역 아래에 회전�
 회전 실행은 힘든 작업이다.
 일반적으로 자바스크립트 타이머를 포함하거나 엘리먼트를 자동으로 스크롤하는 계산 등이 포함된다.
 이러한 모든 작업들은 메인 스레드를 로드하고, 자동 재생 모드일 때 메인 스레드가 언제 회전 엘리먼트를 쳤는지 알기 어렵게 한다.
-첫 화면에서 콘텐츠의 우선 순위를 지정하고 가능한 빨리 [첫 번째 의미있는 페인트(First Meaningful Paint)](https://developers.google.com/web/tools/lighthouse/audits/first-meaningful-paint)와 [상호작용을 위한 시간(Time To Interactive)](https://developers.google.com/web/tools/lighthouse/audits/time-to-interactive)을 치려고 할 때, 
+첫 화면에서 콘텐츠의 우선 순위를 지정하고 가능한 빨리 [첫 번째 의미있는 페인트(First Meaningful Paint)](https://developers.google.com/web/tools/lighthouse/audits/first-meaningful-paint)와 [상호작용을 위한 시간(Time To Interactive)](https://developers.google.com/web/tools/lighthouse/audits/time-to-interactive)에 도달하려고 할 때, 
 차단된 메인 스레드는 성능 병목 현상의 원인이 된다.
 
 이러한 문제를 해결하기 위해서 브라우저의 뷰포트에 도달할 때까지 회전 재생을 지연시킬 수 있다.
