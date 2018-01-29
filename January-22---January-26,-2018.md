@@ -53,7 +53,7 @@ _IntersectionObserver와 PerformanceObserver는 옵저버 가족의 새로운 �
 
 [PerformanceObserver](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver)와 [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API)는 프론트엔드 개발자들이 그들의 프로젝트 성능을 개선하는데에 여러 부분에서 도움을 준다.
 전자(PerformanceObserver)는 실제 사용자 모니터링에 대한 도구를 제공하며, 후자(IntersectionObserver)는 도구로 사용되면서 평가 가능한 성능 개선을 제공한다.
-이전에 언급했듯이 이 아티클에서는 __IntersectionObserver__에 대해서 자세히 살펴볼 것이다.
+이전에 언급했듯이 이 아티클에서는 __IntersectionObserver__ 에 대해서 자세히 살펴볼 것이다.
 일반적으로 `IntersectionObserver`의 메커니즘을 이해하기 위해서, 일반 옵저버가 모던 웹에서 어떻게 동작하는지 보아야 한다.
 
 __전문가 팁__: 이론을 건너 뛰고 [IntersectionObserver의 메커니즘](#IntersectionObserver 분석) 또는 `IntersectionObserver`의 [가능한 응용 방법들](#가능한 응용 방법들)로 바로 이동해도 좋다.
