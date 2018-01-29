@@ -56,7 +56,7 @@ _IntersectionObserver와 PerformanceObserver는 옵저버 가족의 새로운 �
 이전에 언급했듯이 이 아티클에서는 __IntersectionObserver__ 에 대해서 자세히 살펴볼 것이다.
 일반적으로 `IntersectionObserver`의 메커니즘을 이해하기 위해서, 일반 옵저버가 모던 웹에서 어떻게 동작하는지 보아야 한다.
 
-__전문가 팁__: 이론을 건너 뛰고 [IntersectionObserver의 메커니즘](#IntersectionObserver 분석) 또는 `IntersectionObserver`의 [가능한 응용 방법들](#가능한 응용 방법들)로 바로 이동해도 좋다.
+__전문가 팁__: 이론을 건너 뛰고 [IntersectionObserver의 메커니즘](#IntersectionObserver-분석) 또는 `IntersectionObserver`의 [가능한 응용 방법들](#가능한-응용-방법들)로 바로 이동해도 좋다.
 
 
 ## 옵저버 vs. 이벤트
