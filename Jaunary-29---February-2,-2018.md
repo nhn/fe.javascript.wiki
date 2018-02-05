@@ -6,7 +6,7 @@
 ## Weekly Pick!
 > 원문 : https://medium.com/@baphemot/understanding-cors-18ad6b478e2b
 
-# CORS의 이해
+# CORS 이해하기
 
 ![동작은 하지만, 이렇게 하면 안 된다.](https://cdn-images-1.medium.com/max/1600/1*AAtbKMYYz5wgxed7Tu6tzw.png)
 
