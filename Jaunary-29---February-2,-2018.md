@@ -34,7 +34,7 @@ CORS가 표준화되기 전에는 보안상의 문제 때문에 도메인이 다
 
 서버가 `GET`이나 `POST` 요청 응답으로 특정 헤더들을 "simple"(역- [CORS에 안전하다고 기록된 응답 헤더](https://developer.mozilla.org/en-US/docs/Glossary/Simple_header))로 응답하지 않은 경우, 요청을 보내고 결과를 받을 수는 있지만 브라우저는 JavaScript에서 그 응답에 접근하지 못하게 할 것이다.
 
-만약 브라우저가 "non simple" 요청을 보내려고 하면 (ex. 쿠키를 포함하거나, `Content-type`이 `application/x-ww-form-urlencoded`, `multipart/form-data` or `text-plain`인 요청의 경우) **사전 전달(preflight)**로 메커니즘이 호출되고 `OPTIONS` 요청이 서버로 보내지게 된다.
+만약 브라우저가 "non simple" 요청을 보내려고 하면 (ex. 쿠키를 포함하거나, `Content-type`이 `application/x-ww-form-urlencoded`, `multipart/form-data` or `text-plain`인 요청의 경우) **사전 전달**(preflight)로 메커니즘이 호출되고 `OPTIONS` 요청이 서버로 보내지게 된다.
 
 "non simple" 요청의 보편적인 예제는 요청에 쿠키나 사용자 정의 헤더들을 추가하는 것이다. 만약 브라우저가 이런 요청들을 보낸 뒤에 서버가 적절히 응답하지 않으면 사전 전달 요청만 보내며(추가된 헤더들 없이) 실제 브라우저의 HTTP 요청은 보내지 않는다.
 
