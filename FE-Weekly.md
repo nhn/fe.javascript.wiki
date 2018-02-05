@@ -1,6 +1,7 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 ### 2018
+* [Jaunary 29 - February 2, 2018](https://github.com/nhnent/fe.javascript/wiki/Jaunary-29---February-2,-2018): CORS 이해하기
 * [Jaunary 22 - January 26, 2018](https://github.com/nhnent/fe.javascript/wiki/January-22---January-26,-2018): 너는 나를 본다: 지연 방법, 레이지 로드와 IntersectionObserver의 동작
 * [Jaunary 15 - January 19, 2018](https://github.com/nhnent/fe.javascript/wiki/January-15---January-19,-2018): Redux-Saga: 제너레이터와 이펙트
 * [Jaunary 8 - January 12, 2018](https://github.com/nhnent/fe.javascript/wiki/January-8---January-12,-2018): JavaScript는 어떻게 동작하나: V8 엔진 속으로 + 최적화된 코드를 작성하기 위한 5가지 팁
