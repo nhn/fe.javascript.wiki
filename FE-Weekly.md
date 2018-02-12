@@ -1,6 +1,7 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 ### 2018
+* [February 5 - February 9, 2018](https://github.com/nhnent/fe.javascript/wiki/February-5---February-9,-2018): 3년 된 오픈소스가 1주일 만에 3,000 GitHub 스타를 받다
 * [Jaunary 29 - February 2, 2018](https://github.com/nhnent/fe.javascript/wiki/Jaunary-29---February-2,-2018): CORS 이해하기
 * [Jaunary 22 - January 26, 2018](https://github.com/nhnent/fe.javascript/wiki/January-22---January-26,-2018): 너는 나를 본다: 지연 방법, 레이지 로드와 IntersectionObserver의 동작
 * [Jaunary 15 - January 19, 2018](https://github.com/nhnent/fe.javascript/wiki/January-15---January-19,-2018): Redux-Saga: 제너레이터와 이펙트
