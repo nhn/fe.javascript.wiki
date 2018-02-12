@@ -102,7 +102,7 @@ ps. [TOAST UI Editor][editor]를 아직 몰랐다면 꼭 방문하여 둘러보�
 [gitlab]: https://about.gitlab.com/
 [bitbucket]: https://bitbucket.org
 [explore]: https://github.com/explore
-[editor]: http://github.com/nhnent/tui.editor
-[dooray]: http://www.dooray.com
+[editor]: https://github.com/nhnent/tui.editor
+[dooray]: https://dooray.com
 [npm]: https://www.npmjs.com/package/tui-editor
 [felab]: https://github.com/nhnent?utf8=✓&q=tui&type=&language=
