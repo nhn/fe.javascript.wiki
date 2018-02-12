@@ -13,7 +13,7 @@
 
 ![image](https://user-images.githubusercontent.com/1215767/36087552-4cd86024-1016-11e8-86b3-0adc252bd2a2.png)
 
-이 글의 시작으로 [TOAST UI Editor][editor]를 만들도록 한 [Dooray!][dooray] 얘기를 잠시 하겠다. [Dooray!][dooray]는 [우리 회사](https://www.nhnent.com/en/index.nhn)의 서비스 중인 협업 도구이다. 협업 도구를 사용하는데 사용자 경험의 큰 부분을 차지하는 부분이 바로 에디터다. 빠르고 편하게 문서를 작성하면서도 개발자에게 익숙한 *Markdown* 모드. 그리고, *Markdown*이 익숙하지 않은 사람들과의 협업을 위한 *WYSIWYG* 모드가 필요했다. 추가적으로 셀 병합이 가능한 테이블과 Code Block을 통한 차트와 UML 등. 이미 훌륭한 에디터는 많이 있으나, 우리의 요구사항을 충족시켜줄 *확장 가능한 Markdown WYSIWYG Editor*를 염두에 두고 만든 것은 없었다. 이것이 [TOAST UI Editor][editor]의 시작이다. 만약 여러분이 이 글을 읽는 동안 [TOAST UI Editor][editor]에 흥미가 생긴다면, [Dooray!][dooray]도 분명 당신의 마음에 들 것이니 한번 둘러보는 것도 좋겠다. :)
+이 글의 시작으로 [TOAST UI Editor][editor]를 만들도록 한 [Dooray!][dooray] 얘기를 잠시 하겠다. [Dooray!][dooray]는 [우리 회사](https://www.nhnent.com/)의 서비스 중인 협업 도구이다. 협업 도구를 사용하는데 사용자 경험의 큰 부분을 차지하는 부분이 바로 에디터다. 빠르고 편하게 문서를 작성하면서도 개발자에게 익숙한 *Markdown* 모드. 그리고, *Markdown*이 익숙하지 않은 사람들과의 협업을 위한 *WYSIWYG* 모드가 필요했다. 추가적으로 셀 병합이 가능한 테이블과 Code Block을 통한 차트와 UML 등. 이미 훌륭한 에디터는 많이 있으나, 우리의 요구사항을 충족시켜줄 *확장 가능한 Markdown WYSIWYG Editor*를 염두에 두고 만든 것은 없었다. 이것이 [TOAST UI Editor][editor]의 시작이다. 만약 여러분이 이 글을 읽는 동안 [TOAST UI Editor][editor]에 흥미가 생긴다면, [Dooray!][dooray]도 분명 당신의 마음에 들 것이니 한번 둘러보는 것도 좋겠다. :)
 
 우리가 한번 개발을 시작한 에디터는 곧 사내의 여러 서비스에 사용되게 되었고, 추상화하여 하나의 개별 프로젝트로의 모습을 갖추게 되었다. 우리는 [GitHub][github]를 저장소로 사용하므로 [GitHub][github]에 공개해 놓았고, 오픈소스의 모습을 가지기 시작하게 된다.
 
@@ -30,7 +30,9 @@
 
 여러분의 오픈소스에 얼마나 다른 개발자들의 관심을 끌게 되었는지 확인할 수 있는 대표적인 수치는 스타의 개수이다. [GitHub][github] 스타는 사실 북마크 기능정도 이외에는 별 역할을 하지 않는다. 그러나 스타의 개수는 여러분의 오픈소스가 얼마나 유용한지 그리고 믿을만한지 가늠할 수 있는 지수가 된다. 아래는 내가 [TOAST UI Editor][editor] 1.0을 배포하기 전과 후 기록한 스타 개수와 방문자의 기록이다. [TOAST UI Editor][editor] 1.0 배포 에는 새로운 기능이 전혀 추가되지 않았다. 문서의이 업데이트 이외에는 리팩토링이 주를 이루고 있었으므로, 아래의 수치는 전적으로 문서와 데모의 변화에서 얻어진 것이라 간주하여도 된다.
 
-![image](https://user-images.githubusercontent.com/1215767/36087585-7b23716c-1016-11e8-9b75-9c982c65a0f4.png)
+![image](https://user-images.githubusercontent.com/1215767/36103268-3882a68e-1052-11e8-947d-0c2da93458e3.png)
+
+![image](https://user-images.githubusercontent.com/1215767/36103286-4ac82ecc-1052-11e8-87d0-ba3c2dddadb5.png)
 
 프로젝트가 시작될 때 부터 기록을 했더라면 좋았겠지만, 이번 업데이트를 진행하면서 사용자들의 방문 및 활동 추이를 확인하기 위해 개인적으로 기록한 자료이므로 자료의 수집 기간이 짧음을 양해해 주기 바란다. 이들 수치를 확인해보면, 문서 업데이트 이전에는 대략 4%의 방문자가 스타를 주었다. 그런데 놀랍게도 문서 업데이트 이후에는 대략 20%의 방문자가 스타를 주었다. 이것은 어마어마한 차이이다. *README* 와 DEMO를 업데이트한 것으로 거의 5배의 방문자가 관심을 보였다. 많은 이들이 *README* 가 중요하다 말하지만 이 정도의 차이를 보일줄은 몰랐을 것이다. 나 역시 수치를 기록하며 많이 놀랐다. 여러분의 프로젝트에 Contributor가 생기기 원한다면, 무엇보다도 *README* 를 충실하고 예쁘게 작성해야 한다. *README* 를 잘 작성하는 방법은 검색을 해보면 여러 좋은 글들이 나온다. 대표적으로 [Awesome Readme](https://github.com/matiassingers/awesome-readme)같은 것들이 있다. 잘 쓰여진 *README* 를 찾아 참고하자.
 
@@ -93,7 +95,8 @@
 
 마지막으로 지금 내가 이 글을 쓸 수 있게 된 이유도 역시 훌륭한 팀원들([Shiren](https://github.com/shiren), [JungHwan](https://github.com/junghwan-park))이 개발한 프로젝트를 이어받았기 때문이라고 믿는다. 또한 우리 [FE 개발랩](felab)에서 개발하는 오픈소스들은 모두 우리 팀원들의 리뷰로 탄생한 것이기에, 개발자로서 특별한 경험을 할 수 있게해준 [FE 개발랩][felab] 식구들, 그리고, 오픈소스로서 자리를 잡을 수 있도록 지원을 아끼지 않은 [Dooray!](dooray) 개발팀에게도 감사의 말을 전한다.
 
-ps. [TOAST UI Editor][editor]를 아직 몰랐다면 꼭 방문하여 둘러보기 바란다. 마음에 든다면 스타도 잊지 말기를 ;)
+ps1. [TOAST UI Editor][editor]를 아직 몰랐다면 꼭 방문하여 둘러보기 바란다. 마음에 든다면 스타도 잊지 말기를 ;)
+ps2. [Dooray!](dooray)는 현재 100인(무려) 이하의 조직은 무료로 사용해 볼 수 있다. [TOAST UI Editor][editor]로 업무를 할 수 있는 가장 빠른 방법이다.
 
 [github]: https://github.com/
 [trending]: https://github.com/trending
@@ -103,6 +106,6 @@ ps. [TOAST UI Editor][editor]를 아직 몰랐다면 꼭 방문하여 둘러보�
 [bitbucket]: https://bitbucket.org
 [explore]: https://github.com/explore
 [editor]: https://github.com/nhnent/tui.editor
-[dooray]: https://dooray.com
+[dooray]: https://dooray.com/ 
 [npm]: https://www.npmjs.com/package/tui-editor
 [felab]: https://github.com/nhnent?utf8=✓&q=tui&type=&language=
