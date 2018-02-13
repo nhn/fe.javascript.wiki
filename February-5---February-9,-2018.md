@@ -105,3 +105,15 @@
 
 ps1. [TOAST UI Editor][editor]를 아직 몰랐다면 꼭 방문하여 둘러보기 바란다. 마음에 든다면 스타도 잊지 말기를 ;)
 ps2. [Dooray!](dooray)는 현재 100인(무려) 이하의 조직은 무료로 사용해 볼 수 있다. TOAST UI Editor로 업무를 할 수 있는 가장 빠른 방법이다.
+
+[github]: https://github.com/
+[trending]: https://github.com/trending
+[topics]: https://github.com/topics
+[collections]: https://github.com/collections
+[gitlab]: https://about.gitlab.com/
+[bitbucket]: https://bitbucket.org
+[explore]: https://github.com/explore
+[editor]: https://github.com/nhnent/tui.editor
+[dooray]: https://dooray.com/ 
+[npm]: https://www.npmjs.com/package/tui-editor
+[felab]: https://github.com/nhnent?utf8=✓&q=tui&type=&language=
