@@ -1,3 +1,11 @@
+## Weekly Magazine
+* [Javascript Weekly] [Issue 372 — February 9, 2018](http://javascriptweekly.com/issues/372)
+* [FrontEnd Focus] [Issue 326 — February 7, 2018](http://frontendfocus.co/issues/326)
+* [Node Weekly] [Issue 224 — February 8, 201](http://nodeweekly.com/issues/224)
+
+## Weekly Pick!
+> 원글 : 최규우
+
 # 3년 된 오픈소스가 1주일 만에 3,000 GitHub 스타를 받다
 
 ![image](https://user-images.githubusercontent.com/1215767/36087540-374a3d9a-1016-11e8-9922-d68dc3d3c426.png)
