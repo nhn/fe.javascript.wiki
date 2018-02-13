@@ -60,9 +60,9 @@
 
 ![image](https://user-images.githubusercontent.com/1215767/36087612-a35f6ea6-1016-11e8-91e5-a16df9463f0b.png)
 
-이곳은 또한 [2천 4백만 GitHub 사용자](https://octoverse.github.com/)에게 여러분의 프로젝트를 소개할 기회를 주기도 한다. 여러분이 오픈소스를 다른 곳([GitLab][gitlab], [BitBucket][bitbucket] 등)이 아니라 [GitHub][github]에 배포해야 하는 이유가 여기에 있다. 다른 서비스 역시 훌륭한 것들이니 오해 말기 바란다. 나는 아주 오랫동안 개인 프로젝트를 비공개로 관리하기 위해 [BitBucket][bitbucket]을 사용해 왔고, [GitLab][gitlab]은 최근 몇 년 어떠한 점들은 [GitHub][github]보다도 더 만족하는 서비스다. 그러나 오픈소스는 [GitHub][github]에 배포해야 한다. [Explore][explore]를 통해 압도적으로 많은 개발자에게 여러분의 오픈소스를 소개하기 위해서 말이다.
+이곳은 또한 [2천 4백만 GitHub 사용자](https://octoverse.github.com/)에게 여러분의 프로젝트를 소개할 기회를 주기도 한다. 여러분이 오픈소스를 다른 곳([GitLab][gitlab], [BitBucket][bitbucket] 등)이 아니라 **GitHub**에 배포해야 하는 이유가 여기에 있다. 다른 서비스 역시 훌륭한 것들이니 오해 말기 바란다. 나는 아주 오랫동안 개인 프로젝트를 비공개로 관리하기 위해 *BitBucket*을 사용해 왔고, *GitLab*은 최근 몇 년 어떠한 점들은 **GitHub**보다도 더 만족하는 서비스다. 그러나 **오픈소스는 GitHub에 배포해야 한다. [Explore][explore]를 통해 압도적으로 많은 개발자에게 여러분의 오픈소스를 소개하기 위해서 말이다.**
 
-이 페이지를 둘러보면 [Collections][collections], [Topics][topics] 그리고 [Trending][trending] 부분에서 오픈소스들을 소개하고 있다. [Collections][collections]는 [GitHub][github]에서 큐레이팅해서 관리하는 오픈소스 리스트이다. [Topics][topics]는 주제별 총 스타의 개수가 많은 오픈소스를, [Trending][trending]은 전체 스타 개수와는 상관없이 언어/기간별 인기 있는 오픈소스를 소개한다. 이 중 눈여겨보아야 할 곳은 [Trending][trending]과 [Topics][topics]이다.
+이 페이지를 둘러보면 *Collections*, *Topics* 그리고 *Trending* 부분에서 오픈소스들을 소개하고 있다. *Collections*는 **GitHub**에서 큐레이팅해서 관리하는 오픈소스 리스트이다. *Topics*는 주제별 총 스타의 개수가 많은 오픈소스를, *Trending*은 전체 스타 개수와는 상관없이 언어/기간별 인기 있는 오픈소스를 소개한다. 이 중 눈여겨보아야 할 곳은 *Trending*과 *Topics*이다.
 
 ### ## GitHub Trending
 **[Trending][trending]은 전체 스타 개수와는 상관없이 언어/기간별 인기 있는 오픈소스를 소개한다.** [Explore][explore] 메인에 소개되는 오픈소스들은 이번 주에 모든 언어를 통틀어 가장 많은 스타를 받은 것들이다. 이곳에 오르는 일은 매우 힘든 일이 될 것이다. 하지만 포기할 필요는 없다. *See more trending repositories*를 눌러보면, 기간과 언어를 선택하여 **Trending** 프로젝트들을 확인할 수도 있다. 이곳에 노출이 되는 것만으로도 충분히 많은 *GitHub* 사용자들에게 소개될 수 있다. *Date range*를 *Today*로, 언어를 여러분 오픈소스의 언어로 변경하여 리스트를 확인해보자. 상위에는 여전히 많은 스타를 받은 프로젝트들이 있지만, 하위에는 여러분의 프로젝트도 충분히 받을 수 있는 스타의 개수가 있을 것이다. 즉 여러분의 프로젝트를 *GitHub*에 소개하고자 한다면 우선 적어도 하루 동안은 **Trending** 리스트에 들어갈 수 있는 스타를 받아야 한다. 여기에서 여러분들이 열심히 활동해온 커뮤니티의 힘을 빌려보자. 새로이 오픈소스를 출시한다거나 커뮤니티에서 관심이 있을 기능을 업데이트했다면, 여러분이 활동하는 커뮤니티를 총동원해 **Trending**에 리스트 될 수 있도록 하자. 만일 **Trending** 리스트에 노출된다면, 여러분이 발품을 팔아 글을 쓴 것 이상의 효과를 볼 수도 있다.
@@ -105,15 +105,3 @@
 
 ps1. [TOAST UI Editor][editor]를 아직 몰랐다면 꼭 방문하여 둘러보기 바란다. 마음에 든다면 스타도 잊지 말기를 ;)
 ps2. [Dooray!](dooray)는 현재 100인(무려) 이하의 조직은 무료로 사용해 볼 수 있다. TOAST UI Editor로 업무를 할 수 있는 가장 빠른 방법이다.
-
-[github]: https://github.com/
-[trending]: https://github.com/trending
-[topics]: https://github.com/topics
-[collections]: https://github.com/collections
-[gitlab]: https://about.gitlab.com/
-[bitbucket]: https://bitbucket.org
-[explore]: https://github.com/explore
-[editor]: https://github.com/nhnent/tui.editor
-[dooray]: https://dooray.com/ 
-[npm]: https://www.npmjs.com/package/tui-editor
-[felab]: https://github.com/nhnent?utf8=✓&q=tui&type=&language=
