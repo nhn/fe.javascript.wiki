@@ -4,10 +4,9 @@
 
 ## # A Quiet Open Source
 
-The [TOAST UI Editor][editor] is a project that has been around for three years, with its first commit in March 2015. I went to work on December 30, 2017 to release version 1.0 of this project and publish it to [npm][npm]. At that time the repository of this project was as quiet as the air of the office at the end of the year. **This repository received exactly 160 [GitHub][github] stars for three years, and PR was hard to expect.** An issue posted once in several months, It seemed to try to say "This project is open source.".
+The [TOAST UI Editor][editor] is a project that has been around for three years, with its first commit in March 2015. I went to work on December 30, 2017 to release version 1.0 of this project and publish it to [npm][npm]. At that time the repository was as quiet as the air of the office at the end of the year. **It received exactly 160 [GitHub][github] stars for three years, and PR was hard to expect.** An issue posted once in several months, It seemed to try to say "This project is open source.".
 
-No surprise. Even from [Google](https://github.com/google) and [Facebook](https://github.com/facebook), there are open source projects having no contributors.
-Aren't we all used to using *GitHub* as our free git repository? I guess some of you may have experienced disappointing as your precious open source went to nothing but void.
+No surprise. Even from [Google](https://github.com/google) and [Facebook](https://github.com/facebook), there are open source projects having no contributors. And we are used to using *GitHub* as our free git repository. Aren't we? I guess some of you may have experienced disappointing as your precious open source went to nothing but void.
 
 I wrote this article to share my experience of last month hoping you can make your open source project full of contributors.
 
@@ -15,15 +14,15 @@ I wrote this article to share my experience of last month hoping you can make yo
 
 ![image](https://user-images.githubusercontent.com/1215767/36087552-4cd86024-1016-11e8-86b3-0adc252bd2a2.png)
 
-Let me start with a story about **[Dooray!][dooray]** the beginning of the **TOAST UI Editor**. **Dooray!** is a collaborative tool provided by [NHN Entertainment](https://www.nhnent.com/), my company. You know, it is the text editor which plays a important role in the user experience of collaborative tools. *Markdown* mode for writing document productively that is familiar to developers, and *WYSIWYG* mode for collaboration with people not familiar with *Markdown* was needed. In addition to those, There were requirements for the mergeable cell table, code block uml & chart and etc. Of course there were already many great editors. But none of those has been designed as **Extensible Markdown WYSIWYG Editor** in mind to meet our requirements. It became beginning of the **TOAST UI Editor**. If you get interested in **TOAST UI Editor** while reading this article, then you will want to look around **Dooray!** too. I bet you like it as well. :)
+Let me start with a story about **[Dooray!][dooray]** the beginning of the **TOAST UI Editor**. **Dooray!** is a collaborative tool provided by [NHN Entertainment](https://www.nhnent.com/), my company. You know, the text editor is important in the user experience of collaborative tools.. *Markdown* mode for writing document productively that is familiar to developers, and *WYSIWYG* mode for collaboration with people not familiar with *Markdown* was needed. In addition to those, There were requirements for the mergeable cell table, code block UML & chart and etc. Of course there were already many great editors. But none of those has been designed as **Extensible Markdown WYSIWYG Editor** in mind to meet our requirements. It was the beginning of the **TOAST UI Editor**. If you get interested in **TOAST UI Editor** while reading this article, then you will want to look around **Dooray!** too. I bet you like it as well. :)
 
-The **TOAST UI Editor** that we started developing were soon being used for the other in house services, so we kept improving it into a separated project. We use *Github* as our repository, so we put it on *Github*, and it starts to look like an open source.
+The **TOAST UI Editor** that we started developing was soon being used for the other in house services, so we kept improving it into a separated project. We use *Github* as our repository, so we put it on *Github*, and it starts to look like an open source.
 
 ## # No README, No Contributors
 
-As we have continued to develop *TOAST UI Editor*, it has become more open-source-ish. However, despite nearly three years we had been developing the editor, there were only a few issues or PRs. It was inevitable as the documents were poor (still not enough) and the **README was not attractive at all**. No wonder nobody was interested. There were always a feature roadmap to be done and tons of bugs to be fixed. Writing documents had always been low on the list. Just a few simple tutorials and API documents were wrote for developers who needed those in-house.
+As we have continued to develop *TOAST UI Editor*, it has become more open-source-ish. However, despite nearly three years we had been developing the editor, there were only a few issues or PRs. It was inevitable as the documents were poor (still not enough) and the **README was not attractive at all**. No wonder nobody was interested. There was always a feature roadmap to be done and tons of bugs to be fixed. Writing documents had always been low on the list. Just a few simple tutorials and API documents were wrote for developers who needed those in-house.
 
-Imagine you're going to take over a project, you will probably ask your predecessor for the documents. And what if your predecessor threw you only source code but nothing? It's so obvious I can imagin your face. The same is true for open sources. Actually, they need more documents since contributors can't see you in person unlike you can talk to your predecessor.
+Imagine you're going to take over a project, you will probably ask your predecessor for the documents. And what if your predecessor threw you only source code but nothing? It's so obvious I can imagine your face. The same is true for open sources. Actually, they need more documents since contributors can't see you in person unlike you can talk to your predecessor.
 
 **README** describes the essential of the project, **DEMO** ready to use, **Examples** to be the first step in various requirements, **Tutorials** to help start, and so on. If you miss any of the various documents, users will give up your project. There were reasons the *TOAST UI Editor* project had empty PR tab
  
@@ -47,11 +46,11 @@ Everyone says that the **README** is important. But who knew it would make this 
 
 ## # Spread A Word on Community
 
-If you worked hard on the documents, it is time to **let people know your project.** Of course it would be best if someone else spread a word about your project instead of you. But you have to start it yourself. Your project is not linked from anywhere, it wont be shown in Google Search. Nobody knows if your project exists.
+If you worked hard on the documents, it is time to **let people know your project.** Of course it would be best if someone else spread a word about your project instead of you. But you have to start it yourself. Your project is not linked from anywhere, it won't be shown in Google Search. Nobody knows if your project exists.
 
 Every little helps. Tell your project every chance you have. Answer the questions on the [StackOverflow](https://stackoverflow.com/) and [Quora](https://www.quora.com/), talk to people in [Facebook Group](https://www.facebook.com/groups/), submit a link to [HackerNews](https://news.ycombinator.com/) and [Reddit](https://www.reddit.com/), and ask [News letters](http://javascriptweekly.com/issues/368) to post your project.
 
-But, do not spam blindly. The communities and the media have different personalities. Spamming your project without understanding them may cause your posting deleted or simply ignored. More worse, you may be banned from the communities or your project may get a bad reputation. Be active in the community to understand the them. **Knowing communities is not just for PR. What you learn from the them will help your projects too.**
+But, do not spam blindly. The communities and the media have different personalities. Spamming your project without understanding them may cause your posting deleted or simply ignored. In the worst case, you may be banned from the communities or your project may get a bad reputation. Be active in the community to understand them. **Knowing communities is not just for PR. What you learn from the them will help your projects too.**
 
 > Engaging your customers with your work is the best way to get loyal customers.
 
@@ -75,9 +74,9 @@ When you view this page, you will see the [Collections][collections] , **Topics*
 
 ### ## Get on the GitHub Trending
 
-**Trending** shows popular open sources by language and date range, regardless of the total number of stars. The open sources in Explore main are projects have s the highest number of stars in all languages this week. Getting up here would be really hard. But you don't have to give up. Narrow the language and date range, then look at the projects  in the lower ranks. There will be a realizable number which your project can also reach.
+**Trending** shows popular open sources by language and date range, regardless of the total number of stars. The open sources in Explore main are projects have the highest number of stars in all languages this week. Getting up here would be really hard. But you don't have to give up. Narrow the language and date range, then look at the projects  in the lower ranks. There will be a realizable number which your project can also reach.
 
-It means if you can collects that number of stars, your project can be on the list too. Don't be disappointed. Your project will still get additional visitors, even if it is not as good as the top rank. Now bring in every communities you are in to gather the stars.  If you released a project or added features to the project, it is perfect time to do so.
+It means if you can collect that number of stars, your project can be on the list too. Don't be disappointed. Your project will still get additional visitors, even if it is not as good as the top rank. Now bring in every community you are in to gather the stars.  If you released a project or added features to the project, it is perfect time to do so.
 
 ![image](https://user-images.githubusercontent.com/1215767/36087623-b3865bbe-1016-11e8-855b-5cab03308a98.png)
 
@@ -107,7 +106,7 @@ In addition, the number of stars needed to be listed on top varies significantly
 
 Let's find the Description in the image above again. What sentence would you like to put here? I had written a description as a long version of the title. Now let's look at the image below. 
 
-It is what the TOAST UI Editor looks like on Trending and Topics. There are a organization, a name, an icon and a description and so on. Let's look at it from the point of view of visitors. The only useful information there to determine whether to see more or not is the description. The description should be the best single line to describe the project.
+It is what the TOAST UI Editor looks like on Trending and Topics. There is an organization, a name, an icon and a description and so on. Let's look at it from the point of view of visitors. The only useful information there to determine whether to see more or not is the description. The description should be the best single line to describe the project.
 
 ![image](https://user-images.githubusercontent.com/1215767/36087678-f89a5926-1016-11e8-9448-fd21ac99e5a2.png)
 
@@ -116,6 +115,9 @@ It is what the TOAST UI Editor looks like on Trending and Topics. There are a or
 The tips I share in this article (writing documents, being active in communities, and utilizing GitHub's tools) will help you to make your project better as an open source not only just getting stars. It doesn't mean those tips can make your project popular without value of your project itself. In fact, those can't do that happen. I hope this writing can help you to find contributors your projects deserves.
 
 Finally, I think I'm writing this article because my predecessors([Shiren](https://github.com/shiren), [JungHwan](https://github.com/junghwan-park)) did a great job for the TOAST UI Editor. Last month I had a truly special experience as a developer. I would like to thank FE Dev Lab and Dooray! Team for all your support!
+
+ps1. If this article is useful to you, don't forget to clap. and hit a star to [TOAST UI Editor][editor] too.
+ps2. [Dooray!][dooray] is currently free to less than 100 people. You can work with the TOAST UI Editor on it.
 
 [github]: https://github.com/
 [trending]: https://github.com/trending
