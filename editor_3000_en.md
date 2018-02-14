@@ -117,6 +117,7 @@ The tips I share in this article (writing documents, being active in communities
 Finally, I think I'm writing this article because my predecessors([Shiren](https://github.com/shiren), [JungHwan](https://github.com/junghwan-park)) did a great job for the TOAST UI Editor. Last month I had a truly special experience as a developer. I would like to thank FE Dev Lab and Dooray! Team for all your support!
 
 ps1. If this article is useful to you, don't forget to clap. and hit a star to [TOAST UI Editor][editor] too.
+
 ps2. [Dooray!][dooray] is currently free for less than 100 users. You can work with the TOAST UI Editor on it.
 
 [github]: https://github.com/
