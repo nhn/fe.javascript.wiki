@@ -1,6 +1,6 @@
 # Three years old open source won 3,000 GitHub stars in a week
 
-![image](https://user-images.githubusercontent.com/1215767/36087540-374a3d9a-1016-11e8-9922-d68dc3d3c426.png)
+![image](https://user-images.githubusercontent.com/1215767/36219489-f2569e68-11fa-11e8-85a9-e0f3733d95df.png)
 
 ## # A Quiet Open Source
 
