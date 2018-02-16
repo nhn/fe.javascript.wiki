@@ -2,51 +2,56 @@
 
 ![image](https://user-images.githubusercontent.com/1215767/36219489-f2569e68-11fa-11e8-85a9-e0f3733d95df.png)
 
-## # A Quiet Open Source
+## # A Lonely Open Source
 
-The [TOAST UI Editor][editor] is a project that has been around for three years, with its first commit in March 2015. I went to work on December 30, 2017, to release version 1.0 of this project and publish it to [npm][npm]. At that time the repository was as quiet as the air of the office at the end of the year. **It received exactly 160 [GitHub][github] stars for three years, and PR was hard to expect.** An issue posted once in several months, It seemed to try to say "This project is open source.".
+The [TOAST UI Editor][editor] is one of [TOAST UI]() Components we're working on. It has been around for three years, with its first commit in March 2015. I went to work on December 30, 2017, to release version 1.0 and publish it to [npm][npm]. At that time the repository was as quiet as the air of the office at the end of the year. **It received exactly 160 [GitHub][github] stars for three years, and PR was hard to expect.** An issue posted once in several months, It seemed to try to say "This project is open source.".
 
-No surprise. Even from [Google](https://github.com/google) and [Facebook](https://github.com/facebook), there are open source projects having no contributors. And we are used to using *GitHub* as our free git repository. Aren't we? I guess some of you may have experienced disappointing as your precious open source went to nothing but void.
+No surprise. Even from [Google](https://github.com/google) and [Facebook](https://github.com/facebook), there are open source projects having no contributors. I guess some of you may have experienced disappointing as your precious open source went to nothing but void. Moreover, we are used to using *GitHub* as our free git repository. Aren't we?
 
-I wrote this article to share my experience of last month hoping you can make your open source project full of contributors.
+I wrote this article to share my experience of last month. I hope it can help you to make your open source project full of contributors.
 
 ## # Dooray! Beginning of The TOAST UI Editor
 
 ![image](https://user-images.githubusercontent.com/1215767/36087552-4cd86024-1016-11e8-86b3-0adc252bd2a2.png)
 
-Let me start with a story about **[Dooray!][dooray]** the beginning of the **TOAST UI Editor**. **Dooray!** is a collaborative tool provided by [NHN Entertainment](https://www.nhnent.com/), my company. You know, the text editor is important in the user experience of collaborative tools. *Markdown* mode for writing document productively that is familiar to developers, and *WYSIWYG* mode for collaboration with people not familiar with *Markdown* was needed. In addition to those, There were requirements for the mergeable cell table, code block UML & chart and etc. Of course, there were already many great editors. But none of those has been designed as **Extensible Markdown WYSIWYG Editor** in mind to meet our requirements. It was the beginning of the **TOAST UI Editor**. If you get interested in **TOAST UI Editor** while reading this article, then you will want to look around **Dooray!** too. I bet you like it as well. :)
+Let me start with a story about **[Dooray!][dooray]** the beginning of the **TOAST UI Editor**. **Dooray!** is a collaborative tool provided by [NHN Entertainment](https://www.nhnent.com/), my company. You know, the text editor is important in the user experience of collaborative tools. 
 
-The **TOAST UI Editor** that we started developing was soon being used for the other in-house services, so we kept improving it into a separated project. We use *Github* as our repository, so we put it on *Github*, and it starts to look like an open source.
+We had special requirements for the editor. *Markdown* mode for writing document productively that is familiar to developers, and *WYSIWYG* mode for collaboration with people not familiar with *Markdown* was needed. In addition to those, There were requirements for the mergeable cell table, code block UML & chart and etc.
 
-## # No README, No Contributors
+Of course, there were already many great editors. But none of those has been designed as **Extensible Markdown WYSIWYG Editor** in mind to meet our requirements. It was the beginning of the **TOAST UI Editor**. If you get interested in **TOAST UI Editor** while reading this article, then you will want to look around **Dooray!** too. I bet you like it as well. :)
 
-As we have continued to develop *TOAST UI Editor*, it has become more open-source-ish. However, despite nearly three years, we had been developing the editor, there were only a few issues or PRs. It was inevitable as the documents were poor (still not enough) and the **README was not attractive at all**. No wonder nobody was interested. There was always a feature roadmap to be done and tons of bugs to be fixed. Writing documents had always been low on the list. Just a few simple tutorials and API documents were written for developers who needed those in-house.
 
-Imagine you're going to take over a project, you will probably ask your predecessor for the documents. And what if your predecessor threw you only source code but nothing? It's so obvious I can imagine your face. The same is true for open sources. Actually, they need more documents since contributors can't see you in person unlike you can talk to your predecessor.
+## # No Documents, No Open Source
 
-**README** describes the essence of the project, **DEMO** ready to use, **Examples** to be the first step in various requirements, **Tutorials** to help start, and so on. If you miss any of the various documents, users will give up your project. There were reasons the *TOAST UI Editor* project had empty PR tab
+The **TOAST UI Editor** that we started developing was soon being used for the other in-house services, so we kept improving it into a separated project. As we have continued to develop *TOAST UI Editor*, it has become more open-source-ish.
+
+However, despite nearly three years, we had been developing the editor, there were only a few issues or PRs. It was inevitable as the documents were poor (still not enough). No wonder nobody was interested. There was always a feature roadmap to be done and tons of bugs to be fixed. Writing documents had always been low on the list. Just a few simple tutorials and API documents were written for developers who needed those in-house.
  
 > Pushing out source code doesn't make your project an open source
 
-Ok. then you spent the amount of time on many documents. That's nice. But you shouldn't expect visitors to read every document you have written. Most visitors will simply scroll down about two times on **README** and leave if they are not interested.
+Even for a washing machine, you will want to read the manual once. You should provide even more documents for your project. **README** describes the essence of the project, **DEMO** ready to use, **Examples** to be the first step in various requirements, **Tutorials** to help start, and so on. If you miss any of the various documents, users will give up your project.
 
-Among the documents, README plays the most important role. **README should provide the reason why developers would want the project.** It is not enough just to list several documents. You, me, every developer are lazy.  So if you want the visitors to be interested in your repository, README is what you should make an effort.
+
+## # REAME Earns Stars
+Among the documents, **README** plays the most important role. It is not enough just to list several documents. You, me, every developer are lazy. Most visitors will simply scroll down about two times on **README** and leave if they are not interested. So, README should provide the reason why developers would want your project.
 
 ![image](https://user-images.githubusercontent.com/1215767/36087572-6415c0f6-1016-11e8-87dd-5f375f91407b.png)
 
-*Github Stars* are actually nothing but bookmarks for visitors. But the number of GitHub stars tells you how much visitors are interested in your open-source. More importantly, **GitHub Stars give visitors an index of how useful and reliable your project is**. The tables below are the number of stars and unique visitors I recorded before and after I published the *TOAST UI Editor 1.0*. There were no features added or design refreshes. As there were only update to documents and demos besides some refactoring, the following numbers can be considered entirely from changes in documentation and demos.
+Let's see what difference updating README has brought. *Github Stars* are actually nothing but bookmarks for visitors. But the number of GitHub stars tells you how much visitors are interested in your project.
+
+The tables below are the number of stars and unique visitors I recorded before and after I published the *TOAST UI Editor 1.0*. There were no features added or design refreshes. As there were only update to documents(mostly in the README) besides some refactoring, the following numbers can be considered entirely from changes in README.
 
 ![image](https://user-images.githubusercontent.com/1215767/36103268-3882a68e-1052-11e8-947d-0c2da93458e3.png)
 
 ![image](https://user-images.githubusercontent.com/1215767/36103286-4ac82ecc-1052-11e8-87d0-ba3c2dddadb5.png)
 
-It could be better if we have a record from the start of the project. Actually, the number was recorded to see trends personally. I can't help this. So, now let's look at the numbers. Before the updating documents, about 4% of all visitors gave the star. Surprisingly, after updating the documents, about 20% of the total visitors gave the star. **By updating the documents and demo, this project had received almost five times more stars from visitors.**
+It could be better if we have a record from the start of the project. Actually, the number was recorded to see trends personally. I can't help this. So, now let's look at the numbers. Before the updating README, about 4% of all visitors gave the star. Surprisingly, after updating the README, about 20% of the total visitors gave the star. **By updating the README, this project had received almost five times more stars from visitors.**
 
-Everyone says that the **README** is important. But who knew it would make this huge difference? I was also surprised to see this. If you want to have contributors on a project, you should write a nice beautiful **README**, more than anything else. You can easily find articles about how to write a nice **README* on google. It is also a good idea to study the README in other projects listed on [Awesome Readme](https://github.com/matiassingers/awesome-readme).
+Everyone says that the **README** is important. But who knew it would make this huge difference? I was also surprised to see this. If you want to have contributors on a project, you should write a nice attractive **README**, more than anything else. You can easily find articles about how to write a nice **README** on google. It is also a good idea to study the README in other projects listed on [Awesome Readme](https://github.com/matiassingers/awesome-readme).
 
 ## # Spread A Word on Community
 
-If you worked hard on the documents, it is time to **let people know your project.** Of course, it would be best if someone else spread a word about your project instead of you. But you have to start it yourself. Your project is not linked from anywhere, it won't be shown in Google Search. Nobody knows if your project exists.
+Our project had about ten visitors a day. If you worked hard on the documents, it is time to **let people know your project.** Of course, it would be best if someone else spread a word about your project instead of you. But you have to start it yourself. Your project is not linked from anywhere, it won't be shown in Google Search. Nobody knows if your project exists.
 
 Every little help. Tell your project every chance you have. Answer the questions on the [StackOverflow](https://stackoverflow.com/) and [Quora](https://www.quora.com/), talk to people in [Facebook Group](https://www.facebook.com/groups/), submit a link to [HackerNews](https://news.ycombinator.com/) and [Reddit](https://www.reddit.com/), and ask [Newsletters](http://javascriptweekly.com/issues/368) to post your project.
 
@@ -56,25 +61,25 @@ But, do not spam blindly. The communities and the media have different personali
 
 One day a salesman told me. I agree one hundred percent on this. And I think we should do the same for our work. You can also ask the communities to help you with your project, as well as tell them your project.
 
-As I updated the *README*, I asked them to review the document. And Thankfully two were sent a pull request to modify the *README*. And thankfully, they sent a PR after reviewing the *README*. I'm sure the two of them are more interested in our project than any other visitors.
+As I updated the *README*, I asked them to review the document. And thankfully, two sent a PR after reviewing the *README*. I'm sure the two of them are more interested in our project than any other visitors.
 
 ![image](https://user-images.githubusercontent.com/1215767/36087593-8c132742-1016-11e8-956e-b0e0378731d6.png)
 
-## # Learn GitHub
+## # Learn GitHub Explore
 
-**GitHub** is the best place to get your contributors. If your project is on **GitHub**, don't look too far away, and learn more about **GitHub** first. At the top of **GitHub**, you can always find a menu that follows you around with a cute octocat. Explore is what we should pay attention to.
+**GitHub** is the best place to get your contributors. If your project is on **GitHub**, don't look too far away, and learn more about **GitHub** first. At the top of **GitHub**, you can always find a menu that follows you around with a cute octocat. Explore is what we should pay attention to. The Explore page introduce developers useful and interesting open-sources.
 
-The Explore page introduce useful and interesting projects. Take a look at what kind of project are there, what are the pros/cons of it, and how the current trend is going. **Here you can learn what you need to do to make your project better.** If you haven't seen Explore page yet, it's time to check it out.
+**It gives you an opportunity to showcase your project to [24 million GitHub users](https://octoverse.github.com/).** That's why you should maintain your open source project to GitHub instead of elsewhere([GitLab][gitlab], [BitBucket][bitbucket], etc). Other services are also great, so don't get me wrong. I have been using BitBucket for a very long time to manage personal projects privately. GitLab has really nice features which are a more satisfactory for me over GitHub has in recent years. However, the open source projects must be maintained on Github to get visitors from Explore.
 
 ![image](https://user-images.githubusercontent.com/1215767/36087612-a35f6ea6-1016-11e8-91e5-a16df9463f0b.png)
 
-**It also gives you an opportunity to showcase your project to [24 million GitHub users](https://octoverse.github.com/).** That's why you should maintain your open source project to GitHub instead of elsewhere([GitLab][gitlab], [BitBucket][bitbucket], etc). Other services are also great, so don't get me wrong. I have been using BitBucket for a very long time to manage personal projects privately. GitLab has really nice features which are a more satisfactory for me over GitHub has in recent years. However, **the open source projects must be maintained on Github to get visitors from Explore.**
+Take a look at what kind of project are there, what are the good parts of those, and how the current trend is going. **Here you can learn what you need to do to make your project better.** If you haven't seen Explore page yet, it's time to check it out.
 
-When you view this page, you will see the [Collections][collections], **Topics**, and **Trending** each of those are listing open source projects. Among them, the ones you should pay attention to are Trending and Topics.
+When you open this page, you will see the [Collections][collections], **Topics**, and **Trending** each of those are listing nice open source projects. Among them, we will look into Trending and Topics. We can't help with it as the projects of **Collections** are curated by GitHub.
 
-### ## Get on the GitHub Trending
+## # GitHub Trending Gives Visitor Bomb
 
-**Trending** shows popular open sources by language and date range, regardless of the total number of stars. The open sources in Explore main are projects have the highest number of stars in all languages this week. Getting up here would be really hard. But you don't have to give up. Narrow the language and date range, then look at the projects  in the lower ranks. There will be a realizable number which your project can also reach.
+**Trending** shows popular open sources by language and date range, regardless of the total number of stars. The open sources in *Explore Main* are projects have the highest number of stars in all languages this week. Getting up here would be really hard. But you don't have to give up. Narrow the language and date range, then look at the projects  in the lower ranks. There will be a realizable number which your project can also reach.
 
 It means if you can collect that number of stars, your project can be on the list too. Don't be disappointed. Your project will still get additional visitors, even if it is not as good as the top rank. Now bring in every community you are in to gather the stars.  If you released a new project or added features to the project, it is the perfect time to do so.
 
@@ -90,7 +95,7 @@ The next day, on January 12, The TOAST UI Editor recorded the **#1st Trending To
 
 The following day, Jan. 13, most visitors came from GitHub, just like the day before. The TOAST UI Editor recorded 2,000 stars on this day, four days after it was posted on the communities. Although the growth has decreased since then, a month later, GitHub Trending is still bringing in new visitors. If you believe your open source is cool, you must make that on GitHub Trending.
 
-### ## GitHub Topics
+## # GitHub Topics Provide Steady Vistors
 
 ![image](https://user-images.githubusercontent.com/1215767/36087661-ddf21e56-1016-11e8-8fe6-fb1cd510651a.png)
 
@@ -102,7 +107,7 @@ In addition, the number of stars needed to be listed on top varies significantly
 
 ![image](https://user-images.githubusercontent.com/1215767/36087668-e830327c-1016-11e8-886a-57d13e59efdb.png)
 
-### ## Project Description
+## # Project Description the Finishing Stroke
 
 Let's find the Description in the image above again. What sentence would you like to put here? I had written a description as a long version of the title. Now let's look at the image below. 
 
