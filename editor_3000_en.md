@@ -123,7 +123,7 @@ I think I have a chance to write this article because the former maintainers([Sh
 
 ps1. If this article is useful to you, don't forget to clap. and hit a star to [TOAST UI Editor][editor] too.
 
-ps2. [Dooray!][dooray] is currently free for less than 100 users. You can work on the TOAST UI Editor with it.
+ps2. [Dooray!][dooray] is currently free for less than 100 users. You can try TOAST UI Editor with it.
 
 [github]: https://github.com/
 [toast-ui]: https://github.com/nhnent?utf8=✓&q=tui&type=&language=
