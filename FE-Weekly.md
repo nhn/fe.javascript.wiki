@@ -4,10 +4,10 @@
 ### 2018
 * [February 12 - February 16, 2018](https://github.com/nhnent/fe.javascript/wiki/February-12---February-16,-2018): 웹 워드프로세서 기초 만들어 보기(2)
 * [February 5 - February 9, 2018](https://github.com/nhnent/fe.javascript/wiki/February-5---February-9,-2018): 3년 된 오픈소스가 1주일 만에 3,000 GitHub 스타를 받다
-* [Jaunary 29 - February 2, 2018](https://github.com/nhnent/fe.javascript/wiki/Jaunary-29---February-2,-2018): CORS 이해하기
-* [Jaunary 22 - January 26, 2018](https://github.com/nhnent/fe.javascript/wiki/January-22---January-26,-2018): 너는 나를 본다: 지연 방법, 레이지 로드와 IntersectionObserver의 동작
-* [Jaunary 15 - January 19, 2018](https://github.com/nhnent/fe.javascript/wiki/January-15---January-19,-2018): Redux-Saga: 제너레이터와 이펙트
-* [Jaunary 8 - January 12, 2018](https://github.com/nhnent/fe.javascript/wiki/January-8---January-12,-2018): JavaScript는 어떻게 동작하나: V8 엔진 속으로 + 최적화된 코드를 작성하기 위한 5가지 팁
+* [January 29 - February 2, 2018](https://github.com/nhnent/fe.javascript/wiki/Jaunary-29---February-2,-2018): CORS 이해하기
+* [January 22 - January 26, 2018](https://github.com/nhnent/fe.javascript/wiki/January-22---January-26,-2018): 너는 나를 본다: 지연 방법, 레이지 로드와 IntersectionObserver의 동작
+* [January 15 - January 19, 2018](https://github.com/nhnent/fe.javascript/wiki/January-15---January-19,-2018): Redux-Saga: 제너레이터와 이펙트
+* [January 8 - January 12, 2018](https://github.com/nhnent/fe.javascript/wiki/January-8---January-12,-2018): JavaScript는 어떻게 동작하나: V8 엔진 속으로 + 최적화된 코드를 작성하기 위한 5가지 팁
 * [January 1 - January 5, 2018](https://github.com/nhnent/fe.javascript/wiki/January-1---January-5,-2018) : Render Prop을 사용하자!
 
 ### 2017
