@@ -353,7 +353,7 @@ function withWindowScroll({wait = 0, mapProps = identity} = {}) {
 2부에서는 간단한 HOC로 시작해서 조금씩 기능을 추가해 가면서 몇가지 기법들과 컨벤션들에 대해서 설명해 보았다.
 여기서 다룬 내용만 잘 숙지하고 있으면, 실제 프로젝트에서 HOC를 활용하는 데에 크게 문제가 없을 것이다.
 
-사실, 지금까지는 대부분 HOC를 어떻게 활용하는지와 장점에 대해서만 주로 설명했지만 HOC에는 여러가지 단점도 있다. shallow 렌더링을 중첩된 HOC를 테스트 하는 경우에도 추가적인 작업이 필요하고, `WrappedComponent`의 정적 멤버들을 사용하려고 할 때에도 추가작업이 필요하며, 렌더링 시에 `WrappedComonent` 에서 필요한 정보를 전달받아 처리하기도 쉽지 않다.
+사실, 지금까지는 대부분 HOC를 어떻게 활용하는지와 장점에 대해서만 주로 설명했지만 HOC에는 여러가지 단점도 있다. shallow 렌더링을 중첩된 HOC를 테스트 하는 경우에도 추가적인 작업이 필요하고, `WrappedComponent`의 정적 멤버들을 사용하려고 할 때에도 추가작업이 필요하며, 렌더링 시에 `WrappedComponent` 에서 필요한 정보를 전달받아 처리하기도 쉽지 않다.
 
 이런 이유로 인해 최근에는 Render Props에 대한 관심이 높아지고 있는데, 얼마전 리액트 공식 홈페이지에도  [Render Props 관련 문서](https://reactjs.org/docs/render-props.html)가 추가되었다. 심지어 16.3.0에서 새롭게 변경된 [Context API](https://github.com/acdlite/rfcs/blob/new-version-of-context/text/0000-new-version-of-context.md#basic-example)가 Render Props 형식을 사용하면서 더 힘을 얻기도 했다.
 
