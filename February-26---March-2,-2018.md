@@ -147,7 +147,7 @@ const WindowScrollTopStatus = withWindowScroll(TopStatus, {wait: 100});
 
 ## HOC 커스터마이징 2: props mapper
 
-현재 `withWindowScroll` 함수 통해 반환되는 컴포넌트는 `x`, `y`를 props 로 주입받고 있다. 이 때 동일한 이름 (x, y)의 props를 주입시켜 주는 또 다른 HOC를 중첩해서 사용한다면 어떻게 될까? 예를 들어 마우스의 위치를 `x`, `y`라는 이름으로 주입시켜 주는 `withMousePosition` 라는 HOC를 다음과 같이 사용한다고 가정해보자.
+현재 `withWindowScroll` 함수 통해 반환되는 컴포넌트는 `x`, `y`를 props 로 주입받고 있다. 이 때 동일한 이름의 props를 주입시켜 주는 또 다른 HOC를 중첩해서 사용한다면 어떻게 될까? 예를 들어 마우스의 위치를 `x`, `y`라는 이름으로 주입시켜 주는 `withMousePosition` 라는 HOC를 다음과 같이 사용한다고 가정해보자.
 
 ```js
 const SinglePositionTracker = withMousePosition(withWindowScroll(PositionTracker));
@@ -168,8 +168,7 @@ const mapStateToProps = (state) => ({
 const ConnectedComponent = connect(mapStateToProps)(MyComponent);
 ```
 
-이렇게 하면 전체 state 대신 `MyComponent` 에서는 `userName`과 `userScore` 라는 이름의 props 만을 전달받게 된다. 마찬가지 방식으로 HOC 함수를 호출할 때, 주입받고 싶은 props를 객체로 반환하는 mapper 함수를 전달할 수 있도록 하면
-이름 충돌을 해결할 수 있게 된다. `withWindowScroll`, `withMousePosition` 함수에 이를 적용해보면 다음과 같이 사용할 수 있을 것이다.
+이렇게 하면 `MyComponent`에서는 전체 state 대신 `userName`과 `userScore` 라는 이름의 props 만을 전달받게 된다. 마찬가지 방식으로 HOC 함수를 호출할 때, 주입받고 싶은 props를 객체로 반환하는 mapper 함수를 전달할 수 있도록 하면 이름 충돌을 해결할 수 있게 된다. `withWindowScroll`, `withMousePosition` 함수에 이를 적용해보면 다음과 같이 사용할 수 있을 것이다.
 
 ```js
 function PositionTracker({scrollX, scrollY, mouseX, mouseY}) {
@@ -283,7 +282,7 @@ const enhance = withWindowScroll(windowScrollOptions);
 const EnhancedComponent  = enhance(MyComponent);
 ```
 
-이렇게 모든 HOC가 하나의 동일한 인자만을 받게 되면, `Component => Component` 와 같은 형식이 되므로 lodash의 `flow`나 redux의 `compose` 함수 등 함수의 조합을 도와주는 라이브러리를 이용해서 좀더 우아하게 중첩된 HOC를 처리할 수 있다. 예를 들어, 기존의 중첩 HOC 예제에서 react-redux의 `connect` 함수까지 더해 총 세 개의 HOC를 중첩해서 사용한다고 해 보자. 이 경우 `compose` 함수를 활용한다면 다음과 같이 간결하게 구현할 수 있다.
+이렇게 모든 HOC가 하나의 동일한 인자만을 받게 되면, `Component => Component` 와 같은 형식이 되므로 lodash의 `flow`나 redux의 `compose` 함수 등 함수의 조합을 도와주는 라이브러리를 이용해서 좀 더 우아하게 중첩된 HOC를 처리할 수 있다. 예를 들어, 기존의 중첩 HOC 예제에서 react-redux의 `connect` 함수까지 더해 총 세 개의 HOC를 중첩해서 사용한다고 해 보자. 이 경우 `compose` 함수를 활용한다면 다음과 같이 간결하게 구현할 수 있다.
 
 ```js
 import {compose} from 'redux';
@@ -320,7 +319,7 @@ function withWindowScroll({wait = 0, mapProps = identity} = {}) {
 
 이처럼 `_class3`, `_class2` 같은 이름으로는 디버깅 할 때 어떤 컴포넌트인지 정확한 정보를 알기가 쉽지 않다. 그래서 리액트에서는 HOC에서 반환하는 컴포넌트에 대해 `displayName`을 지정하도록 컨벤션을 정해놓고 있다. 
 
-위의 그림에서 react-redux의 `connect` 함수가 반환하는 컴포넌트는 `Connect(_class3)` 라는 이름을 갖고 있는 것이 보일 것이다. 이렇게 대문자로 시작하는 HOC의 이름과 괄호 안에 적용되는 컴포넌트의 `displayName` 을 합쳐서 표시하는 게 컨벤션이다. `withWindowScroll` 함수에 적용하려면 다음과 같이 작성하면 된다.
+위의 그림에서 react-redux의 `connect` 함수가 반환하는 컴포넌트는 `Connect(_class3)` 라는 이름을 갖고 있는 것이 보일 것이다. 이렇게 대문자로 시작하는 HOC의 이름과 괄호 안에 적용되는 컴포넌트의 `displayName` 을 합쳐서 표시하는 것이 컨벤션이다. `withWindowScroll` 함수에 적용하려면 다음과 같이 작성하면 된다.
 
 ```js
 
