@@ -18,6 +18,10 @@ https://github.com/nhnent/fe.javascript/wiki/디버깅<br>
 자바스크립트 **테스트에 사용되는 도구들과 사용법**에 대해 우선 소개한다.<br>
 https://github.com/nhnent/fe.javascript/wiki/테스팅<br>
 
+### 컨트리뷰팅 가이드
+커밋 컨벤션, 이슈 템플릿 등 컨트리뷰팅 가이드에 대해 소개한다.<br>
+https://github.com/nhnent/fe.javascript/tree/master/.github
+
 ***
 
 ### 의존성 관리
@@ -34,12 +38,12 @@ https://github.com/nhnent/fe.javascript/wiki/압축과-난독화<br>
 
 ***
 
-### Toast UI CodeSnippet
+### TOAST UI CodeSnippet
 CodeSnippet 사용이 익숙하지 않은 사용자들이 쉽게 따라할 수 있도록 자주 사용되는 기능을 위주로 간단한 가이드를 제공한다.<br>
 CodeSnippet에서 제공되는 다양한 기능은 API 문서를 통해 확인할 수 있다.<br>
 https://github.com/nhnent/fe.javascript/wiki/Toast-UI-CodeSnippet<br>
 
-### Toast UI Component
+### TOAST UI Component
 컴포넌트를 사용하기 위해 알아야할 기본적인 내용을 소개한다.<br>
 각 컴포넌트 별 상세한 내용은 Sample과 Tutorial, API 등의 문서를 통해 확인할 수 있다.<br>
 https://github.com/nhnent/fe.javascript/wiki/Toast-UI-Component<br>
