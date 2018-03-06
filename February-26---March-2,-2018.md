@@ -315,7 +315,7 @@ function withWindowScroll({wait = 0, mapProps = identity} = {}) {
 
 마치기 전에 한 가지만 더 언급해야 할 것 같다. 어떻게 보면 HOC의 단점 중의 하나라고 볼 수 있는데, 위의 예제와 같이 코드를 작성할 경우 실제 HOC에 의해 반환되는 컴포넌트는 이름 없는 익명 컴포넌트가 된다. 이를 리액트 개발자 도구를 통해 확인해 보면 다음과 같이 보일 것이다.
 
-![devtools before](https://user-images.githubusercontent.com/12269489/36962758-306e6c7e-2094-11e8-9a26-281d92804f4a.png)
+![devtools-before](https://user-images.githubusercontent.com/12269489/37006868-c988f954-211d-11e8-93ed-5aa7919babd7.png)
 
 이처럼 `_class3`, `_class2` 같은 이름으로는 디버깅 할 때 어떤 컴포넌트인지 정확한 정보를 알기가 쉽지 않다. 그래서 리액트에서는 HOC에서 반환하는 컴포넌트에 대해 `displayName`을 지정하도록 컨벤션을 정해놓고 있다. 
 
@@ -344,8 +344,7 @@ function withWindowScroll({wait = 0, mapProps = identity} = {}) {
 
 뭔가 코드가 좀 더 복잡해진 것 같긴 한데, 사실 이를 지키지 않아도 상관은 없다. 하지만 추후 디버깅을 쉽게 하기 위해서는 컨벤션을 따르는 것이 도움이 될 것이다. 이렇게 수정하고 나면 개발자 도구에서 다음과 같이 보이게 된다.
 
-![devtools after](https://user-images.githubusercontent.com/12269489/36962759-3250dfe0-2094-11e8-88e5-c597c89c2b02.png)
-
+![devtools-after](https://user-images.githubusercontent.com/12269489/37006866-c83ac9ce-211d-11e8-8bb6-95ef5e07e28f.png)
 
 ## 2부를 마치며
 
