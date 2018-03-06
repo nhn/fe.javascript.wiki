@@ -257,7 +257,7 @@ const EnhancedPositionTracker = withMousePotision(
 
 함수의 호출과 각각의 인자값이 중첩되어 있어 한눈에 알아보기가 힘들 것이다. 만약 여기서 몇가지 HOC를 더 중첩해서 사용하게 된다면, 코드는 점점 알아보기 힘들게 된다. 
 
-이러한 문제를 해결하기 위해 React 에서는 HOC를 위한 [컨벤션](https://reactjs.org/docs/higher-order-components.html#convention-maximizing-composability)을 제안하고 있다. 컨벤션은 react-redux의 `connect` 함수와 같은 형태라고 볼 수 있는데, 아래에서 볼 수 있듯이 `connect` 함수는 사실 HOC가 아니고 HOC를 반환하는 함수이다.
+이러한 문제를 해결하기 위해 리액트에서는 HOC를 위한 [컨벤션](https://reactjs.org/docs/higher-order-components.html#convention-maximizing-composability)을 제안하고 있다. 컨벤션은 react-redux의 `connect` 함수와 같은 형태라고 볼 수 있는데, 아래에서 볼 수 있듯이 `connect` 함수는 사실 HOC가 아니고 HOC를 반환하는 함수이다.
 
 ```js
 // 추가 인자가 적용된 HOC를 생성한다
@@ -355,6 +355,6 @@ function withWindowScroll({wait = 0, mapProps = identity} = {}) {
 
 이런 이유로 인해 최근에는 Render Props에 대한 관심이 높아지고 있는데, 얼마전 리액트 공식 홈페이지에도  [Render Props 관련 문서](https://reactjs.org/docs/render-props.html)가 추가되었다. 심지어 16.3.0에서 새롭게 변경된 [Context API](https://github.com/acdlite/rfcs/blob/new-version-of-context/text/0000-new-version-of-context.md#basic-example)가 Render Props 형식을 사용하면서 더 힘을 얻기도 했다.
 
-(관심있는 분들은 이전에 위클리에서 번역했던 글 [Render Props을 이용하자](https://github.com/nhnent/fe.javascript/wiki/January-1---January-5,-2018)이 있으니 읽어보면 좋을 것 같다)
+(관심있는 분들은 이전에 위클리에서 번역했던 글 - [Render Props을 이용하자](https://github.com/nhnent/fe.javascript/wiki/January-1---January-5,-2018) - 을 읽어보면 좋을 것 같다)
 
-하지만, 개인적으로 Render Props는 단지 HOC보다 더 나은 개념이 아니며, 두 기법은 각각의 장단점을 갖고 있다고 생각한다. HOC를 적절히 잘 사용한다면 React에서의 중복 코드를 깔끔하게 제거할 수 있으며, 컴포넌트 조합을 통해 좀더 유연한 구조를 만들 수 있을 것이다.
+하지만, 개인적으로 Render Props는 단지 HOC보다 더 나은 개념이 아니며, 두 기법은 각각의 장단점을 갖고 있다고 생각한다. HOC를 적절히 잘 사용한다면 리액트에서의 중복 코드를 깔끔하게 제거할 수 있으며, 컴포넌트 조합을 통해 좀더 유연한 구조를 만들 수 있을 것이다.
