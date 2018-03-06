@@ -19,7 +19,7 @@ https://github.com/nhnent/fe.javascript/wiki/디버깅<br>
 https://github.com/nhnent/fe.javascript/wiki/테스팅<br>
 
 ### 컨트리뷰팅 가이드
-커밋 컨벤션, 이슈 템플릿 등 컨트리뷰팅 가이드에 대해 소개한다.<br>
+오픈소스화에 필요한 커밋 컨벤션, 이슈 템플릿 등 컨트리뷰팅 가이드에 대해 소개한다.<br>
 https://github.com/nhnent/fe.javascript/tree/master/.github
 
 ***
