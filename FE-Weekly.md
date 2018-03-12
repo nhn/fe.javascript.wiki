@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2018
+* [March 5 - March 9](): 웹팩 4.0 릴리스: What's New?
 * [February 26 - March 2, 2018](https://github.com/nhnent/fe.javascript/wiki/February-26---March-2,-2018): 리액트 HOC 집중탐구 (2)
 * [February 19 - February 23, 2018](https://github.com/nhnent/fe.javascript/wiki/February-19---February-23,-2018): ECMAScript 스펙 톺아보기: Primitive
 * [February 12 - February 16, 2018](https://github.com/nhnent/fe.javascript/wiki/February-12---February-16,-2018): 웹 워드프로세서 기초 만들어 보기(2)
