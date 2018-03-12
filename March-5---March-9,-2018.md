@@ -22,7 +22,7 @@ Webpack은 소개는 이쯤에서 끝내야겠다. Webpack에 대한 자세한 �
 
 ### 1\. Node\.js 4 지원 중단
 
-Node.js 4 버전이 더 이상 지원되지 않다. Webpack의 소스코드가 높은 버전의 ECMAScript 버전으로 업그레이드되었다.
+Node.js 4 버전은 더 이상 지원되지 않는다. Webpack의 소스코드가 높은 버전의 ECMAScript 버전으로 업그레이드되었다.
 
 <img width="502" alt="2018-03-12 3 37 51" src="https://user-images.githubusercontent.com/13758710/37261092-184fd6d4-25dd-11e8-9dbd-c8c9ab16acaa.png">
 
