@@ -28,7 +28,7 @@ Node.js 4 버전은 더 이상 지원되지 않는다. Webpack의 소스코드�
 
 > #webpack 4 legato를 사용할 때는 꼭 node >= 8.9.4 버전을 사용해주세요. 오래된 node 버전들은 성능을 저하시킬 것입니다. 왜냐하면 오래된 V8 버전에서 잘 최적화되지 않는 새로운 JS 기능을 사용하기 시작했기 때문입니다. v8 팀의 성능에 대한 멋진 일들 감사합니다.
 
-Webpack 개발자인 Tobias는 성능 최적화를 위해 Node >= 8.9.4 버전을 사용하라고 알렸다. 이번 릴리스부터 자바스크립트의 새로운 특징(newer JavaScript features)들이 사용되기 때문이다.
+Webpack 개발자인 Tobias는 성능 최적화를 위해 Node >= 8.9.4 버전을 사용하라고 알렸다. 이번 릴리스부터 자바스크립트의 최신 기능(newer JavaScript features)들이 사용되기 때문이다.
 
 ### 2\. 잘 가요 CommonsChunkPlugin\, 반가워요 SplitChunksPlugin
 
