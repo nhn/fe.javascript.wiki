@@ -6,36 +6,37 @@
 ## Weekly Pick!
 > 원문: [Prosper Otemuyiwa](https://twitter.com/unicodeveloper)의 [Webpack 4.0 Release: What's New?](https://auth0.com/blog/webpack-4-release-what-is-new/)
 
-# 웹팩 4.0 릴리스: What's New?
+# Webpack 4.0 릴리스: What's New?
 
-웹팩 4.0이 공식적으로 릴리스되었다. 새로 등장한 기능은 무엇이고, 어떤 부분이 개선되었을까? 이번의 새 릴리스로 웹 어플리케이션을 더 빨리 빌드하는 법을 알아보자.
+Webpack 4.0이 공식적으로 릴리스되었다. 새로 등장한 기능은 무엇이고, 어떤 부분이 개선되었을까? 이번의 새 릴리스로 웹 어플리케이션을 더 빨리 빌드하는 법을 알아보자.
 
-**TL;DR:** 2018년 2월 25일 일요일, **웹팩 4.0**이 공식적으로 릴리스되었다. **Legato**(_웹팩 4.0의 코드명_)는 자바스크립트 모듈 번들러의 메이저 릴리스다. 3.0이 릴리스된 이후 8개월만이다. 이 아티클은 **웹팩 4.0**의 새로운 점과 몇 가지 변화들 그리고 디프리케이션에 대해 다룬다.
+**TL;DR:** 2018년 2월 25일 일요일, **Webpack 4.0**이 공식적으로 릴리스되었다. **Legato**(_Webpack 4.0의 코드명_)는 자바스크립트 모듈 번들러의 메이저 릴리스다. 3.0이 릴리스된 이후 8개월만이다. 이 아티클은 **Webpack 4.0**의 새로운 점과 몇 가지 변화들 그리고 디프리케이션에 대해 다룬다.
 
 ***
 
-웹팩은 자바스크립트 애플리케이션을 위한 유능한 모듈 번들러이다. 이것은 애플리케이션 내 모든 모듈을 적어도 한 개 이상의 파일(대개는 한 개다)로 변환하여 브라우저에서 사용할 수 있게 한다. 어쨌든, 웹팩은 모듈 번들러 그 이상이다. 웹팩 사용 시 로더와 플러그인을 추가하면 번들링 전 파일의 변경, 미니파이, 최적화 등을 수행할 수 있다. 웹팩은 자바스크립트, CSS, 폰트, 이미지, HTML과 같은 다양한 리소스를 처리하여, 브라우저에서 사용할 수 있도록 변환한다. 웹팩의 강점은 이런 부분에서 나온다.
+Webpack은 자바스크립트 애플리케이션을 위한 유능한 모듈 번들러이다. 이것은 애플리케이션 내 모든 모듈을 적어도 한 개 이상의 파일(대개는 한 개다)로 변환하여 브라우저에서 사용할 수 있게 한다. 어쨌든, Webpack은 모듈 번들러 그 이상이다. Webpack 사용 시 로더와 플러그인을 추가하면 번들링 전 파일의 변경, 미니파이, 최적화 등을 수행할 수 있다. Webpack은 자바스크립트, CSS, 폰트, 이미지, HTML과 같은 다양한 리소스를 처리하여, 브라우저에서 사용할 수 있도록 변환한다. Webpack의 강점은 이런 부분에서 나온다.
 
-웹팩은 소개는 이쯤에서 끝내야겠다. 웹팩에 대한 자세한 소개는 [여기](https://auth0.com/blog/webpack-a-gentle-introduction/)에서 확인할 수 있다. 이제 웹팩 4.0의 새로운 점들을 살펴보자.
+Webpack은 소개는 이쯤에서 끝내야겠다. Webpack에 대한 자세한 소개는 [여기](https://auth0.com/blog/webpack-a-gentle-introduction/)에서 확인할 수 있다. 이제 Webpack 4.0의 새로운 점들을 살펴보자.
 
-## 웹팩 4.0의 새로운 점
+## Webpack 4.0의 새로운 점
 
 ### 1\. Node\.js 4 지원 중단
 
-Node.js 4 버전이 더 이상 지원되지 않다. 웹팩의 소스코드가 높은 버전의 ECMAScript 버전으로 업그레이드되었다.
+Node.js 4 버전이 더 이상 지원되지 않다. Webpack의 소스코드가 높은 버전의 ECMAScript 버전으로 업그레이드되었다.
 
 <img width="502" alt="2018-03-12 3 37 51" src="https://user-images.githubusercontent.com/13758710/37261092-184fd6d4-25dd-11e8-9dbd-c8c9ab16acaa.png">
-> #웹팩 4 legato를 사용할 때는 꼭 node >= 8.9.4 버전을 사용해주세요. 오래된 node 버전들은 성능을 저하시킬 것입니다. 왜냐하면 오래된 V8 버전에서 잘 최적화되지 않는 새로운 JS 기능을 사용하기 시작했기 때문입니다. v8 팀의 성능에 대한 멋진 일들 감사합니다.
 
-웹팩 개발자인 Tobias는 성능 최적화를 위해 Node >= 8.9.4 버전을 사용하라고 알렸다. 이번 릴리스부터 자바스크립트의 새로운 특징(newer JavaScript features)들이 사용되기 때문이다.
+> #webpack 4 legato를 사용할 때는 꼭 node >= 8.9.4 버전을 사용해주세요. 오래된 node 버전들은 성능을 저하시킬 것입니다. 왜냐하면 오래된 V8 버전에서 잘 최적화되지 않는 새로운 JS 기능을 사용하기 시작했기 때문입니다. v8 팀의 성능에 대한 멋진 일들 감사합니다.
+
+Webpack 개발자인 Tobias는 성능 최적화를 위해 Node >= 8.9.4 버전을 사용하라고 알렸다. 이번 릴리스부터 자바스크립트의 새로운 특징(newer JavaScript features)들이 사용되기 때문이다.
 
 ### 2\. 잘 가요 CommonsChunkPlugin\, 반가워요 SplitChunksPlugin
 
-`CommonChunkPlugin`아, 너가 사라진다니 정말 슬프구나\. 악명높은 _CommonsChunkPlugin_은 제거되고 `optimize.splitChunks`와 `optimization.runtimeChunk`라 불리는 두 가지 API로 대체되었다.
+`CommonChunkPlugin`아, 너가 사라진다니 정말 슬프구나\. 악명높은 _CommonsChunkPlugin_ 은 제거되고 `optimize.splitChunks`와 `optimization.runtimeChunk`라 불리는 두 가지 API로 대체되었다.
 
-웹팩 4에는 청크의 그래프 구조 개선 및 청크 스플릿팅 시의 새로운 최적화 기법 적용이 포함되었다. 개선 과정에서 `SplitChunksPlugin`이라 불리는 새로운 플러그인이 등장하였다. `SplitChunkPlugin`은 경험적 방법으로 분리되어야 하는 모듈을 자동으로 식별하여 청크로 나눈다. 또한 비동기 청크들이 효율적으로 동작하게 하고, 여러 청크들로 스플릿팅을 수행하는 등의 좋은 점이 있다.
+Webpack 4에는 청크의 그래프 구조 개선 및 청크 스플릿팅 시의 새로운 최적화 기법 적용이 포함되었다. 개선 과정에서 `SplitChunksPlugin`이라 불리는 새로운 플러그인이 등장하였다. `SplitChunkPlugin`은 경험적 방법으로 분리되어야 하는 모듈을 자동으로 식별하여 청크로 나눈다. 또한 비동기 청크들이 효율적으로 동작하게 하고, 여러 청크들로 스플릿팅을 수행하는 등의 좋은 점이 있다.
 
-기본적으로, 웹팩 4의 공유 청크(shared chunks)는 자동으로 생성되며, `optimize.splitChunks`를 사용하면 된다. `optimization.runtimeChunk: true` 옵션은 런타임만 포함하는 각 엔트리 포인트에 추가 청크를 붙일 수 있게 한다.
+기본적으로, Webpack 4의 공유 청크(shared chunks)는 자동으로 생성되며, `optimize.splitChunks`를 사용하면 된다. `optimization.runtimeChunk: true` 옵션은 런타임만 포함하는 각 엔트리 포인트에 추가 청크를 붙일 수 있게 한다.
 
 [여기](https://gist.github.com/sokra/1522d586b8e5c0f5072d7565c2bee693) Tobias가 작성한 새로운 최적화 기법에 대한 자세한 예시가 있다.
 
@@ -47,9 +48,9 @@ Node.js 4 버전이 더 이상 지원되지 않다. 웹팩의 소스코드가 �
 
 ### 4\. 다양한 모듈 타입 지원
 
-웹팩 4에서는 5개의 모듈 타입을 지원한다.
+Webpack 4에서는 5개의 모듈 타입을 지원한다.
 
-* **javascript/auto:** 웹팩 3에서부터 지원 시작. `CommonJS`, `AMD`, `ESM` 등의 모듈 시스템에서 사용하는 모듈 타입 허용
+* **javascript/auto:** Webpack 3에서부터 지원 시작. `CommonJS`, `AMD`, `ESM` 등의 모듈 시스템에서 사용하는 모듈 타입 허용
 * **javascript/esm:** ECMAScript 모듈만 지원
 * **javascript/dynamic:** CommonJS와 AMD만 지원
 * **json**: JSON 데이터만 지원, `require`와 `import`를 통해 가능
@@ -59,7 +60,7 @@ Node.js 4 버전이 더 이상 지원되지 않다. 웹팩의 소스코드가 �
 
 ### 5\. 모드로 불을 밝히자
 
-이 기능에 대해 말하는 지금 이 순간 그 누구보다 너무 흥분된다. 웹팩 팀은 zero-config(#0CJS) 모듈 번들러를 구현하기 위해 `mode`라는 새로운 설정용 속성을 도입했다. `mode` 옵션은 두 가지 타입으로 설정할 수 있다; `development`, `production`(기본값).
+이 기능에 대해 말하는 지금 이 순간 그 누구보다 너무 흥분된다. Webpack 팀은 zero-config(#0CJS) 모듈 번들러를 구현하기 위해 `mode`라는 새로운 설정용 속성을 도입했다. `mode` 옵션은 두 가지 타입으로 설정할 수 있다; `development`, `production`(기본값).
 
 `production` 옵션을 사용하면 다음 내용이 기본으로 제공된다:
 
@@ -77,35 +78,35 @@ Node.js 4 버전이 더 이상 지원되지 않다. 웹팩의 소스코드가 �
 
 `mode` 옵션으로 인해 영향을 받는 설정용 옵션은 [여기](https://medium.com/webpack/webpack-4-mode-and-optimization-5423a6bc597a)에서 확인할 수 있다.
 
-**참고:** 웹팩 설정의 `mode` 옵션이 없으면 워닝이 출력된다.
+**참고:** Webpack 설정의 `mode` 옵션이 없으면 워닝이 출력된다.
 
 ![modewarning](https://user-images.githubusercontent.com/13758710/37261158-9a3fb100-25dd-11e8-967e-0c3ddee15aef.png)
 
 ### 6\. Zero Config 모듈 번들러 \#OCJS
 
-이전에는 번들링을 위해 `webpack.config.js` 파일에 엔트리 포인트가 지정되어야 했다. 그러나 웹팩 4에서는 `./src/index.js`가 기본 엔트리 포인트로 설정되기 때문에 별도로 지정할 필요가 없다.
+이전에는 번들링을 위해 `webpack.config.js` 파일에 엔트리 포인트가 지정되어야 했다. 그러나 Webpack 4에서는 `./src/index.js`가 기본 엔트리 포인트로 설정되기 때문에 별도로 지정할 필요가 없다.
 
 뿐만 아니라, 번들 파일 경로를 지정할 필요도 없다. `./dist/main.js`로 번들 파일을 출력한다.
 
 <img width="627" alt="2018-03-12 4 29 14" src="https://user-images.githubusercontent.com/13758710/37261153-995ea9e4-25dd-11e8-8e50-2bf4c50ccd81.png">
 
-> 웹팩 4는 zero-config(#0CJS) 셋업을 지원한다. 예를 들자면, 웹팩 4는 ./src/index.js를 기본 엔트리 포인트로 사용한다.
+> Webpack 4는 zero-config(#0CJS) 셋업을 지원한다. 예를 들자면, Webpack 4는 ./src/index.js를 기본 엔트리 포인트로 사용한다.
 
-작은 프로젝트라면 이 기능이 돋보일 것이다. 설정 파일 없이 웹팩을 사용하면 된다!
+작은 프로젝트라면 이 기능이 돋보일 것이다. 설정 파일 없이 Webpack을 사용하면 된다!
 
 ![withoutindex](https://user-images.githubusercontent.com/13758710/37261160-9ab7ca5a-25dd-11e8-85cf-5faf56047570.png)
 
-_엔트리 파일과 별도의 설정 없이 웹팩 4 사용할 때(엔트리 파일이 없어서 에러가 난다)_
+_엔트리 파일과 별도의 설정 없이 Webpack 4 사용할 때(엔트리 파일이 없어서 에러가 난다)_
 
 ![withindex](https://user-images.githubusercontent.com/13758710/37261159-9a6aec80-25dd-11e8-9981-9acab59b9354.png)
 
-_src/index.js 파일이 있고 설정 없이 웹팩 4 사용할 때_
+_src/index.js 파일이 있고 설정 없이 Webpack 4 사용할 때_
 
 ### 7\. 빨라진 빌드 시간
 
-웹팩 4의 빌드 타임은 이전 메이저 버전보다 최대 98% 빨라졌다. 내 말을 믿지만 말고 직접 해보라.
+Webpack 4의 빌드 타임은 이전 메이저 버전보다 최대 98% 빨라졌다. 내 말을 믿지만 말고 직접 해보라.
 
-웹팩 4 사용은 다음과 같이 하면 된다:
+Webpack 4 사용은 다음과 같이 하면 된다:
 
 ```sh
 npm i webpack --save-dev
@@ -123,15 +124,15 @@ package.json의 `devDependencies` 옵션을 보면 아래 내용이 추가된 �
 "webpack": "^4.0.0"
 ```
 
-웹팩 3의 빌드 시간: 2405ms
+Webpack 3의 빌드 시간: 2405ms
 
 ![buildtime](https://user-images.githubusercontent.com/13758710/37261157-9a0f100e-25dd-11e8-8161-ec71d0bff316.png)
 
-웹팩 4의 빌드 시간: 1388ms
+Webpack 4의 빌드 시간: 1388ms
 
 ![buildtime 1](https://user-images.githubusercontent.com/13758710/37261156-99e38948-25dd-11e8-8014-2b8850133ee6.png)
 
-웹팩 4의 빌드 타임이 웹팩 3보다 거의 2배 빠르다.
+Webpack 4의 빌드 타임이 웹팩 3보다 거의 2배 빠르다.
 
 커뮤니티 내의 다른 성능 테스트들은 여기서 찾을 수 있다.
 
@@ -140,7 +141,7 @@ package.json의 `devDependencies` 옵션을 보면 아래 내용이 추가된 �
 
 ### 8\. 새로운 플러그인 시스템
 
-웹팩 4에는 플러그인 시스템의 완전한 개편이 포함되었다. 플러그인과 후킹을 위한 새 API는 단순하고, 다음 설정을 통해 적용할 수 있다.
+Webpack 4에는 플러그인 시스템의 완전한 개편이 포함되었다. 플러그인과 후킹을 위한 새 API는 단순하고, 다음 설정을 통해 적용할 수 있다.
 
 * `hook` 객체는 확장가능한 클래스의 프로퍼티 형태로 모든 hook들을 포함한다.
 * hook 타입에 따라 다양한 `Hook` 클래스가 있다: `sync`, `async`, `normal`, `bailing`, `waterfall`, `looping`
@@ -152,7 +153,7 @@ Tobias는 [새로운 플러그인 시스템이 어떻게 동작하는 지](https
 
 ### 9\. webpack\-cli로의 거대한 움직임
 
-웹팩의 커맨드라인 인터페이스는 [webpack-cli](https://github.com/webpack/webpack-cli)로 이동되었다. 이 CLI를 사용하기 위해서는 `webpack-cli`를 설치하면 된다.
+Webpack의 커맨드라인 인터페이스는 [webpack-cli](https://github.com/webpack/webpack-cli)로 이동되었다. 이 CLI를 사용하기 위해서는 `webpack-cli`를 설치하면 된다.
 
 `webpack-cli`를 적절하게 사용하는 방법은 [웹팩 CLI 문서](https://webpack.js.org/api/cli/)를 확인해보면 된다.
 
@@ -160,12 +161,12 @@ Tobias는 [새로운 플러그인 시스템이 어떻게 동작하는 지](https
 
 * `NoEmitOnErrorsPlugin`, `ModuleConcatenationPlugin`, `NamedModulesPlugin`은 디프리케이트되었으며, `optimization.noEmitOnErrors`, `optimization.concatenateModules`, `optimization.namedModules`로 대체해서 사용하면 된다.
 * `import()`는 항상 새로운 네임스페이스 객체를 반환한다
-* 이제 웹팩은 미사용 브랜치를 기본으로 지운다.
+* 이제 Webpack은 미사용 브랜치를 기본으로 지운다.
 * `webpackInclude`와 `webpackExclude`는 `import()`라는 엄청 좋은 커맨트를 통해 지원된다. 동적 표현식을 사용할 때 파일을 필터링할 수 있게 한다.
 
-### 웹팩 5로의 로드맵
+### Webpack 5로의 로드맵
 
-웹팩 5에 대한 몇 가지 계획이 진행 중이다. 이러한 계획 중 일부는 다음과 같다:
+Webpack 5에 대한 몇 가지 계획이 진행 중이다. 이러한 계획 중 일부는 다음과 같다:
 
 * 안정적인 웹어셈블리 지원
 * 커스텀 모듈 타입을 생성할 수 있는 기능
@@ -173,9 +174,9 @@ Tobias는 [새로운 플러그인 시스템이 어떻게 동작하는 지](https
 * HTML 모듈 타입 지원
 * 영구적인 캐싱
 
-### 옆길로 새기: Auth0에서의 웹팩과 자바스크립트
+### 옆길로 새기: Auth0에서의 Webpack과 자바스크립트
 
-[Auth0](https://auth0.com/)에서는 자바스크립트를 개발에 많이 사용하고, 웹팩과 같은 빌드툴을 사용해서 작업을 자동화한다. 자바스크립트 웹 앱의 인증 및 권한 부여 서버를 사용하는 것이 제공하는 우리가 제공하는 기능 중 일부다.
+[Auth0](https://auth0.com/)에서는 자바스크립트를 개발에 많이 사용하고, Webpack과 같은 빌드툴을 사용해서 작업을 자동화한다. 자바스크립트 웹 앱의 인증 및 권한 부여 서버를 사용하는 것이 제공하는 우리가 제공하는 기능 중 일부다.
 
 > [Auth0는 무료 플랜](https://auth0.com/pricing)을 제공하며, 모던한 인증을 경험해볼 수 있다.
 
@@ -264,6 +265,6 @@ window.addEventListener('load', afterLoad);
 
 ### 결론
 
-이제 웹팩에 새로 추가된 내용을 알게되었다. 웹팩 4는 다양한 새 기능과 개선 사항을 포함하고 있다. 웹팩 팀은 몇 주 또는 몇 달 내에 웹팩 4에 대한 완벽한 마이그레이션 및 추가 가이드를 제공할 것이다. 웹팩이 처음이라면 내가 작성한 [모듈 번들러에 대한 자세한 소개글](https://auth0.com/blog/webpack-a-gentle-introduction)을 보라. [Sean Larkin](https://twitter.com/thelarkinn)은 [Webpack Academy](https://webpack.academy/)에서 괜찮은 웹팩 코스를 제공한다.
+이제 Webpack에 새로 추가된 내용을 알게되었다. Webpack 4는 다양한 새 기능과 개선 사항을 포함하고 있다. Webpack 팀은 몇 주 또는 몇 달 내에 Webpack 4에 대한 완벽한 마이그레이션 및 추가 가이드를 제공할 것이다. Webpack이 처음이라면 내가 작성한 [모듈 번들러에 대한 자세한 소개글](https://auth0.com/blog/webpack-a-gentle-introduction)을 보라. [Sean Larkin](https://twitter.com/thelarkinn)은 [Webpack Academy](https://webpack.academy/)에서 괜찮은 Webpack 코스를 제공한다.
 
-웹팩 4를 사용할 준비가 되었는가? 당신의 생각은 어떤가? 댓글을 통해 당신의 생각을 알려줘라.
+Webpack 4를 사용할 준비가 되었는가? 당신의 생각은 어떤가? 댓글을 통해 당신의 생각을 알려줘라.
