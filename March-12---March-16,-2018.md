@@ -4,6 +4,7 @@
 * [Node Weekly] [Issue 229 — March 15, 2018](http://nodeweekly.com/issues/229)
 
 ## Weekly Pick!
+> 작성자: 이민규
 
 # Redux-Saga: Channel
 
