@@ -226,7 +226,7 @@ Reudx-Saga에서 제공하는 채널과 버퍼는 API문서에 잘 나타나 있
 
 v1.0.0의 채널은 [Redux-Saga#PR 824](https://github.com/redux-saga/redux-saga/pull/824)와 [릴리스 노트](https://github.com/redux-saga/redux-saga/releases/tag/v1.0.0-beta.0)에서 그 내용을 더 파악해볼 수 있다.
 
-### 마치며
+## 마치며
 
 Redux-Saga의 채널은 외부 이벤트와의 연결 때문에 개발을 시작했다. 그리고 그 내용은 CSP의 채널과 매우 유사하다. 그런데도 `Blocking-Put`과 같은 동작은 공식적으로 지원하지는 않으려 한다. 그 이유로는 이 기능이 필요한 경우가 많지 않으며, 교착상태를 유발할 수 있다. 또한, 구현은 더 복잡해질 것이고, 사람들이 API를 이해하는데 난이도가 더 올라갈 수 있다는 것이다. 필자도 실제로 지금까지 Redux-Saga를 활용하여 앱을 개발하면서 `Blocking-Put`과 같은 기능은 필요하지 않았다. 개인적으로 꽤 타당한 결정이라는 생각이 들었다.
 
