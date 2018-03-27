@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2018
+* [March 19 - March 23, 2018](https://github.com/nhnent/fe.javascript/wiki/March-19---March-23,-2018): 자바스크립트는 어떻게 동작하는가: 렌더링 엔진과 성능을 최적화하는 방법
 * [March 12 - March 16, 2018](https://github.com/nhnent/fe.javascript/wiki/March-12---March-16,-2018): Redux-Saga: Channel
 * [March 5 - March 9, 2018](https://github.com/nhnent/fe.javascript/wiki/March-5---March-9,-2018): 웹팩 4.0 릴리스: What's New?
 * [February 26 - March 2, 2018](https://github.com/nhnent/fe.javascript/wiki/February-26---March-2,-2018): 리액트 HOC 집중탐구 (2)
