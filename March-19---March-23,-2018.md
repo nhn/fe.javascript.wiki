@@ -270,7 +270,7 @@ SPA를 만들 때 더 그렇다.
 
 다음은 렌더링 개선을 위해 자바스크립트 일부분을 최적화할 수 있는 몇 가지 팁이다.
 
-* 시각적 업데이트를 위해 `setTimeout` 또는 `setInterval` 사용을 피하라. 이 함수들은 프레임의 어떤 지점에서 `callback`을 실행할 수 있다. 우리가 원하는 것은 프레임이 시작될 때 시각적 변화가 올바르게 유발되는 것이다.
+* 시각적 업데이트를 위해 `setTimeout` 또는 `setInterval` 사용을 피하라. 이 함수들은 프레임의 어떤 지점에서 가능한 마지막에 `callback`을 실행할 수 있다. 우리가 원하는 것은 프레임이 시작될 때 시각적 변화가 올바르게 유발되는 것이다.
 * [이전 글에서 설명](https://blog.sessionstack.com/how-javascript-works-the-building-blocks-of-web-workers-5-cases-when-you-should-use-them-a547c0757f6a)했던대로 장기 실행되는 자바스크립트 계산을 Web Worker로 바꿔라.
 * 여러 프레임에 DOM 변화를 주입하기 위해 마이크로 태스크(micro-task)를 사용한다. 이것은 Web Worker가 접근할 수 없는 DOM에 대한 접근이 필요한 작업에서 사용된다. 이것은 기본적으로 큰 작업을 작은 작업으로 나누고, 작업의 특성에 따라 `requestAnimationFrame`, `setTimeout`, `setInterval` 함수 안에서 실행할 수 있음을 의미한다.
 
