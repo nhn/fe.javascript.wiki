@@ -114,7 +114,6 @@ ES 모듈의 경우 세 가지 단계로 나뉘어 진행된다.
 
 ![07_loader_vs_es-768x439.png](https://hacks.mozilla.org/files/2018/03/07_loader_vs_es-768x439.png) 
 
-controlling the JS engine’s strings. 
 로더는 모듈이 정확히 어떻게 불러와 지는지도 제어한다. 이것은 ES 모듈 메소드(ParseModule, Module.Instantiate, Module.Evaluate)라고 불린다. 마치 자바스크립트 엔진의 문자열을 제어하는 인형사와 비슷하다. 
 
 ![08_loader_as_puppeteer-768x507.png](https://hacks.mozilla.org/files/2018/03/08_loader_as_puppeteer-768x507.png) 
@@ -227,8 +226,7 @@ ES모듈에서 이것을 가능케 하는 [동적 import](https://github.com/tc3
 
 ![30_live_bindings_01-768x316.png](https://hacks.mozilla.org/files/2018/03/30_live_bindings_01-768x316.png)
 
-The engine finishes wiring up all of the exports below a module — all of the exports that the module depends on. Then it comes back up a level to wire up the imports from that module.
-엔진은 모듈 하위의 모든 export(모듈이 의존하는 모든 export) 연결을 마무리한다. 그다음 해당 모듈에서 import 한 항목들을 연결하기 위해 수준을 하나 올린다. (???)
+엔진은 모듈 하위의 모든 export(모듈이 의존하는 모든 export) 연결을 마무리한다. 그다음 해당 모듈에서 import 한 항목들을 연결하기 위해 수준을 하나 올린다.
 
 한 모듈에 대한 export와 import는 같은 메모리의 주소를 가리키는 점을 주목하자. export들을 먼저 연결해서 import들이 모두 각각의 export들에 연결되는 것을 보장한다. 
 
