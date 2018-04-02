@@ -13,7 +13,7 @@
 
 ES 모듈은 자바스크립트의 공식적이며 표준화된 모둘 시스템이 되었다. 표준이 된 지는 얼마 지나지 않았지만 거의 10년간의 표준화 작업을 거쳤다. 
 
-이제 기다림은 거의 끝나간다. 5월에 Firefox 60([현재는 베타버전](https://www.mozilla.org/en-US/firefox/developer/))이 출시되면 모든 브라우저가 ES 모듈을 지원할 것이다. 그리고 Node 모듈 작업 그룹은 현재 [WebAssembly를 위한 ES 모듈 지원](https://www.youtube.com/watch?v=qR_b5gajwug)을 [Node.js](https://nodejs.org/en/)에 추가하기 위해 노력하고 있다. 
+이제 기다림은 거의 끝나간다. 5월에 Firefox 60([현재는 베타버전](https://www.mozilla.org/en-US/firefox/developer/))이 출시되면 모든 브라우저가 ES 모듈을 지원할 것이다. 그리고 Node 모듈 작업 그룹은 현재 ES 모듈 지원을 추가하려고 노력하고 있고, [WebAssembly를 위한 ES 모듈 지원](https://www.youtube.com/watch?v=qR_b5gajwug)또한 진행중이다. 
 
 많은 자바스크립트 개발자들은 ES 모듈이 논란의 여지가 있음을 알고 있다. 하지만 실제로 ES 모듈이 어떻게 동작하는지 이해하는 사람은 거의 없다. 
 
@@ -128,7 +128,7 @@ ES 모듈의 경우 세 가지 단계로 나뉘어 진행된다.
 3. 파일을 모듈 레코드로 구문분석한다. 
 
 ### 파일 찾기 및 가져오기 
-로더는 파일을 찾아서 다운로드한다. 그러기 위해서는 먼저 진입점 파일을 찾아야 한다. HTML에서는 스크립트 태그를 사용해서 어디에서 로더를 찾을 수 있는지 알려준다. 
+로더는 파일을 찾아서 다운로드한다. 그러기 위해서는 먼저 진입점 파일을 찾아야 한다. HTML에서는 스크립트 태그를 사용해서 로더에게 어디에서 진입점 파일을 찾을 수 있는지 알려준다. 
 ![08_script_entry-768x288.png](https://hacks.mozilla.org/files/2018/03/08_script_entry-768x288.png) 
 
 하지만 다음 모듈들의 묶음을 어떻게 찾을 수 있을까? 
