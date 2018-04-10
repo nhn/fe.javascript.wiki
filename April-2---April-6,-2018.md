@@ -1,7 +1,15 @@
+## Weekly Magazine
+* [Javascript Weekly] [Issue 380 — APRIL 6, 2018](https://javascriptweekly.com/issues/380)
+* [FrontEnd Focus] [Issue 334 — APRIL 4, 2018](https://frontendfoc.us/issues/334)
+* [Node Weekly] [Issue 232 — APRIL 5, 2018](https://nodeweekly.com/issues/232)
+
+
+## Weekly Pick!
+
+> 원문 : https://hacks.mozilla.org/2018/04/javascript-to-rust-and-back-again-a-wasm-bindgen-tale/
+
 # JavaScript에서 Rust, 그리고 Rust에서 JavaScript: wasm-bindgen 이야기
 
-> 원글: https://hacks.mozilla.org/2018/04/javascript-to-rust-and-back-again-a-wasm-bindgen-tale/
->
 > 역자 주:
 > - 원글의 의도를 해치지 않는 범위에서 의역을 포함한다.
 > - 의도를 명확하게 전달하기 위한 몇몇 단어는 번역하지 않았다.
