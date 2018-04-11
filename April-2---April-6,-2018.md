@@ -20,7 +20,7 @@
 
 WebAssembly가 현재 제공하는 4가지 타입에 손발이 묶이는 것은 너무한 일이다. 여기에 `wasm-bindgen`이 딱이다. `wasm-bidgen`는 JS와 Rust 타입들의 가교 구실을 하려는 것이다. 이것은 JS에서 Rust API를 문자열로 호출하거나, Rust가 JS에서 발생한 예외처리를 할 수 있도록 해준다. `wasm-bindgen`은 WebAssembly와 JavaScript사이의 주파수를 맞춰준다. 번거로움 없이 효율적으로 JavaScript가 WebAssembly 함수를 호출하고, WebAssembly 역시 JavaScript 함수를 사용할 수 있도록 한다.
 
-`wasm-bindgen` 프로젝트의 [README](https://github.com/alexcrichton/wasm-bindgen/blob/master/README.md) 에 더 많은 설명이 있다. 이제 시작으로 `wasm-bindgen` 예제를 하나 살펴보고, 이것이 어떤 기능이 있는지 알아보자.
+`wasm-bindgen` 프로젝트의 [README](https://github.com/alexcrichton/wasm-bindgen/blob/master/README.md) 에 더 많은 설명이 있다. 이제 `wasm-bindgen` 예제를 하나 살펴보고, 이것이 어떤 기능이 있는지 알아보자.
 
 ## Hello, World!
 
@@ -172,7 +172,7 @@ pub extern fn __wasm_bindgen_generated_greet(arg0_ptr: *mut u8, arg0_len: usize)
 
 여기서 우리가 작성한 `greet` 원래 코드를 발견할 수 있는데, 이상한 이름의 `__wasm_bindgen_generated_greet` 함수에 `#[wasm_bindgen]` attribute가 붙어있다. 이것이 외부로 노출될 함수(`#[export_name]`과 `extern` 키워드로 명시되어)이며, JS가 던진 pointer와 length를 받는다. 내부적으로 이것은 pointer와 length를 [`&str`](https://doc.rust-lang.org/std/primitive.str.html) (Rust의 문자열)로 변환한 후 우리가 정의한 `greet` 함수에 전달한다.
 
-정리하면, `#[wasm_bindgen]` attribute는 두 개의 wrapper를 생성한다. JS 타입들을 받아서 wasm으로 변환을 하는 JavaScript 측면 하나와 wasm 타입들을 Rust 타입들로 바꾸는 Rust 측면 하나.
+정리하면, `#[wasm_bindgen]` attribute는 두 개의 wrapper를 생성한다. JS 타입들을 받아서 wasm으로 변환을 하는 JavaScript 측면 하나와 wasm 타입들을 Rust 타입들로 바꾸는 Rust 측면 하나이다.
 
 자 이제 마지막으로 남아있는 `alert` 함수 wrapper들을 보자. Rust의 `greet` 함수는 새로운 문자열을 만들고 이것을 `alert`에 보내기 위해 표준 [format!](https://doc.rust-lang.org/std/macro.format.html) 매크로를 사용한다. 우리가 `alert` 함수를 선언할 때 `#[wasm_bindgen]`을 붙였음을 잊지 말고, rustc가 이 함수를 어떻게 보는지 따라가 보자.
 
