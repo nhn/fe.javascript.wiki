@@ -259,3 +259,5 @@ pub fn greet(s: &str) {
 Alex는 Rust 코어 팀의 멤버로 2012년부터 Rust에서 일해왔다. 최근에는 WebAssembly Rust Working group이 Rust+Wasm이 최고의 경험을 줄 수 있도록 돕고 있다. Alex는 또한 Cargo(Rust 패키지 매니저), Rust standard library, Rust의 release와 CI에 필요한 인프라의 유지도 돕고 있다.
 
 [Alex Crichton이 쓴 더 많은 글](https://hacks.mozilla.org/author/acrichtonmozilla-com/)
+
+[Creative Commons Attribution Share-Alike License v3.0](https://creativecommons.org/licenses/by-sa/3.0/)
