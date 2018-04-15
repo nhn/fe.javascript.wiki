@@ -8,7 +8,7 @@
 
 > 원문 : https://www.logicroom.co/react-native-architecture-explained/
 
-# React Native Architecture : Explained!
+# React Native 아키텍텨에 대한 이해
 
 React Native는 자바스크립트가 네이티브 코드가 하는 방식과 동일하게  iOS와 안드로이드 폰에서 동작할 수 있게 해주는 모던 프레임워크이다.
 
