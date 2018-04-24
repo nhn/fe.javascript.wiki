@@ -61,7 +61,7 @@ npx webpack --mode development
 
 `npx` 는 현재 프로젝트에 설치된 디펜던시를 마치 Path로 잡아 놓은 것 마냥 바로 사용할 수 있게 해주는 명령이다. npm에 포함되어 있다. 모드 옵션을 development로 주었다.
 
-!<span class="timestamp-wrapper"><span class="timestamp">[2018-04-23 Mon]</span></span>(![img](https://user-images.githubusercontent.com/389021/39112584-e53e88be-4713-11e8-8524-aa05771d7b6f.png))
+![img](https://user-images.githubusercontent.com/389021/39112584-e53e88be-4713-11e8-8524-aa05771d7b6f.png)
 
 실행한 결과로 `dist/main.js` 로 번들링된 파일이 만들어졌다. `development` 모드로 만들어진 번들 파일이라 압축은 되어 있지 않지만 소스맵이 포함되어 있다. 이쯤 되면 알 수 있지만 `production` 모드로 번들링을 하고자 할 때는 `--mode` 옵션의 값을 `production` 으로 주면 된다.
 
