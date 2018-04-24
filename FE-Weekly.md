@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2018
+* [April 16 - April 20, 2018](https://github.com/nhnent/fe.javascript/wiki/April-16-April-20,-2018): 요즘 잘나가는 프론트엔드 개발 환경 만들기(2018): Webpack 4
 * [April 9 - April 13, 2018](https://github.com/nhnent/fe.javascript/wiki/April-9---April-13,-2018): React Native 아키텍쳐에 대한 이해
 * [April 2 - April 6, 2018](https://github.com/nhnent/fe.javascript/wiki/April-2---April-6,-2018): JavaScript에서 Rust, 그리고 Rust에서 JavaScript: wasm-bindgen 이야기
 * [March 26 - March 30, 2018](https://github.com/nhnent/fe.javascript/wiki/March-26---March-30,-2018): ES modules: 만화로 보는 심층 탐구
