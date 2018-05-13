@@ -22,7 +22,6 @@
 ![compiler](https://cdn-images-2.medium.com/max/800/1*mihwNKQqerkXUZ4GQhqgsg.png)
 > 내 상상 속 컴파일러는 코드가 벌 받기 위해 가는 곳이다. 만약 코드가 나쁘면, 에러 메시지에 영원히 찍혀있을 것이다.
 
-<br>
 ### 먼저 컴파일러가 되어 보자.
 컴파일러는 코드 조각을 가져와서 다른 어떤 무언가로 돌리는 매커니즘이다. 간단한 DBN 코드를 가져와서 직접 그려보자.
 
@@ -41,7 +40,6 @@ Line 0 50 100 50
 ![compiled-result](https://cdn-images-2.medium.com/max/800/1*aDJskliFHSIIfYhr8aN3UA.png)
 > 컴파일 결과
 
-<br>
 ### 컴파일러는 어떻게 동작할까?
 우리의 머리가 컴파일러로서 어떤 일을 했는지 생각해보자.
 
@@ -73,7 +71,6 @@ Line 0 50 100 50
 
 우리가 그린 그림은 컴파일된 (C 코드를 컴파일해서 만든 .exe 파일과 같은)결과이다. 우리는 컴파일된 결과로서의 그림을 누구에게나, 어느 기기(스캐너, 카메라 등)에게나 연결할 수 있고, 다 함께 중앙에 그어진 검은 선 하나를 볼 수 있을 것이다.
 
-<br>
 ### 컴파일러를 만들어 보자.
 이제 컴파일러가 어떤 일을 하는지 알았으니, JavaScript로 컴파일러를 하나 만들어보자. 이 컴파일러는 DBN 코드를 입력받아 SVG 코드로 변환한다.
 
@@ -323,7 +320,6 @@ document.body.innerHTML = svg
 ![https://kosamari.github.io/sbn/](https://cdn-images-2.medium.com/max/800/1*7ADpMcLo1VOnW4-fF2vjDg.png)
 > https://kosamari.github.io/sbn/
 
-<br>
 ### 컴파일러는 재귀와 탐색(Traversal) 등을 하면 안되는가?
 그렇다. 재귀와 탐색 모두 컴파일러를 만들기 위한 멋진 기술들이지만, 컴파일러를 만들기 위해 처음부터 접근해야 할 방식을 뜻하는 것은 아니다.
 
@@ -341,7 +337,6 @@ función () {
 ```
 프로그래밍 언어를 [Emoji (Emojicode)](http://www.emojicode.org/)로 만드는 사람들도 있고, [색상 이미지 (Piet programming language)](http://www.dangermouse.net/esoteric/piet.html)로 만드는 사람들도 있다. 가능성은 무궁무진하다.
 
-<br>
 ### 컴파일러 만들기를 통해 배운것
 컴파일러 만들기는 재밌기도 했지만 가장 중요했던 점은 내가 소프트웨어 개발에대한 많은 것들을 생각해볼 수 있었던 것이다. 다음은 내가 컴파일러를 만들며 몇가지 배운 것들이다.
 
