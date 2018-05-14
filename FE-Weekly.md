@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2018
+* [May 7 - May 11, 2018](https://github.com/nhnent/fe.javascript/wiki/May-7---May-11,-2018): redux-saga-test-plan - 간편한 Redux Saga 테스트 - Jeremy Fairbank 인터뷰
 * [April 23 - April 27, 2018](https://github.com/nhnent/fe.javascript/wiki/April-23---April-27,-2018) : 상태 기계(State Machine)의 부흥
 * [April 16 - April 20, 2018](https://github.com/nhnent/fe.javascript/wiki/April-16-April-20,-2018): 요즘 잘나가는 프론트엔드 개발 환경 만들기(2018): Webpack 4
 * [April 9 - April 13, 2018](https://github.com/nhnent/fe.javascript/wiki/April-9---April-13,-2018): React Native 아키텍쳐에 대한 이해
