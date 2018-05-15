@@ -1,5 +1,3 @@
-# April 28 May 4, 2018
-
 ## Weekly Magazine
 
 * [Javascript Weekly] [Issue 384 — MAY 4, 2018](https://javascriptweekly.com/issues/384)
