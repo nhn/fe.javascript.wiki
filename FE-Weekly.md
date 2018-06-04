@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2018
+* [May 28 - June 1, 2018](https://github.com/nhnent/fe.javascript/wiki/May-28---June-1,-2018): 러스트(그리고 모든 언어)에서 웹 어셈블리를 더 좋게 만들기
 * [May 21 - May 25, 2018](https://github.com/nhnent/fe.javascript/wiki/May-21---May-25,-2018): 서서히 죽어가는 Internet Explorer와 점진적 향상의 미래
 * [May 14 - May 18, 2018](https://github.com/nhnent/fe.javascript/wiki/May-14---May-18,-2018): vh와 vw 단위의 반응형 및 유동적 타이포그래피
 * [May 7 - May 11, 2018](https://github.com/nhnent/fe.javascript/wiki/May-7---May-11,-2018): redux-saga-test-plan - 간편한 Redux Saga 테스트 - Jeremy Fairbank 인터뷰
