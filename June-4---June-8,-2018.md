@@ -1,3 +1,11 @@
+## Weekly Magazine
+
+* [Javascript Weekly] [Issue 389 — JUNE 8, 2018](https://javascriptweekly.com/issues/389)
+* [FrontEnd Focus] [Issue 343 — JUNE 6, 2018](https://frontendfoc.us/issues/343)
+* [Node Weekly] [Issue 241 — JUNE 7, 2018](https://nodeweekly.com/issues/241)
+
+## Weekly Pick!
+작성자: 유동식
 
 # 프레임워크없이 Proxy와 가상 돔을 사용하여 어플리케이션 만들기
 
