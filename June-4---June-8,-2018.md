@@ -11,7 +11,7 @@
 
 ## Javascript Proxy
 
-[Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy)는 ES2015에 소개된 기능이다. IE11을 제외하고는 모던 브라우저에서 지원하고 있어서 사용할 수 있다. babel로 트랜스파일하여 지원이 되지 않고 있었지만, 구글에서 [폴리필](https://github.com/GoogleChrome/proxy-polyfill)을 만들어 공개하고 있다.
+[Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy)는 ES2015에 소개된 기능이다. IE11을 제외하고는 모던 브라우저에서 지원하고 있어서 사용할 수 있다. babel 트랜스파일로도 지원되고 있지 않지만, 구글에서 [폴리필](https://github.com/GoogleChrome/proxy-polyfill)을 만들어 공개하고 있다.
 
 출처: https://babeljs.io/learn-es2015/
 ![image](https://user-images.githubusercontent.com/26706716/41218297-96f7b5b0-6d95-11e8-94dd-a6c248c1fc9c.png)
