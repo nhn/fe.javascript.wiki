@@ -4,7 +4,7 @@
 * [Node Weekly] [Issue 226 — February 22, 2018 ](https://nodeweekly.com/issues/226)
 
 ## Weekly Pick!
-> 원글 : 김성호(FE개발랩)
+> 원글 : [김성호](https://github.com/shiren)
 
 # ECMAScript 스펙 톺아보기: Primitive
 
