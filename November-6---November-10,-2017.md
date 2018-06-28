@@ -4,7 +4,7 @@
 * [Node Weekly] [Issue 213 — November 9, 2017](http://nodeweekly.com/issues/213)
 
 ## Weekly Pick!
-> 작성자: 김성호
+> 작성자: [김성호](https://github.com/shiren)
 
 # 이맥스와 함께하는 개발환경
 
