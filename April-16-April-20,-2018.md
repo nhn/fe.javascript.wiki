@@ -5,7 +5,7 @@
 * [Node Weekly] [Issue 234 — APRIL 19, 2018](https://nodeweekly.com/issues/234)
 
 ## Weekly Pick!
-작성자: 김성호
+작성자: [김성호](https://github.com/shiren)
 
 ![meetupimage](https://user-images.githubusercontent.com/389021/39568622-c4f1a4be-4efd-11e8-9ddd-b987e493e99b.png)
 
