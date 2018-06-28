@@ -4,8 +4,7 @@
 * [Node Weekly] [Issue 205 — September 14, 2017](http://nodeweekly.com/issues/205)
 
 ## Weekly Pick!
-> 작성자: 김성호
-
+> 작성자: [김성호](https://github.com/shiren)
 
 # 웹 기술로 구현하는 Adaptive HTTP Streaming
 
