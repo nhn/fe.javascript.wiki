@@ -2,7 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2018
-* [#165](https://github.com/nhnent/fe.javascript/wiki/%23165:-%EB%AA%A8%EB%8D%98-%EC%9E%90%EB%B0%94%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8%EC%99%80-%EB%B9%84%EB%8F%99%EA%B8%B0-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D:-Generator-Yield-vs.-Async-Await)
+* [#165](https://github.com/nhnent/fe.javascript/wiki/%23165:-%EB%AA%A8%EB%8D%98-%EC%9E%90%EB%B0%94%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8%EC%99%80-%EB%B9%84%EB%8F%99%EA%B8%B0-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D:-Generator-Yield-vs.-Async-Await): 모던 자바스크립트와 비동기 프로그래밍: Generator/Yield vs. Async/Await
 * [#164](https://github.com/nhnent/fe.javascript/wiki/%23164:-웹에서-자바스크립트-모듈-사용하기): 웹에서 자바스크립트 모듈 사용하기
 * [#163](https://github.com/nhnent/fe.javascript/wiki/%23163:%EC%9A%94%EC%A6%98-%EC%9E%98%EB%82%98%EA%B0%80%EB%8A%94-%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD-%EB%A7%8C%EB%93%A4%EA%B8%B0(2018):-ES6): 요즘 잘나가는 프론트엔드 개발환경 만들기(2018): ES6
 * [June 4 - June 8, 2018](https://github.com/nhnent/fe.javascript/wiki/June-4---June-8,-2018): Proxy와 가상 돔을 사용하여 나만의 프레임워크 만들기
