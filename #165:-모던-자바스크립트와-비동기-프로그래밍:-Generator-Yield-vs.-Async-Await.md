@@ -1,13 +1,3 @@
----
-layout: post
-title: "모던 자바스크립트와 비동기 프로그래밍: Generators/Yield vs. Async/Await"
-description: "Modern Javascript and Asynchronous Programming: Generators/Yield vs. Async/Await](https://medium.com/front-end-hacking/modern-javascript-and-asynchronous-programming-generators-yield-vs-async-await-550275cbe433) Transitions"
-date: 2018-07-02
-tags: [transitions]
-comments: true
-share: true
----
-
 # 모던 자바스크립트와 비동기 프로그래밍: Generator/Yield vs. Async/Await
 
 > 원문: [Modern Javascript and Asynchronous Programming: Generators/Yield vs. Async/Await](https://medium.com/front-end-hacking/modern-javascript-and-asynchronous-programming-generators-yield-vs-async-await-550275cbe433)
