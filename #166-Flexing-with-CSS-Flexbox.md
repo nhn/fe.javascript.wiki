@@ -463,6 +463,7 @@ Note: 플렉스 컨테이너의 `align-itmes` 속성을 오버라이드 한다.
 ```
 
 > Codepen: https://codepen.io/c0depanda/pen/qKrRbN
+>
 > 역주) Codepen의 p 태그에 Flex Shrink라고 잘못 쓰여있다. Flex-grow가 맞다.
 
 ### flex-shrink
