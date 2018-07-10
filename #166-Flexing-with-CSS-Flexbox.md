@@ -295,7 +295,7 @@
 
 이 속성은 플렉스 아이템들을 정렬할 때 그 순서를 변경할 수 있도록 한다. 같은 컨테이너에 있는 아이템들을 경우 이 값에 따라 오름차순으로 배치한다.
 
-허용 값: <integers> (양 / 음수)
+허용 값: \<integers> (양 / 음수)
 
 ![flex-item-orders](https://user-images.githubusercontent.com/12269563/42484000-b1057814-842b-11e8-9592-23ecb63f81a6.png)
 
@@ -425,7 +425,7 @@ Note: 플렉스 컨테이너의 `align-itmes` 속성을 오버라이드 한다.
 
 플렉스 아이템의 마법과도 같은 속성으로, 플렉스 컨테이너의 빈 공간을 채우거나 다른 요소보다 더 많은 공간을 차지할 수 있다. 기본적으로 플렉스 컨테이너의 내부 공간을 어떻게 차지할지를 지정한다.
 
-허용 값: <integers> (양수)
+허용 값: \<integers> (양수)
 
 ![flex-item-flex-grow](https://user-images.githubusercontent.com/12269563/42483995-b05a01d2-842b-11e8-96e1-9f6580157835.png)
 
@@ -466,7 +466,7 @@ Note: 플렉스 컨테이너의 `align-itmes` 속성을 오버라이드 한다.
 
 기본적으로 플렉스 아이템이 필요에 따라 크기를 줄이도록 한다. `flex-grow`와 반대 동작이다. 값이 작을수록 더 많은 공간을 차지하려 한다.
 
-허용 값: <integers> (양수)
+허용 값: \<integers> (양수)
 
 ![flex-item-flex-shrink](https://user-images.githubusercontent.com/12269563/42483994-b028b82a-842b-11e8-8e22-ff20e385f675.png)
 
