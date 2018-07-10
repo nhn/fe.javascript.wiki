@@ -265,6 +265,9 @@
 ```
 
 > Codepen: https://codepen.io/c0depanda/pen/wXgbrqaaa
+> 
+> 역주) 플렉스 아이템의 정렬은 플렉스 컨테이너의 방향을 기준으로 한다. 컨테이너의 방향이 바뀌는 경우(ex - `flow-direction: column`)는 `align-items`와 `justify-content`의 동작도 함께 변한다.
+>   - 참고 링크: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Aligning_Items_in_a_Flex_Container#Changing_the_main_axis
 
 ### flex-flow
 
