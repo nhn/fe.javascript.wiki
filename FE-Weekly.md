@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2018
+* [#168](https://github.com/nhnent/fe.javascript/wiki/%23168:-CSS%EB%A5%BC-%EC%9E%98-%EC%9E%91%EC%84%B1%ED%95%98%EB%8A%94%EB%B2%95): CSS잘 작성하는법
 * [#167](https://github.com/nhnent/fe.javascript/wiki/%23167-%ED%8A%B8%EB%A6%AC-%EC%89%90%EC%9D%B4%ED%82%B9%EC%9C%BC%EB%A1%9C-%EC%9E%90%EB%B0%94%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8-%ED%8E%98%EC%9D%B4%EB%A1%9C%EB%93%9C-%EC%A4%84%EC%9D%B4%EA%B8%B0): 트리 쉐이킹으로 자바스크립트 페이로드 줄이기
 * [#166](https://github.com/nhnent/fe.javascript/wiki/%23166-Flexing-with-CSS-Flexbox): Flexing with CSS Flexbox
 * [#165](https://github.com/nhnent/fe.javascript/wiki/%23165:-%EB%AA%A8%EB%8D%98-%EC%9E%90%EB%B0%94%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8%EC%99%80-%EB%B9%84%EB%8F%99%EA%B8%B0-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D:-Generator-Yield-vs.-Async-Await): 모던 자바스크립트와 비동기 프로그래밍: Generator/Yield vs. Async/Await
