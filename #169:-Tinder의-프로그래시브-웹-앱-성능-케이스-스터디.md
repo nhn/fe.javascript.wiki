@@ -103,7 +103,7 @@ new webpack.optimize.UglifyJsPlugin({
 
 ![](https://cdn-images-1.medium.com/max/1000/1*nofQB3Q-8IUo9f1Eipd0xw.png)
 
-Tinder는 많은 오픈소스(vendor) 라이브러리를 사용하고있다. 이 라이브러리들이 변경되면 원래의 \[chunkhash\]가 변경되고 캐시를 새로 해야한다. 이를 해결항여 캐싱을 개선 하기 위해 [외부 라이브러리 화이트리스트](https://gist.github.com/tinder-rhsiao/89cd682c34d1e1307111b091801e6fe5%5D%28https://gist.github.com/tinder-rhsiao/89cd682c34d1e1307111b091801e6fe5)를 정의하고 메인 번들에서 잘라냈다. 두 개의 번들 크기는 대략 160KB가 되었다.
+Tinder는 많은 오픈소스(vendor) 라이브러리를 사용하고있다. 이 라이브러리들이 변경되면 원래의 \[chunkhash\]가 변경되고 캐시를 새로 해야한다. 이를 해결하여 캐싱을 개선 하기 위해 [외부 라이브러리 화이트리스트](https://gist.github.com/tinder-rhsiao/89cd682c34d1e1307111b091801e6fe5%5D%28https://gist.github.com/tinder-rhsiao/89cd682c34d1e1307111b091801e6fe5)를 정의하고 메인 번들에서 잘라냈다. 두 개의 번들 크기는 대략 160KB가 되었다.
 
 ## 나중에 쓰일 리소스 미리 로딩(preload)
 
