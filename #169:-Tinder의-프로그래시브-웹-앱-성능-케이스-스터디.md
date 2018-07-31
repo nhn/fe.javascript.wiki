@@ -251,4 +251,4 @@ _Tinder Online을 런칭하고 이 글을 작성하는 재료가 된 Roderick Hs
 * [A Treebo React & Preact performance case study](https://medium.com/dev-channel/treebo-a-react-and-preact-progressive-web-app-performance-case-study-5e4f450d5299)
 * [Twitter Lite and high-performance PWAs at scale](https://medium.com/@paularmstrong/twitter-lite-and-high-performance-react-progressive-web-apps-at-scale-d28a00e780a3)
 
-이 글은 [Performance Planet](https://calendar.perfplanet.com/2017/a-tinder-progressive-web-app-performance-case-study/)와 함께 교차 게제 했다. 만약 당신이 리엑트 초보자라면 [초보자를 위한 리엑트](https://goo.gl/G1WGxU)를 추천하겠다.
+이 글은 [Performance Planet](https://calendar.perfplanet.com/2017/a-tinder-progressive-web-app-performance-case-study/)와 함께 교차 게재 했다. 만약 당신이 리엑트 초보자라면 [초보자를 위한 리엑트](https://goo.gl/G1WGxU)를 추천하겠다.
