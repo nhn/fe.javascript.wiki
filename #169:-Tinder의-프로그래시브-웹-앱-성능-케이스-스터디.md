@@ -14,7 +14,7 @@ Tinder Online은 새로운 시장(웹)에 진출하기 위해 시작되었고, �
 
 ![](https://cdn-images-1.medium.com/max/1000/1*cqYbI-L0zukfYS0ZAwUtqA.png)
 
-PWA의 이성 선택, 메시지 보내기, 세션 길이에서 네이티브 앱보다 나아진 조짐이 보인다.
+상대를 선택하고 메세지를 보낸 횟수, 서비스에 머무른 시간만 봐도 PWA가 네이티브 앱보다 나아졌다는 것을 알 수 있다.
 
 * 사용자는 네이티브 앱보다 웹에서 이성을 더 많이 선택한다.
 * 사용자는 네이티브 앱보다 웹에서 메시지를 더 많이 보낸다.
@@ -107,7 +107,7 @@ Tinder는 많은 오픈소스(vendor) 라이브러리를 사용하고있다. 이
 
 ## 나중에 쓰일 리소스 미리 로딩(preload)
 
-복습하자면 [\<link rel=preload>](https://developers.google.com/web/fundamentals/performance/resource-prioritization)는 브라우저에게 중요하면서도 나중에 쓰일 리소스를 미리 로드하도록 하는 서술형 명령(declarative instruction)이다. single-page application에서 미리 로드할 이 리소스는 종종 자바스크립트 번들이 되기도 한다.
+복습하자면 [\<link rel=preload>](https://developers.google.com/web/fundamentals/performance/resource-prioritization)는 브라우저가 꼭 필요하지만 지금 당장 사용하지 않을 리소스를 미리 로드하게 해주는 서술형 명령(declarative instruction) 이다. single-page application에서 미리 로드할 이 리소스는 종종 자바스크립트 번들이 되기도 한다.
 
 ![](https://cdn-images-1.medium.com/max/800/1*CaObLc_tGJvnllyV3CGD5w.png)
 
