@@ -1,5 +1,7 @@
 # "Renderless" Vue 컴포넌트 만들기
 
+> 원글: [https://css-tricks.com/building-renderless-vue-components/](https://css-tricks.com/building-renderless-vue-components/)
+
 Vue에서는 이런 유명한 비유가 있다. _Vue는 React와 Angular가 만나서 자식을 낳았을 때 얻는 것과 같다_. 나도 항상 이런 의견을 나누었다. Vue를 조금만 공부해보면, 많은 사람들이 Vue를 좋아하는 것은 당연한 것이다. Vue는 개발자에게 컴포넌트 이상의 기능과 가능한 최대한의 구현을 할 수 있도록 제공하려 하고 있고, 이는 오늘의 주제로 이어졌다.
 
 **Renderless 컴포넌트**라는 용어는 아무 것도 그리지 않는 컴포넌트를 의미한다. 이 글에서 Vue가 컴포넌트를 어떻게 렌더링하는지 다루어 볼 것이다.
