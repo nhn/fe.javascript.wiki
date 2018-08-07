@@ -6,7 +6,7 @@ Vue에서는 이런 유명한 비유가 있다. _Vue는 React와 Angular가 만�
 
 **Renderless 컴포넌트**라는 용어는 아무 것도 그리지 않는 컴포넌트를 의미한다. 이 글에서 Vue가 컴포넌트를 어떻게 렌더링하는지 다루어 볼 것이다.
 
-또한 `render()` 함수를 Renderless 컴포넌트를 만들기 위해 어떻게 사용할 수 있는지 또한 살펴볼 것이다.
+또한 Renderless 컴포넌트를 만들기 위해 `render()` 함수를 어떻게 사용할 수 있는지 또한 살펴볼 것이다.
 
 > 이 글을 최대한 활용하기 위해서는 Vue에 대해 약간 알아야할 수도 있다. 입문자라면 [Sarah Drasner](https://css-tricks.com/guides/vue/)의 강의가 도움될 것이다. [공식 문서](https://vuejs.org/) 또한 아주 좋은 교재이다.
 
