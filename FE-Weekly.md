@@ -2,6 +2,9 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2018
+
+* [#175](https://github.com/nhnent/fe.javascript/wiki/%23-%EB%B0%94%EB%B2%A8-7-%EC%B6%9C%EC%8B%9C): 바벨 7 출시
+
 * [#174](https://github.com/nhnent/fe.javascript/wiki/Angular-UI-Router%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EB%B3%B4%EB%8B%A4-%EC%89%AC%EC%9A%B4-AngularJS-%EB%9D%BC%EC%9A%B0%ED%8C%85): Angular UI Router를 이용한 보다 쉬운AngularJS 라우팅
 
 * [#173](https://github.com/nhnent/fe.javascript/wiki/내가-절대로-얕은(shallow)-렌더링을-하지-않는-이유): 내가 절대로 얕은(shallow) 렌더링을 하지 않는 이유
