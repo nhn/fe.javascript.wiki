@@ -24,7 +24,8 @@ README를 통해 제공되는 정보는 아래와 같다.<br>
 * 변경 History
 
 <br>
-FE개발팀에서 배포/관리하는 **컴포넌트의 목록**은 [\[FE개발팀 공식 Repository\]](https://github.com/nhnent/fe.javascript)에서 확인할 수 있다.
+
+FE개발팀에서 배포/관리하는 **컴포넌트의 목록**은 [[FE개발팀 공식 Repository]](https://github.com/nhnent/fe.javascript)에서 확인할 수 있다.
 
 <br><br>
 ## Feature
