@@ -30,7 +30,7 @@
 
 나는 웹 워드를 개발하면서 구글 독스, 씽크프리를 인수한 한컴 넷피스를 비롯하여 쪽 표현 및 편집을 지원하는 웹 워드를 벤치마킹했다. 이들은 많은 기능을 제공하고 있지만 아직 불편한 점이 많다.
 
-* [구글 독스](https://www.google.com/intl/ko_KR/docs/about/) - 구글에서 검색을 해보면 kix라는 엔진을 사용하는 것으로 보이는데, 오픈소스화되지는 않았다. [관련 내용](https://www.quora.com/How-does-Google-Docs-work)
+* [구글 독스](https://www.google.com/intl/ko_KR/docs/about/) - 구글에서 검색을 해보면 kix라는 엔진을 사용하는 것으로 보이는데, 오픈소스화되지는 않았다. [[관련 내용](https://www.quora.com/How-does-Google-Docs-work)]
 * [Zoho Writer](https://www.zoho.com/writer/) - 외국 소프트웨어는 한글 입력이 안 되거나 입력부분 영역이나 커서가 밑으로 쳐진다든지 하는 어색함이 있다.
 * [ONLYOFFICE](https://personal.onlyoffice.com)
 * [네이버오피스](http://office.naver.com/)
