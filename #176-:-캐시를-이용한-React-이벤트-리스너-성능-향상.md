@@ -206,6 +206,6 @@ class SomeComponent extends React.PureComponent {
 
 
 # 마치며
-이 글이 좋다면 박수를 쳐주길 바란다(역: 원 글이 작성된 Medium 서비스의 좋아요 버튼 같은 기능이다). 두 번 쳐주는 것도 좋다. 쉽고, 빠르며 심지어 공짜이다! 그리고 관련된 질문이나 조언이 있다면 아래에 댓글로 남겨주길 바란다. 
+이 글이 좋다면 박수를 쳐주길 바란다(역: 원 글이 작성된 Medium 서비스의 좋아요 버튼 같은 기능이다). 두 번 쳐주는 것도 좋다. 쉽고, 빠르며 심지어 공짜다! 그리고 관련된 질문이나 조언이 있다면 아래에 댓글로 남겨주길 바란다. 
 
 필자의 다른 칼럼을 읽고 싶다면 [LinkedIn](https://www.linkedin.com/in/charles-stover), [Twitter](https://twitter.com/CharlesStover)를 팔로우하거나, [필자의 포트폴리오인 CharlesStover.com](https://charlesstover.com/)를 확인해보길 바란다.
