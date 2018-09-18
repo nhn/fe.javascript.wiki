@@ -1,4 +1,4 @@
-# 캐시를 이용한 React 이벤트 리스너 성능 향상
+# 이벤트 리스너 캐시를 이용한 React 성능 향상
 
 > 원문 : https://medium.com/@Charles_Stover/cache-your-react-event-listeners-to-improve-performance-14f635a62e15
 
