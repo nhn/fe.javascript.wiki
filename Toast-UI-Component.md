@@ -1,6 +1,5 @@
 # Toast UI Component
 Toast UI Component(이하 컴포넌트)는 달력, 페이지네이션, 롤링 등 서비스의 일부분으로 동작하지만 재활용이 가능한 독립적인 기능을 갖춘 모듈셋이다.<br/>
-컴포넌트는 기본적으로 [Toast UI CodeSnippet](https://github.com/nhnent/tui.code-snippet)을 기반으로 개발되어 있으며, jQuery와의 의존성 여부는 컴포넌트에 따라 다르다.
 모든 컴포넌트는 npm, bower, cdn 등을 통해 버전별로 다운로드가 가능하며, 각 컴포넌트의 저장소(GitHub 페이지)에서도 직접 다운로드할 수 있다.<br/>
 각 컴포넌트는 모두 Sample 페이지, API 문서, 적용 Tutorial을 제공하고 있으므로, 그 기능을 쉽게 확인하고 서비스에 적용할 수 있다.<br>
 
