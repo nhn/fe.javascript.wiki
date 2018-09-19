@@ -6,7 +6,7 @@ Toast UI Component(이하 컴포넌트)는 달력, 페이지네이션, 롤링 �
 컴포넌트 사용 문의, 기능 추가/수정 요청 및 버그는 각 컴포넌트의 Github 이슈 또는 
 자바스크립트 DL(dl_javascript@nhnent.com)을 이용한다.
 
-![2](https://user-images.githubusercontent.com/35371660/45486199-3c087f00-b795-11e8-8743-a5baffa4b1e8.png)
+![tui-low](https://user-images.githubusercontent.com/35371660/45732972-a730d600-bc19-11e8-8828-5167f313f931.gif)
 
 <br><br>
 ## 컴포넌트 리스트
