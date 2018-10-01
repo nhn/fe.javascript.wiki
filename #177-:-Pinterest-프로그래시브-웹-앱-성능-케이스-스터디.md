@@ -316,4 +316,4 @@ Pinterest는 최근 Web Push notification 기능을 배포했다. 또한 로그�
 
 핵심적인 번들을 미리 로드하고 첫 방문 시 로드되는 JavaScript 중 안 쓰이는 코드를 줄이기 위해 [\<link rel=preload\>](https://developers.google.com/web/fundamentals/performance/resource-prioritization) 도입을 검토하고 있다. 향후 있을 이들의 멋진 성능 개선 작업을 기대하시라!
 
-_Pinterest의 프로그래시브 웹 앱을 배포하고 이 글의 자료를 제공해준 Zack Argyle, YenWei Liu, Luna Ruan, Victoria Kwong, Imad Elyafi, Langtian Lang, Becky Stoneman 그리고 Ben Finkel에게 축하의 말을 전한다. 이 글을 리뷰해준 [Jeffrey Posnick](https://medium.com/@jeffposnick) and [Zouhir](https://medium.com/@_zouhir)는 고마워요._
+_Pinterest의 프로그래시브 웹 앱을 배포하고 이 글의 자료를 제공해준 Zack Argyle, YenWei Liu, Luna Ruan, Victoria Kwong, Imad Elyafi, Langtian Lang, Becky Stoneman 그리고 Ben Finkel에게 축하의 말을 전한다. 이 글을 리뷰해준 [Jeffrey Posnick](https://medium.com/@jeffposnick) 와 [Zouhir](https://medium.com/@_zouhir)는 고마워요._
