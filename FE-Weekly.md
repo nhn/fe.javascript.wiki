@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2018
+* [#177](https://github.com/nhnent/fe.javascript/wiki/%23177-:-Pinterest-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EC%8B%9C%EB%B8%8C-%EC%9B%B9-%EC%95%B1-%EC%84%B1%EB%8A%A5-%EC%BC%80%EC%9D%B4%EC%8A%A4-%EC%8A%A4%ED%84%B0%EB%94%94) : Pinterest 프로그래시브 웹 앱 성능 케이스 스터디
 * [#176](https://github.com/nhnent/fe.javascript/wiki/%23176-:-%EC%BA%90%EC%8B%9C%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-React-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EB%A6%AC%EC%8A%A4%EB%84%88-%EC%84%B1%EB%8A%A5-%ED%96%A5%EC%83%81): 이벤트 리스너 캐시를 이용한 React 성능 향상
 * [#175](https://github.com/nhnent/fe.javascript/wiki/%23175-%EB%B0%94%EB%B2%A8-7-%EC%B6%9C%EC%8B%9C): 바벨 7 출시
 
