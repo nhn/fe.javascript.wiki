@@ -148,8 +148,6 @@ class Loader extends PureComponent {
 
 ## 대상 브라우저에 맞는 트랜스파일만 하기 위해 babel-preset-env 사용하기
 
-~~Pinterest use Babel’s [babel-preset-env](http://2ality.com/2017/02/babel-preset-env.html) to only transpile ES2015+ features unsupported by the modern browsers they target. Pinterest targets the last two versions of modern browsers, and their .babelrc setup looks a little like:~~
-
 Pinterest는 레거시 브라우저는 지원하지 않기에, [babel-preset-env](http://2ality.com/2017/02/babel-preset-env.html)을 사용하여 최신 브라우저에서 지원되지 않는 ES2015+ 문법만을 트랜스파일 한다. 최신 브라우저의 마지막 2개 버전 지원을 목표로 하며, .babelrc 설정은 아래와 같다.
 
 ```json
