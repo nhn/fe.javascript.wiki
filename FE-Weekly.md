@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2018
+* [#181](https://github.com/nhnent/fe.javascript/wiki/%23181:-Cypress%EC%99%80-Selenium-WebDriver:-%EB%AC%B4%EC%97%87%EC%9D%B4-%EB%8B%A4%EB%A5%B8%EA%B0%80%3F): Cypress와 Selenium WebDriver: 무엇이 다른가?
 * [#180](https://github.com/nhnent/fe.javascript/wiki/%23180:-reduce()-를-이용해-순차적으로-프라미스를-해결하는-방법은-어떻게-동작하는가%3F): reduce() 를 이용해 순차적으로 프라미스를 해결하는 방법은 어떻게 동작하는가?
 * [#179](https://github.com/nhnent/fe.javascript/wiki/%23179): 100% 완벽하게 웹팩으로 파일을 분리하는 방법
 * [#178](https://github.com/nhnent/fe.javascript/wiki/%EB%AA%85%EB%A0%B9%ED%98%95-%EC%9E%90%EB%B0%94%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8-%ED%81%B4%EB%9E%98%EC%8A%A4%EB%A5%BC-%ED%95%A8%EC%88%98%ED%98%95-%EC%84%A0%EC%96%B8%EC%A0%81-%EC%BD%94%EB%93%9C%EB%A1%9C-%EB%B0%94%EA%BE%B8%EB%8A%94-8-%EB%8B%A8%EA%B3%84): 명령형 자바스크립트 클래스를 함수형 선언적 코드로 바꾸는 8 단계
