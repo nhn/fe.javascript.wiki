@@ -2,7 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2018
-* [#183](https://github.com/nhnent/fe.javascript/wiki/%23183:-React-Hook%EA%B3%BC-Microstate%EB%A1%9C-%EA%B0%80%EA%B3%84%EB%8F%84-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98-%EB%A7%8C%EB%93%A4%EA%B8%B0): React Hook과 Microstate로 가계도 애플리케이션 만들기
+* [#183](https://github.com/nhnent/fe.javascript/wiki/%23183): React Hook과 Microstate로 가계도 애플리케이션 만들기
 * [#182](https://github.com/nhnent/fe.javascript/wiki/%23182:-%EB%A0%88%EA%B1%B0%EC%8B%9C-%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%EC%97%90%EB%A7%8C-%EB%A0%88%EA%B1%B0%EC%8B%9C-%EC%BD%94%EB%93%9C%EB%A5%BC-%EB%82%A8%EA%B8%B0%EB%8A%94-%ED%98%84%EB%AA%85%ED%95%9C-%EB%B2%88%EB%93%A4%EB%A7%81-%EB%B0%A9%EB%B2%95): 레거시 브라우저에만 레거시 코드를 남기는 현명한 번들링 방법
 * [#181](https://github.com/nhnent/fe.javascript/wiki/%23181:-Cypress%EC%99%80-Selenium-WebDriver:-%EB%AC%B4%EC%97%87%EC%9D%B4-%EB%8B%A4%EB%A5%B8%EA%B0%80%3F): Cypress와 Selenium WebDriver: 무엇이 다른가?
 * [#180](https://github.com/nhnent/fe.javascript/wiki/%23180:-reduce()-를-이용해-순차적으로-프라미스를-해결하는-방법은-어떻게-동작하는가%3F): reduce() 를 이용해 순차적으로 프라미스를 해결하는 방법은 어떻게 동작하는가?
