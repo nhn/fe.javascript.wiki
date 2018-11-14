@@ -2,7 +2,7 @@
 
 > 원문 : https://frontside.io/blog/2018/11/06/build-a-family-tree-maker-using-react-hooks-and-microstates/
 
-React를 사용한다면 아마 ReactConf에서 발표된 [React Hooks RFC](https://github.com/reactjs/rfcs/pull/68)에 대해 들어봤을 것이다. 이 짜릿한 제안은 클래스 컴포넌트가 가진 힘을 함수 컴포넌트로 뺏어올 것이다. 그리고 이 제안을 통해 React 에코시스템에서 일급 API처럼 느껴지는 확장 기능을 만드는 컨벤션도 된다. 이렇듯 React Hook API와 Microstate는 고비용의 React의 함수 컴포넌트를 전혀 새로운 차원으로 바꿔놓았다.
+React를 사용한다면 아마 ReactConf에서 발표된 [React Hooks RFC](https://github.com/reactjs/rfcs/pull/68)에 대해 들어봤을 것이다. 이 짜릿한 제안은 클래스 컴포넌트가 가진 힘을 함수 컴포넌트로 뺏어올 것이다. 그리고 이 제안은 일급 API처럼 느껴지는 확장 기능을 만드는 React 에코시스템의 컨벤션도 된다. 이렇듯 React Hook API와 Microstate는 고비용의 React의 함수 컴포넌트를 전혀 새로운 차원으로 바꿔놓았다.
 
 ![](https://frontside.io/blog/2018/11/06/build-a-family-tree-maker-using-react-hooks-and-microstates/family-builder.gif)
 
