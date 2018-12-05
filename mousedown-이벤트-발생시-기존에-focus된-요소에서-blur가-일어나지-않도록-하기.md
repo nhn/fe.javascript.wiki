@@ -14,9 +14,10 @@ $('.anotherEl').mousedown(function(ev) {
   ev.preventDefault();
 });
 ```
-> solution:<br>IE 전용 속성인 `unselectable` 값을 `true`로 설정.
 
-하지만 IE8 에서는 이렇게 해도 blur 이벤트가 발생하게 되는데, 이를 막기 위해서는 IE 전용 속성인 `unselectable` 값을 `true`로 설정해주면 된다.
+하지만 IE8 에서는 이렇게 해도 blur 이벤트가 발생한다.
+
+> solution:<br>IE 전용 속성인 `unselectable` 값을 `true`로 설정해서 blur이벤트를 막는다.
 
 ```javascript
 $('.anotherEl').mousedown(function(ev) {
