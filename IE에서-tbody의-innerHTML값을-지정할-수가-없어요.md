@@ -1,8 +1,6 @@
 ## IE에서 tbody의 innerHTML값을 지정할 수가 없어요
 
-IE9 이하의 브라우저에서 tbody의 innerHTML 값을 지정할 수가 없다. <br>
-[MSDN](https://msdn.microsoft.com/en-us/library/ms533897(VS.85).aspx)을 참고하면, <br>
-COL, COLGROUP, FRAMESET, HEAD, HTML, STYLE, TABLE, TBODY, TFOOT, THEAD, TITLE, TR 의 innerHTML 속성은 readonly 라고 명시되어 있다.
+IE9 이하의 브라우저에서 tbody의 innerHTML 값을 지정할 수가 없다. [MSDN](https://msdn.microsoft.com/en-us/library/ms533897(VS.85).aspx)을 참고하면, `COL`, `COLGROUP`, `FRAMESET`, `HEAD`, `HTML`, `STYLE`, `TABLE`, `TBODY`, `TFOOT`, `THEAD`, `TITLE`, `TR` 의 `innerHTML` 속성은 `readonly` 라고 명시되어 있다.
 
 
 ```
