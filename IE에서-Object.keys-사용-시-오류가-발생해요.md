@@ -2,13 +2,21 @@
 Object.keys는 객체의 열거 가능한 속성 및 메서드의 이름을 반환하는 API이다.<br>
 IE9 이상에서만 지원되기 때문에, 저버전 브라우저에서는 for-in 구문을 이용해야 한다.<br>
 
-    발생환경        IE6, IE7, IE8
+
+```
+발생환경        IE6, IE7, IE8
+```
+
 
 > Solution:<br>
 IE6~8에서는 Object.keys 대신 for-in 구문을 사용한다.
 
 <br>
+
+
 [As-Is]
+
+
 ```javascript
 // Create a constructor function.
 function Pasta(grain, width, shape) {
@@ -33,7 +41,11 @@ var arr = Object.keys(spaghetti);
 ```
 
 <br>
+
+
 [To-Be]
+
+
 ```javascript
 // Create a constructor function.
 function Pasta(grain, width, shape) {
