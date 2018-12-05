@@ -2,7 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2018
-* [#186](https://github.com/nhnent/fe.javascript/wiki/%23186): 아이오닉(Ionic)에서 뷰(Vue)
+* [#186](https://github.com/nhnent/fe.javascript/wiki/%23186): 아이오닉(Ionic) + 뷰(Vue)
 * [#185](https://github.com/nhnent/fe.javascript/wiki/%23185:-%EB%84%A4%EC%9D%B4%ED%8B%B0%EB%B8%8C-%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C-%EC%95%B1%EC%97%90%EC%84%9C-Expo%EB%A1%9C-%EB%B0%94%EA%BE%BC-%EC%9D%B4%EC%9C%A0): 네이티브 안드로이드 앱에서 Expo로 바꾼 이유
 * [#184](https://github.com/nhnent/fe.javascript/wiki/%23184:-%EB%84%B7%ED%94%8C%EB%A6%AD%EC%8A%A4-%EC%84%B1%EB%8A%A5-%EC%BC%80%EC%9D%B4%EC%8A%A4%EC%8A%A4%ED%84%B0%EB%94%94): 넷플릭스 성능 케이스스터디
 * [#183](https://github.com/nhnent/fe.javascript/wiki/%23183:-React-Hook%EA%B3%BC-Microstate%EB%A1%9C-%EA%B0%80%EA%B3%84%EB%8F%84-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98-%EB%A7%8C%EB%93%A4%EA%B8%B0): React Hook과 Microstate로 가계도 애플리케이션 만들기
