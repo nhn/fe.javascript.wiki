@@ -5,6 +5,10 @@
 2. 이 때, 부모요소의 `width`를 지정하면 해당 요소의 `width`를 지정한 것과 마찬가지로 `overflow:hidden` 처리가 된다.
 3. 하지만 hidden된 요소가 `position:absolute` 이고 부모 요소가 `position:relative`인 경우에는 `overflow:hidden` 처리가 되지 않는다.
 
+```
+발생환경        IE7
+```
+
 ### IE7의 경우
 위의 3번항목까지 다 적용이 된 경우에 IE7은 해당 요소가 부모요소의 `width`에 맞춰서 `overflow:hidden` 처리가 된다.
 
@@ -28,9 +32,6 @@
 #### IE7
 ![screen shot 2016-01-29 at 12 00 20 pm](https://cloud.githubusercontent.com/assets/12269489/12666083/763ca65a-c680-11e5-90e5-61cc4796a04c.png)
 
-```
-발생환경        IE7
-```
 
 > Solution:<br>
 `overflow:hidden`이 지정된 요소의 `width`를 컨텐츠의 넓이에 맞게 직접 지정해 주는 방법 외에는 현재까지 발견된 해결책이 없다.
