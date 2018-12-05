@@ -1,5 +1,5 @@
 > 원문 : [https://blog.ionicframework.com/a-vue-from-ionic/](https://blog.ionicframework.com/a-vue-from-ionic/)
-# 아이오닉(*Ionic*) + 뷰(*Vue*)
+# 아이오닉(Ionic) + 뷰(Vue)
 ![](https://blog.ionicframework.com/wp-content/uploads/2018/11/ionic-vue-img.png)
 
 지난 주, [VueConf Toronto](https://vuetoronto.com/)에서 아이오닉 프레임워크(*Ionic Framework*)용 뷰(*Vue*) 지원에 대해 첫 공식 시사회를 열었다. 아이오닉의 개발자 Josh Tomas ([@jthoms1](https://twitter.com/jthoms1))는 `@ionic/vue` 첫 알파 릴리즈에 대한 통찰과 개발자들한테 뷰 + 아이오닉 프레임워크가 안성맞춤인 이유를 공유했다. 그러나 이러한 본론으로 들어가기에 전에 아이오닉 프페임워크와 뷰의 역사를 우선적으로 이해하는 것이 중요하다.
@@ -98,7 +98,7 @@ export default {
 이 통합이 아이오닉의 API를 뷰 라우터 또는 뷰엑스(*Vuex*)와 같은 전형적인 뷰 라이브러리로 작업하는 것처럼 느껴질 것이다.
 
 ## 다음은?
-`@ionic/vue`는 아직 초기 단계여서 프로덕션(*production*)용으로 권장하기 전에 테스트해야할 것이 많다. 커뮤니티에 `@ionic/vue`를 공개하고 사용자에게 도움을 드리기 위해 열심히 노력할 것이다.
+`@ionic/vue`는 아직 초기 단계여서 프로덕션(*production*)용으로 권장하기 전에 테스트해야할 것이 많다. 이제 커뮤니티에 아이오닉을 공개하고, 여러분의 의견을 들을 수 있게되어 기쁘다.
 
 아이오닉의 가장 거대한 자산은 크고 열정적인 커뮤니티이며, `@ionic/vue`에 대한 **피드백이 필요하다.** 뷰의 팬이면서 아이오닉 프레임워크를 한 번 해보기를 원한다면, 한 번 시도해보고 [포럼](https://forum.ionicframework.com/), [슬랙](http://ionicworldwide.herokuapp.com/) 및 [깃헙](https://github.com/ionic-team/ionic)으로 피드백 주길 바란다.
 
