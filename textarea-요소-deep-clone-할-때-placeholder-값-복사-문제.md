@@ -1,10 +1,13 @@
-### 발생 환경
-IE10,11
-
-### 발생 현상
+### 현상
 - 예제 조건의 `textarea` 요소를 `cloneNode(true)` 사용하여 딥 클로닝 할 때 발생
 - 복사된 노드의 `value` 값에 `placeholder` 값이 복사됨
 - [https://jsfiddle.net/bjs4x9uv/](https://jsfiddle.net/bjs4x9uv/)
+
+
+```
+발생 환경    IE10,11
+```
+
 
 ```html
 <textarea id="test" placeholder="clone"></textarea>
