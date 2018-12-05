@@ -8,6 +8,9 @@
 발생 환경    IE10,11
 ```
 
+> Solution:<br>
+복사하려는 `textarea` 요소가 _`placeholder` 프로퍼티를 가지면서 `value` 값이 없는 경우_를 체크해 클로닝 후 `value` 값을 리셋해준다.
+
 
 ```html
 <textarea id="test" placeholder="clone"></textarea>
@@ -21,6 +24,3 @@ document.body.appendChild(clonedTextarea);
 
 alert(clonedTextarea.placeholder === clonedTextarea.value); // IE10,11 true 반환
 ```
-
-> Solution:<br>
-복사하려는 `textarea` 요소가 _`placeholder` 프로퍼티를 가지면서 `value` 값이 없는 경우_를 체크해 클로닝 후 `value` 값을 리셋해준다.
