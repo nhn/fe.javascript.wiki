@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2018
+* [#187](https://github.com/nhnent/fe.javascript/wiki/%23187-:-%ED%81%AC%EB%A1%AC-Dev-Summit-2018:-%EB%8D%94-%EB%B9%A0%EB%A5%B4%EA%B3%A0-%EB%B6%80%EB%93%9C%EB%9F%AC%EC%9A%B4-%EC%9B%B9-%EB%A7%8C%EB%93%A4%EA%B8%B0): 크롬 Dev Summit 2018: 더 빠르고 부드러운 웹 만들기
 * [#186](https://github.com/nhnent/fe.javascript/wiki/%23186-%3A-아이오닉%28Ionic%29과-뷰%28Vue%29-사용): 아이오닉(Ionic) + 뷰(Vue)
 * [#185](https://github.com/nhnent/fe.javascript/wiki/%23185:-%EB%84%A4%EC%9D%B4%ED%8B%B0%EB%B8%8C-%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C-%EC%95%B1%EC%97%90%EC%84%9C-Expo%EB%A1%9C-%EB%B0%94%EA%BE%BC-%EC%9D%B4%EC%9C%A0): 네이티브 안드로이드 앱에서 Expo로 바꾼 이유
 * [#184](https://github.com/nhnent/fe.javascript/wiki/%23184:-%EB%84%B7%ED%94%8C%EB%A6%AD%EC%8A%A4-%EC%84%B1%EB%8A%A5-%EC%BC%80%EC%9D%B4%EC%8A%A4%EC%8A%A4%ED%84%B0%EB%94%94): 넷플릭스 성능 케이스스터디
