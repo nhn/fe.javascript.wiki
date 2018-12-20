@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2018
+* [#188](https://github.com/nhnent/fe.javascript/wiki/%EB%B0%94%EB%B2%A8%EA%B3%BC-%ED%83%80%EC%9E%85%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8%EC%9D%98-%EC%95%84%EB%A6%84%EB%8B%A4%EC%9A%B4-%EA%B2%B0%ED%98%BC): 바벨과 타입스크립트의 아름다운 결혼
 * [#187](https://github.com/nhnent/fe.javascript/wiki/%23187-:-%ED%81%AC%EB%A1%AC-Dev-Summit-2018:-%EB%8D%94-%EB%B9%A0%EB%A5%B4%EA%B3%A0-%EB%B6%80%EB%93%9C%EB%9F%AC%EC%9A%B4-%EC%9B%B9-%EB%A7%8C%EB%93%A4%EA%B8%B0): 크롬 Dev Summit 2018: 더 빠르고 부드러운 웹 만들기
 * [#186](https://github.com/nhnent/fe.javascript/wiki/%23186-%3A-아이오닉%28Ionic%29과-뷰%28Vue%29-사용): 아이오닉(Ionic) + 뷰(Vue)
 * [#185](https://github.com/nhnent/fe.javascript/wiki/%23185:-%EB%84%A4%EC%9D%B4%ED%8B%B0%EB%B8%8C-%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C-%EC%95%B1%EC%97%90%EC%84%9C-Expo%EB%A1%9C-%EB%B0%94%EA%BE%BC-%EC%9D%B4%EC%9C%A0): 네이티브 안드로이드 앱에서 Expo로 바꾼 이유
