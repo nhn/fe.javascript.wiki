@@ -2,6 +2,8 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2018
+* [#190](https://github.com/nhnent/fe.javascript/wiki/%23190:-%EC%A6%90%EA%B1%B0%EC%9A%B4-%EC%8A%A4%ED%86%A0%EB%A6%AC%EB%B6%81-%EC%9B%8C%ED%81%AC%ED%94%8C%EB%A1%9C%EC%9A%B0): 즐거운 스토리북 워크플로우
+
 * [#189](https://github.com/nhnent/fe.javascript/wiki/%23189-:%EC%8B%A4%EC%9A%A9%EC%A0%81%EC%9D%B8-%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A0%84%EB%9E%B5-(1)): 실용적인 프론트엔드 테스트 전략 (1)
 
 * [#188](https://github.com/nhnent/fe.javascript/wiki/%EB%B0%94%EB%B2%A8%EA%B3%BC-%ED%83%80%EC%9E%85%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8%EC%9D%98-%EC%95%84%EB%A6%84%EB%8B%A4%EC%9A%B4-%EA%B2%B0%ED%98%BC): 바벨과 타입스크립트의 아름다운 결혼
