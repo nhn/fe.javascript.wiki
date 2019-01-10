@@ -1,6 +1,9 @@
 # FE Weekly
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
+### 2019
+* [#191](https://github.com/nhnent/fe.javascript/wiki/%23191:-오픈소스-프로젝트를-운영하며..): 오픈소스 프로젝트를 운영하며..
+
 ### 2018
 * [#190](https://github.com/nhnent/fe.javascript/wiki/%23190:-%EC%A6%90%EA%B1%B0%EC%9A%B4-%EC%8A%A4%ED%86%A0%EB%A6%AC%EB%B6%81-%EC%9B%8C%ED%81%AC%ED%94%8C%EB%A1%9C%EC%9A%B0): 즐거운 스토리북 워크플로우
 
