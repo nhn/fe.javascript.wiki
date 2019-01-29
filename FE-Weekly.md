@@ -2,6 +2,7 @@
 매주 발간되는 Weekly를 토대로, 기술 트렌드 및 업계 동향을 공유한다. 
 
 ### 2019
+* [#194](https://github.com/nhnent/fe.javascript/wiki/%23194:-Big-O-%EB%A7%90%EA%B3%A0,-Bug-O-%EB%85%B8%ED%85%8C%EC%9D%B4%EC%85%98): Big-O 말고, Bug-O 노테이션
 * [#193](https://github.com/nhnent/fe.javascript/wiki/%23193:-CSS%EB%A5%BC-%EB%B0%B0%EC%9A%B0%EB%8A%94-%EB%B0%A9%EB%B2%95): CSS를 배우는 방법
 
 * [#192](https://github.com/nhnent/fe.javascript/wiki/%23192-:%EC%8B%A4%EC%9A%A9%EC%A0%81%EC%9D%B8-%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A0%84%EB%9E%B5-(2)): 실용적인 프론트엔드 테스트 전략 (2)
